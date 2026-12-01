@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/app_jumper.dart';
-import '../../../../app/session_info.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/cash.pb.dart';
 import '../../../../common/models/server_client/commodity.pb.dart';
@@ -403,14 +402,10 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
   }
 
   void _onUnlock() {
-    final user = SessionInfo.currentUser;
+    final initLevel = logic.currentGift?.knightLevel ?? 0;
     _closeSheet();
-    AppJumper.toLevel(
-      level: user?.vipLevel ?? 0,
-      experience: user?.experience.toInt() ?? 0,
-      moreExpForNextLevel: user?.moreExpForNextLevel.toInt() ?? 0,
-      totalExperience: user?.totalExperience.toInt() ?? 0,
-    );
+    // 礼物爵位锁 → 爵位页。对齐 joyride `MineKnightPage(initLevel:)`。
+    AppJumper.toPeerage(initLevel: initLevel);
   }
 
   Future<void> _onOpenBlindBox() async {

@@ -43,6 +43,7 @@ class UserProfileScaffold extends StatelessWidget {
     this.voiceSeconds,
     this.voiceUrl,
     this.vipIconUrl,
+    this.knightIconUrl,
     this.momentAssets = const [],
     this.momentUrls = const [],
     this.flavors,
@@ -74,6 +75,9 @@ class UserProfileScaffold extends StatelessWidget {
 
   /// 服务端等级徽章（`icons.smallIcon`）；空 → 隐藏（forya UserLevWidget）。
   final String? vipIconUrl;
+
+  /// 爵位标。对齐 joyride `UserKnightWidget`；空 → 隐藏。
+  final String? knightIconUrl;
   final List<String> momentAssets;
   final List<String> momentUrls;
 
@@ -165,6 +169,7 @@ class UserProfileScaffold extends StatelessWidget {
                         showZodiac: showZodiac,
                         showGenderAge: showGenderAge,
                         vipIconUrl: vipIconUrl,
+                        knightIconUrl: knightIconUrl,
                         voiceSeconds: voiceSeconds,
                         voiceUrl: voiceUrl,
                         onCopyId: () => _copyId(context),
@@ -281,6 +286,7 @@ class _ProfileIdentity extends StatelessWidget {
     required this.showGenderAge,
     required this.onCopyId,
     this.vipIconUrl,
+    this.knightIconUrl,
     this.voiceSeconds,
     this.voiceUrl,
   });
@@ -293,6 +299,7 @@ class _ProfileIdentity extends StatelessWidget {
   final bool showZodiac;
   final bool showGenderAge;
   final String? vipIconUrl;
+  final String? knightIconUrl;
   final int? voiceSeconds;
   final String? voiceUrl;
   final VoidCallback onCopyId;
@@ -302,6 +309,7 @@ class _ProfileIdentity extends StatelessWidget {
     final showVoice =
         voiceSeconds != null && voiceSeconds! > 0 && (voiceUrl ?? '').trim().isNotEmpty;
     final vip = (vipIconUrl ?? '').trim();
+    final knight = (knightIconUrl ?? '').trim();
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -398,6 +406,7 @@ class _ProfileIdentity extends StatelessWidget {
                         ),
                       ),
                     if (vip.isNotEmpty) _VipLevelIcon(url: vip),
+                    if (knight.isNotEmpty) _VipLevelIcon(url: knight),
                   ],
                 ),
               ],

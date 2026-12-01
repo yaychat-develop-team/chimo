@@ -347,6 +347,13 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                           fit: BoxFit.fitHeight,
                           error: const SizedBox.shrink(),
                         ),
+                      if (user.knightIcon.trim().isNotEmpty)
+                        Chimo.image(
+                          user.knightIcon.trim(),
+                          height: 20,
+                          fit: BoxFit.fitHeight,
+                          error: const SizedBox.shrink(),
+                        ),
                     ],
                   ),
                   SizedBox(height: 12.w),

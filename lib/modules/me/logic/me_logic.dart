@@ -105,14 +105,21 @@ class MeLogic extends GetxController {
     await AppJumper.toFriends(initialTab: tab);
   }
 
-  Future<void> onQuickAccess(String id) async {
-    switch (id) {
+  Future<void> onQuickAccess(String tag) async {
+    switch (tag) {
       case 'debug':
         await AppJumper.toDebug();
       case 'honor':
         await AppJumper.toMyHonor();
       case 'frame':
         await AppJumper.toMyFrame();
+      case 'mount':
+        await AppJumper.toMineGarage();
+      case 'peerage':
+        await AppJumper.toPeerage();
+        await load();
+      case 'market':
+        await AppJumper.toMarketplace();
       case 'echo':
         await AppJumper.toEchoHall();
       case 'bind_email':
@@ -130,7 +137,7 @@ class MeLogic extends GetxController {
       case 'magic':
         await _openUrl(GlobalConfig.settingsResp?.aiProfileUrl, title: 'Create Magic Photo');
       case 'verify':
-        await _openUrl(GlobalConfig.confResp?.gsVerifyUrl, title: 'Verification Center');
+        await AppJumper.toVerificationCenter();
       case 'workbench':
         await _openUrl(GlobalConfig.settingsResp?.handlerWorkUrl, title: 'Guest Workbench');
       case 'feedback':
@@ -146,13 +153,10 @@ class MeLogic extends GetxController {
       case 'level':
         await openLevel();
       case 'invite':
-        if (inviteUrl.isEmpty) {
-          AppToast.info('Coming soon');
-          return;
-        }
-        await AppJumper.toWeb(url: inviteUrl, title: 'Invite & Earn');
+        AppToast.info('invite');
+        await AppJumper.toInvite(url: inviteUrl);
       default:
-        AppToast.info('Coming soon');
+      // AppToast.info('Coming soon');
     }
   }
 

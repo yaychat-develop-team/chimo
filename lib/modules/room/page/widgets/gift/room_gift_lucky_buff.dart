@@ -235,7 +235,11 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
           padding: EdgeInsets.only(top: 16.h),
           child: GestureDetector(
             onTap: () {
-              AppJumper.toMyFrame(initIndex: _dressIndex(type));
+              if (type == CommodityType.CAR) {
+                AppJumper.toMineGarage();
+              } else {
+                AppJumper.toMyFrame(initIndex: _dressIndex(type));
+              }
             },
             child: Container(
               width: 52.w,

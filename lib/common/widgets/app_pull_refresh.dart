@@ -100,7 +100,7 @@ class AppPullRefresh extends StatefulWidget {
     Widget? header,
     EdgeInsetsGeometry? padding,
     double loadMoreThreshold = 240,
-    Widget? empty,
+    Widget? Function()? emptyBuilder,
     Color accentColor = AppColors.green1BBA77,
   }) {
     return AppPullRefresh(
@@ -117,8 +117,8 @@ class AppPullRefresh extends StatefulWidget {
       loadMoreThreshold: loadMoreThreshold,
       accentColor: accentColor,
       slivers: [
-        if (itemCount == 0 && empty != null)
-          SliverFillRemaining(hasScrollBody: false, child: empty)
+        if (itemCount == 0 && emptyBuilder != null)
+          SliverFillRemaining(hasScrollBody: false, child: emptyBuilder.call())
         else
           SliverList(delegate: SliverChildBuilderDelegate(itemBuilder, childCount: itemCount)),
       ],

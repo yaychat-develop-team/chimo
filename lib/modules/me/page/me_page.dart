@@ -63,17 +63,20 @@ class MePage extends GetView<MeLogic> {
                   onItemTap: (item) => controller.onQuickAccess(item.id),
                 ),
                 Chimo.gap(height: 16),
-                GestureDetector(
-                  onTap: () => controller.onQuickAccess('invite'),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Chimo.image(
-                      AppAssets.mineInviteEarn,
-                      width: double.infinity,
-                      fit: BoxFit.fitWidth,
+                Obx(() {
+                  if (controller.inviteUrl.isEmpty) return const SizedBox.shrink();
+                  return GestureDetector(
+                    onTap: () => controller.onQuickAccess('invite'),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Chimo.image(
+                        AppAssets.mineInviteEarn,
+                        width: double.infinity,
+                        fit: BoxFit.fitWidth,
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }),
               ],
             ),
           ),

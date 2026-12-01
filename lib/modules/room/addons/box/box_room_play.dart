@@ -1,4 +1,4 @@
-import '../../types/_stub_room_play.dart';
+import '../../types/stub_room_play.dart';
 
 /// 开宝箱。跨房型叠加能力，占位。
 class BoxRoomPlay extends StubRoomPlay {

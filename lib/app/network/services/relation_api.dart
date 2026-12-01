@@ -25,6 +25,15 @@ class RelationApi {
     );
   }
 
+  /// 隐藏 / 公开关系。对齐 joyride `UserApi.updateRelation`。
+  Future<ApiResult<void>> updateRelation({required int relationId, required int hidden}) {
+    return Http.ins.postAndParse(
+      '/user-relation/relation-status',
+      data: UserRelationStatusReq(targetId: Int64(relationId), hidden: hidden),
+      options: _jsonBody,
+    );
+  }
+
   Future<ApiResult<List<User>>> searchUsers(String key) async {
     final res = await Http.ins.getAndParse<UserListRsp>(
       '/user-relation/searchUser',

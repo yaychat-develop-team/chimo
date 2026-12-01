@@ -54,7 +54,6 @@ class _ActionSheet extends StatelessWidget {
 
   final List<AppSheetAction> items;
 
-  static const Color _bg = AppColors.black1C1C1E;
   static const double _topRadius = 28;
   static const double _tileHeight = 48;
   static const double _tileGap = 8;
@@ -66,7 +65,7 @@ class _ActionSheet extends StatelessWidget {
 
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: _bg,
+        color: AppColors.black1C1C1E,
         borderRadius: BorderRadius.vertical(top: Radius.circular(_topRadius)),
       ),
       child: ConstrainedBox(

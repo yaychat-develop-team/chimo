@@ -58,9 +58,14 @@ flutter:
   assets:
     - assets/images/
     - assets/images/common/
+    - assets/images/common/relation/
     - assets/images/auth/
     - assets/images/home/
     - assets/images/me/
+    - assets/images/mount/
+    - assets/images/mount/video/
+    - assets/images/peerage/
+    - assets/images/market/
     - assets/images/dress/
     - assets/images/wallet/
     - assets/images/level/

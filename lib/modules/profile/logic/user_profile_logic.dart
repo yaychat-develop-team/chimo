@@ -7,7 +7,6 @@ import '../../../app/chimo_api.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/gift_wall.pb.dart';
-import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/models/server_client/user_realtion.pb.dart';
 import '../../../common/theme/app_dialog.dart';
@@ -39,7 +38,6 @@ class UserProfileLogic extends GetxController {
   final RxBool hasUnlockRevealCard = false.obs;
   final giftWall = Rxn<GiftWallListRsp>();
   final relations = <Relation>[].obs;
-  final hearties = Rxn<HeartiesQueryRsp>();
 
   User get p => profile.value;
 
@@ -100,7 +98,6 @@ class UserProfileLogic extends GetxController {
       loadProfile(),
       loadGiftWall(),
       loadRelations(),
-      loadHearties(),
       checkHasUnlockRevealCard(),
     ]);
     if (isClosed) return;
@@ -113,7 +110,6 @@ class UserProfileLogic extends GetxController {
       loadProfile(),
       loadGiftWall(),
       loadRelations(),
-      loadHearties(),
       checkHasUnlockRevealCard(),
     ]);
   }
@@ -136,26 +132,6 @@ class UserProfileLogic extends GetxController {
       hasUnlockRevealCard.value = res.data!.result;
     } catch (e) {
       AppLog.w('hasUnlock error uid=$id', error: e);
-    }
-  }
-
-  Future<void> loadHearties() async {
-    var id = numericUid;
-    if (id <= 0) {
-      final resolved = int.tryParse(await resolveAppUid()) ?? 0;
-      id = resolved;
-    }
-    if (id <= 0) return;
-    try {
-      final res = await ChimoApis.heartLink.getHearties(id);
-      if (!res.ok) {
-        AppLog.w('getHearties failed uid=$id msg=${res.message}');
-        return;
-      }
-      if (isClosed) return;
-      hearties.value = res.data;
-    } catch (e) {
-      AppLog.w('getHearties error uid=$id', error: e);
     }
   }
 

@@ -11,10 +11,10 @@ import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/utils/zodiac.dart';
 import '../../../common/widgets/pag_network_overlay.dart';
-import '../../heart_link/widgets/heart_link_relation_section.dart';
 import '../../heart_link/widgets/heart_link_secret_card_dialog.dart';
 import '../logic/user_profile_logic.dart';
 import '../logic/flavor_label_store.dart';
+import 'personal_relation_page.dart';
 import 'widgets/personal_profile_sections.dart';
 import 'widgets/user_profile_scaffold.dart';
 
@@ -180,8 +180,14 @@ class _UserProfilePageState extends State<UserProfilePage> {
       final isSelf = logic.isSelf.value;
       final wall = logic.giftWall.value ?? GiftWallListRsp();
       final extra = <Widget>[
-        HeartLinkRelationSection(uid: logic.numericUid, data: logic.hearties.value),
-        ProfileRelationshipSection(relations: logic.relations.toList()),
+        ProfileRelationshipSection(
+          relations: logic.relations.toList(),
+          onTap: () {
+            final uid = logic.numericUid;
+            if (uid <= 0) return;
+            PersonalRelationPage.open(uid);
+          },
+        ),
         ProfileGiftWallBanner(wall: wall, onTap: _openGiftWall),
       ];
 
@@ -208,6 +214,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
               voiceSeconds: profile.voiceDuration > 0 ? profile.voiceDuration : null,
               voiceUrl: profile.voice.trim().isEmpty ? null : profile.voice,
               vipIconUrl: profile.vipSmallIcon,
+              knightIconUrl: profile.knightIcon,
               momentUrls: logic.momentUrls,
               flavors: _flavors,
               showMore: !isSelf,

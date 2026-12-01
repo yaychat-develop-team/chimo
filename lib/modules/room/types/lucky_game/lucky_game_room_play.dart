@@ -1,4 +1,4 @@
-import '../_stub_room_play.dart';
+import '../stub_room_play.dart';
 
 /// 幸运游戏房。占位。
 class LuckyGameRoomPlay extends StubRoomPlay {

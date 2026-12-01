@@ -106,7 +106,7 @@ class _CpRankSheetState extends State<CpRankSheet> {
                         accentColor: _rankPink,
                         padding: EdgeInsets.fromLTRB(16.w, 6.w, 16.w, 16.w + bottom),
                         itemCount: _rankList.skip(1).length,
-                        empty: _loading
+                        emptyBuilder: () => _loading
                             ? const Center(child: CupertinoActivityIndicator(color: _rankPink))
                             : Center(
                                 child: TextButton(

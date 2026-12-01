@@ -4,6 +4,9 @@ abstract final class AppAssets {
   static const String _auth = 'assets/images/auth';
   static const String _home = 'assets/images/home';
   static const String _me = 'assets/images/me';
+  static const String _mount = 'assets/images/mount';
+  static const String _peerage = 'assets/images/peerage';
+  static const String _market = 'assets/images/market';
   static const String _dress = 'assets/images/dress';
   static const String _wallet = 'assets/images/wallet';
   static const String _level = 'assets/images/level';
@@ -23,6 +26,21 @@ abstract final class AppAssets {
   static const String avatarPlace = '$_common/avatar_default.webp';
   static const String emptyAvatar = avatarPlace;
   static const String defaultAvatar = avatarPlace;
+
+  // ---------- 关系墙（对齐 joyride `common/relation` + 关系改版） ----------
+  static const String _relation = '$_common/relation';
+  static const String relationHolder = '$_relation/holder.webp';
+  static const String relationBelovedBg = '$_relation/beloved_bg.webp';
+  static const String relationEmptyAvatar = '$_relation/empty_avatar.webp';
+  static const String relationHidden = '$_relation/hidden.svg';
+  static const String relationVisible = '$_relation/visible.svg';
+  static const String relationLinkStart = '$_relation/link_start.png';
+  static const String relationLinkEnd = '$_relation/link_end.png';
+  static const String relationWoodNest = '$_relation/wood_nest_inactive.webp';
+
+  static String relationIcon(int type) => '$_relation/icon_$type.webp';
+  static String relationBgSmall(int type) => '$_relation/bg_small_$type.webp';
+  static String relationBgBig(int type) => '$_relation/bg_big_$type.webp';
   static const String cameraIcon = '$_chat/input_img.webp';
   static const String backArrow = '$_common/back_arrow.svg';
   static const String closeCircle = '$_common/lock.svg';
@@ -209,8 +227,70 @@ abstract final class AppAssets {
   static const String mineGoldCouple = '$_me/mine_gold_couple.webp';
   static const String mineCharmLv = '$_me/mine_charm_lv.webp';
   static const String mineMount = '$_me/mine_mount.webp';
+
+  /// 车库页。对齐 joyride `oumi/mine/car_*`。
+  static const String mountPageBg = '$_mount/car_page.webp';
+  static const String mountCardBg = '$_mount/car_bg.webp';
+  static const String mountBtnDrive = '$_mount/car_btn_left.webp';
+  static const String mountBtnRenew = '$_mount/car_btn_right.webp';
+  static const String mountBanner = '$_mount/ic_car_banner.webp';
+  static const String mountBlindCouponBg = '$_mount/blind_box_coupon_bg.webp';
+  static const String mountLevelA = '$_mount/car_a.webp';
+  static const String mountLevelB = '$_mount/car_b.webp';
+  static const String mountLevelS = '$_mount/car_s.webp';
+  static const String mountLevelSs = '$_mount/car_ss.webp';
+  static const String mountLevelSss = '$_mount/car_sss.webp';
+
+  /// 座驾盲盒 PAG。对齐 joyride `assets/images/video/blind_*.pag`。
+  static const String mountBlindBeforeS = '$_mount/video/blind_before_s.pag';
+  static const String mountBlindBeforeSs = '$_mount/video/blind_before_ss.pag';
+  static const String mountBlindBeforeSss = '$_mount/video/blind_before_sss.pag';
+  static const String mountBlindAfterS = '$_mount/video/blind_after_s.pag';
+  static const String mountBlindAfterSs = '$_mount/video/blind_after_ss.pag';
+  static const String mountBlindAfterSss = '$_mount/video/blind_after_sss.pag';
+
   static const String mineMedal = '$_me/mine_medal.webp';
   static const String mineCardPeerage = '$_me/mine_card_peerage.webp';
+
+  /// 爵位页装饰图。对齐 joyride `knight_*.webp` / `circle_close`。
+  static const String peerageBg = '$_peerage/knight_bg.webp';
+  static const String peerageLight = '$_peerage/knight_light_img.webp';
+  static const String peerageTitle = '$_peerage/knight_title_img.webp';
+  static const String peerageDefaultImg = '$_peerage/knight_default_img.webp';
+  static const String peerageClose = '$_peerage/circle_close.png';
+
+  /// 市集。对齐 joyride `common/market/*`。
+  static const String marketTopBg = '$_market/top_bg.webp';
+  static const String marketItemBg = '$_market/item_bg.webp';
+  static const String marketSold = '$_market/sold.webp';
+  static const String marketStellarIcon = '$_market/stellar_icon.webp';
+  static const String marketBountyIcon = '$_market/bounty_icon.webp';
+  static const String marketForgeIcon = '$_market/forge_icon.webp';
+  static const String marketBoardIcon = '$_market/board_icon.webp';
+  static const String marketBtn = '$_market/btn.webp';
+  static const String marketClose = '$_market/close.webp';
+  static const String marketShare = '$_market/share.webp';
+  static const String marketPlus = '$_market/plus.webp';
+  static const String marketReduce = '$_market/reduce.webp';
+  static const String marketAlertTopBg = '$_market/alert_top_bg.webp';
+  static const String marketGoodsBg = '$_market/goods_bg.webp';
+  static const String marketGoodsItemBg = '$_market/goods_item_bg.webp';
+  static const String marketGoodsSold = '$_market/goods_sold.webp';
+  static const String marketGoodsSmallBg = '$_market/goods_small_bg.webp';
+  static const String marketGoodsSmallBgSelect = '$_market/goods_small_bg_select.webp';
+  static const String marketRecycleEmpty = '$_market/recycle_empty.webp';
+  static const String marketRecycleIcon = '$_market/recycle_icon.webp';
+  static const String marketRecycleItemBg = '$_market/recycle_item_bg.webp';
+  static const String marketRankBg = '$_market/rank_bg.webp';
+  static const String marketRankHotItemBg = '$_market/rank_hot_item_bg.webp';
+  static const String marketRankStartItemBg = '$_market/rank_start_item_bg.webp';
+  static const String marketFrame1 = '$_market/frame_1.webp';
+  static const String marketFrame2 = '$_market/frame_2.webp';
+  static const String marketFrame3 = '$_market/frame_3.webp';
+  static const String marketFrameBg1 = '$_market/frame_bg_1.webp';
+  static const String marketFrameBg2 = '$_market/frame_bg_2.webp';
+  static const String marketFrameBg3 = '$_market/frame_bg_3.webp';
+
   static const String mineInviteEarn = '$_me/mine_invite_earn.webp';
   static const String minePet = '$_me/mine_pet.webp';
   static const String mineCardWealth = '$_me/mine_card_wealth.webp';

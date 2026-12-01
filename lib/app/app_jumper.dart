@@ -12,6 +12,7 @@ import '../common/models/server_client/rtc.pbenum.dart';
 import '../common/models/server_client/user.pb.dart';
 
 import '../common/constants/app_assets.dart';
+import '../common/constants/app_links.dart';
 import '../common/theme/app_colors.dart';
 import '../common/utils/app_toast.dart';
 import '../common/widgets/app_webview_page.dart';
@@ -45,7 +46,16 @@ import '../modules/profile/page/user_profile_page.dart';
 import '../modules/echo_hall/page/echo_hall_page.dart';
 import '../modules/dress/page/my_frame_page.dart';
 import '../modules/honor/page/my_honor_page.dart';
+import '../modules/mount/page/blind_box_page.dart';
+import '../modules/mount/page/knapsack_page.dart';
+import '../modules/mount/page/mine_cars_page.dart';
+import '../modules/peerage/page/peerage_page.dart';
+import '../modules/market/page/bounty_board_page.dart';
+import '../modules/market/page/goods_recycle_page.dart';
+import '../modules/market/page/market_page.dart';
+import '../modules/market/page/my_prizes_page.dart';
 import '../modules/my_agent/page/my_agent_page.dart';
+import '../common/models/server_client/commodity.pbenum.dart';
 import '../modules/profile/page/gift_wall_card_detail_page.dart';
 import '../modules/profile/page/gift_wall_page.dart';
 import '../modules/profile/page/widgets/user_profile_sheet.dart';
@@ -66,6 +76,7 @@ import '../modules/me/page/blacklist_page.dart';
 import '../modules/me/page/privacy_settings_page.dart';
 import '../modules/me/page/settings_page.dart';
 import '../modules/me/logic/visits_logic.dart';
+import '../modules/me/page/verification_center_page.dart';
 import '../modules/me/page/visits_page.dart';
 import '../modules/profile/page/album_photo_viewer_page.dart';
 import '../modules/profile/page/body_metric_page.dart';
@@ -80,6 +91,7 @@ import '../modules/heart_link/page/reveal_card_preview_page.dart';
 import '../common/models/server_client/heart_link.pb.dart';
 import '../modules/report/page/report_page.dart';
 import '../modules/root/page/root_tab_page.dart';
+import '../modules/wallet/logic/coins_details_logic.dart';
 import '../modules/wallet/page/coins_details_page.dart';
 import '../modules/wallet/page/recharge_sheet.dart' as wallet_recharge;
 import '../modules/wallet/page/wallet_page.dart';
@@ -274,11 +286,60 @@ abstract class AppJumper {
     await Get.to(() => MyFramePage(initIndex: initIndex));
   }
 
-  /// EchoHall。对齐 joyride `EchoHallPage`；[uid] 缺省为自己。
+  /// 我的车库 / Mount。对齐 joyride `MineCarsPage`。
+  static Future<void> toMineGarage() async {
+    if (!_requireAuth()) return;
+    await Get.to(() => const MineCarsPage());
+  }
+
+  /// 座驾车卡背包。对齐 joyride `KnapsackScreen`。
+  static Future<void> toMountKnapsack() async {
+    if (!_requireAuth()) return;
+    await Get.to(() => const KnapsackPage());
+  }
+
+  /// 座驾盲盒。对齐 joyride `BlindBoxMainPage`；[refer] 默认 `garage`，爵位入口传 `knight`。
+  static Future<bool?> toMountBlindBox({String refer = 'garage'}) async {
+    if (!_requireAuth()) return null;
+    return Get.to<bool>(() => BlindBoxPage(refer: refer));
+  }
+
+  /// 爵位特权。对齐 joyride `MineKnightPage`；[initLevel] 定位到对应等级 Tab。
+  static Future<void> toPeerage({int initLevel = 0}) async {
+    if (!_requireAuth()) return;
+    await Get.to(() => PeeragePage(initLevel: initLevel));
+  }
+
+  /// 市集。对齐 joyride `MarketPage`；[type] 可定位到对应商品 Tab。
+  static Future<void> toMarketplace({CommodityType? type}) async {
+    if (!_requireAuth()) return;
+    await Get.to(() => MarketPage(defaultType: type));
+  }
+
+  /// 邀请赚币 H5。对齐 joyride `inviteCodeEntrance` → WebView。
+  ///
+  /// [url] 优先；缺省用当前用户 `inviteCodeEntrance`。
+  static Future<void> toInvite({String? url}) async {
+    if (!_requireAuth()) return;
+    final link = (url?.trim().isNotEmpty == true)
+        ? url!.trim()
+        : (SessionInfo.currentUser?.inviteCodeEntrance.trim() ?? '');
+    if (link.isEmpty) {
+      AppToast.info('Coming soon');
+      return;
+    }
+    await toWeb(url: link, title: 'Invite & Earn');
+  }
+
+  /// EchoHall。对齐 joyride：自己进 H5（`UrlConfig.echoHallUrl`），看他人仍走原生页。
   static Future<void> toEchoHall({int? uid}) async {
     if (!_requireAuth()) return;
     final target = uid ?? SessionInfo.uid;
     if (target <= 0) return;
+    if (target == SessionInfo.uid) {
+      await toWeb(url: AppLinks.echoHall, title: 'EchoHall');
+      return;
+    }
     await Get.to(() => EchoHallPage(targetUid: target));
   }
 
@@ -514,6 +575,19 @@ abstract class AppJumper {
         if (uid <= 0 || cardId <= 0) return false;
         await toGiftWallCard(uid: uid, cardId: cardId);
         return true;
+      case 'market_place':
+        final type = CommodityType.valueOf(int.tryParse(params['type'] ?? '') ?? -1);
+        await toMarketplace(type: type);
+        return true;
+      case 'show_goods_recycle_page':
+        await Get.to(() => const GoodsRecyclePage());
+        return 'window.getBalance()';
+      case 'show_mine_prizes_page':
+        await Get.to(() => const MyPrizesPage());
+        return true;
+      case 'show_bounty_board_page':
+        await Get.to(() => const BountyBoardPage());
+        return true;
       default:
         return false;
     }
@@ -570,7 +644,12 @@ abstract class AppJumper {
 
   static Future toCoinsDetails() async {
     if (!_requireAuth()) return;
-    await Get.to(() => const CoinsDetailsPage());
+    await Get.to(
+      () => const CoinsDetailsPage(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(CoinsDetailsLogic.new);
+      }),
+    );
   }
 
   /// 等级页；四个初始值只作首帧预填，页面自己会再拉一次。
@@ -656,6 +735,12 @@ abstract class AppJumper {
   static Future toAccountSecurity() async {
     if (!_requireAuth()) return;
     await Get.to(() => const AccountSecurityPage());
+  }
+
+  /// 认证中心。对齐 joyride `AuthCenterPage`（Guest Verified / Join Guild）。
+  static Future<void> toVerificationCenter() async {
+    if (!_requireAuth()) return;
+    await Get.to(() => const VerificationCenterPage());
   }
 
   /// 全屏照片查看器；[paths] 已过滤空串、[initialIndex] 已 clamp 的责任在调用方

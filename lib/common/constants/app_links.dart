@@ -28,4 +28,19 @@ abstract final class AppLinks {
   /// Lucky 礼物开箱说明。对齐 joyride `LuckyBox.html?type=`。
   static String luckyBoxHelp({int payCurrency = 0}) =>
       '$protocolHost/LuckyBox.html?type=$payCurrency';
+
+  /// 爵位说明。对齐 joyride `Nobility.html`。
+  static const String nobilityHelp = '$protocolHost/Nobility.html';
+
+  /// 座驾盲盒规则。对齐 joyride `BlindBoxCaptionL.html`。
+  static const String blindBoxHelp = '$protocolHost/BlindBoxCaptionL.html';
+
+  /// 扭蛋 / Stellar H5。对齐 joyride `Gashapon`。
+  static String get gashapon => '$h5Host/Gashapon?is_full_screen=1';
+
+  /// 交易规则。对齐 joyride `TradesRules.html`。
+  static const String tradeRules = '$protocolHost/TradesRules.html?is_full_screen=1';
+
+  /// EchoHall H5。对齐 joyride `UrlConfig.echoHallUrl`。
+  static String get echoHall => '$h5Host/echoHall?is_full_screen=1';
 }

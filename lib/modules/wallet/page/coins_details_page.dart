@@ -5,79 +5,51 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/cash.pb.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_text.dart';
+import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
-import '../../../common/utils/time_fmt.dart';
 import '../logic/coins_details_logic.dart';
 
 /// 钱包 → Details：金币流水（对齐 forya `CashHistoryPage`）。
-class CoinsDetailsPage extends StatefulWidget {
+///
+/// [CoinsDetailsLogic] 由路由 binding 注入。
+class CoinsDetailsPage extends GetView<CoinsDetailsLogic> {
   const CoinsDetailsPage({super.key});
-
-  @override
-  State<CoinsDetailsPage> createState() => _CoinsDetailsPageState();
-}
-
-class _CoinsDetailsPageState extends State<CoinsDetailsPage> {
-  late final CoinsDetailsLogic logic;
-  bool _ownsController = false;
-
-  @override
-  void initState() {
-    super.initState();
-    if (Get.isRegistered<CoinsDetailsLogic>()) {
-      logic = Get.find<CoinsDetailsLogic>();
-    } else {
-      logic = Get.put(CoinsDetailsLogic());
-      _ownsController = true;
-    }
-  }
-
-  @override
-  void dispose() {
-    if (_ownsController && Get.isRegistered<CoinsDetailsLogic>()) {
-      Get.delete<CoinsDetailsLogic>();
-    }
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: AppNavBar(title: 'Coins Details'),
+      appBar: const AppNavBar(title: 'Coins Details'),
       body: Obx(_buildBody),
     );
   }
 
-  /// 在 `Obx` 的 builder 里同步调用，读 [logic] 的 obs 才会登记依赖。
+  /// 在 `Obx` 的 builder 里同步调用，读 [controller] 的 obs 才会登记依赖。
   Widget _buildBody() {
-    final loading = logic.loading.value;
-    final error = logic.error.value;
-    final items = logic.items.toList();
+    final loading = controller.loading.value;
+    final error = controller.error.value;
+    final items = controller.items.toList();
 
     final Widget? empty;
     if (loading) {
       empty = null;
     } else if (error != null) {
-      empty = AppEmptyHolder.error(message: error, onRetry: () => logic.load());
+      empty = AppEmptyHolder.error(message: error, onRetry: controller.load);
     } else {
-      empty = const AppEmptyHolder.empty(
-        message: 'No records yet',
-        icon: AppAssets.friendsEmpty,
-      );
+      empty = const AppEmptyHolder.empty(message: 'No records yet', icon: AppAssets.friendsEmpty);
     }
 
     return AppPullRefresh.list(
       style: AppPullRefreshStyle.bar,
-      onRefresh: logic.load,
-      onLoadMore: logic.loadMore,
-      hasMore: logic.canLoadMore.value,
-      loadingMore: logic.loadingMore.value,
+      onRefresh: controller.load,
+      onLoadMore: controller.loadMore,
+      hasMore: controller.canLoadMore.value,
+      loadingMore: controller.loadingMore.value,
       showNoMoreFooter: false,
       padding: const EdgeInsets.only(top: 8, bottom: 24),
       itemCount: items.length,
-      empty: empty,
+      emptyBuilder: () => empty,
       itemBuilder: (context, index) => _HistoryTile(item: items[index]),
     );
   }

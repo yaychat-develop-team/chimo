@@ -1,4 +1,4 @@
-import '../_stub_room_play.dart';
+import '../stub_room_play.dart';
 
 /// 故事房。占位。
 class StoryRoomPlay extends StubRoomPlay {
