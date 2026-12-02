@@ -485,7 +485,7 @@ class _RoomMessageInputState extends State<RoomMessageInput> {
   Widget _field() {
     return Container(
       height: 40,
-      alignment: AlignmentDirectional.centerStart,
+      alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         color: AppColors.white10,
         borderRadius: BorderRadius.circular(20),

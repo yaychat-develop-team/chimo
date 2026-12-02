@@ -148,8 +148,8 @@ class _RoomFloatState extends State<RoomFloat> with TickerProviderStateMixin {
     final service = Get.find<RoomService>();
     final x = _left + _dx + _slide.dx;
     final y = _top + _dy + _slide.dy;
-    return PositionedDirectional(
-      start: x,
+    return Positioned(
+      left: x,
       top: y,
       width: _size,
       height: _size,
@@ -163,8 +163,8 @@ class _RoomFloatState extends State<RoomFloat> with TickerProviderStateMixin {
           height: _size,
           child: Stack(
             children: [
-              PositionedDirectional(
-                start: 0,
+              Positioned(
+                left: 0,
                 bottom: 0,
                 child: GestureDetector(
                   onTap: () {
@@ -174,8 +174,8 @@ class _RoomFloatState extends State<RoomFloat> with TickerProviderStateMixin {
                   child: Obx(() => _face(service.cover.value)),
                 ),
               ),
-              PositionedDirectional(
-                end: 0,
+              Positioned(
+                right: 0,
                 top: 0,
                 child: GestureDetector(
                   onTap: () => _close(service),
@@ -218,7 +218,7 @@ class _RoomFloatState extends State<RoomFloat> with TickerProviderStateMixin {
                 colors: [AppColors.black.withValues(alpha: 0), AppColors.black],
               ),
             ),
-            child: Image.asset(
+            child: AppImage.image(
               AppAssets.roomFloatWave,
               width: 16,
               fit: BoxFit.fitWidth,

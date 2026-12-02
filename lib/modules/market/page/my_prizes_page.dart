@@ -31,16 +31,16 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
   }
 
   Future<void> _load(bool init) => _pager.load(
-        init,
-        fetchData: (page) async {
-          final rsp = await ChimoApis.merch.records(page);
-          if (!rsp.ok || rsp.data == null) return null;
-          return rsp.data!.records;
-        },
-        stateChanged: () {
-          if (mounted) setState(() {});
-        },
-      );
+    init,
+    fetchData: (page) async {
+      final rsp = await ChimoApis.merch.records(page);
+      if (!rsp.ok || rsp.data == null) return null;
+      return rsp.data!.records;
+    },
+    stateChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,11 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
       backgroundColor: const Color(0xFF0A0A14),
       appBar: const AppNavBar(
         title: 'My Prizes',
-        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
+        titleStyle: TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: _body(),
     );
@@ -79,7 +83,11 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
         final item = _pager.datas[index];
         return Container(
           padding: EdgeInsets.all(10.w),
-          margin: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, bottom: 10.w),
+          margin: EdgeInsets.only(
+            left: 16.w,
+            right: 16.w,
+            bottom: 10.w,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18.w),
             color: Colors.white.withValues(alpha: 0.08),
@@ -117,21 +125,27 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
                         ),
                         SizedBox(width: 5.w),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 1.w),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 1.w,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white10,
                             borderRadius: BorderRadius.circular(4.w),
                           ),
                           child: Text(
                             item.type.name,
-                            style: TextStyle(color: Colors.white54, fontSize: 11.sp),
+                            style: TextStyle(
+                              color: Colors.white54,
+                              fontSize: 11.sp,
+                            ),
                           ),
                         ),
                       ],
                     ),
                     SizedBox(height: 6.w),
                     Text(
-                      'Won on ${TimeFmt.monthDayYearClock(_toMs(item.createTime.toInt()))}',
+                      'Won on ${TimeFmt.monthDayYearClock(TimeFmt.toMilliseconds(item.createTime.toInt()))}',
                       style: TextStyle(color: Colors.white54, fontSize: 11.sp),
                     ),
                   ],
@@ -143,6 +157,4 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
       },
     );
   }
-
-  int _toMs(int ts) => ts < 100000000000 ? ts * 1000 : ts;
 }

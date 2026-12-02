@@ -135,8 +135,8 @@ class _SearchTopBar extends StatelessWidget {
             Expanded(
               child: Container(
                 height: 44,
-                margin: EdgeInsetsDirectional.only(end: 16.w),
-                padding: const EdgeInsetsDirectional.only(start: 12),
+                margin: EdgeInsets.only(right: 16.w),
+                padding: const EdgeInsets.only(left: 12),
                 decoration: BoxDecoration(
                   color: AppColors.white10,
                   borderRadius: BorderRadius.circular(22),
@@ -181,7 +181,7 @@ class _SearchTopBar extends StatelessWidget {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 4),
+                      padding: const EdgeInsets.only(right: 4),
                       child: GestureDetector(
                         onTap: () => controller.submit(controller.input.text),
                         child: Container(
@@ -340,7 +340,7 @@ class _HistoryChip extends StatelessWidget {
     return GestureDetector(
       onTap: editing ? onDelete : onTap,
       child: Container(
-        padding: EdgeInsetsDirectional.only(start: 16, end: editing ? 10 : 16, top: 6, bottom: 6),
+        padding: EdgeInsets.only(left: 16, right: editing ? 10 : 16, top: 6, bottom: 6),
         decoration: BoxDecoration(
           color: AppColors.white12,
           borderRadius: BorderRadius.circular(18),
@@ -494,8 +494,8 @@ class _AvatarWithGender extends StatelessWidget {
             ),
           ),
           if (user.hasGender)
-            PositionedDirectional(
-              end: -1,
+            Positioned(
+              right: -1,
               bottom: -1,
               child: Container(
                 width: 16.w,
@@ -574,7 +574,7 @@ class _RoomCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         margin: const EdgeInsets.only(top: 8),
-        padding: const EdgeInsetsDirectional.only(start: 8, top: 8, bottom: 8, end: 8),
+        padding: const EdgeInsets.only(left: 8, top: 8, bottom: 8, right: 8),
         decoration: BoxDecoration(
           color: AppColors.white12,
           borderRadius: BorderRadius.circular(12),
@@ -582,7 +582,7 @@ class _RoomCard extends StatelessWidget {
         child: Row(
           children: [
             Stack(
-              alignment: AlignmentDirectional.bottomCenter,
+              alignment: Alignment.bottomCenter,
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
@@ -609,8 +609,8 @@ class _RoomCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  padding: const EdgeInsetsDirectional.only(start: 6),
-                  alignment: AlignmentDirectional.centerStart,
+                  padding: const EdgeInsets.only(left: 6),
+                  alignment: Alignment.centerLeft,
                   child: Chimo.image(AppAssets.roomFloatWave, width: 10, color: AppColors.white),
                 ),
               ],
@@ -713,11 +713,11 @@ class _RoomUserAvatars extends StatelessWidget {
       height: 22,
       width: 18.0 * shown + 4,
       child: Stack(
-        alignment: AlignmentDirectional.centerStart,
+        alignment: Alignment.centerLeft,
         children: [
           for (var i = 0; i < shown; i++)
-            PositionedDirectional(
-              start: 18.0 * i,
+            Positioned(
+              left: 18.0 * i,
               child: i == 5 && users.length > 6
                   ? Container(
                       width: 22,

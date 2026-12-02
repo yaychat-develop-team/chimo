@@ -15,6 +15,7 @@ import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/mine_cars_logic.dart';
 import '../widgets/car_renew_sheet.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 我的车库 / Mount。对齐 joyride `MineCarsPage`。
 class MineCarsPage extends StatefulWidget {
@@ -81,7 +82,7 @@ class _MineCarsPageState extends State<MineCarsPage> {
 
   Widget _buildBody() {
     if (logic.loading.value && logic.cars.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.green1CFF8A));
+      return const AppLoading();
     }
     final err = logic.error.value;
     if (err != null && logic.cars.isEmpty) {
@@ -181,9 +182,9 @@ class _CarTile extends StatelessWidget {
     return Container(
       width: 343.w,
       height: 136.w,
-      padding: EdgeInsetsDirectional.only(start: 16.w, top: 30.w, end: 16.w),
+      padding: EdgeInsets.only(left: 16.w, top: 30.w, right: 16.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(AppAssets.mountCardBg), fit: BoxFit.fill),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.mountCardBg)!, fit: BoxFit.fill),
       ),
       child: Row(
         children: [
@@ -234,7 +235,7 @@ class _CarTile extends StatelessWidget {
                     ),
                   const Spacer(),
                   Stack(
-                    alignment: AlignmentDirectional.centerStart,
+                    alignment: Alignment.centerLeft,
                     children: [
                       GestureDetector(
                         onTap: canDrive ? onDrive : null,
@@ -243,11 +244,11 @@ class _CarTile extends StatelessWidget {
                           child: Container(
                             width: 96.w,
                             height: 28.w,
-                            alignment: AlignmentDirectional.centerStart,
-                            padding: EdgeInsetsDirectional.only(start: 24.w),
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.only(left: 24.w),
                             decoration: BoxDecoration(
                               image: DecorationImage(
-                                image: AssetImage(AppAssets.mountBtnDrive),
+                                image: AppImage.providerOf(AppAssets.mountBtnDrive)!,
                                 fit: BoxFit.fill,
                               ),
                             ),
@@ -269,12 +270,12 @@ class _CarTile extends StatelessWidget {
                           child: Container(
                             width: 96.w,
                             height: 28.w,
-                            margin: EdgeInsetsDirectional.only(start: 92.w),
-                            alignment: AlignmentDirectional.centerStart,
-                            padding: EdgeInsetsDirectional.only(start: 24.w),
+                            margin: EdgeInsets.only(left: 92.w),
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.only(left: 24.w),
                             decoration: BoxDecoration(
                               image: DecorationImage(
-                                image: AssetImage(AppAssets.mountBtnRenew),
+                                image: AppImage.providerOf(AppAssets.mountBtnRenew)!,
                                 fit: BoxFit.fill,
                               ),
                             ),

@@ -20,7 +20,7 @@ class TurntableEntry extends StatelessWidget {
       return GestureDetector(
         onTap: logic.reveal,
         child: Padding(
-          padding: const EdgeInsetsDirectional.only(top: 4),
+          padding: const EdgeInsets.only(top: 4),
           child: Chimo.image(AppAssets.turntableEntry, width: 60, height: 60),
         ),
       );

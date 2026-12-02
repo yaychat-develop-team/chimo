@@ -1,15 +1,18 @@
-/// 本地图片路径集中管理。请勿硬编码 `assets/images/...`，统一使用这些常量。
+/// 图片路径集中管理。请勿硬编码路径，统一使用这些常量。
+///
+/// - 包内资源：`assets/images/...`
+/// - 同源远程：`app_2_res/assets/images/...`（由 [AppImage] 按前缀转 CDN）
 abstract final class AppAssets {
   static const String _common = 'assets/images/common';
   static const String _auth = 'assets/images/auth';
   static const String _home = 'assets/images/home';
   static const String _me = 'assets/images/me';
-  static const String _mount = 'assets/images/mount';
-  static const String _peerage = 'assets/images/peerage';
-  static const String _market = 'assets/images/market';
+  static const String _mount = 'app_2_res/assets/images/mount';
+  static const String _peerage = 'app_2_res/assets/images/peerage';
+  static const String _market = 'app_2_res/assets/images/market';
   static const String _dress = 'assets/images/dress';
   static const String _wallet = 'assets/images/wallet';
-  static const String _level = 'assets/images/level';
+  static const String _level = 'app_2_res/assets/images/level';
   static const String _profile = 'assets/images/profile';
   static const String _chat = 'assets/images/chat';
   static const String _msg = 'assets/images/msg';
@@ -30,27 +33,27 @@ abstract final class AppAssets {
   // ---------- 关系墙（对齐 joyride `common/relation` + 关系改版） ----------
   static const String _relation = '$_common/relation';
   static const String relationHolder = '$_relation/holder.webp';
-  static const String relationBelovedBg = '$_relation/beloved_bg.webp';
-  static const String relationEmptyAvatar = '$_relation/empty_avatar.webp';
-  static const String relationHidden = '$_relation/hidden.svg';
-  static const String relationVisible = '$_relation/visible.svg';
-  static const String relationLinkStart = '$_relation/link_start.png';
-  static const String relationLinkEnd = '$_relation/link_end.png';
-  static const String relationWoodNest = '$_relation/wood_nest_inactive.webp';
+  static const String relationBelovedBg = 'app_2_res/assets/images/common/relation/beloved_bg.webp';
+  static const String relationEmptyAvatar = 'app_2_res/assets/images/common/relation/empty_avatar.webp';
+  static const String relationHidden = 'app_2_res/assets/images/common/relation/hidden.svg';
+  static const String relationVisible = 'app_2_res/assets/images/common/relation/visible.svg';
+  static const String relationLinkStart = 'app_2_res/assets/images/common/relation/link_start.png';
+  static const String relationLinkEnd = 'app_2_res/assets/images/common/relation/link_end.png';
+  static const String relationWoodNest = 'app_2_res/assets/images/common/relation/wood_nest_inactive.webp';
 
-  static String relationIcon(int type) => '$_relation/icon_$type.webp';
+  static String relationIcon(int type) => 'app_2_res/assets/images/common/relation/icon_$type.webp';
   static String relationBgSmall(int type) => '$_relation/bg_small_$type.webp';
   static String relationBgBig(int type) => '$_relation/bg_big_$type.webp';
   static const String cameraIcon = '$_chat/input_img.webp';
   static const String backArrow = '$_common/back_arrow.svg';
   static const String closeCircle = '$_common/lock.svg';
   static const String lockIcon = '$_common/lock.svg';
-  static const String halfRightArrow = '$_common/half_right_arrow.svg';
+  static const String halfRightArrow = 'app_2_res/assets/images/common/half_right_arrow.svg';
   static const String triangleUp = '$_common/triangle_up.svg';
   static const String triangleDown = '$_common/triangle_down.svg';
   static const String triangleRight = '$_common/triangle_right.svg';
-  static const String telegramIcon = '$_common/telegram_icon.webp';
-  static const String roundPlayIcon = '$_common/ic_round_play.svg';
+  static const String telegramIcon = 'app_2_res/assets/images/common/telegram_icon.webp';
+  static const String roundPlayIcon = 'app_2_res/assets/images/common/ic_round_play.svg';
 
   // 录音
   static const String recordBg = '$_profile/bottom_bg.webp';
@@ -72,13 +75,13 @@ abstract final class AppAssets {
   static const String voiceWaveLine = '$_profile/voice_wave.webp';
 
   /// 资料页语音条：播放中的动态波形（原始 webp）。
-  static const String voiceWaveAnim = '$_profile/anim_line_voice.webp';
-  static const String voicePlayIcon = '$_profile/ic_play.svg';
-  static const String voicePauseIcon = '$_profile/ic_pause.svg';
+  static const String voiceWaveAnim = 'app_2_res/assets/images/profile/anim_line_voice.webp';
+  static const String voicePlayIcon = 'app_2_res/assets/images/profile/ic_play.svg';
+  static const String voicePauseIcon = 'app_2_res/assets/images/profile/ic_pause.svg';
   static const String voiceDeleteIcon = '$_common/delete_icon.webp';
 
   /// 资料页 Reveal Card 入口左侧插画。对齐 joyride `reveal_card_item.webp`。
-  static const String revealCardItem = '$_profile/reveal_card_item.webp';
+  static const String revealCardItem = 'app_2_res/assets/images/profile/reveal_card_item.webp';
 
   /// 启动页：角色 Logo / 白色 Chimo 标题 / 底部 Slogan。
   static const String splashLogo = logo;
@@ -332,7 +335,7 @@ abstract final class AppAssets {
   static const String genderWoman = '$_profile/woman.webp';
 
   /// 礼物墙（对齐 oumi `res0/gift_wall`）。
-  static const String _giftWall = '$_profile/gift_wall';
+  static const String _giftWall = 'app_2_res/assets/images/profile/gift_wall';
   static const String giftWallBg = '$_giftWall/gift_wall_bg.webp';
   static const String giftWallEmpty = '$_giftWall/gift_wall_empty.webp';
   static const String giftWallTabGifts = '$_giftWall/tab_gift_wall.webp';
@@ -353,10 +356,10 @@ abstract final class AppAssets {
   static String giftWallCardLevelTag(int level) => '$_giftWall/card_level_tag_$level.webp';
 
   /// 聊天资料卡标签（身高 / 体重）。
-  static const String tagHeight = '$_profile/ic_height.svg';
-  static const String tagWeight = '$_profile/ic_weight.svg';
+  static const String tagHeight = 'app_2_res/assets/images/profile/ic_height.svg';
+  static const String tagWeight = 'app_2_res/assets/images/profile/ic_weight.svg';
   /// Reveal Card About：星座图标。对齐 oumi `start_info_icon.webp`。
-  static const String tagZodiac = '$_profile/start_info_icon.webp';
+  static const String tagZodiac = 'app_2_res/assets/images/profile/start_info_icon.webp';
 
   /// 资料设置：性别卡片（未选 / 已选）。
   static const String genderMaleImg = '$_profile/man_img.webp';
@@ -391,7 +394,7 @@ abstract final class AppAssets {
   static const String msgDelete = '$_common/delete_icon.webp';
 
   /// 聊天详情 / 全局返回图标。
-  static const String chatBack = '$_chat/half_back.svg';
+  static const String chatBack = 'app_2_res/assets/images/chat/half_back.svg';
 
   /// 私聊详情返回（Figma 55:274）。
   static const String chatDmBack = '$_chat/chat_dm_back.svg';
@@ -441,7 +444,7 @@ abstract final class AppAssets {
   static const String roomEmojiMenu = '$_room/emoji_menu.webp';
 
   /// 礼物。对齐 oumi `oumi/room/room_gift.webp`。
-  static const String roomGiftMenu = '$_room/room_gift.webp';
+  static const String roomGiftMenu = 'app_2_res/assets/images/room/common/room_gift.webp';
 
   /// 房间消息铃铛。
   static const String roomMsgMenu = '$_room/msg_menu.webp';
@@ -462,11 +465,11 @@ abstract final class AppAssets {
   static const String roomGames = '$_room/icon_games.webp';
 
   /// 座驾入场横条背景（按等级）。对齐 joyride `oumi/room/join_bg_*.webp`。
-  static const String roomJoinBgB = '$_room/join_bg_b.webp';
-  static const String roomJoinBgA = '$_room/join_bg_a.webp';
-  static const String roomJoinBgS = '$_room/join_bg_s.webp';
-  static const String roomJoinBgSs = '$_room/join_bg_ss.webp';
-  static const String roomJoinBgSss = '$_room/join_bg_sss.webp';
+  static const String roomJoinBgB = 'app_2_res/assets/images/room/common/join_bg_b.webp';
+  static const String roomJoinBgA = 'app_2_res/assets/images/room/common/join_bg_a.webp';
+  static const String roomJoinBgS = 'app_2_res/assets/images/room/common/join_bg_s.webp';
+  static const String roomJoinBgSs = 'app_2_res/assets/images/room/common/join_bg_ss.webp';
+  static const String roomJoinBgSss = 'app_2_res/assets/images/room/common/join_bg_sss.webp';
 
   static String roomJoinBg(String level) {
     switch (level) {
@@ -554,7 +557,7 @@ abstract final class AppAssets {
   static const String roomMicOff = '$_room/icon_mic_off.webp';
 
   /// 指定麦位自动上麦后的开麦气泡底图。对齐 joyride `mic_on_tips_icon.webp`。
-  static const String roomMicOnTipsIcon = '$_room/mic_on_tips_icon.webp';
+  static const String roomMicOnTipsIcon = 'app_2_res/assets/images/room/common/mic_on_tips_icon.webp';
 
   /// 缩小房间。
   static const String roomScale = '$_room/icon_scale.webp';
@@ -565,7 +568,7 @@ abstract final class AppAssets {
   /// 普通空位。
   static const String roomSeatEmpty = '$_room/seat_empty.webp';
 
-  static const String _ht = 'assets/images/room/heart_link';
+  static const String _ht = 'app_2_res/assets/images/room/heart_link';
   static const String htBannerBottom = '$_ht/banner_bottom.webp';
   static const String htBannerTop = '$_ht/banner_top.webp';
   static const String htBannerLine = '$_ht/banner_line.webp';
@@ -579,7 +582,7 @@ abstract final class AppAssets {
   static const String htTopicCorner = '$_ht/topic_corner.webp';
   static const String htTopicExpand = '$_ht/topic_expand.webp';
   static const String htFoldIcon = '$_ht/fold_icon.webp';
-  static const String htRefresh = '$_ht/refresh.webp';
+  static const String htRefresh = 'assets/images/room/heart_link/refresh.webp';
   static const String htNoticeIcon = '$_ht/notice_icon.webp';
   static const String htTwoHeart = '$_ht/two_heart_icon.webp';
   static const String htClickTips = '$_ht/click_tips.webp';
@@ -591,7 +594,7 @@ abstract final class AppAssets {
   static const String htGiftTipsBg = '$_ht/ht_gift_tips_bg.webp';
 
   /// Lucky 礼物顶部 buff 区 / 底部 tip。对齐 joyride `lucky_buff/*`、`box_open_bg`。
-  static const String _luckyBuff = 'assets/images/room/lucky_buff';
+  static const String _luckyBuff = 'app_2_res/assets/images/room/lucky_buff';
   static const String luckyBuffBg = '$_luckyBuff/bg.png';
   static const String luckyBuffLuckyBg = '$_luckyBuff/lucky_bg.png';
   static const String luckyBuffTitle = '$_luckyBuff/lucky_buff.png';
@@ -601,9 +604,9 @@ abstract final class AppAssets {
   static const String luckyBuffCoin = '$_luckyBuff/coin.png';
   static const String luckyBuffSj = '$_luckyBuff/sj.svg';
   static const String luckyBuffHelp = '$_luckyBuff/quesition.png';
-  static const String luckyBoxTipsBg = '$_luckyBuff/box_open_bg.png';
-  static const String luckyTipsFlashLeft = '$_luckyBuff/flash_left.png';
-  static const String luckyTipsFlashRight = '$_luckyBuff/flash_right.png';
+  static const String luckyBoxTipsBg = 'assets/images/room/lucky_buff/box_open_bg.png';
+  static const String luckyTipsFlashLeft = 'assets/images/room/lucky_buff/flash_left.png';
+  static const String luckyTipsFlashRight = 'assets/images/room/lucky_buff/flash_right.png';
   /// 邀请弹窗 / 私聊卡片背景。对齐 oumi `res0/ht_info_bg.webp`。
   static const String htInfoBg = '$_ht/ht_info_bg.webp';
   static const String htTextArrowBg = '$_ht/ht_text_arrow_bg.webp';
@@ -624,19 +627,19 @@ abstract final class AppAssets {
   static const String htVoicePauseBlackLong = '$_ht/voice_pause_black_long.webp';
 
   /// Host Control Tab 底部指示（对齐 oumi `home_page_tab_indicator`）。
-  static const String htTabIndicator = '$_ht/tab_indicator.png';
+  static const String htTabIndicator = 'assets/images/room/heart_link/tab_indicator.png';
 
   /// 最小化浮窗上的音浪。
-  static const String roomFloatWave = '$_room/anim_in_room.webp';
+  static const String roomFloatWave = 'app_2_res/assets/images/room/common/anim_in_room.webp';
 
   /// 最小化浮窗关闭。
-  static const String roomFloatClose = '$_room/icon_float_close.webp';
+  static const String roomFloatClose = 'app_2_res/assets/images/room/common/icon_float_close.webp';
 
   /// 麦上剩余时长提示图标。
-  static const String roomMicRemain = '$_room/mic_remain_icon.webp';
+  static const String roomMicRemain = 'app_2_res/assets/images/room/common/mic_remain_icon.webp';
 
   /// 「Insufficient On-mic Time」弹窗配图。
-  static const String roomMicRemainDialog = '$_room/mic_remain_dialog.webp';
+  static const String roomMicRemainDialog = 'app_2_res/assets/images/room/common/mic_remain_dialog.webp';
 
   /// 麦上时长弹窗主图（麦克风 + 闹钟）。
   static const String roomOnMicClock = '$_room/on_mic_clock.webp';
@@ -648,13 +651,13 @@ abstract final class AppAssets {
   static const String roomGiftSelected = '$_room/icon_selected.webp';
 
   /// 冠名公屏条背景。
-  static const String roomNamedBg = '$_room/named_room_msg_bg.webp';
+  static const String roomNamedBg = 'app_2_res/assets/images/room/common/named_room_msg_bg.webp';
 
   /// 冠名公屏条王冠。
-  static const String roomNamedCrown = '$_room/king_hat.webp';
+  static const String roomNamedCrown = 'app_2_res/assets/images/room/common/king_hat.webp';
 
   // ---------- 房间工具 / 用户更多（对齐 oumi `assets/images/oumi/room/tool/*`） ----------
-  static const String _roomTool = 'assets/images/room/tool';
+  static const String _roomTool = 'app_2_res/assets/images/room/tool';
 
   /// 房间工具：分享。对齐 oumi `share.webp`。
   static const String roomToolShare = '$_roomTool/share.webp';
@@ -701,7 +704,7 @@ abstract final class AppAssets {
   static const String roomToolHot = '$_roomTool/hot.webp';
   static const String roomToolGameOpen = '$_roomTool/game_open.webp';
   static const String roomToolGameClose = '$_roomTool/game_close.webp';
-  static const String roomToolGameSwitch = '$_roomTool/game_switch.webp';
+  static const String roomToolGameSwitch = 'assets/images/room/tool/game_switch.webp';
   static const String roomToolBan = '$_roomTool/ban.webp';
 
   static const String roomUserMicOn = '$_roomTool/mic_on.webp';
@@ -723,16 +726,16 @@ abstract final class AppAssets {
   static const String roomUserMore = '$_chat/chat_dm_more.svg';
 
   // ---------- 拍卖房（对齐 joyride auction/*） ----------
-  static const String _auction = 'assets/images/room/auction';
+  static const String _auction = 'app_2_res/assets/images/room/auction';
 
   static const String auctionHost = '$_auction/host.webp';
   static const String auctionStar = '$_auction/star.webp';
   static const String auctionHeart = '$_auction/heart.webp';
   /// 出价排行皇冠：1 金 / 2 银 / 3 铜。
-  static const String auctionCrown = '$_auction/crown_1.webp';
+  static const String auctionCrown = 'assets/images/room/auction/crown_1.webp';
   static const String auctionCrown1 = auctionCrown;
-  static const String auctionCrown2 = '$_auction/crown_2.webp';
-  static const String auctionCrown3 = '$_auction/crown_3.webp';
+  static const String auctionCrown2 = 'assets/images/room/auction/crown_2.webp';
+  static const String auctionCrown3 = 'assets/images/room/auction/crown_3.webp';
   static const String auctionCoin = '$_auction/coin.webp';
   static const String auctionClock = '$_auction/clock.webp';
   static const String auctionPlus = '$_auction/plus_btn.webp';
@@ -742,7 +745,7 @@ abstract final class AppAssets {
   static const String auctionBidBg = '$_auction/bid_bg.webp';
   static const String auctionMicTipsBg = '$_auction/mic_tips_bg.webp';
   static const String auctionClose = '$_auction/close.webp';
-  static const String auctionBossWheat = '$_auction/boss_wheat.png';
+  static const String auctionBossWheat = 'assets/images/room/auction/boss_wheat.png';
   static const String auctionSuccessBg = '$_auction/success_bg.webp';
   static const String auctionSuccessBgSmall = '$_auction/success_bg_small.webp';
   static const String auctionSuccessArrowBg = '$_auction/success_arrow_bg.webp';
@@ -752,7 +755,7 @@ abstract final class AppAssets {
   static const String auctionCircleClose = '$_auction/circle_close.webp';
 
   // ---------- CP 房（对齐 joyride room_cp） ----------
-  static const String _cp = 'assets/images/room/cp';
+  static const String _cp = 'app_2_res/assets/images/room/cp';
 
   static const String cpMainBg = '$_cp/bg_cp_main.webp';
   static const String cpHeartBg = '$_cp/bg_cp_heart.pag';
@@ -782,31 +785,31 @@ abstract final class AppAssets {
   static const String cpRankLoveImg = '$_cp/rank_cp_item_love_img.webp';
 
   /// 授予关系弹窗背景。
-  static const String cpAssignRelationBg = '$_cp/cp_assign_relation_bg.webp';
+  static const String cpAssignRelationBg = 'assets/images/room/cp/cp_assign_relation_bg.webp';
 
   /// 授予关系卡片背景。
-  static const String cpAssignRelationCardBg = '$_cp/cp_assign_relation_card_bg.webp';
+  static const String cpAssignRelationCardBg = 'assets/images/room/cp/cp_assign_relation_card_bg.webp';
 
   /// 心动排行榜背景。
-  static const String cpHeartRankBg = '$_cp/cp_heart_rank_bg.webp';
+  static const String cpHeartRankBg = 'assets/images/room/cp/cp_heart_rank_bg.webp';
 
   /// 翅膀装饰卡片（授予关系 / 排行榜）。
-  static const String cpWingCard = '$_cp/cp_wing_card.webp';
+  static const String cpWingCard = 'assets/images/room/cp/cp_wing_card.webp';
 
   /// 带翅爱心图标。
-  static const String cpHeartWing = '$_cp/ic_cp_heart_wing.webp';
+  static const String cpHeartWing = 'assets/images/room/cp/ic_cp_heart_wing.webp';
 
   /// 心动榜第 1 名皇冠。
-  static const String cpRankNo1 = '$_cp/rank_cp_no1.webp';
+  static const String cpRankNo1 = 'assets/images/room/cp/rank_cp_no1.webp';
 
   /// 装饰左翅。
-  static const String cpWingLeft = '$_cp/ic_cp_wing_left.webp';
+  static const String cpWingLeft = 'assets/images/room/cp/ic_cp_wing_left.webp';
 
   /// 装饰右翅。
-  static const String cpWingRight = '$_cp/ic_cp_wing_right.webp';
+  static const String cpWingRight = 'assets/images/room/cp/ic_cp_wing_right.webp';
 
   // ---------- 房间转盘（对齐 joyride room_turntable） ----------
-  static const String _turntable = 'assets/images/room/turntable';
+  static const String _turntable = 'app_2_res/assets/images/room/turntable';
 
   static const String turntableBg = '$_turntable/turn_bg.webp';
   static const String turntableStart = '$_turntable/turn_start.webp';
@@ -816,7 +819,7 @@ abstract final class AppAssets {
   static const String turntableEntry = '$_turntable/turn_entry.webp';
 
   // ---------- Romance / 21 日亲密之旅（对齐 joyride common/romance） ----------
-  static const String _romance = 'assets/images/romance';
+  static const String _romance = 'app_2_res/assets/images/romance';
 
   static const String romanceAlertBg = '$_romance/alert_bg.webp';
   static const String romanceTitleBg = '$_romance/title_bg.webp';
@@ -828,7 +831,7 @@ abstract final class AppAssets {
   static const String romanceJoinBtn = '$_romance/join_btn.webp';
   static const String romanceJoinTips = '$_romance/join_tips.webp';
   static const String romanceJoinTitle = '$_romance/title_v1.webp';
-  static const String romanceChatBg = '$_romance/chat_bg_v2.webp';
+  static const String romanceChatBg = 'assets/images/romance/chat_bg_v2.webp';
   static const String romanceGiftBg = '$_romance/gift_bg.webp';
   static const String romanceGiftBgSelect = '$_romance/gift_bg_select.webp';
   static const String romanceClaimTips = '$_romance/claim_tips.webp';
@@ -841,7 +844,7 @@ abstract final class AppAssets {
   static const String romanceCardSuccessTitle = '$_romance/card_success_title.webp';
   static const String romanceCardTipsBg = '$_romance/card_tips_bg.webp';
   static const String romanceHand = '$_romance/hand.webp';
-  static const String romanceInviteTipsMp3 = '$_romance/invite_tips.MP3';
+  static const String romanceInviteTipsMp3 = 'assets/images/romance/invite_tips.MP3';
 
   static String romanceLevel(int level) => '$_romance/level_$level.webp';
 }

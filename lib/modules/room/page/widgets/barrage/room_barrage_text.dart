@@ -25,9 +25,9 @@ class RoomBarrageTextBody extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: const EdgeInsetsDirectional.only(start: 5),
+            padding: const EdgeInsets.only(left: 5),
             decoration: BoxDecoration(
-              border: BorderDirectional(start: BorderSide(color: color, width: 2)),
+              border: Border(left: BorderSide(color: color, width: 2)),
             ),
             child: Text(
               message.quote,

@@ -3,6 +3,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../common/theme/app_colors.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 全屏播放 Reveal Card 视频。（用 WebView 播，免增依赖）。
 class VideoPreviewPage extends StatefulWidget {
@@ -59,7 +60,7 @@ class _VideoPreviewPageState extends State<VideoPreviewPage> {
         children: [
           WebViewWidget(controller: _controller),
           if (_loading)
-            const Center(child: CircularProgressIndicator(color: AppColors.green00F875)),
+            const AppLoading(),
         ],
       ),
     );

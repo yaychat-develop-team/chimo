@@ -15,10 +15,10 @@ class RoomBarrageQaBody extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.white8,
-        borderRadius: BorderRadiusDirectional.only(
-          topEnd: Radius.circular(12),
-          bottomStart: Radius.circular(12),
-          bottomEnd: Radius.circular(12),
+        borderRadius: BorderRadius.only(
+          topRight: Radius.circular(12),
+          bottomLeft: Radius.circular(12),
+          bottomRight: Radius.circular(12),
         ),
       ),
       padding: const EdgeInsets.only(bottom: 6),

@@ -9,6 +9,7 @@ import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../model/mic_seat.dart';
 import '../logic/heart_link_logic.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Heart Link 牵手送礼确认。对齐 oumi `HtSendGiftDialog`。
 abstract final class HeartLinkSendGiftSheet {
@@ -107,7 +108,7 @@ class _GiftDialogState extends State<_GiftDialog> {
               color: AppColors.white,
               borderRadius: BorderRadius.circular(24),
               image: DecorationImage(
-                image: AssetImage(AppAssets.htSendGiftBg),
+                image: AppImage.providerOf(AppAssets.htSendGiftBg)!,
                 alignment: Alignment.topCenter,
                 fit: BoxFit.fitWidth,
               ),

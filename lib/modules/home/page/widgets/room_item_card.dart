@@ -39,10 +39,10 @@ class RoomItemCard extends StatelessWidget {
           left: hasRoomBg ? 13.w : 16.w,
           right: hasRoomBg ? 13.w : 16.w,
         ),
-        padding: EdgeInsetsDirectional.only(
-          start: hasRoomBg ? 23.w : 20.w,
+        padding: EdgeInsets.only(
+          left: hasRoomBg ? 23.w : 20.w,
           top: hasRoomBg ? 15.w : 12.w,
-          end: hasRoomBg ? 23.w : 20.w,
+          right: hasRoomBg ? 23.w : 20.w,
           bottom: 16.w,
         ),
         decoration: BoxDecoration(
@@ -112,8 +112,8 @@ class RoomItemCard extends StatelessWidget {
                 children: [
                   if (room.label.isNotEmpty)
                     Container(
-                      margin: EdgeInsetsDirectional.only(top: 3.w),
-                      padding: EdgeInsetsDirectional.symmetric(
+                      margin: EdgeInsets.only(top: 3.w),
+                      padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
                         vertical: 1.w,
                       ),
@@ -135,8 +135,8 @@ class RoomItemCard extends StatelessWidget {
                     SizedBox(width: 4.w),
                     Flexible(
                       child: Container(
-                        margin: EdgeInsetsDirectional.only(top: 3.w),
-                        padding: EdgeInsetsDirectional.symmetric(
+                        margin: EdgeInsets.only(top: 3.w),
+                        padding: EdgeInsets.symmetric(
                           horizontal: 8.w,
                           vertical: 1.w,
                         ),
@@ -162,7 +162,7 @@ class RoomItemCard extends StatelessWidget {
             const Spacer(),
             if (room.userList.isNotEmpty)
               Align(
-                alignment: AlignmentDirectional.center,
+                alignment: Alignment.center,
                 child: _userList(room.userList),
               ),
           ],
@@ -184,10 +184,10 @@ class RoomItemCard extends StatelessWidget {
             height: 60.w,
             width: 34.w * shown + 26.w,
             child: Stack(
-              alignment: AlignmentDirectional.centerStart,
+              alignment: Alignment.centerLeft,
               children: List.generate(shown, (i) {
-                return PositionedDirectional(
-                  start: 8.w + 34.w * i,
+                return Positioned(
+                  left: 8.w + 34.w * i,
                   child: i == 5 && count > 6
                       ? Container(
                           width: 44.w,

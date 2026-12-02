@@ -472,8 +472,8 @@ abstract final class AppColors {
 
   /// 资料页 Reveal Card 入口条。
   static const LinearGradient revealCardBanner = LinearGradient(
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
     colors: [purple7956FF, pinkFD4EFF, pinkFFA7F9],
   );
 

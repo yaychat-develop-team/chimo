@@ -73,9 +73,9 @@ class _RevealCardAudioCdState extends State<RevealCardAudioCd>
     final body = Stack(
       children: [
         Padding(
-          padding: EdgeInsetsDirectional.only(
-            end: 6.w,
-            start: widget.compact ? 6.w : 0,
+          padding: EdgeInsets.only(
+            right: 6.w,
+            left: widget.compact ? 6.w : 0,
           ),
           child: SizedBox(
             width: disc,
@@ -92,9 +92,9 @@ class _RevealCardAudioCdState extends State<RevealCardAudioCd>
             ),
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 2.w,
-          end: 0,
+          right: 0,
           child: Chimo.image(
             widget.playing ? AppAssets.htCdPlay : AppAssets.htCdPause,
             width: widget.compact ? 18.w : 24.w,
@@ -212,13 +212,13 @@ class _RevealCardCdPlayerState extends State<RevealCardCdPlayer> {
       onTap: _toggle,
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: EdgeInsetsDirectional.only(bottom: 12.w),
+        padding: EdgeInsets.only(bottom: 12.w),
         child: Stack(
-          alignment: AlignmentDirectional.centerStart,
+          alignment: Alignment.centerLeft,
           children: [
             Container(
               height: 60.w,
-              padding: EdgeInsetsDirectional.only(start: 72.w, end: 25.w),
+              padding: EdgeInsets.only(left: 72.w, right: 25.w),
               decoration: ShapeDecoration(
                 shape: const StadiumBorder(),
                 gradient: LinearGradient(

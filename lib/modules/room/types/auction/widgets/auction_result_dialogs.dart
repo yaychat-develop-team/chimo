@@ -103,8 +103,8 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(36.w),
-                      image: const DecorationImage(
-                        image: AssetImage(AppAssets.auctionSuccessBgSmall),
+                      image: DecorationImage(
+                        image: AppImage.providerOf(AppAssets.auctionSuccessBgSmall)!,
                         fit: BoxFit.fitWidth,
                         alignment: Alignment.topCenter,
                       ),
@@ -342,8 +342,8 @@ class _AuctionFailDialog extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(36.w),
-                    image: const DecorationImage(
-                      image: AssetImage(AppAssets.auctionSuccessBgSmall),
+                    image: DecorationImage(
+                      image: AppImage.providerOf(AppAssets.auctionSuccessBgSmall)!,
                       fit: BoxFit.fitWidth,
                       alignment: Alignment.topCenter,
                     ),

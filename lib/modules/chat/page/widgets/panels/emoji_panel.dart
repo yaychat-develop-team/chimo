@@ -397,8 +397,8 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
     return Stack(
       children: [
         grid,
-        PositionedDirectional(
-          end: 16,
+        Positioned(
+          right: 16,
           bottom: 10,
           child: Row(mainAxisSize: MainAxisSize.min, children: _pillActions()),
         ),

@@ -10,6 +10,7 @@ import '../../../common/theme/app_colors.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/settings_tile.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 认证中心。对齐 joyride `AuthCenterPage`（不是直接开 gsVerifyUrl）。
 class VerificationCenterPage extends StatefulWidget {
@@ -88,7 +89,7 @@ class _VerificationCenterPageState extends State<VerificationCenterPage> {
     return AppScaffold(
       appBar: const AppNavBar(title: 'Verification Center'),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoading()
           : ListView(
               padding: EdgeInsets.fromLTRB(16.w, 12.w, 16.w, 24.w),
               children: [

@@ -632,7 +632,7 @@ class _VipLevelIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 4),
+      padding: const EdgeInsets.only(right: 4),
       child: Chimo.image(url, height: 22, fit: BoxFit.fitHeight, error: const SizedBox.shrink()),
     );
   }
@@ -753,7 +753,7 @@ class _VoiceCardState extends State<_VoiceCard> {
     final displaySeconds = _playing ? _remaining : widget.seconds;
 
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 16),
+      padding: const EdgeInsets.only(right: 16),
       child: GestureDetector(
         onTap: () => _togglePlay(),
         behavior: HitTestBehavior.opaque,

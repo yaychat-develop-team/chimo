@@ -17,6 +17,7 @@ import '../../../common/utils/chimo.dart';
 import '../../../common/utils/text_fmt.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 关系详情页。对齐 joyride 现行 `PersonalRelationPageV2`（勿用已废弃的 V1）。
 class PersonalRelationPage extends StatefulWidget {
@@ -116,7 +117,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
         titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.white))
+          ? const AppLoading()
           : SingleChildScrollView(
               child: Column(
                 children: [
@@ -124,9 +125,9 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                   _relationGrid(_relations, mineExtra: true),
                   if (_hearties.isNotEmpty) ...[
                     Align(
-                      alignment: AlignmentDirectional.centerStart,
+                      alignment: Alignment.centerLeft,
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 16.w, bottom: 12.w),
+                        padding: EdgeInsets.only(left: 16.w, bottom: 12.w),
                         child: Text(
                           'My hearties',
                           style: TextStyle(
@@ -151,7 +152,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsetsDirectional.only(bottom: 17.w),
+      padding: EdgeInsets.only(bottom: 17.w),
       itemCount: max(_beloved.length, 1),
       separatorBuilder: (_, _) => SizedBox(height: 4.w),
       itemBuilder: (context, index) {
@@ -175,15 +176,15 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
     final toName = relation == null ? 'Fate' : _clip(relation.toUser.nickname, 8);
 
     return Stack(
-      alignment: AlignmentDirectional.center,
+      alignment: Alignment.center,
       children: [
         Container(
           width: 375.w,
           height: 221.w,
-          decoration: const BoxDecoration(
-            image: DecorationImage(image: AssetImage(AppAssets.relationBelovedBg), fit: BoxFit.fill),
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AppImage.providerOf(AppAssets.relationBelovedBg)!, fit: BoxFit.fill),
           ),
-          alignment: AlignmentDirectional.topCenter,
+          alignment: Alignment.topCenter,
           child: Column(
             children: [
               SizedBox(height: 53.w),
@@ -205,9 +206,9 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                           Expanded(
                             child: _isMine
                                 ? Align(
-                                    alignment: AlignmentDirectional.centerEnd,
+                                    alignment: Alignment.centerRight,
                                     child: Padding(
-                                      padding: EdgeInsetsDirectional.only(end: 20.w),
+                                      padding: EdgeInsets.only(right: 20.w),
                                       child: _visibleBtn(relation, big: false),
                                     ),
                                   )
@@ -219,8 +220,8 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
               const Spacer(),
               if (relation != null)
                 Container(
-                  margin: EdgeInsetsDirectional.only(bottom: 28.w),
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: 25.w),
+                  margin: EdgeInsets.only(bottom: 28.w),
+                  padding: EdgeInsets.symmetric(horizontal: 25.w),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [Color(0x0026014D), Color(0xFF5902B3), Color(0x0026014D)],
@@ -243,7 +244,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                 )
               else if (_isMine)
                 Padding(
-                  padding: EdgeInsetsDirectional.only(start: 64.w, end: 64.w, bottom: 25.w),
+                  padding: EdgeInsets.only(left: 64.w, right: 64.w, bottom: 25.w),
                   child: Text(
                     'Find your Beloved to unlock intimacy and your couple home',
                     textAlign: TextAlign.center,
@@ -253,10 +254,10 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
             ],
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 49.w,
           child: Stack(
-            alignment: AlignmentDirectional.center,
+            alignment: Alignment.center,
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -295,7 +296,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
     bool placeholder = false,
   }) {
     return Padding(
-      padding: EdgeInsetsDirectional.only(top: 16.w),
+      padding: EdgeInsets.only(top: 16.w),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -332,13 +333,13 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
 
   Widget _belovedNest(Relation? relation) {
     return Stack(
-      alignment: AlignmentDirectional.center,
+      alignment: Alignment.center,
       clipBehavior: Clip.none,
       children: [
         SizedBox(width: 128.w, height: 128.w),
-        PositionedDirectional(
-          start: -2.w,
-          end: -2.w,
+        Positioned(
+          left: -2.w,
+          right: -2.w,
           top: -2.w,
           bottom: -2.w,
           child: relation != null && relation.hasLoveHouse()
@@ -368,7 +369,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsetsDirectional.only(start: 12.w, end: 12.w, bottom: 20.w),
+      padding: EdgeInsets.only(left: 12.w, right: 12.w, bottom: 20.w),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12.w,
@@ -382,7 +383,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
 
   Widget _relationItem(Relation relation, {required bool showVisible}) {
     return Stack(
-      alignment: AlignmentDirectional.topCenter,
+      alignment: Alignment.topCenter,
       children: [
         Column(
           children: [
@@ -391,7 +392,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
               width: 109.w,
               height: 136.w,
               decoration: BoxDecoration(
-                image: DecorationImage(image: AssetImage(relation.bigBgAsset), fit: BoxFit.fill),
+                image: DecorationImage(image: AppImage.providerOf(relation.bigBgAsset)!, fit: BoxFit.fill),
               ),
               child: Column(
                 children: [
@@ -408,7 +409,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                   if (!relation.isHearties) ...[
                     SizedBox(height: 4.w),
                     Container(
-                      padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w, vertical: 1.w),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 1.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.w),
                         gradient: LinearGradient(colors: relation.gradientColors),
@@ -451,7 +452,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
             ),
             if (_isMine && showVisible && !relation.isHearties)
               Padding(
-                padding: EdgeInsetsDirectional.only(top: 4.w),
+                padding: EdgeInsets.only(top: 4.w),
                 child: _visibleBtn(relation, big: true),
               ),
           ],
@@ -462,7 +463,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
             if (link.isNotEmpty) AppJumper.toWeb(url: link);
           },
           child: Stack(
-            alignment: AlignmentDirectional.center,
+            alignment: Alignment.center,
             children: [
               AppImage.avatar(relation.toUser.avatar, size: 60.w),
               Chimo.image(relation.iconAsset, height: 78, fit: BoxFit.fitHeight),

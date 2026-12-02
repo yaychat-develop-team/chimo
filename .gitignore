@@ -63,3 +63,5 @@ key.properties
 # Dependency locks stay local
 /pubspec.lock
 /ios/Podfile.lock
+chimo远程同源资源OSS方案.md
+chimo_res.zip

@@ -98,7 +98,11 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
       backdrop: Chimo.image(AppAssets.marketGoodsBg, fit: BoxFit.fitWidth),
       appBar: const AppNavBar(
         title: 'Recycle',
-        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
+        titleStyle: TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -108,7 +112,12 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight + 24.w),
+                    SizedBox(
+                      height:
+                          MediaQuery.paddingOf(context).top +
+                          kToolbarHeight +
+                          24.w,
+                    ),
                     _shards,
                     SizedBox(height: 24.w),
                     GridView.builder(
@@ -135,8 +144,11 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
                 width: 327.w,
                 height: 48.w,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(image: AssetImage(AppAssets.marketBtn), fit: BoxFit.fill),
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AppImage.providerOf(AppAssets.marketBtn)!,
+                    fit: BoxFit.fill,
+                  ),
                 ),
                 child: Text(
                   'Recycle',
@@ -157,8 +169,11 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
 
   Widget get _shards => Container(
     height: 32.w,
-    padding: EdgeInsetsDirectional.only(start: 36.w, end: 43.w),
-    decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(18.w)),
+    padding: EdgeInsets.only(left: 36.w, right: 43.w),
+    decoration: BoxDecoration(
+      color: Colors.white10,
+      borderRadius: BorderRadius.circular(18.w),
+    ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -166,7 +181,10 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
         SizedBox(width: 4.w),
         Text(
           'Shards',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 14.sp),
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.8),
+            fontSize: 14.sp,
+          ),
         ),
         SizedBox(width: 4.w),
         Text(
@@ -186,7 +204,11 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
     children: [
       Text(
         'You will receive: ',
-        style: TextStyle(color: AppColors.white, fontSize: 13.sp, fontWeight: FontWeight.w500),
+        style: TextStyle(
+          color: AppColors.white,
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w500,
+        ),
       ),
       SizedBox(width: 5.w),
       Chimo.image(AppAssets.marketRecycleIcon, width: 20, height: 20),
@@ -240,8 +262,10 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
           width: 108.w,
           height: 108.w,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            image: DecorationImage(image: AssetImage(AppAssets.marketRecycleItemBg)),
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AppImage.providerOf(AppAssets.marketRecycleItemBg)!,
+            ),
           ),
           child: AppImage.image(itemInfo.url, width: 80.w, height: 80.w),
         ),

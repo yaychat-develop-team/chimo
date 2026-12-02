@@ -18,7 +18,7 @@ class RoomBarrageTurntableBody extends StatelessWidget {
     final title = body.title;
     return Container(
       width: 260.w,
-      padding: EdgeInsetsDirectional.only(start: 10.w, top: 10.w, bottom: 10.w, end: 10.w),
+      padding: EdgeInsets.only(left: 10.w, top: 10.w, bottom: 10.w, right: 10.w),
       decoration: BoxDecoration(
         border: Border.all(color: const Color(0x5CEF72E6)),
         color: const Color(0x33B818AC),

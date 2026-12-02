@@ -11,6 +11,7 @@ import '../../../../../common/models/server_client/commodity.pbenum.dart';
 import '../../../../../common/theme/app_colors.dart';
 import '../../../../../common/utils/app_log.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Lucky 礼物顶部关联：头像框 / 麦位光圈 / 气泡 / 座驾。
 /// 对齐 joyride `BoxLuckyBuffWidget`。
@@ -88,8 +89,8 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
                 fit: BoxFit.fill,
               ),
             ),
-            PositionedDirectional(
-              start: 16.w,
+            Positioned(
+              left: 16.w,
               top: 8.h,
               child: SizedBox(
                 height: 68.h,
@@ -132,8 +133,8 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
               ),
             ),
             // 对齐 joyride 左上角问号：打开 LuckyBuff 说明页。
-            PositionedDirectional(
-              start: 10.w,
+            Positioned(
+              left: 10.w,
               top: 16.h,
               child: GestureDetector(
                 onTap: () {
@@ -166,9 +167,9 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
                 height: 52.w,
                 alignment: Alignment.center,
                 margin: EdgeInsets.symmetric(horizontal: 2.5.w),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(AppAssets.luckyBuffLuckyBorder),
+                    image: AppImage.providerOf(AppAssets.luckyBuffLuckyBorder)!,
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -246,9 +247,9 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
               height: 52.w,
               alignment: Alignment.center,
               margin: EdgeInsets.symmetric(horizontal: 2.5.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppAssets.luckyBuffBorder),
+                  image: AppImage.providerOf(AppAssets.luckyBuffBorder)!,
                   fit: BoxFit.fill,
                 ),
               ),
@@ -351,18 +352,18 @@ class RoomGiftLuckyTips extends StatelessWidget {
               ],
             ),
           ),
-          const PositionedDirectional(
-            end: 0,
+          Positioned(
+            right: 0,
             top: 0,
             child: IgnorePointer(
-              child: Image(image: AssetImage(AppAssets.luckyTipsFlashRight), width: 58, height: 58),
+              child: Image(image: AppImage.providerOf(AppAssets.luckyTipsFlashRight)!, width: 58, height: 58),
             ),
           ),
-          const PositionedDirectional(
-            start: 0,
+          Positioned(
+            left: 0,
             bottom: 0,
             child: IgnorePointer(
-              child: Image(image: AssetImage(AppAssets.luckyTipsFlashLeft), width: 58, height: 58),
+              child: Image(image: AppImage.providerOf(AppAssets.luckyTipsFlashLeft)!, width: 58, height: 58),
             ),
           ),
         ],

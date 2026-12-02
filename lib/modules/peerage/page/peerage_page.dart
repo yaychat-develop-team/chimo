@@ -13,6 +13,7 @@ import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/peerage_logic.dart';
 import '../widgets/peerage_detail_dialog.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 爵位特权页。对齐 joyride `MineKnightPage`。
 class PeeragePage extends StatefulWidget {
@@ -62,7 +63,7 @@ class _PeeragePageState extends State<PeeragePage> {
 
   Widget _buildBody() {
     if (logic.loading.value && logic.levels.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xFFF6CBA8)));
+      return const AppLoading();
     }
     final err = logic.error.value;
     if (err != null && logic.levels.isEmpty) {

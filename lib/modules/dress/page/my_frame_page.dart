@@ -16,6 +16,7 @@ import '../logic/my_frame_logic.dart';
 import '../model/commodity_display.dart';
 import '../widgets/dress_gift_sheet.dart';
 import '../widgets/dress_stars.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 我的装扮（My Frame）。设计图：frame_bg / frame_selected_bg。
 class MyFramePage extends StatefulWidget {
@@ -85,7 +86,7 @@ class _MyFramePageState extends State<MyFramePage> with SingleTickerProviderStat
       ),
       body: Obx(() {
         if (logic.loading.value && logic.tabs.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.green00FEA8));
+          return const AppLoading();
         }
         if (logic.error.value.isNotEmpty && logic.tabs.isEmpty) {
           return Center(
@@ -591,8 +592,8 @@ class _DressItem extends StatelessWidget {
           border: Border.all(color: selected ? AppColors.green00FEA8 : Colors.transparent),
           // 选中用设计图 frame_selected_bg（自带绿边），未选中不用再描边。
           image: selected
-              ? const DecorationImage(
-                  image: AssetImage(AppAssets.dressFrameSelectedBg),
+              ? DecorationImage(
+                  image: AppImage.providerOf(AppAssets.dressFrameSelectedBg)!,
                   fit: BoxFit.fill,
                 )
               : null,
@@ -652,8 +653,8 @@ class _DressItem extends StatelessWidget {
               ),
               // 设计图：Equipped 为左上角绿色文字（无实心底），可与右上角数量同时出现。
               if (equipped)
-                PositionedDirectional(
-                  start: 8.w,
+                Positioned(
+                  left: 8.w,
                   top: 6.w,
                   child: Text(
                     CommodityDisplay.equippedBadge,
@@ -666,8 +667,8 @@ class _DressItem extends StatelessWidget {
                   ),
                 ),
               if (item.num > 1 && !isAura)
-                PositionedDirectional(
-                  end: 5.w,
+                Positioned(
+                  right: 5.w,
                   top: 5.w,
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.w),

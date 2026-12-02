@@ -69,9 +69,9 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
                 Container(
                   width: 300.w,
                   height: 350.w,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(AppAssets.romanceAlertBg),
+                      image: AppImage.providerOf(AppAssets.romanceAlertBg)!,
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -91,9 +91,9 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
                         width: 268.w,
                         height: 88.w,
                         padding: EdgeInsets.symmetric(horizontal: 18.w),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: AssetImage(AppAssets.romanceRelationBg),
+                            image: AppImage.providerOf(AppAssets.romanceRelationBg)!,
                             fit: BoxFit.fill,
                           ),
                         ),
@@ -171,7 +171,7 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
                 ),
               ],
             ),
-            Image.asset(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),
+            AppImage.image(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),
           ],
         ),
       ),

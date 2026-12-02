@@ -138,14 +138,15 @@ abstract final class TimeFmt {
   }
 
   /// 群聊时间分隔：毫秒时间戳版 [chatBubble]，方便作为 `String Function(int)` 使用。
-  static String chatBubbleMs(int ms) => chatBubble(DateTime.fromMillisecondsSinceEpoch(ms));
+  static String chatBubbleMs(int ms) =>
+      chatBubble(DateTime.fromMillisecondsSinceEpoch(ms));
 
   /// 短相对时间：`Recently` / `a few seconds` / `12 seconds` / `3 min` / `2 hours` / `4 days`。
   ///
   /// 正数且小于 100000000000 时按秒，否则按毫秒。
   static String recentAgo(int timestamp, {DateTime? now}) {
     if (timestamp <= 0) return 'Recently';
-    final tsMs = timestamp < 100000000000 ? timestamp * 1000 : timestamp;
+    final tsMs = toMilliseconds(timestamp);
     final at = now ?? DateTime.now();
     final seconds = ((at.millisecondsSinceEpoch - tsMs) / 1000).floor();
     if (seconds < 5) return 'a few seconds';
@@ -154,6 +155,10 @@ abstract final class TimeFmt {
     if (seconds < 60 * 60 * 24) return '${seconds ~/ (60 * 60)} hours';
     return '${seconds ~/ (60 * 60 * 24)} days';
   }
+
+  /// 小于 100000000000 视为秒级，否则已是毫秒，统一返回毫秒。
+  static int toMilliseconds(int timestamp) =>
+      timestamp < 100000000000 ? timestamp * 1000 : timestamp;
 
   /// 语音时长 / 倒计时 `mm:ss`。负数按 0 处理。
   static String duration(int seconds) {

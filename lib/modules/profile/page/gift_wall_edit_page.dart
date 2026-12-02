@@ -9,6 +9,7 @@ import '../../../common/theme/app_colors.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'widgets/gift_wall_cells.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 编辑礼物橱窗。对齐 joyride `GiftWallEditPage`。
 class GiftWallEditPage extends StatefulWidget {
@@ -73,7 +74,7 @@ class _GiftWallEditPageState extends State<GiftWallEditPage> with SingleTickerPr
       backgroundColor: AppColors.purple14102B,
       appBar: const AppNavBar(title: 'Edit Showcase'),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.green29EEAA))
+          ? const AppLoading()
           : Column(
               children: [
                 Padding(

@@ -6,6 +6,7 @@ import '../../../../common/im/im_custom_payload.dart';
 import '../../../../common/theme/app_colors.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../heart_link/widgets/heart_link_invite_notice.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Heart Link IM 邀请气泡。对齐 oumi `CustomHtInviteItem` / `CustomHtInviteGsItem`。
 class ChatHeartLinkInviteCard extends StatelessWidget {
@@ -37,11 +38,11 @@ class ChatHeartLinkInviteCard extends StatelessWidget {
     return Container(
       width: 247.w,
       height: 155.w,
-      padding: EdgeInsetsDirectional.only(top: 12.w, start: 16.w, end: 16.w, bottom: 14.w),
+      padding: EdgeInsets.only(top: 12.w, left: 16.w, right: 16.w, bottom: 14.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        image: const DecorationImage(
-          image: AssetImage(AppAssets.htInfoBg),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.htInfoBg)!,
           fit: BoxFit.fill,
         ),
       ),
@@ -70,11 +71,11 @@ class ChatHeartLinkInviteCard extends StatelessWidget {
     return Container(
       width: 247.w,
       height: 130.w,
-      padding: EdgeInsetsDirectional.only(top: 20.w, start: 10.w, end: 10.w, bottom: 12.w),
+      padding: EdgeInsets.only(top: 20.w, left: 10.w, right: 10.w, bottom: 12.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        image: const DecorationImage(
-          image: AssetImage(AppAssets.htInfoBg),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.htInfoBg)!,
           fit: BoxFit.fill,
         ),
       ),

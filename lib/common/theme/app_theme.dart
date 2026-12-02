@@ -22,6 +22,7 @@ abstract final class AppTheme {
     );
 
     return base.copyWith(
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.green1BBA77),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.black,
         elevation: 0,

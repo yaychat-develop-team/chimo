@@ -8,6 +8,7 @@ import '../../../../../common/theme/app_colors.dart';
 import '../../../model/room_message.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 对齐 Oumi [NamedRoomBanner] 公屏样式。
 class RoomBarrageNamedBody extends StatelessWidget {
@@ -39,9 +40,9 @@ class RoomBarrageNamedBody extends StatelessWidget {
             top: 0,
             width: bannerW.w,
             height: bannerH.w,
-            child: const DecoratedBox(
+            child: DecoratedBox(
               decoration: BoxDecoration(
-                image: DecorationImage(image: AssetImage(AppAssets.roomNamedBg), fit: BoxFit.fill),
+                image: DecorationImage(image: AppImage.providerOf(AppAssets.roomNamedBg)!, fit: BoxFit.fill),
               ),
             ),
           ),
@@ -53,8 +54,8 @@ class RoomBarrageNamedBody extends StatelessWidget {
               child: Chimo.image(AppAssets.roomNamedCrown, width: crownW.w, fit: BoxFit.contain),
             ),
           ),
-          PositionedDirectional(
-            start: 0,
+          Positioned(
+            left: 0,
             top: -(avatarSize - bannerH) / 2 * 1.w,
             child: GestureDetector(
               onTap: host.openSender,
@@ -72,7 +73,7 @@ class RoomBarrageNamedBody extends StatelessWidget {
           ),
           Positioned.fill(
             child: Padding(
-              padding: EdgeInsetsDirectional.only(start: textStart.w, end: textEnd.w),
+              padding: EdgeInsets.only(left: textStart.w, right: textEnd.w),
               child: Row(
                 children: [
                   ShaderMask(

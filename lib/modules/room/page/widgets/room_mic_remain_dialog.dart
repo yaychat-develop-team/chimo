@@ -6,6 +6,7 @@ import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 麦上剩余时长不足弹窗。对齐 Cosmic Lounge 设计稿：
 /// 背景 [AppAssets.roomOnMicDialogBg]，顶部 [AppAssets.roomOnMicClock] 压在卡片上沿。
@@ -48,8 +49,8 @@ class RoomMicRemainDialog extends StatelessWidget {
                       offset: const Offset(0, 10),
                     ),
                   ],
-                  image: const DecorationImage(
-                    image: AssetImage(AppAssets.roomOnMicDialogBg),
+                  image: DecorationImage(
+                    image: AppImage.providerOf(AppAssets.roomOnMicDialogBg)!,
                     fit: BoxFit.fill,
                   ),
                 ),

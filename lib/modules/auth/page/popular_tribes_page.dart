@@ -10,6 +10,7 @@ import '../logic/popular_tribes_logic.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 注册流程：按所选行业调用 `/chat/group/listByType`（forya），
 /// 未选行业时 typeList 为空表示全部；失败时回退 `/chat/group/list`。
@@ -40,7 +41,7 @@ class _PopularTribesPageState extends State<PopularTribesPage> {
 
   Widget _list(List<String> picked) {
     if (logic.loading.value) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.greenB6FF2E));
+      return const AppLoading();
     }
     final groups = [
       for (final group in logic.groups)

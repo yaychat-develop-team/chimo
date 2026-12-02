@@ -116,18 +116,18 @@ class RoomGiftCashGrid extends StatelessWidget {
                   ),
                 ),
                 if (gift.corner.isNotEmpty)
-                  PositionedDirectional(
+                  Positioned(
                     top: 0,
-                    end: 0,
+                    right: 0,
                     child: Chimo.image(gift.corner, height: 20, fit: BoxFit.fitHeight),
                   )
                 else if (gift.hasBoxMaxItem())
-                  const PositionedDirectional(top: 0, end: 0, child: _LuckyTag())
+                  const Positioned(top: 0, right: 0, child: _LuckyTag())
                 else if (gift.type == ItemInfo_Type.vip)
-                  const PositionedDirectional(top: 0, end: 0, child: _VipTag()),
+                  const Positioned(top: 0, right: 0, child: _VipTag()),
                 if (locked)
-                  const PositionedDirectional(
-                    start: 6,
+                  const Positioned(
+                    left: 6,
                     top: 6,
                     child: Icon(Icons.lock, color: AppColors.white, size: 12),
                   ),
@@ -149,11 +149,11 @@ class _LuckyTag extends StatelessWidget {
       height: 14,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: const BoxDecoration(
-        borderRadius: BorderRadiusDirectional.only(
-          topStart: Radius.circular(8),
-          bottomStart: Radius.circular(3),
-          topEnd: Radius.circular(7),
-          bottomEnd: Radius.circular(7),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(8),
+          bottomLeft: Radius.circular(3),
+          topRight: Radius.circular(7),
+          bottomRight: Radius.circular(7),
         ),
         gradient: LinearGradient(colors: [Color(0xFFEB436C), Color(0xFFFF5C24)]),
       ),
@@ -177,14 +177,14 @@ class _VipTag extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [Color(0xFFFFFF7E), Color(0xFFFFBD0E)],
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomStart,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomLeft,
         ),
-        borderRadius: BorderRadiusDirectional.only(
-          topStart: Radius.circular(7),
-          topEnd: Radius.circular(7),
-          bottomStart: Radius.circular(2),
-          bottomEnd: Radius.circular(7),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(7),
+          topRight: Radius.circular(7),
+          bottomLeft: Radius.circular(2),
+          bottomRight: Radius.circular(7),
         ),
       ),
       alignment: Alignment.center,

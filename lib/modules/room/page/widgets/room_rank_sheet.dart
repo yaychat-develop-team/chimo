@@ -14,6 +14,7 @@ import '../../../../common/widgets/app_image.dart';
 import '../../../../common/widgets/app_pull_refresh.dart';
 import '../../logic/room_rank_logic.dart';
 import '../../service/room_service.dart';
+import '../../../../common/widgets/app_loading.dart';
 
 /// 房间排行榜。UI 对齐 Cosmic Lounge；数据对齐 joyride `getChannelUserList`。
 ///
@@ -206,7 +207,7 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       if (logic.loading.value && logic.users.isEmpty) {
-        return const Center(child: CircularProgressIndicator(color: AppColors.green29EEAA));
+        return const AppLoading();
       }
       if (logic.error.value.isNotEmpty && logic.users.isEmpty) {
         return Center(

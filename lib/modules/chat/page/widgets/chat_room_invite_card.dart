@@ -5,6 +5,7 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/im/im_custom_payload.dart';
 import '../../../../common/theme/app_colors.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 房间邀请卡片。UI 对齐 Cosmic Lounge 聊天设计稿（淡黄底 + Join）。
 class ChatRoomInviteCard extends StatelessWidget {
@@ -134,7 +135,7 @@ class ChatRoomInviteCard extends StatelessWidget {
             ),
             // 设计稿封面中心的 live 波形标（与房间浮层同资源，着白色）。
             Center(
-              child: Image.asset(
+              child: AppImage.image(
                 AppAssets.roomFloatWave,
                 width: 18,
                 fit: BoxFit.fitWidth,

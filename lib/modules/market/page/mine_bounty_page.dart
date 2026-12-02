@@ -33,16 +33,16 @@ class _MineBountyPageState extends State<MineBountyPage> {
   }
 
   Future<void> _load(bool init) => _pager.load(
-        init,
-        fetchData: (page) async {
-          final rsp = await ChimoApis.merch.mineWantList(page);
-          if (!rsp.ok || rsp.data == null) return null;
-          return rsp.data!.items;
-        },
-        stateChanged: () {
-          if (mounted) setState(() {});
-        },
-      );
+    init,
+    fetchData: (page) async {
+      final rsp = await ChimoApis.merch.mineWantList(page);
+      if (!rsp.ok || rsp.data == null) return null;
+      return rsp.data!.items;
+    },
+    stateChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +52,11 @@ class _MineBountyPageState extends State<MineBountyPage> {
       backdrop: Chimo.image(AppAssets.marketGoodsBg, fit: BoxFit.fitWidth),
       appBar: const AppNavBar(
         title: 'My Bounty',
-        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
+        titleStyle: TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Column(
         children: [
@@ -69,14 +73,19 @@ class _MineBountyPageState extends State<MineBountyPage> {
       onLoadMore: () => _load(false),
       hasMore: _pager.hasMore,
       loadingMore: _pager.loadingMore,
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 48.w),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom + 48.w,
+      ),
       itemCount: _pager.datas.length,
       emptyBuilder: () {
         if (_pager.loading && _pager.datas.isEmpty) {
           return const Center(child: CupertinoActivityIndicator());
         }
         if (_pager.datas.isEmpty) {
-          return const AppEmptyHolder.empty(message: 'No bounty', icon: AppAssets.friendsEmpty);
+          return const AppEmptyHolder.empty(
+            message: 'No bounty',
+            icon: AppAssets.friendsEmpty,
+          );
         }
         return null;
       },
@@ -85,39 +94,50 @@ class _MineBountyPageState extends State<MineBountyPage> {
         final expired = item.status == WantListingStatus.EXPIRED;
         final deleted = item.status == WantListingStatus.DELETED;
         final sub = expired || deleted;
-        final ms = _toMs(item.createTime.toInt());
+        final ms = TimeFmt.toMilliseconds(item.createTime.toInt());
         final dt = DateTime.fromMillisecondsSinceEpoch(ms);
         final dateStr = '${TimeFmt.monthDay(dt)}, ${dt.year}';
         final time = TimeFmt.clock(dt, withSeconds: true);
         return GestureDetector(
-          onTap: sub
-              ? null
-              : () {
-                  AppBottomSheet.actions(
-                    buildItems: () => [
-                      AppSheetAction(
-                        label: 'Delete',
-                        destructive: true,
-                        onTap: () async {
-                          Get.back();
-                          final rsp = await ChimoApis.merch.publishDelete(item.id.toString());
-                          if (rsp.ok) {
-                            item.status = WantListingStatus.DELETED;
-                            setState(() {});
-                          }
-                        },
-                      ),
-                    ],
-                  );
-                },
+          onTap:
+              sub
+                  ? null
+                  : () {
+                    AppBottomSheet.actions(
+                      buildItems:
+                          () => [
+                            AppSheetAction(
+                              label: 'Delete',
+                              destructive: true,
+                              onTap: () async {
+                                Get.back();
+                                final rsp = await ChimoApis.merch.publishDelete(
+                                  item.id.toString(),
+                                );
+                                if (rsp.ok) {
+                                  item.status = WantListingStatus.DELETED;
+                                  setState(() {});
+                                }
+                              },
+                            ),
+                          ],
+                    );
+                  },
           child: Padding(
-            padding: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, bottom: 28.w),
+            padding: EdgeInsets.only(
+              left: 16.w,
+              right: 16.w,
+              bottom: 28.w,
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '$dateStr\n$time',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12.sp),
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.8),
+                    fontSize: 12.sp,
+                  ),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -125,18 +145,18 @@ class _MineBountyPageState extends State<MineBountyPage> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Container(
-                        padding: EdgeInsetsDirectional.only(
-                          start: 14.w,
-                          end: 14.w,
+                        padding: EdgeInsets.only(
+                          left: 14.w,
+                          right: 14.w,
                           top: 8.w,
                           bottom: 8.w,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white10,
-                          borderRadius: BorderRadiusDirectional.only(
-                            topEnd: Radius.circular(12.w),
-                            bottomEnd: Radius.circular(12.w),
-                            bottomStart: Radius.circular(12.w),
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(12.w),
+                            bottomRight: Radius.circular(12.w),
+                            bottomLeft: Radius.circular(12.w),
                           ),
                         ),
                         child: Text(
@@ -150,7 +170,7 @@ class _MineBountyPageState extends State<MineBountyPage> {
                       ),
                       if (sub)
                         Padding(
-                          padding: EdgeInsetsDirectional.only(top: 6.w),
+                          padding: EdgeInsets.only(top: 6.w),
                           child: Text(
                             expired ? 'This content has expired' : 'Deleted',
                             style: TextStyle(
@@ -169,6 +189,4 @@ class _MineBountyPageState extends State<MineBountyPage> {
       },
     );
   }
-
-  int _toMs(int ts) => ts < 100000000000 ? ts * 1000 : ts;
 }

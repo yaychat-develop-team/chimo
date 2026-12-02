@@ -13,6 +13,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../widgets/mine_goods_sheet.dart';
 import 'goods_history_listing_page.dart';
 import 'goods_history_record_page.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 交易记录 / 上架。对齐 joyride `GoodsHistoryPage`。
 class GoodsHistoryPage extends StatefulWidget {
@@ -22,17 +23,17 @@ class GoodsHistoryPage extends StatefulWidget {
   State<GoodsHistoryPage> createState() => _GoodsHistoryPageState();
 }
 
-class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerProviderStateMixin {
+class _GoodsHistoryPageState extends State<GoodsHistoryPage>
+    with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   ListingOverview? _overData;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this)
-      ..addListener(() {
-        if (!_tabController.indexIsChanging) setState(() {});
-      });
+    _tabController = TabController(length: 2, vsync: this)..addListener(() {
+      if (!_tabController.indexIsChanging) setState(() {});
+    });
     _loadOverview();
   }
 
@@ -44,7 +45,8 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
 
   bool get _enable =>
       _overData != null &&
-      (!_overData!.listingLimit || _overData!.listingNum < _overData!.availableListingNum);
+      (!_overData!.listingLimit ||
+          _overData!.listingNum < _overData!.availableListingNum);
 
   Future<void> _loadOverview() async {
     final rsp = await ChimoApis.merch.listings(1);
@@ -63,14 +65,20 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
       backdrop: Chimo.image(AppAssets.marketGoodsBg, fit: BoxFit.fitWidth),
       appBar: const AppNavBar(
         title: 'My Trades',
-        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
+        titleStyle: TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
         children: [
           Column(
             children: [
-              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
+              SizedBox(
+                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
+              ),
               _tabBar(),
               SizedBox(height: 14.w),
               if (_overData != null)
@@ -84,10 +92,18 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
                       style: TextStyle(color: Colors.white70, fontSize: 12.sp),
                     ),
                     GestureDetector(
-                      onTap: () => AppJumper.toWeb(url: AppLinks.tradeRules, title: 'Trade Rules'),
+                      onTap:
+                          () => AppJumper.toWeb(
+                            url: AppLinks.tradeRules,
+                            title: 'Trade Rules',
+                          ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8.w),
-                        child: Icon(Icons.help_outline, color: Colors.white54, size: 16.w),
+                        child: Icon(
+                          Icons.help_outline,
+                          color: Colors.white54,
+                          size: 16.w,
+                        ),
                       ),
                     ),
                   ],
@@ -96,7 +112,10 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
-                  children: const [GoodsHistoryListingPage(), GoodsHistoryRecordPage()],
+                  children: const [
+                    GoodsHistoryListingPage(),
+                    GoodsHistoryRecordPage(),
+                  ],
                 ),
               ),
             ],
@@ -112,7 +131,8 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
                   } else {
                     AppDialog.show(
                       title: 'Listing Limit Reached',
-                      content: 'You have reached the maximum number of listings.',
+                      content:
+                          'You have reached the maximum number of listings.',
                       buttons: DialogLoyoutStyle.confirmOnly,
                     );
                   }
@@ -121,9 +141,9 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
                   width: 327.w,
                   height: 48.w,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(AppAssets.marketBtn),
+                      image: AppImage.providerOf(AppAssets.marketBtn)!,
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -147,23 +167,28 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
     return Container(
       height: 36.w,
       margin: EdgeInsets.symmetric(horizontal: 40.w),
-      decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(18.w)),
+      decoration: BoxDecoration(
+        color: Colors.white10,
+        borderRadius: BorderRadius.circular(18.w),
+      ),
       child: TabBar(
         controller: _tabController,
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
         indicator: BoxDecoration(
           borderRadius: BorderRadius.circular(18.w),
-          gradient: const LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]),
+          gradient: const LinearGradient(
+            colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
+          ),
         ),
         labelColor: AppColors.white,
         unselectedLabelColor: AppColors.white,
         labelStyle: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
-        unselectedLabelStyle: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
-        tabs: const [
-          Tab(text: 'Listings'),
-          Tab(text: 'Records'),
-        ],
+        unselectedLabelStyle: TextStyle(
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w400,
+        ),
+        tabs: const [Tab(text: 'Listings'), Tab(text: 'Records')],
       ),
     );
   }

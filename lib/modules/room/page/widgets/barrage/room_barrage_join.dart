@@ -22,7 +22,7 @@ class RoomBarrageJoinBody extends StatelessWidget {
         child: Container(
           width: 220,
           height: 44,
-          padding: const EdgeInsetsDirectional.only(start: 4, top: 4, bottom: 4),
+          padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
           decoration: const ShapeDecoration(
             shape: StadiumBorder(),
             gradient: AppColors.roomJoinBanner,

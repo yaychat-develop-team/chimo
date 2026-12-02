@@ -26,7 +26,7 @@ class GoodsBuyDialog extends StatelessWidget {
       child: Container(
         width: 280.w,
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.w), color: Colors.white),
-        padding: EdgeInsetsDirectional.only(top: 24.w, bottom: 20.w, start: 16.w, end: 16.w),
+        padding: EdgeInsets.only(top: 24.w, bottom: 20.w, left: 16.w, right: 16.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

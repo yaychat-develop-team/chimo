@@ -19,6 +19,7 @@ import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/gender_age_chip.dart';
 import '../../room/service/room_service.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 房内神秘资料卡预览 / 解锁。对齐 joyride `SecretCardDialog`。
 abstract final class HeartLinkSecretCardDialog {
@@ -175,7 +176,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
             borderRadius: BorderRadius.circular(16.w),
           ),
           child: _loading || _data == null
-              ? const Center(child: CircularProgressIndicator(color: AppColors.pinkFC5CC6))
+              ? const AppLoading()
               : Stack(
                   children: [
                     _cover(),
@@ -189,9 +190,9 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
                           const Spacer(),
                           Container(
                             width: double.infinity,
-                            padding: EdgeInsetsDirectional.only(
-                              start: 16.w,
-                              end: 8.w,
+                            padding: EdgeInsets.only(
+                              left: 16.w,
+                              right: 8.w,
                               bottom: 16.w,
                               top: 16.w,
                             ),
@@ -212,9 +213,9 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
                       ),
                     ),
                     if (_lock) _priceTip(),
-                    PositionedDirectional(
+                    Positioned(
                       top: 16.w,
-                      end: 16.w,
+                      right: 16.w,
                       child: GestureDetector(
                         onTap: () => Get.back(),
                         behavior: HitTestBehavior.opaque,
@@ -286,17 +287,17 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
   }
 
   Widget _priceTip() {
-    return PositionedDirectional(
+    return Positioned(
       top: 182.w,
-      end: 36.w,
+      right: 36.w,
       child: Container(
         width: 91.w,
         height: 26.w,
         alignment: Alignment.center,
-        padding: EdgeInsetsDirectional.only(bottom: 5.w),
+        padding: EdgeInsets.only(bottom: 5.w),
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AppAssets.htPriceTipsBg),
+            image: AppImage.providerOf(AppAssets.htPriceTipsBg)!,
             fit: BoxFit.fill,
           ),
         ),
@@ -386,7 +387,7 @@ class _SecretCardInfo extends StatelessWidget {
         ),
         SizedBox(height: 4.w),
         Padding(
-          padding: EdgeInsetsDirectional.only(bottom: 10.w),
+          padding: EdgeInsets.only(bottom: 10.w),
           child: Row(children: _tags()),
         ),
         _telegramRow(),
@@ -525,7 +526,7 @@ class _SecretCardInfo extends StatelessWidget {
       onTap: onOpen,
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: EdgeInsetsDirectional.only(end: 8.w),
+        padding: EdgeInsets.only(right: 8.w),
         child: child,
       ),
     );
@@ -573,9 +574,9 @@ class _SecretCardInfo extends StatelessWidget {
               ),
             ),
           ),
-          PositionedDirectional(
+          Positioned(
             bottom: 6.w,
-            end: 8.w,
+            right: 8.w,
             child: Row(
               children: [
                 Chimo.image(AppAssets.htPlayIcon, width: 8.w),
@@ -652,9 +653,9 @@ class _SecretCardInfo extends StatelessWidget {
                     ],
                   ),
                 ),
-                PositionedDirectional(
+                Positioned(
                   top: 2.w,
-                  end: 0,
+                  right: 0,
                   child: Chimo.image(AppAssets.htCdPause, width: 24.w, fit: BoxFit.fitWidth),
                 ),
               ],

@@ -1,0 +1,1856 @@
+{
+  "cdnPrefix": "/static/app_2_res/",
+  "count": 308,
+  "totalBytes": 28216370,
+  "items": [
+    {
+      "path": "assets/images/chat/half_back.svg",
+      "size": 1235,
+      "md5": "82c495a40cd61757ee556c16732c76e7",
+      "ossKey": "static/app_2_res/assets/images/chat/half_back.svg"
+    },
+    {
+      "path": "assets/images/common/half_right_arrow.svg",
+      "size": 1235,
+      "md5": "3e8deb3196bcd191c9efc5f56e1923bb",
+      "ossKey": "static/app_2_res/assets/images/common/half_right_arrow.svg"
+    },
+    {
+      "path": "assets/images/common/ic_round_play.svg",
+      "size": 859,
+      "md5": "28bbd96d0106a515fc3bc4327bd060b0",
+      "ossKey": "static/app_2_res/assets/images/common/ic_round_play.svg"
+    },
+    {
+      "path": "assets/images/common/relation/beloved_bg.webp",
+      "size": 118594,
+      "md5": "7d8fe7333e7014d0eb38506d2cc9c319",
+      "ossKey": "static/app_2_res/assets/images/common/relation/beloved_bg.webp"
+    },
+    {
+      "path": "assets/images/common/relation/empty_avatar.webp",
+      "size": 1614,
+      "md5": "36a91464b94feba7c5f81ff797b9bbb7",
+      "ossKey": "static/app_2_res/assets/images/common/relation/empty_avatar.webp"
+    },
+    {
+      "path": "assets/images/common/relation/hidden.svg",
+      "size": 985,
+      "md5": "d35e2662b55e756c44e75ce889ce8b6c",
+      "ossKey": "static/app_2_res/assets/images/common/relation/hidden.svg"
+    },
+    {
+      "path": "assets/images/common/relation/icon_0.webp",
+      "size": 11026,
+      "md5": "c15b45b020e747302743f4057daec496",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_0.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_1.webp",
+      "size": 11896,
+      "md5": "2e84f21800b4b66371b28768dbd8911d",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_1.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_2.webp",
+      "size": 12452,
+      "md5": "8954e432c043d0394c37b89d284844f5",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_2.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_3.webp",
+      "size": 11462,
+      "md5": "d2ceb785b42dedb7ec905a5a139b911e",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_3.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_4.webp",
+      "size": 12074,
+      "md5": "36ddb4f476b1bd0989e5b2f1b9306d70",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_4.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_5.webp",
+      "size": 11608,
+      "md5": "663c15d2f1e1ae749958e906aef02f83",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_5.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_6.webp",
+      "size": 11940,
+      "md5": "94365c17f5aad1c4b6bb17661b230445",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_6.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_7.webp",
+      "size": 12128,
+      "md5": "7eb618556582440bb0e11e67ca651b67",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_7.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_8.webp",
+      "size": 12198,
+      "md5": "8aac1d283b931b40fe10f5ee2fc46151",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_8.webp"
+    },
+    {
+      "path": "assets/images/common/relation/icon_9.webp",
+      "size": 11606,
+      "md5": "3ad4f930b96f24698018c4d46f8c8229",
+      "ossKey": "static/app_2_res/assets/images/common/relation/icon_9.webp"
+    },
+    {
+      "path": "assets/images/common/relation/link_end.png",
+      "size": 3416,
+      "md5": "5a5451b46ad76b384982002907310527",
+      "ossKey": "static/app_2_res/assets/images/common/relation/link_end.png"
+    },
+    {
+      "path": "assets/images/common/relation/link_start.png",
+      "size": 3455,
+      "md5": "3a5c3bdb54ec4ff1c0fa7c8670f424b4",
+      "ossKey": "static/app_2_res/assets/images/common/relation/link_start.png"
+    },
+    {
+      "path": "assets/images/common/relation/visible.svg",
+      "size": 680,
+      "md5": "75e71899452d58882621b6b48073af82",
+      "ossKey": "static/app_2_res/assets/images/common/relation/visible.svg"
+    },
+    {
+      "path": "assets/images/common/relation/wood_nest_inactive.webp",
+      "size": 32164,
+      "md5": "8f16b0cfdb0828c19b6960837f599c3b",
+      "ossKey": "static/app_2_res/assets/images/common/relation/wood_nest_inactive.webp"
+    },
+    {
+      "path": "assets/images/common/telegram_icon.webp",
+      "size": 1210,
+      "md5": "84f63fa99606ea08b0567949e71a9b6e",
+      "ossKey": "static/app_2_res/assets/images/common/telegram_icon.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_1.webp",
+      "size": 25458,
+      "md5": "34be64dc7cdefbe4ae6718a02b3d992e",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_1.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_2.webp",
+      "size": 26032,
+      "md5": "50df15eff1e50f5fe8d54655b1ccaaf3",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_2.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_3.webp",
+      "size": 26010,
+      "md5": "49259629ec33df319411d706243a473f",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_3.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_4.webp",
+      "size": 24778,
+      "md5": "af54b218959f3b3a182ce32513edb231",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_4.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_5.webp",
+      "size": 25894,
+      "md5": "c6d5e05a59c3dbf617fab4ab4c939066",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_5.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_6.webp",
+      "size": 30206,
+      "md5": "90e3bcce774db38cc25835d2aa60e919",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_6.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_1.webp",
+      "size": 15680,
+      "md5": "74791276bcda321753512f10de5119fb",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_1.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_2.webp",
+      "size": 15742,
+      "md5": "aefc5057ced4516ce73775e9c651bfe6",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_2.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_3.webp",
+      "size": 18448,
+      "md5": "dd64e55db6d6917c0d608594ee0fb748",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_3.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_4.webp",
+      "size": 19284,
+      "md5": "0c82ad4f2ff4cb5360943d4b43dd5ae5",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_4.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_5.webp",
+      "size": 23312,
+      "md5": "488ff75d7f322bf99f84c7736b40e425",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_5.webp"
+    },
+    {
+      "path": "assets/images/level/level_bg_icon_6.webp",
+      "size": 29850,
+      "md5": "d34057a5cb4c6ffa8f3b7c998fc302f5",
+      "ossKey": "static/app_2_res/assets/images/level/level_bg_icon_6.webp"
+    },
+    {
+      "path": "assets/images/level/level_page_bg.webp",
+      "size": 134482,
+      "md5": "98f158c030bf264e811252464a521ef8",
+      "ossKey": "static/app_2_res/assets/images/level/level_page_bg.webp"
+    },
+    {
+      "path": "assets/images/level/level_page_icon_1.webp",
+      "size": 21946,
+      "md5": "b09aff291fccf91bf60cf85ea8da8653",
+      "ossKey": "static/app_2_res/assets/images/level/level_page_icon_1.webp"
+    },
+    {
+      "path": "assets/images/level/level_page_icon_2.webp",
+      "size": 21956,
+      "md5": "89d4e7d77177a487353d8d9d781d6220",
+      "ossKey": "static/app_2_res/assets/images/level/level_page_icon_2.webp"
+    },
+    {
+      "path": "assets/images/level/level_page_icon_3.webp",
+      "size": 21304,
+      "md5": "fadce741bfb35eb4657049628960e715",
+      "ossKey": "static/app_2_res/assets/images/level/level_page_icon_3.webp"
+    },
+    {
+      "path": "assets/images/level/level_page_tag.webp",
+      "size": 1528,
+      "md5": "acc17337ed6ce19d7dc328719e60ac48",
+      "ossKey": "static/app_2_res/assets/images/level/level_page_tag.webp"
+    },
+    {
+      "path": "assets/images/market/alert_top_bg.webp",
+      "size": 55514,
+      "md5": "dc42cea9b180bc0946eafbc09d5daa2e",
+      "ossKey": "static/app_2_res/assets/images/market/alert_top_bg.webp"
+    },
+    {
+      "path": "assets/images/market/board_icon.webp",
+      "size": 23094,
+      "md5": "7af6cf7f72eb30ea7117e93de55d3158",
+      "ossKey": "static/app_2_res/assets/images/market/board_icon.webp"
+    },
+    {
+      "path": "assets/images/market/bounty_icon.webp",
+      "size": 23528,
+      "md5": "5547154a463b702dd936c9e2a7066fe6",
+      "ossKey": "static/app_2_res/assets/images/market/bounty_icon.webp"
+    },
+    {
+      "path": "assets/images/market/btn.webp",
+      "size": 7902,
+      "md5": "0a85ccc6594032bfd10670de51da65ac",
+      "ossKey": "static/app_2_res/assets/images/market/btn.webp"
+    },
+    {
+      "path": "assets/images/market/close.webp",
+      "size": 634,
+      "md5": "64a535c0525fd6cdc5edaaf768acc978",
+      "ossKey": "static/app_2_res/assets/images/market/close.webp"
+    },
+    {
+      "path": "assets/images/market/forge_icon.webp",
+      "size": 21942,
+      "md5": "23d0e2d476b2eef98efaebdb9e3829d9",
+      "ossKey": "static/app_2_res/assets/images/market/forge_icon.webp"
+    },
+    {
+      "path": "assets/images/market/frame_1.webp",
+      "size": 18076,
+      "md5": "30710d765f5a7f91c3df5e07164d4ab2",
+      "ossKey": "static/app_2_res/assets/images/market/frame_1.webp"
+    },
+    {
+      "path": "assets/images/market/frame_2.webp",
+      "size": 12304,
+      "md5": "cf5ef8e62a4b86baf8e7c32d95156451",
+      "ossKey": "static/app_2_res/assets/images/market/frame_2.webp"
+    },
+    {
+      "path": "assets/images/market/frame_3.webp",
+      "size": 11278,
+      "md5": "7730489c69ad4f7a7737643a6340d5c0",
+      "ossKey": "static/app_2_res/assets/images/market/frame_3.webp"
+    },
+    {
+      "path": "assets/images/market/frame_bg_1.webp",
+      "size": 29210,
+      "md5": "a6310098ffd1f2dc7568be6f016babe0",
+      "ossKey": "static/app_2_res/assets/images/market/frame_bg_1.webp"
+    },
+    {
+      "path": "assets/images/market/frame_bg_2.webp",
+      "size": 24994,
+      "md5": "e2befd18abb2ceedcf80ce939208a697",
+      "ossKey": "static/app_2_res/assets/images/market/frame_bg_2.webp"
+    },
+    {
+      "path": "assets/images/market/frame_bg_3.webp",
+      "size": 25446,
+      "md5": "7e027f9bccabf9fe7c465ae14ae431ed",
+      "ossKey": "static/app_2_res/assets/images/market/frame_bg_3.webp"
+    },
+    {
+      "path": "assets/images/market/goods_bg.webp",
+      "size": 43200,
+      "md5": "0578f7b02986567ccc2c5c55486e547f",
+      "ossKey": "static/app_2_res/assets/images/market/goods_bg.webp"
+    },
+    {
+      "path": "assets/images/market/goods_item_bg.webp",
+      "size": 4640,
+      "md5": "75b7c77d34496fbc58e20d7b69de73ca",
+      "ossKey": "static/app_2_res/assets/images/market/goods_item_bg.webp"
+    },
+    {
+      "path": "assets/images/market/goods_small_bg.webp",
+      "size": 4164,
+      "md5": "07f384688f853f225f9a0d1b0d7e2300",
+      "ossKey": "static/app_2_res/assets/images/market/goods_small_bg.webp"
+    },
+    {
+      "path": "assets/images/market/goods_small_bg_select.webp",
+      "size": 2010,
+      "md5": "c675d043d1aa4669849707cc9474ebc9",
+      "ossKey": "static/app_2_res/assets/images/market/goods_small_bg_select.webp"
+    },
+    {
+      "path": "assets/images/market/goods_sold.webp",
+      "size": 8338,
+      "md5": "195d567be049d985ec8ab9a71e152eeb",
+      "ossKey": "static/app_2_res/assets/images/market/goods_sold.webp"
+    },
+    {
+      "path": "assets/images/market/ic_market.webp",
+      "size": 21058,
+      "md5": "99a8db419ae0be8693fc52c7d7ad5e80",
+      "ossKey": "static/app_2_res/assets/images/market/ic_market.webp"
+    },
+    {
+      "path": "assets/images/market/item_bg.webp",
+      "size": 12370,
+      "md5": "e83bf7676431af4ce349e64d84327dad",
+      "ossKey": "static/app_2_res/assets/images/market/item_bg.webp"
+    },
+    {
+      "path": "assets/images/market/plus.webp",
+      "size": 4654,
+      "md5": "25e7792de2923e702f2cee2af9b7990d",
+      "ossKey": "static/app_2_res/assets/images/market/plus.webp"
+    },
+    {
+      "path": "assets/images/market/rank_bg.webp",
+      "size": 113782,
+      "md5": "bdcd9af9d09135051d9900c7b882c4ee",
+      "ossKey": "static/app_2_res/assets/images/market/rank_bg.webp"
+    },
+    {
+      "path": "assets/images/market/rank_hot_item_bg.webp",
+      "size": 3992,
+      "md5": "08be6c75d6abcab09806dd5246fa2895",
+      "ossKey": "static/app_2_res/assets/images/market/rank_hot_item_bg.webp"
+    },
+    {
+      "path": "assets/images/market/rank_start_item_bg.webp",
+      "size": 13250,
+      "md5": "8e2368b918be54603b4da5d0c998bc4a",
+      "ossKey": "static/app_2_res/assets/images/market/rank_start_item_bg.webp"
+    },
+    {
+      "path": "assets/images/market/recycle_empty.webp",
+      "size": 1378,
+      "md5": "bd58cef08a6a4faf91810d5ed11c48fd",
+      "ossKey": "static/app_2_res/assets/images/market/recycle_empty.webp"
+    },
+    {
+      "path": "assets/images/market/recycle_icon.webp",
+      "size": 2254,
+      "md5": "f69e2238911d22627826ee10bf1d56c0",
+      "ossKey": "static/app_2_res/assets/images/market/recycle_icon.webp"
+    },
+    {
+      "path": "assets/images/market/recycle_item_bg.webp",
+      "size": 24614,
+      "md5": "0e3af3f88d831aba984ffc85e0ead50b",
+      "ossKey": "static/app_2_res/assets/images/market/recycle_item_bg.webp"
+    },
+    {
+      "path": "assets/images/market/reduce.webp",
+      "size": 4470,
+      "md5": "d5f604a530f6f1bde029d7d9670f037f",
+      "ossKey": "static/app_2_res/assets/images/market/reduce.webp"
+    },
+    {
+      "path": "assets/images/market/share.webp",
+      "size": 934,
+      "md5": "464f3e6f3f5036b82fe748f8db158386",
+      "ossKey": "static/app_2_res/assets/images/market/share.webp"
+    },
+    {
+      "path": "assets/images/market/sold.webp",
+      "size": 8712,
+      "md5": "7d55b82f9fe5e1c718b12adfd59545d9",
+      "ossKey": "static/app_2_res/assets/images/market/sold.webp"
+    },
+    {
+      "path": "assets/images/market/stellar_icon.webp",
+      "size": 23046,
+      "md5": "07a0e3c57c4801cd23c1bc81941d5af0",
+      "ossKey": "static/app_2_res/assets/images/market/stellar_icon.webp"
+    },
+    {
+      "path": "assets/images/market/top_bg.webp",
+      "size": 53448,
+      "md5": "72266bd0c414a7469cc03354436fac6b",
+      "ossKey": "static/app_2_res/assets/images/market/top_bg.webp"
+    },
+    {
+      "path": "assets/images/mount/blind_box_coupon_bg.webp",
+      "size": 13408,
+      "md5": "e08d84b64a2990cecc1d793d3140cd98",
+      "ossKey": "static/app_2_res/assets/images/mount/blind_box_coupon_bg.webp"
+    },
+    {
+      "path": "assets/images/mount/car_a.webp",
+      "size": 2708,
+      "md5": "e0f8b39585361086eafbd96fe283f3eb",
+      "ossKey": "static/app_2_res/assets/images/mount/car_a.webp"
+    },
+    {
+      "path": "assets/images/mount/car_b.webp",
+      "size": 2342,
+      "md5": "a11e025be8522e1e009d5539fa73728b",
+      "ossKey": "static/app_2_res/assets/images/mount/car_b.webp"
+    },
+    {
+      "path": "assets/images/mount/car_bg.webp",
+      "size": 10754,
+      "md5": "427c46797ad86ddd9945701db8b47f0f",
+      "ossKey": "static/app_2_res/assets/images/mount/car_bg.webp"
+    },
+    {
+      "path": "assets/images/mount/car_btn_left.webp",
+      "size": 712,
+      "md5": "0e4970c9cbf8a3b3ab40449adbb63ec2",
+      "ossKey": "static/app_2_res/assets/images/mount/car_btn_left.webp"
+    },
+    {
+      "path": "assets/images/mount/car_btn_right.webp",
+      "size": 702,
+      "md5": "4e6222b68a4c52c9118a9a2d913bdc32",
+      "ossKey": "static/app_2_res/assets/images/mount/car_btn_right.webp"
+    },
+    {
+      "path": "assets/images/mount/car_page.webp",
+      "size": 74428,
+      "md5": "fdb97b0bc2bc36639deb810d7a49e967",
+      "ossKey": "static/app_2_res/assets/images/mount/car_page.webp"
+    },
+    {
+      "path": "assets/images/mount/car_s.webp",
+      "size": 2900,
+      "md5": "b2c07f47cb2600f6d95b586c0d25876d",
+      "ossKey": "static/app_2_res/assets/images/mount/car_s.webp"
+    },
+    {
+      "path": "assets/images/mount/car_ss.webp",
+      "size": 3670,
+      "md5": "026e228ca0ef3f74e5c7be291af096ce",
+      "ossKey": "static/app_2_res/assets/images/mount/car_ss.webp"
+    },
+    {
+      "path": "assets/images/mount/car_sss.webp",
+      "size": 4078,
+      "md5": "8b45ba14b53ee122f59fed79d906413f",
+      "ossKey": "static/app_2_res/assets/images/mount/car_sss.webp"
+    },
+    {
+      "path": "assets/images/mount/ic_car_banner.webp",
+      "size": 36796,
+      "md5": "ff131626d1d9b69dbd5e738a63095334",
+      "ossKey": "static/app_2_res/assets/images/mount/ic_car_banner.webp"
+    },
+    {
+      "path": "assets/images/mount/video/blind_after_s.pag",
+      "size": 3834589,
+      "md5": "de2551fb05bed2ed8841c0dcca6fe6af",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_after_s.pag"
+    },
+    {
+      "path": "assets/images/mount/video/blind_after_ss.pag",
+      "size": 4796571,
+      "md5": "823f9bebec58d460aace96adf6ea93b5",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_after_ss.pag"
+    },
+    {
+      "path": "assets/images/mount/video/blind_after_sss.pag",
+      "size": 3124291,
+      "md5": "2e3dce8393bf544aed7acb8191a9d936",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_after_sss.pag"
+    },
+    {
+      "path": "assets/images/mount/video/blind_before_s.pag",
+      "size": 1644381,
+      "md5": "f0c5d048e9a909f851fb1b9467d768c8",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_before_s.pag"
+    },
+    {
+      "path": "assets/images/mount/video/blind_before_ss.pag",
+      "size": 2331029,
+      "md5": "d2a766cf3c235d6a85f43e86a9ea3c80",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_before_ss.pag"
+    },
+    {
+      "path": "assets/images/mount/video/blind_before_sss.pag",
+      "size": 1905815,
+      "md5": "62990cf50eebbdfc7f278b50e4d36c32",
+      "ossKey": "static/app_2_res/assets/images/mount/video/blind_before_sss.pag"
+    },
+    {
+      "path": "assets/images/peerage/circle_close.png",
+      "size": 2375,
+      "md5": "4f60a94ce89f07d9ccfb7f9ce3f0b3bb",
+      "ossKey": "static/app_2_res/assets/images/peerage/circle_close.png"
+    },
+    {
+      "path": "assets/images/peerage/knight_bg.webp",
+      "size": 11686,
+      "md5": "087776e3d3b679def64369c893e02512",
+      "ossKey": "static/app_2_res/assets/images/peerage/knight_bg.webp"
+    },
+    {
+      "path": "assets/images/peerage/knight_default_img.webp",
+      "size": 18120,
+      "md5": "4cfb9f378c2ea7760510a584c8f0b487",
+      "ossKey": "static/app_2_res/assets/images/peerage/knight_default_img.webp"
+    },
+    {
+      "path": "assets/images/peerage/knight_light_img.webp",
+      "size": 54886,
+      "md5": "1c53cd09db547f005bb441cf28a53045",
+      "ossKey": "static/app_2_res/assets/images/peerage/knight_light_img.webp"
+    },
+    {
+      "path": "assets/images/peerage/knight_title_img.webp",
+      "size": 9102,
+      "md5": "970e35f091a755bcef953d8f493236f6",
+      "ossKey": "static/app_2_res/assets/images/peerage/knight_title_img.webp"
+    },
+    {
+      "path": "assets/images/profile/anim_line_voice.webp",
+      "size": 8192,
+      "md5": "6d8299794a5a3d55533cf7d6c2b5c58e",
+      "ossKey": "static/app_2_res/assets/images/profile/anim_line_voice.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/add.webp",
+      "size": 792,
+      "md5": "f88d2bd0881de62beb326d0f8cd2f69c",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/add.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_big_bg.webp",
+      "size": 39708,
+      "md5": "d62d736016897ae867910b8492e8c88b",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_big_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_detail_bg.webp",
+      "size": 266072,
+      "md5": "dab8cf42ebe8f63315a48b97856ff6b5",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_detail_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_detail_border.webp",
+      "size": 89284,
+      "md5": "b99a08737020dd1b14db1e9651361cc5",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_detail_border.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_item_bg.webp",
+      "size": 43450,
+      "md5": "9e80202d758f7a1dfff253056ec12107",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_item_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_level_tag_1.webp",
+      "size": 4160,
+      "md5": "630bab8c5b1077f3a232d789a448057d",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_level_tag_1.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_level_tag_2.webp",
+      "size": 4684,
+      "md5": "ab38aece4c3590d9927172ff5989da30",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_level_tag_2.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_level_tag_3.webp",
+      "size": 4476,
+      "md5": "bc4423a0134af58c32859d378a4def03",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_level_tag_3.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_success_bg.webp",
+      "size": 219646,
+      "md5": "64e7d6955088c84f40d47ed60dc99dc9",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_success_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_success_tips.webp",
+      "size": 3436,
+      "md5": "34d19069a7510968c50ebec25fe7c4d9",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_success_tips.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/card_tips_bg.webp",
+      "size": 28194,
+      "md5": "4a1f6e922ac62542e2f03b96f26fa663",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/card_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_item_bg_1.webp",
+      "size": 2986,
+      "md5": "00d5f9b0e5c624f5adf84fc4e8d438ec",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_item_bg_1.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_item_bg_2.webp",
+      "size": 17958,
+      "md5": "d48bad2a6e7c9d5da88c187f85ba2b89",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_item_bg_2.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_item_bg_3.webp",
+      "size": 16198,
+      "md5": "44d69480b76f0ad98c7eed89884aaf50",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_item_bg_3.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_item_bg_gray.webp",
+      "size": 2788,
+      "md5": "a6226af51e1ad325a083781afe6c0221",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_item_bg_gray.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_level_bg_1.webp",
+      "size": 230150,
+      "md5": "2493ce227b167cefe2367f0d4c928098",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_level_bg_1.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_level_bg_2.webp",
+      "size": 226628,
+      "md5": "ec191319154af9d8fa76e68b90b46f95",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_level_bg_2.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_level_bg_3.webp",
+      "size": 264328,
+      "md5": "6886679ce26727095fdd8e9f873671c4",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_level_bg_3.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_level_bg_4.webp",
+      "size": 252220,
+      "md5": "cd8167aa8b6d987c2386d76248c9fb14",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_level_bg_4.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_level_bg_5.webp",
+      "size": 266990,
+      "md5": "8b0dded5f13ff4e041b973ca14301316",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_level_bg_5.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_wall_bg.webp",
+      "size": 7376,
+      "md5": "67fd81c4cfc812b9777c86d2051fea3b",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_wall_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/gift_wall_empty.webp",
+      "size": 5948,
+      "md5": "86e3e0683b27bcd2528092fecc9a11b1",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/gift_wall_empty.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_1.webp",
+      "size": 18466,
+      "md5": "0f91b0d6c575f6c55b2a36d16616c3ff",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_1.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_2.webp",
+      "size": 19230,
+      "md5": "9e387e00f76a3ea2bef9eeaaf4d4d273",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_2.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_3.webp",
+      "size": 29594,
+      "md5": "5a1f91d55ea1104c0010f83ccd6245db",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_3.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_4.webp",
+      "size": 33914,
+      "md5": "f6c069cc0ee7fe9f47e0ebd84deaefbf",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_4.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_5.webp",
+      "size": 45504,
+      "md5": "5a5bc3ee51d1715f1037c3eac27c912e",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_5.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_num_bg.webp",
+      "size": 1040,
+      "md5": "bddd6555e385ada33001e4b8f29d5edc",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_num_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/level_text_bg.webp",
+      "size": 1436,
+      "md5": "a135e19fc935629e4c7e119713547667",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/level_text_bg.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/reduce.webp",
+      "size": 706,
+      "md5": "acebab4d0146ea9ceafc82e64267d49e",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/reduce.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/tab_cards.webp",
+      "size": 11836,
+      "md5": "d008275d1fc47a225082eb187b82507e",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/tab_cards.webp"
+    },
+    {
+      "path": "assets/images/profile/gift_wall/tab_gift_wall.webp",
+      "size": 12182,
+      "md5": "ef09760ccf8887d12ae6893acb9bb17b",
+      "ossKey": "static/app_2_res/assets/images/profile/gift_wall/tab_gift_wall.webp"
+    },
+    {
+      "path": "assets/images/profile/ic_height.svg",
+      "size": 1733,
+      "md5": "12a6d223c9a3b672153467880750edc7",
+      "ossKey": "static/app_2_res/assets/images/profile/ic_height.svg"
+    },
+    {
+      "path": "assets/images/profile/ic_pause.svg",
+      "size": 706,
+      "md5": "323ee2864f37c95b6f227a2492e38982",
+      "ossKey": "static/app_2_res/assets/images/profile/ic_pause.svg"
+    },
+    {
+      "path": "assets/images/profile/ic_play.svg",
+      "size": 777,
+      "md5": "21fe71c16eb0caf675c9d8e490fd7d67",
+      "ossKey": "static/app_2_res/assets/images/profile/ic_play.svg"
+    },
+    {
+      "path": "assets/images/profile/ic_voice_line.svg",
+      "size": 876,
+      "md5": "82d0ef58969a26de4f5dbb3c3b81f2f8",
+      "ossKey": "static/app_2_res/assets/images/profile/ic_voice_line.svg"
+    },
+    {
+      "path": "assets/images/profile/ic_weight.svg",
+      "size": 2609,
+      "md5": "ab8798c2214e392295fbe3f8f17f015a",
+      "ossKey": "static/app_2_res/assets/images/profile/ic_weight.svg"
+    },
+    {
+      "path": "assets/images/profile/reveal_card_item.webp",
+      "size": 9934,
+      "md5": "f10fd639bb59748d316e4df25dc6e110",
+      "ossKey": "static/app_2_res/assets/images/profile/reveal_card_item.webp"
+    },
+    {
+      "path": "assets/images/profile/start_info_icon.webp",
+      "size": 1172,
+      "md5": "f8dbc2f266de17e37269882455e22718",
+      "ossKey": "static/app_2_res/assets/images/profile/start_info_icon.webp"
+    },
+    {
+      "path": "assets/images/romance/alert_bg.webp",
+      "size": 33318,
+      "md5": "32fccacfc2a272f532e158bc59fd0da1",
+      "ossKey": "static/app_2_res/assets/images/romance/alert_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/card.pag",
+      "size": 1686501,
+      "md5": "432e649b3c397b8ec8f1f4eca95777f4",
+      "ossKey": "static/app_2_res/assets/images/romance/card.pag"
+    },
+    {
+      "path": "assets/images/romance/card.webp",
+      "size": 34022,
+      "md5": "ca44fc72930d6bc002e14c4516ac934a",
+      "ossKey": "static/app_2_res/assets/images/romance/card.webp"
+    },
+    {
+      "path": "assets/images/romance/card_bg.webp",
+      "size": 673268,
+      "md5": "fd1d05b2c9d3c234db5b4b488aa54230",
+      "ossKey": "static/app_2_res/assets/images/romance/card_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/card_success_bg.webp",
+      "size": 31710,
+      "md5": "74eb4b7302ec0dc123c6cce9a798b28a",
+      "ossKey": "static/app_2_res/assets/images/romance/card_success_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/card_success_title.webp",
+      "size": 13068,
+      "md5": "e76e89bd729782e75241d3ffa6ed171d",
+      "ossKey": "static/app_2_res/assets/images/romance/card_success_title.webp"
+    },
+    {
+      "path": "assets/images/romance/card_tips_bg.webp",
+      "size": 582,
+      "md5": "16394dbdcb8814777a1869500c8b9f14",
+      "ossKey": "static/app_2_res/assets/images/romance/card_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/card_title.webp",
+      "size": 15412,
+      "md5": "c503e2f38bbceebb3d1b200b0d85662c",
+      "ossKey": "static/app_2_res/assets/images/romance/card_title.webp"
+    },
+    {
+      "path": "assets/images/romance/chat_bg.webp",
+      "size": 25748,
+      "md5": "9e95b0d95008e593745e47c9ad3a4a54",
+      "ossKey": "static/app_2_res/assets/images/romance/chat_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/claim_tips.webp",
+      "size": 3684,
+      "md5": "c373561ffe5c88373035f48a4db90e78",
+      "ossKey": "static/app_2_res/assets/images/romance/claim_tips.webp"
+    },
+    {
+      "path": "assets/images/romance/gift_bg.webp",
+      "size": 6580,
+      "md5": "1f8ed41390b912992ed6b9a33ee39c8e",
+      "ossKey": "static/app_2_res/assets/images/romance/gift_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/gift_bg_select.webp",
+      "size": 6692,
+      "md5": "f8ae54504f9188142208c96bcaed6148",
+      "ossKey": "static/app_2_res/assets/images/romance/gift_bg_select.webp"
+    },
+    {
+      "path": "assets/images/romance/hand.webp",
+      "size": 3218,
+      "md5": "330304d10fa7f2023e50ea5ad2c5c72f",
+      "ossKey": "static/app_2_res/assets/images/romance/hand.webp"
+    },
+    {
+      "path": "assets/images/romance/heart.webp",
+      "size": 2476,
+      "md5": "0088ecad004a246c1f7847adce61cc0f",
+      "ossKey": "static/app_2_res/assets/images/romance/heart.webp"
+    },
+    {
+      "path": "assets/images/romance/heart_point.webp",
+      "size": 2204,
+      "md5": "a486e66d6f0dd34dd6339262da678a77",
+      "ossKey": "static/app_2_res/assets/images/romance/heart_point.webp"
+    },
+    {
+      "path": "assets/images/romance/join_bg.webp",
+      "size": 32680,
+      "md5": "65bfcd13412222fb211f45a87d3980e8",
+      "ossKey": "static/app_2_res/assets/images/romance/join_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/join_btn.webp",
+      "size": 5152,
+      "md5": "e4c49974621de84ac5f6062337c4fb51",
+      "ossKey": "static/app_2_res/assets/images/romance/join_btn.webp"
+    },
+    {
+      "path": "assets/images/romance/join_tips.webp",
+      "size": 124390,
+      "md5": "2c6787125cdedbf19d0bc02de48e9e22",
+      "ossKey": "static/app_2_res/assets/images/romance/join_tips.webp"
+    },
+    {
+      "path": "assets/images/romance/level_1.webp",
+      "size": 3656,
+      "md5": "a71f80e6e57f51ca46c3304fd98380be",
+      "ossKey": "static/app_2_res/assets/images/romance/level_1.webp"
+    },
+    {
+      "path": "assets/images/romance/level_2.webp",
+      "size": 3698,
+      "md5": "cada054fe30bcb7c13d8eba28bcbbcee",
+      "ossKey": "static/app_2_res/assets/images/romance/level_2.webp"
+    },
+    {
+      "path": "assets/images/romance/level_3.webp",
+      "size": 3762,
+      "md5": "b150de184f89820b1005a82778abb116",
+      "ossKey": "static/app_2_res/assets/images/romance/level_3.webp"
+    },
+    {
+      "path": "assets/images/romance/level_4.webp",
+      "size": 3696,
+      "md5": "1c1361673017a8611d295532af04b0e5",
+      "ossKey": "static/app_2_res/assets/images/romance/level_4.webp"
+    },
+    {
+      "path": "assets/images/romance/level_5.webp",
+      "size": 3746,
+      "md5": "82f4190242905e93aa576b929710e87c",
+      "ossKey": "static/app_2_res/assets/images/romance/level_5.webp"
+    },
+    {
+      "path": "assets/images/romance/level_6.webp",
+      "size": 3754,
+      "md5": "0cdbb789438a7559da88a8f0f00ab99a",
+      "ossKey": "static/app_2_res/assets/images/romance/level_6.webp"
+    },
+    {
+      "path": "assets/images/romance/level_7.webp",
+      "size": 3670,
+      "md5": "fd101d2d1cb93253e4f02564790cc5dc",
+      "ossKey": "static/app_2_res/assets/images/romance/level_7.webp"
+    },
+    {
+      "path": "assets/images/romance/level_8.webp",
+      "size": 3762,
+      "md5": "9aec3d35754067afbe5e8fbd32daef56",
+      "ossKey": "static/app_2_res/assets/images/romance/level_8.webp"
+    },
+    {
+      "path": "assets/images/romance/level_9.webp",
+      "size": 3716,
+      "md5": "d9b4e11e8eb28ceeacd18f81a0ed8a34",
+      "ossKey": "static/app_2_res/assets/images/romance/level_9.webp"
+    },
+    {
+      "path": "assets/images/romance/notice_bg.webp",
+      "size": 26736,
+      "md5": "37ba512c6a444e27723c8b5395d3edef",
+      "ossKey": "static/app_2_res/assets/images/romance/notice_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/relation_bg.webp",
+      "size": 23036,
+      "md5": "e1351b0a9f2feae5e40ec4366750f139",
+      "ossKey": "static/app_2_res/assets/images/romance/relation_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/relation_bg2.webp",
+      "size": 5356,
+      "md5": "07cbd4441b96b660b2f6d1b87420745f",
+      "ossKey": "static/app_2_res/assets/images/romance/relation_bg2.webp"
+    },
+    {
+      "path": "assets/images/romance/title_bg.webp",
+      "size": 68346,
+      "md5": "7d88b3224aac54f2a971f7ca233113d9",
+      "ossKey": "static/app_2_res/assets/images/romance/title_bg.webp"
+    },
+    {
+      "path": "assets/images/romance/title_v1.webp",
+      "size": 9418,
+      "md5": "e0d2a6c3ccbb3b40cde10448f8832fea",
+      "ossKey": "static/app_2_res/assets/images/romance/title_v1.webp"
+    },
+    {
+      "path": "assets/images/romance/title_v2.webp",
+      "size": 8022,
+      "md5": "6b9be32af7e72be07deb2df679dd1d04",
+      "ossKey": "static/app_2_res/assets/images/romance/title_v2.webp"
+    },
+    {
+      "path": "assets/images/room/auction/auction_1.webp",
+      "size": 14394,
+      "md5": "0b4c729800e564906cb06b872d54d22d",
+      "ossKey": "static/app_2_res/assets/images/room/auction/auction_1.webp"
+    },
+    {
+      "path": "assets/images/room/auction/auction_2.webp",
+      "size": 11078,
+      "md5": "efef5b599676a87aeb9089c6e8cde8dc",
+      "ossKey": "static/app_2_res/assets/images/room/auction/auction_2.webp"
+    },
+    {
+      "path": "assets/images/room/auction/auction_3.webp",
+      "size": 11054,
+      "md5": "ee4db311f13660b9a2261823743f4cbe",
+      "ossKey": "static/app_2_res/assets/images/room/auction/auction_3.webp"
+    },
+    {
+      "path": "assets/images/room/auction/auction_bg.webp",
+      "size": 112802,
+      "md5": "eabb34311b120dc6c761d7e2d4addd57",
+      "ossKey": "static/app_2_res/assets/images/room/auction/auction_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/bid_bg.webp",
+      "size": 53646,
+      "md5": "07baa268b832d956b3fd40de84e6aad3",
+      "ossKey": "static/app_2_res/assets/images/room/auction/bid_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/bid_btn_bg.webp",
+      "size": 1902,
+      "md5": "9db05e6d77ca894fdd721b4a3c00bce1",
+      "ossKey": "static/app_2_res/assets/images/room/auction/bid_btn_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/bid_fail_bg.webp",
+      "size": 9732,
+      "md5": "18a64b4e9cb7b8efd50d691b92448fc3",
+      "ossKey": "static/app_2_res/assets/images/room/auction/bid_fail_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/circle_close.webp",
+      "size": 1060,
+      "md5": "b8f5c9f7984419de2be749992cec24c4",
+      "ossKey": "static/app_2_res/assets/images/room/auction/circle_close.webp"
+    },
+    {
+      "path": "assets/images/room/auction/clock.webp",
+      "size": 492,
+      "md5": "02635a883366c054c4157f4f5ca12717",
+      "ossKey": "static/app_2_res/assets/images/room/auction/clock.webp"
+    },
+    {
+      "path": "assets/images/room/auction/close.webp",
+      "size": 190,
+      "md5": "4e0747490d7f4c5faea786b506cb3693",
+      "ossKey": "static/app_2_res/assets/images/room/auction/close.webp"
+    },
+    {
+      "path": "assets/images/room/auction/coin.webp",
+      "size": 1192,
+      "md5": "f0da535c1246e5641cfa735a8c6cfd7e",
+      "ossKey": "static/app_2_res/assets/images/room/auction/coin.webp"
+    },
+    {
+      "path": "assets/images/room/auction/heart.webp",
+      "size": 244,
+      "md5": "bfcedcd8caf989e28d5ef3941b30422d",
+      "ossKey": "static/app_2_res/assets/images/room/auction/heart.webp"
+    },
+    {
+      "path": "assets/images/room/auction/host.webp",
+      "size": 1436,
+      "md5": "9017db097417f19d321900317ecb0663",
+      "ossKey": "static/app_2_res/assets/images/room/auction/host.webp"
+    },
+    {
+      "path": "assets/images/room/auction/mic_tips_bg.webp",
+      "size": 5236,
+      "md5": "35e11b127c70d27301ef2502c5ef28ed",
+      "ossKey": "static/app_2_res/assets/images/room/auction/mic_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/plus_btn.webp",
+      "size": 1200,
+      "md5": "bd14456e3cd29e86ab4a66a809fcc1af",
+      "ossKey": "static/app_2_res/assets/images/room/auction/plus_btn.webp"
+    },
+    {
+      "path": "assets/images/room/auction/price_tips_bg.webp",
+      "size": 3498,
+      "md5": "7898af0548406a245d847c874c4fc5f6",
+      "ossKey": "static/app_2_res/assets/images/room/auction/price_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/star.webp",
+      "size": 276,
+      "md5": "e172d1df0024221309e7463d72e53c1e",
+      "ossKey": "static/app_2_res/assets/images/room/auction/star.webp"
+    },
+    {
+      "path": "assets/images/room/auction/success_arrow_bg.webp",
+      "size": 28128,
+      "md5": "30a79caa611bed4c847a695feae6f062",
+      "ossKey": "static/app_2_res/assets/images/room/auction/success_arrow_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/success_bg.webp",
+      "size": 566860,
+      "md5": "2e47d724144d7daf9ad1cdb620e46237",
+      "ossKey": "static/app_2_res/assets/images/room/auction/success_bg.webp"
+    },
+    {
+      "path": "assets/images/room/auction/success_bg_small.webp",
+      "size": 131768,
+      "md5": "820c04f138bf2c2ef871e5bd15005552",
+      "ossKey": "static/app_2_res/assets/images/room/auction/success_bg_small.webp"
+    },
+    {
+      "path": "assets/images/room/auction/success_heart.webp",
+      "size": 2938,
+      "md5": "cb8a05f4b463d4ac69780b18351757bf",
+      "ossKey": "static/app_2_res/assets/images/room/auction/success_heart.webp"
+    },
+    {
+      "path": "assets/images/room/auction/success_shadow.webp",
+      "size": 1124,
+      "md5": "3579b05ee5cca836dbd273b2f5364c05",
+      "ossKey": "static/app_2_res/assets/images/room/auction/success_shadow.webp"
+    },
+    {
+      "path": "assets/images/room/auction/time_bg.webp",
+      "size": 1508,
+      "md5": "a2ed2b13c7a02e694683d56b4b093a7e",
+      "ossKey": "static/app_2_res/assets/images/room/auction/time_bg.webp"
+    },
+    {
+      "path": "assets/images/room/common/anim_in_room.webp",
+      "size": 3290,
+      "md5": "ac4e9e73f59a9d480a5d25d148ead493",
+      "ossKey": "static/app_2_res/assets/images/room/common/anim_in_room.webp"
+    },
+    {
+      "path": "assets/images/room/common/icon_float_close.webp",
+      "size": 464,
+      "md5": "5b186ec898904a11e33a66f18073b89d",
+      "ossKey": "static/app_2_res/assets/images/room/common/icon_float_close.webp"
+    },
+    {
+      "path": "assets/images/room/common/join_bg_a.webp",
+      "size": 34732,
+      "md5": "279c72f293f9afbf0e1ae3eefe96b3a6",
+      "ossKey": "static/app_2_res/assets/images/room/common/join_bg_a.webp"
+    },
+    {
+      "path": "assets/images/room/common/join_bg_b.webp",
+      "size": 34976,
+      "md5": "c008d50691b3ee023ca60f4d39548c3c",
+      "ossKey": "static/app_2_res/assets/images/room/common/join_bg_b.webp"
+    },
+    {
+      "path": "assets/images/room/common/join_bg_s.webp",
+      "size": 42440,
+      "md5": "7108aadcb805e71d22117112bfcda13c",
+      "ossKey": "static/app_2_res/assets/images/room/common/join_bg_s.webp"
+    },
+    {
+      "path": "assets/images/room/common/join_bg_ss.webp",
+      "size": 47050,
+      "md5": "5947c4e83693adce227a9a43f9015a9a",
+      "ossKey": "static/app_2_res/assets/images/room/common/join_bg_ss.webp"
+    },
+    {
+      "path": "assets/images/room/common/join_bg_sss.webp",
+      "size": 51816,
+      "md5": "a0014de7a9627b5131e8115aeb6af8ac",
+      "ossKey": "static/app_2_res/assets/images/room/common/join_bg_sss.webp"
+    },
+    {
+      "path": "assets/images/room/common/king_hat.webp",
+      "size": 3754,
+      "md5": "c08b21c77d01c739f6735c1f3e0dd7d5",
+      "ossKey": "static/app_2_res/assets/images/room/common/king_hat.webp"
+    },
+    {
+      "path": "assets/images/room/common/mic_on_tips_icon.webp",
+      "size": 5058,
+      "md5": "bd4dae73f551f218daf839b2d026c683",
+      "ossKey": "static/app_2_res/assets/images/room/common/mic_on_tips_icon.webp"
+    },
+    {
+      "path": "assets/images/room/common/mic_remain_dialog.webp",
+      "size": 21686,
+      "md5": "c5b4b3a5eb46e8dc48eac50b8e823b53",
+      "ossKey": "static/app_2_res/assets/images/room/common/mic_remain_dialog.webp"
+    },
+    {
+      "path": "assets/images/room/common/mic_remain_icon.webp",
+      "size": 438,
+      "md5": "67ed7b07306017bb77a03848bcf4f765",
+      "ossKey": "static/app_2_res/assets/images/room/common/mic_remain_icon.webp"
+    },
+    {
+      "path": "assets/images/room/common/named_room_msg_bg.webp",
+      "size": 13760,
+      "md5": "63044876157234e4969b6decb80ddda6",
+      "ossKey": "static/app_2_res/assets/images/room/common/named_room_msg_bg.webp"
+    },
+    {
+      "path": "assets/images/room/common/room_gift.webp",
+      "size": 102038,
+      "md5": "ba9aac7e9ef3ab576810612aa0c5b4cb",
+      "ossKey": "static/app_2_res/assets/images/room/common/room_gift.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_choose_top.webp",
+      "size": 34522,
+      "md5": "2e226861489057f6b36558762e2c5a6d",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_choose_top.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_hands_top.webp",
+      "size": 59548,
+      "md5": "02251231852d2651bfd693e1bacd541f",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_hands_top.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_heart.pag",
+      "size": 225574,
+      "md5": "3f261090498842c776223fe469f8543c",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_heart.pag"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_main.webp",
+      "size": 48884,
+      "md5": "8af3541be8f37708a96e3c3b9e4452a8",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_main.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_mic_heart1.webp",
+      "size": 26034,
+      "md5": "42f7eb337390e13841f7b5136f23c460",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_mic_heart1.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_mic_heart2.webp",
+      "size": 5512,
+      "md5": "a558e4481e4a1e714b9ef920493a99c0",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_mic_heart2.webp"
+    },
+    {
+      "path": "assets/images/room/cp/bg_cp_star.pag",
+      "size": 112324,
+      "md5": "2faae47bc8f63418cc4c7ec14509353a",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_cp_star.pag"
+    },
+    {
+      "path": "assets/images/room/cp/bg_hands_title.webp",
+      "size": 2018,
+      "md5": "b2f140d834585fecf1b444d0ce138aac",
+      "ossKey": "static/app_2_res/assets/images/room/cp/bg_hands_title.webp"
+    },
+    {
+      "path": "assets/images/room/cp/cp_choose_change_bg.webp",
+      "size": 28668,
+      "md5": "7588f4ad62efc46cfdce5f1d2afb03d2",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_choose_change_bg.webp"
+    },
+    {
+      "path": "assets/images/room/cp/cp_count_down_icon.webp",
+      "size": 1488,
+      "md5": "ac7bee8e5933fb346151262fe7157cdc",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_count_down_icon.webp"
+    },
+    {
+      "path": "assets/images/room/cp/cp_rank_icon.png",
+      "size": 300,
+      "md5": "b895e3b6130a0c145b65b4fec615d9e6",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_rank_icon.png"
+    },
+    {
+      "path": "assets/images/room/cp/cp_select_bg.webp",
+      "size": 34318,
+      "md5": "ae6eddddc14198226d19281437cee1ab",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_select_bg.webp"
+    },
+    {
+      "path": "assets/images/room/cp/cp_select_number_arrow.png",
+      "size": 553,
+      "md5": "b81eb7a0124959fffd16049f19c0d437",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_select_number_arrow.png"
+    },
+    {
+      "path": "assets/images/room/cp/cp_select_number_bg.png",
+      "size": 4604,
+      "md5": "29477c3aa25e87df0376c981eaf8a94a",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_select_number_bg.png"
+    },
+    {
+      "path": "assets/images/room/cp/cp_stage_change_choose.pag",
+      "size": 371237,
+      "md5": "da3e43557d73252e8239b73fd6314b36",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_stage_change_choose.pag"
+    },
+    {
+      "path": "assets/images/room/cp/cp_stage_change_hands.pag",
+      "size": 347610,
+      "md5": "a454810ba483bb29dc00a14b0fe22138",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_stage_change_hands.pag"
+    },
+    {
+      "path": "assets/images/room/cp/cp_stage_change_introduce.pag",
+      "size": 367827,
+      "md5": "aacc456e78ae67e5fe11acad3fcc582d",
+      "ossKey": "static/app_2_res/assets/images/room/cp/cp_stage_change_introduce.pag"
+    },
+    {
+      "path": "assets/images/room/cp/ic_cp_choose_heart.webp",
+      "size": 2528,
+      "md5": "fbd6fdd0c8699940c7683fef16064ca2",
+      "ossKey": "static/app_2_res/assets/images/room/cp/ic_cp_choose_heart.webp"
+    },
+    {
+      "path": "assets/images/room/cp/ic_cp_progress_desc_end.webp",
+      "size": 3158,
+      "md5": "f2a86dd58773b5155375923bbd587c1a",
+      "ossKey": "static/app_2_res/assets/images/room/cp/ic_cp_progress_desc_end.webp"
+    },
+    {
+      "path": "assets/images/room/cp/ic_hands_title_arrow.webp",
+      "size": 230,
+      "md5": "9e9fb46cc6e450779828deabbe44b0d2",
+      "ossKey": "static/app_2_res/assets/images/room/cp/ic_hands_title_arrow.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_bg.webp",
+      "size": 22208,
+      "md5": "bc8461512b12b25c95621826bec4f391",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_bg.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_crown.webp",
+      "size": 2412,
+      "md5": "0e21d2474fd0f1f74ad06cf798ec82e9",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_crown.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_line_left.webp",
+      "size": 5504,
+      "md5": "fa64b62e6980dfdff58195169d077f0e",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_line_left.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_line_right.webp",
+      "size": 6416,
+      "md5": "8c73b2bb8a033467724653b32749bea3",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_line_right.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_love_icon.webp",
+      "size": 1282,
+      "md5": "9a6ac4d970656266df8807112d07c00c",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_love_icon.webp"
+    },
+    {
+      "path": "assets/images/room/cp/rank_cp_item_love_img.webp",
+      "size": 12660,
+      "md5": "bce26d8217d3b16b148111ffc2ca7d3c",
+      "ossKey": "static/app_2_res/assets/images/room/cp/rank_cp_item_love_img.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/arrow_right_circle.webp",
+      "size": 626,
+      "md5": "07182bc802b4f120dc04f6f9f1a358e0",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/arrow_right_circle.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/banner_bottom.webp",
+      "size": 25138,
+      "md5": "57898c5a84134b10b36407794d50f225",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/banner_bottom.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/banner_line.webp",
+      "size": 2730,
+      "md5": "27084dfe9e380fa3d64d12e1cb56504b",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/banner_line.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/banner_top.webp",
+      "size": 30730,
+      "md5": "259bff581fdda3a64c83194adbb37826",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/banner_top.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/cd_bg.webp",
+      "size": 7776,
+      "md5": "31ca24913d4212372a67115986927166",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/cd_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/cd_pause.webp",
+      "size": 1990,
+      "md5": "6bc978251284aa9993982dcf3f108c7e",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/cd_pause.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/cd_play.webp",
+      "size": 2610,
+      "md5": "e6020f3114edbef9d75af7f978e90762",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/cd_play.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/click_tips.webp",
+      "size": 9730,
+      "md5": "4d58d84d07feade8944075a7a2e4e516",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/click_tips.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/clock.svg",
+      "size": 741,
+      "md5": "e3c715be266e2f5ad00436be9f86466e",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/clock.svg"
+    },
+    {
+      "path": "assets/images/room/heart_link/fold_icon.webp",
+      "size": 302,
+      "md5": "38a4698822fb5742d5519b139b5948b6",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/fold_icon.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/gift_icon.webp",
+      "size": 948,
+      "md5": "4661da3c29557e7dad94b7e6c0004cf1",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/gift_icon.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/house_icon.webp",
+      "size": 230,
+      "md5": "45cda308de9106b643358affa3d89fbf",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/house_icon.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_btn_bg.webp",
+      "size": 3288,
+      "md5": "ae5c2b07dee4e91faefa2c18a467d24f",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_btn_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_gift_tips_bg.webp",
+      "size": 22118,
+      "md5": "ebfa22646189183e6e5b6969544894a9",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_gift_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_host.webp",
+      "size": 1366,
+      "md5": "bc35687fb3c46496fa7e26514df31b16",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_host.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_info_bg.webp",
+      "size": 7772,
+      "md5": "05eafc7fd010b9371ea9abfee485d7fc",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_info_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_info_heart.webp",
+      "size": 5092,
+      "md5": "18de3386ad7b631cbfccfc14eb1d7dad",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_info_heart.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/ht_text_arrow_bg.webp",
+      "size": 1082,
+      "md5": "dd6e085eedb8c689c48f3df6f1dc15e5",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/ht_text_arrow_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/mic_on_tips_img.webp",
+      "size": 13990,
+      "md5": "80ec8ef970a81ec073f6c07248c024b7",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/mic_on_tips_img.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/notice_icon.webp",
+      "size": 1646,
+      "md5": "59d7b8783bc26860de292f4a461e3ecc",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/notice_icon.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/play_icon.svg",
+      "size": 414,
+      "md5": "da71cc0373e117fdb8a631154cfe2ada",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/play_icon.svg"
+    },
+    {
+      "path": "assets/images/room/heart_link/price_tips_bg.webp",
+      "size": 3800,
+      "md5": "6ce511bbda4e4807245483076d20a665",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/price_tips_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/secret_avatar.webp",
+      "size": 4012,
+      "md5": "4d6098c9bd863dcd60fe5b0441dc3de0",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/secret_avatar.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/secret_unlock_img.webp",
+      "size": 16454,
+      "md5": "cd7316065396a932d032a843ed7511f3",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/secret_unlock_img.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/send_gift_bg.webp",
+      "size": 95050,
+      "md5": "76837b7bfbe8622e8496b72862d56605",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/send_gift_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/topic_bg.webp",
+      "size": 3448,
+      "md5": "f22df16c03210117c22350789b8a08c3",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/topic_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/topic_btn_bg.webp",
+      "size": 3520,
+      "md5": "62e85854a22a9135aca2fffe732a1f14",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/topic_btn_bg.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/topic_corner.webp",
+      "size": 5680,
+      "md5": "d28323715f74218337e089bf31e4e35e",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/topic_corner.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/topic_expand.webp",
+      "size": 4340,
+      "md5": "f52e361fbfd8d7e898cccfa5864e42e9",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/topic_expand.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/two_heart_icon.webp",
+      "size": 1524,
+      "md5": "d7c9d4eb3e99f65ec260cbf24dc5f269",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/two_heart_icon.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/voice_pause_black_long.webp",
+      "size": 420,
+      "md5": "4071795d67943ce4f6f8724482d12d69",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/voice_pause_black_long.webp"
+    },
+    {
+      "path": "assets/images/room/heart_link/voice_play_black_long.webp",
+      "size": 94036,
+      "md5": "bda7985cb65eb074f775e20a1e14f87d",
+      "ossKey": "static/app_2_res/assets/images/room/heart_link/voice_play_black_long.webp"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/add.svg",
+      "size": 981,
+      "md5": "a8e0d36dc2f292ee9183c838ea0a3efb",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/add.svg"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/bg.png",
+      "size": 36702,
+      "md5": "df4113e655ac891e32d78de644e62bee",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/bg.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/border.png",
+      "size": 804,
+      "md5": "390881c7edd560169d0cefd4eb8cdc3e",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/border.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/bubble.png",
+      "size": 738,
+      "md5": "29ea0eb5d594b52053efa36bbd6e074f",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/bubble.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/coin.png",
+      "size": 1820,
+      "md5": "16e6a6ad530e7cc34ae1fa75ed0b148a",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/coin.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/lucky_bg.png",
+      "size": 52844,
+      "md5": "502e97906f3f3b7500540d61aff66664",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/lucky_bg.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/lucky_border.png",
+      "size": 4318,
+      "md5": "8d5192eaa762b6ff4dba08bd6cd964c7",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/lucky_border.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/lucky_buff.png",
+      "size": 6100,
+      "md5": "e0d7f1b70cf5f034aaf25cac97aa6d2b",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/lucky_buff.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/quesition.png",
+      "size": 1152,
+      "md5": "6c1ab60f972c61169f328acbb0bfcf0d",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/quesition.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/reward_bg.png",
+      "size": 1873,
+      "md5": "04a115ba7ba3ddc36effeedbf823c125",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/reward_bg.png"
+    },
+    {
+      "path": "assets/images/room/lucky_buff/sj.svg",
+      "size": 196,
+      "md5": "f46085721f982fa1e546fcf0ed104804",
+      "ossKey": "static/app_2_res/assets/images/room/lucky_buff/sj.svg"
+    },
+    {
+      "path": "assets/images/room/tool/admin.webp",
+      "size": 1668,
+      "md5": "8622459611309a5712acebac28d264ed",
+      "ossKey": "static/app_2_res/assets/images/room/tool/admin.webp"
+    },
+    {
+      "path": "assets/images/room/tool/ban.webp",
+      "size": 1588,
+      "md5": "fecaecf437f6c5fa2ee559f313907aac",
+      "ossKey": "static/app_2_res/assets/images/room/tool/ban.webp"
+    },
+    {
+      "path": "assets/images/room/tool/block.webp",
+      "size": 1730,
+      "md5": "1e73b833c47b524311f8fbf0fc034208",
+      "ossKey": "static/app_2_res/assets/images/room/tool/block.webp"
+    },
+    {
+      "path": "assets/images/room/tool/clear.webp",
+      "size": 1520,
+      "md5": "0466677aa64bfd6cfa827e147a7c3f30",
+      "ossKey": "static/app_2_res/assets/images/room/tool/clear.webp"
+    },
+    {
+      "path": "assets/images/room/tool/close.webp",
+      "size": 1560,
+      "md5": "1a688876044f03b07938b4c6dc597e55",
+      "ossKey": "static/app_2_res/assets/images/room/tool/close.webp"
+    },
+    {
+      "path": "assets/images/room/tool/game_close.webp",
+      "size": 1670,
+      "md5": "49f94faa92494577255c431dd86f8b0f",
+      "ossKey": "static/app_2_res/assets/images/room/tool/game_close.webp"
+    },
+    {
+      "path": "assets/images/room/tool/game_open.webp",
+      "size": 1532,
+      "md5": "dc57cedeebdfe0386cf03e620826bb20",
+      "ossKey": "static/app_2_res/assets/images/room/tool/game_open.webp"
+    },
+    {
+      "path": "assets/images/room/tool/hot.webp",
+      "size": 1708,
+      "md5": "a06b715eb87ca7833584b47c69dbd481",
+      "ossKey": "static/app_2_res/assets/images/room/tool/hot.webp"
+    },
+    {
+      "path": "assets/images/room/tool/kick.webp",
+      "size": 1460,
+      "md5": "427d080a5562b34ddb90bfd42203fb74",
+      "ossKey": "static/app_2_res/assets/images/room/tool/kick.webp"
+    },
+    {
+      "path": "assets/images/room/tool/knight_ban.webp",
+      "size": 2226,
+      "md5": "f702c022e12c738244484b4854bb7b18",
+      "ossKey": "static/app_2_res/assets/images/room/tool/knight_ban.webp"
+    },
+    {
+      "path": "assets/images/room/tool/knight_kick.webp",
+      "size": 2092,
+      "md5": "3276cfc250c46d98747bdcd12038043a",
+      "ossKey": "static/app_2_res/assets/images/room/tool/knight_kick.webp"
+    },
+    {
+      "path": "assets/images/room/tool/mic_down.webp",
+      "size": 1538,
+      "md5": "1bbc2628df1520d51413aeb0cd242bc7",
+      "ossKey": "static/app_2_res/assets/images/room/tool/mic_down.webp"
+    },
+    {
+      "path": "assets/images/room/tool/mic_forbid.webp",
+      "size": 1604,
+      "md5": "4c19c1cbf76c6916029368dd41f7aefc",
+      "ossKey": "static/app_2_res/assets/images/room/tool/mic_forbid.webp"
+    },
+    {
+      "path": "assets/images/room/tool/mic_forbid_cancel.webp",
+      "size": 1584,
+      "md5": "535d51c65dbd3c1135f5321603c8169f",
+      "ossKey": "static/app_2_res/assets/images/room/tool/mic_forbid_cancel.webp"
+    },
+    {
+      "path": "assets/images/room/tool/mic_on.webp",
+      "size": 1534,
+      "md5": "7b41dbda778ba835b76d25269b06412d",
+      "ossKey": "static/app_2_res/assets/images/room/tool/mic_on.webp"
+    },
+    {
+      "path": "assets/images/room/tool/music.webp",
+      "size": 1500,
+      "md5": "b4c6ea51b3a770a304c51e00ac1e6ead",
+      "ossKey": "static/app_2_res/assets/images/room/tool/music.webp"
+    },
+    {
+      "path": "assets/images/room/tool/number_card.webp",
+      "size": 1718,
+      "md5": "bc0a454b0cc92929aba04dfa73cf07d7",
+      "ossKey": "static/app_2_res/assets/images/room/tool/number_card.webp"
+    },
+    {
+      "path": "assets/images/room/tool/report.webp",
+      "size": 1506,
+      "md5": "3b39bccff9ad4cb7c7396d4bd257fda4",
+      "ossKey": "static/app_2_res/assets/images/room/tool/report.webp"
+    },
+    {
+      "path": "assets/images/room/tool/reveal.webp",
+      "size": 1426,
+      "md5": "8119422576d9174120f115f0ef0b5441",
+      "ossKey": "static/app_2_res/assets/images/room/tool/reveal.webp"
+    },
+    {
+      "path": "assets/images/room/tool/save.webp",
+      "size": 1574,
+      "md5": "b0fae00603dbb0c32f440c5505d909d3",
+      "ossKey": "static/app_2_res/assets/images/room/tool/save.webp"
+    },
+    {
+      "path": "assets/images/room/tool/saved.webp",
+      "size": 1682,
+      "md5": "58c1740a1fe09381b8a0aec39b08eee5",
+      "ossKey": "static/app_2_res/assets/images/room/tool/saved.webp"
+    },
+    {
+      "path": "assets/images/room/tool/screen_close.webp",
+      "size": 1488,
+      "md5": "c930b1b7cdf0b3e8f6a304bb4be6dc8a",
+      "ossKey": "static/app_2_res/assets/images/room/tool/screen_close.webp"
+    },
+    {
+      "path": "assets/images/room/tool/screen_open.webp",
+      "size": 1316,
+      "md5": "a7767d6d5f2db4b478995dbc05990e5a",
+      "ossKey": "static/app_2_res/assets/images/room/tool/screen_open.webp"
+    },
+    {
+      "path": "assets/images/room/tool/setting.webp",
+      "size": 1714,
+      "md5": "df0ae257722abd2dca89fc3a22c209f6",
+      "ossKey": "static/app_2_res/assets/images/room/tool/setting.webp"
+    },
+    {
+      "path": "assets/images/room/tool/share.webp",
+      "size": 1634,
+      "md5": "084f353ee74e7431226f3beb77ee5fe2",
+      "ossKey": "static/app_2_res/assets/images/room/tool/share.webp"
+    },
+    {
+      "path": "assets/images/room/tool/share_event.webp",
+      "size": 1778,
+      "md5": "e0947062ab6fb6de95ed004a2540fc8d",
+      "ossKey": "static/app_2_res/assets/images/room/tool/share_event.webp"
+    },
+    {
+      "path": "assets/images/room/tool/statistic.webp",
+      "size": 1598,
+      "md5": "3c06c00e858955cbba32147c355a41b4",
+      "ossKey": "static/app_2_res/assets/images/room/tool/statistic.webp"
+    },
+    {
+      "path": "assets/images/room/tool/task.webp",
+      "size": 1294,
+      "md5": "ad2a6fc936354d9f8a17ca5de46d3a14",
+      "ossKey": "static/app_2_res/assets/images/room/tool/task.webp"
+    },
+    {
+      "path": "assets/images/room/tool/timer.webp",
+      "size": 1642,
+      "md5": "db3775a5eaa3854b82c15eb375358c0c",
+      "ossKey": "static/app_2_res/assets/images/room/tool/timer.webp"
+    },
+    {
+      "path": "assets/images/room/tool/turntable_off.webp",
+      "size": 1954,
+      "md5": "03dc98ebcc9e0cbe038411df650fd8a3",
+      "ossKey": "static/app_2_res/assets/images/room/tool/turntable_off.webp"
+    },
+    {
+      "path": "assets/images/room/tool/turntable_on.webp",
+      "size": 1870,
+      "md5": "c61aa849635fdaca10979a46aa4e229e",
+      "ossKey": "static/app_2_res/assets/images/room/tool/turntable_on.webp"
+    },
+    {
+      "path": "assets/images/room/tool/warn.webp",
+      "size": 1614,
+      "md5": "d66bab145f9aa469491180674b44d006",
+      "ossKey": "static/app_2_res/assets/images/room/tool/warn.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_bg.webp",
+      "size": 222324,
+      "md5": "929bfdbe0a466ea8ca5e5372d1aeb5af",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_bg.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_circle.webp",
+      "size": 13482,
+      "md5": "bbdf82b47c82b35e34cfe64fb18d8b0f",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_circle.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_close.webp",
+      "size": 498,
+      "md5": "9f7173a4c3c2be9c3a07d0aafa3d6681",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_close.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_entry.webp",
+      "size": 12610,
+      "md5": "9af56166ec05ca3648e5d93061137b50",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_entry.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_hide.webp",
+      "size": 674,
+      "md5": "973cc59cfeba61b0acd0e0e7acaef966",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_hide.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_light.webp",
+      "size": 28800,
+      "md5": "ab1d87e578415285cb8047f75bda5e8c",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_light.webp"
+    },
+    {
+      "path": "assets/images/room/turntable/turn_start.webp",
+      "size": 27066,
+      "md5": "a67f2b0f2e760101ccb95fff9f04e5ab",
+      "ossKey": "static/app_2_res/assets/images/room/turntable/turn_start.webp"
+    }
+  ],
+  "cdnHost": "https://cdn.oumico.com"
+}

@@ -16,6 +16,7 @@ import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
 import 'goods_buy_dialog.dart';
 import 'share_friend_sheet.dart';
+import 'market_sheet_frame.dart';
 
 /// 商品详情底部弹层。对齐 joyride `GoodsDetailPage`。
 class GoodsDetailSheet extends StatelessWidget {
@@ -25,7 +26,10 @@ class GoodsDetailSheet extends StatelessWidget {
 
   static Future<bool?> show(MerchItem item) {
     ChimoApis.merch.addGoodsHot(item.id.toInt());
-    return AppBottomSheet.show<bool>(isScrollControlled: true, child: GoodsDetailSheet(item));
+    return AppBottomSheet.show<bool>(
+      isScrollControlled: true,
+      child: GoodsDetailSheet(item),
+    );
   }
 
   @override
@@ -34,25 +38,19 @@ class GoodsDetailSheet extends StatelessWidget {
     final isMine = item.seller.id.toInt() == SessionInfo.uid;
     return Stack(
       children: [
-        Container(
-          height: isResource ? 458.w : 519.w,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: const Color(0xFF030304),
-            image: DecorationImage(
-              image: AssetImage(AppAssets.marketAlertTopBg),
-              fit: BoxFit.fitWidth,
-              alignment: Alignment.topCenter,
-            ),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30.w)),
+        MarketSheetFrame(
+          height: isResource ? 458 : 519,
+          padding: EdgeInsets.only(
+            left: 24.w,
+            right: 24.w,
+            top: 40.w,
           ),
-          padding: EdgeInsetsDirectional.only(start: 24.w, end: 24.w, top: 40.w),
           child: Column(
             children: [
               AppImage.image(item.itemInfo.url, width: 120.w, height: 120.w),
               SizedBox(height: 30.w),
               Align(
-                alignment: AlignmentDirectional.centerStart,
+                alignment: Alignment.centerLeft,
                 child: Text(
                   item.itemInfo.name,
                   maxLines: 1,
@@ -65,7 +63,7 @@ class GoodsDetailSheet extends StatelessWidget {
               ),
               SizedBox(height: 5.w),
               Align(
-                alignment: AlignmentDirectional.centerStart,
+                alignment: Alignment.centerLeft,
                 child: Container(
                   height: 18.w,
                   padding: EdgeInsets.symmetric(horizontal: 8.w),
@@ -92,12 +90,19 @@ class GoodsDetailSheet extends StatelessWidget {
                       for (var i = 0; i < item.itemInfo.level.clamp(0, 5); i++)
                         Padding(
                           padding: EdgeInsets.only(left: i == 0 ? 0 : 2.w),
-                          child: Chimo.image(AppAssets.dressStar, width: 12, height: 12),
+                          child: Chimo.image(
+                            AppAssets.dressStar,
+                            width: 12,
+                            height: 12,
+                          ),
                         ),
                       if (item.itemInfo.level <= 0)
                         Text(
                           '—',
-                          style: TextStyle(color: AppColors.white, fontSize: 13.sp),
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 13.sp,
+                          ),
                         ),
                     ],
                   ),
@@ -157,9 +162,9 @@ class GoodsDetailSheet extends StatelessWidget {
                   child: Container(
                     height: 48.w,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(AppAssets.marketBtn),
+                        image: AppImage.providerOf(AppAssets.marketBtn)!,
                         fit: BoxFit.fill,
                       ),
                     ),
@@ -177,21 +182,29 @@ class GoodsDetailSheet extends StatelessWidget {
             ],
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 16.w,
-          start: 0,
-          end: 0,
+          left: 0,
+          right: 0,
           child: Row(
             children: [
               const Spacer(),
               GestureDetector(
                 onTap: () => ShareFriendSheet.show(item.id),
-                child: Chimo.image(AppAssets.marketShare, width: 28, height: 28),
+                child: Chimo.image(
+                  AppAssets.marketShare,
+                  width: 28,
+                  height: 28,
+                ),
               ),
               SizedBox(width: 12.w),
               GestureDetector(
                 onTap: () => Get.back(),
-                child: Chimo.image(AppAssets.marketClose, width: 28, height: 28),
+                child: Chimo.image(
+                  AppAssets.marketClose,
+                  width: 28,
+                  height: 28,
+                ),
               ),
               SizedBox(width: 16.w),
             ],
@@ -240,7 +253,9 @@ class GoodsDetailSheet extends StatelessWidget {
       AppToast.info('Purchase successful');
       Get.back(result: true);
     } else {
-      AppToast.info(rsp.message.trim().isEmpty ? 'Purchase failed' : rsp.message);
+      AppToast.info(
+        rsp.message.trim().isEmpty ? 'Purchase failed' : rsp.message,
+      );
     }
   }
 }

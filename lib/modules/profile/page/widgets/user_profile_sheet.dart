@@ -189,7 +189,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
               decoration: BoxDecoration(
                 color: AppColors.black,
                 image: DecorationImage(
-                  image: AssetImage(AppAssets.userSheetCover),
+                  image: AppImage.providerOf(AppAssets.userSheetCover)!,
                   fit: BoxFit.cover,
                   alignment: Alignment.topCenter,
                 ),

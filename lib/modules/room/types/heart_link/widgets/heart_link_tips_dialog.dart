@@ -6,6 +6,7 @@ import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/heart_link.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
 import '../../../../../common/utils/chimo.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Heart Link 提示弹窗。对齐 oumi `HtController.showMicOnDialog` / `showNewUserDialog`。
 abstract final class HeartLinkTipsDialog {
@@ -112,8 +113,8 @@ abstract final class HeartLinkTipsDialog {
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(24),
-                    image: const DecorationImage(
-                      image: AssetImage(AppAssets.htSendGiftBg),
+                    image: DecorationImage(
+                      image: AppImage.providerOf(AppAssets.htSendGiftBg)!,
                       alignment: Alignment.topCenter,
                       fit: BoxFit.fitWidth,
                     ),

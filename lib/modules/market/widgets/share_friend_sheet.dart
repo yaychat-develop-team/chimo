@@ -20,6 +20,7 @@ import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/gender_age_chip.dart';
+import 'market_sheet_frame.dart';
 
 /// 分享商品给好友。对齐 joyride `ShareFriendDarkPage`（仅 Friends 列表）。
 class ShareFriendSheet extends StatefulWidget {
@@ -28,7 +29,10 @@ class ShareFriendSheet extends StatefulWidget {
   final Int64 gid;
 
   static Future<void> show(Int64 gid) {
-    return AppBottomSheet.show(isScrollControlled: true, child: ShareFriendSheet(gid));
+    return AppBottomSheet.show(
+      isScrollControlled: true,
+      child: ShareFriendSheet(gid),
+    );
   }
 
   @override
@@ -46,16 +50,19 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
   }
 
   Future<void> _load(bool init) => _pager.load(
-        init,
-        fetchData: (page) async {
-          final rsp = await ChimoApis.relation.searchFriends(pageNum: page, pageSize: 20);
-          if (!rsp.ok || rsp.data == null) return null;
-          return rsp.data!;
-        },
-        stateChanged: () {
-          if (mounted) setState(() {});
-        },
+    init,
+    fetchData: (page) async {
+      final rsp = await ChimoApis.relation.searchFriends(
+        pageNum: page,
+        pageSize: 20,
       );
+      if (!rsp.ok || rsp.data == null) return null;
+      return rsp.data!;
+    },
+    stateChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   Future<void> _share(User user) async {
     final em = user.emUsername;
@@ -64,7 +71,9 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
       return;
     }
     AppDialog.blockingProgress();
-    final rsp = await ChimoApis.merch.shareMerch(ShareMerchReq(toEmId: em, merchId: widget.gid));
+    final rsp = await ChimoApis.merch.shareMerch(
+      ShareMerchReq(toEmId: em, merchId: widget.gid),
+    );
     AppJumper.backIfPossible();
     if (rsp.ok) {
       _shared.add(em);
@@ -77,19 +86,9 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 600.w,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: const Color(0xFF030304),
-        image: DecorationImage(
-          image: AssetImage(AppAssets.marketAlertTopBg),
-          fit: BoxFit.fitWidth,
-          alignment: Alignment.topCenter,
-        ),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30.w)),
-      ),
-      padding: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, top: 20.w),
+    return MarketSheetFrame(
+      height: 600,
+      padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 20.w),
       child: Column(
         children: [
           Row(
@@ -107,7 +106,11 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
               const Spacer(),
               GestureDetector(
                 onTap: () => Get.back(),
-                child: Chimo.image(AppAssets.marketClose, width: 28, height: 28),
+                child: Chimo.image(
+                  AppAssets.marketClose,
+                  width: 28,
+                  height: 28,
+                ),
               ),
             ],
           ),
@@ -130,7 +133,10 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
           return const Center(child: CupertinoActivityIndicator());
         }
         if (_pager.datas.isEmpty) {
-          return const AppEmptyHolder.empty(message: 'No friends', icon: AppAssets.friendsEmpty);
+          return const AppEmptyHolder.empty(
+            message: 'No friends',
+            icon: AppAssets.friendsEmpty,
+          );
         }
         return null;
       },
@@ -188,7 +194,8 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
                   child: Text(
                     'Share',
                     style: TextStyle(
-                      color: selected ? Colors.white54 : const Color(0xFF111111),
+                      color:
+                          selected ? Colors.white54 : const Color(0xFF111111),
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                     ),

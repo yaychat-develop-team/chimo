@@ -108,10 +108,10 @@ class RoomListPage extends GetView<HomeLogic> {
               final info = stories[index];
               return Container(
                 width: 142.w,
-                padding: EdgeInsetsDirectional.only(
-                  start: 12.w,
+                padding: EdgeInsets.only(
+                  left: 12.w,
                   top: 10.w,
-                  end: 12.w,
+                  right: 12.w,
                 ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.w),

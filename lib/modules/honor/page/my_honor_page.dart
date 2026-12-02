@@ -16,6 +16,7 @@ import 'widgets/honor_attainable_grid.dart';
 import 'widgets/honor_profile_card.dart';
 import 'widgets/honor_received_grid.dart';
 import 'widgets/honor_tabs.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 我的荣誉。UI 对齐设计稿；接口对齐 joyride `/user/honor*`。
 class MyHonorPage extends StatefulWidget {
@@ -102,7 +103,7 @@ class _MyHonorPageState extends State<MyHonorPage> {
       ),
       body: Obx(() {
         if (logic.loading.value && logic.activeList.isEmpty && logic.targetList.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.green00FEA8));
+          return const AppLoading();
         }
         if (logic.error.value.isNotEmpty && logic.activeList.isEmpty && logic.targetList.isEmpty) {
           return Center(

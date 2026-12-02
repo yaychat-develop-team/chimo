@@ -13,6 +13,7 @@ import '../../../common/theme/app_colors.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_global_notice.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Heart Link 全局邀请 / 上线浮层。对齐 oumi `HeartLinkInvite*Dialog` + `ht_info_bg`。
 abstract final class HeartLinkInviteNotice {
@@ -178,11 +179,11 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
       alignment: Alignment.topCenter,
       children: [
         Padding(
-          padding: EdgeInsetsDirectional.only(start: imgP + pad, end: imgP + pad, bottom: imgB),
+          padding: EdgeInsets.only(left: imgP + pad, right: imgP + pad, bottom: imgB),
           child: Chimo.image(AppAssets.htInfoHeart, width: imgW, height: imgH, fit: BoxFit.contain),
         ),
-        PositionedDirectional(
-          start: 0,
+        Positioned(
+          left: 0,
           top: 2.w,
           child: SizedBox(
             width: avatar + 2 * pad,
@@ -207,8 +208,8 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
             ),
           ),
         ),
-        PositionedDirectional(
-          end: 0,
+        Positioned(
+          right: 0,
           top: 2.w,
           child: SizedBox(
             width: avatar + 2 * pad,
@@ -233,7 +234,7 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
             ),
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: numTop,
           child: Text(
             '${info.matchValue}%',
@@ -245,7 +246,7 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
           ),
         ),
         if (!small)
-          PositionedDirectional(
+          Positioned(
             top: 51.w,
             child: Text(
               'Matching Value',
@@ -273,7 +274,7 @@ class _InfoBag extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          image: const DecorationImage(image: AssetImage(AppAssets.htInfoBg), fit: BoxFit.fill),
+          image: DecorationImage(image: AppImage.providerOf(AppAssets.htInfoBg)!, fit: BoxFit.fill),
         ),
         child: child,
       ),
@@ -318,7 +319,7 @@ class _UserInviteCardState extends State<_UserInviteCard> {
   @override
   Widget build(BuildContext context) {
     return _InfoBag(
-      padding: EdgeInsetsDirectional.only(top: 16.w, start: 16.w, end: 16.w, bottom: 8.w),
+      padding: EdgeInsets.only(top: 16.w, left: 16.w, right: 16.w, bottom: 8.w),
       child: Column(
         children: [
           Text(
@@ -370,7 +371,7 @@ class _GsInviteCard extends StatelessWidget {
     return Stack(
       children: [
         _InfoBag(
-          padding: EdgeInsetsDirectional.only(top: 16.w, start: 24.w, end: 24.w, bottom: 16.w),
+          padding: EdgeInsets.only(top: 16.w, left: 24.w, right: 24.w, bottom: 16.w),
           child: Column(
             children: [
               Row(
@@ -421,10 +422,10 @@ class _GsInviteCard extends StatelessWidget {
               Container(
                 height: 62.w,
                 alignment: Alignment.center,
-                padding: EdgeInsetsDirectional.only(top: 4.w, start: 8.w, end: 6.w),
-                decoration: const BoxDecoration(
+                padding: EdgeInsets.only(top: 4.w, left: 8.w, right: 6.w),
+                decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(AppAssets.htTextArrowBg),
+                    image: AppImage.providerOf(AppAssets.htTextArrowBg)!,
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -478,9 +479,9 @@ class _GsInviteCard extends StatelessWidget {
             ],
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 16.w,
-          end: 16.w,
+          right: 16.w,
           child: GestureDetector(
             onTap: AppGlobalNotice.dismiss,
             child: Icon(Icons.close, size: 14.w, color: AppColors.white.withValues(alpha: 0.5)),
@@ -502,7 +503,7 @@ class _OnlineCard extends StatelessWidget {
     return Stack(
       children: [
         _InfoBag(
-          padding: EdgeInsetsDirectional.only(top: 16.w, start: 24.w, end: 24.w, bottom: 16.w),
+          padding: EdgeInsets.only(top: 16.w, left: 24.w, right: 24.w, bottom: 16.w),
           child: Column(
             children: [
               Chimo.image(
@@ -548,9 +549,9 @@ class _OnlineCard extends StatelessWidget {
             ],
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 16.w,
-          end: 16.w,
+          right: 16.w,
           child: GestureDetector(
             onTap: AppGlobalNotice.dismiss,
             child: Icon(Icons.close, size: 14.w, color: AppColors.white.withValues(alpha: 0.5)),

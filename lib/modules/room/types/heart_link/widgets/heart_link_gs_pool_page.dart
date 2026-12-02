@@ -11,6 +11,7 @@ import '../../../../../common/theme/app_colors.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/gender_age_chip.dart';
+import '../../../../../common/widgets/app_loading.dart';
 
 /// Host 嘉宾池编辑面板（嵌在 Host Control 底部弹层内）。对齐设计图 Expand My Guest Pool。
 class HeartLinkGsPoolPanel extends StatefulWidget {
@@ -205,7 +206,7 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
         const SizedBox(height: 8),
         Expanded(
           child: _loading || _searching
-              ? const Center(child: CircularProgressIndicator(color: AppColors.green00F875))
+              ? const AppLoading()
               : _showList.isEmpty
                   ? const Center(
                       child: Text('No guests', style: TextStyle(color: AppColors.gray9A9A9A)),

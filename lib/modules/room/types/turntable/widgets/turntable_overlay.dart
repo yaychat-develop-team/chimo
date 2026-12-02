@@ -44,9 +44,9 @@ class TurntableOverlay extends StatelessWidget {
                     },
                     onRotateStop: logic.onRotateStop,
                   ),
-                  PositionedDirectional(
+                  Positioned(
                     top: 18.w,
-                    end: 20.w,
+                    right: 20.w,
                     child: GestureDetector(
                       onTap: logic.hide,
                       child: Chimo.image(AppAssets.turntableHide, width: 28, height: 28),

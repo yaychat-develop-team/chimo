@@ -11,19 +11,33 @@ import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
 import 'goods_setting_sheet.dart';
+import 'market_sheet_frame.dart';
 
 /// 选择待售 / 回收物品。对齐 joyride `MineGoodsPage`。
 class MineGoodsSheet extends StatefulWidget {
-  const MineGoodsSheet({super.key, this.sell = true, this.selectedInfos, this.rate});
+  const MineGoodsSheet({
+    super.key,
+    this.sell = true,
+    this.selectedInfos,
+    this.rate,
+  });
 
   final bool sell;
   final List<ItemInfo>? selectedInfos;
   final int? rate;
 
-  static Future<T?> show<T>({bool sell = true, List<ItemInfo>? selectedInfos, int? rate}) {
+  static Future<T?> show<T>({
+    bool sell = true,
+    List<ItemInfo>? selectedInfos,
+    int? rate,
+  }) {
     return AppBottomSheet.show<T>(
       isScrollControlled: true,
-      child: MineGoodsSheet(sell: sell, selectedInfos: selectedInfos, rate: rate),
+      child: MineGoodsSheet(
+        sell: sell,
+        selectedInfos: selectedInfos,
+        rate: rate,
+      ),
     );
   }
 
@@ -60,19 +74,13 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
     return Stack(
       alignment: Alignment.topCenter,
       children: [
-        Container(
-          height: 600.w,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: const Color(0xFF030304),
-            image: DecorationImage(
-              image: AssetImage(AppAssets.marketAlertTopBg),
-              fit: BoxFit.fitWidth,
-              alignment: Alignment.topCenter,
-            ),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30.w)),
+        MarketSheetFrame(
+          height: 600,
+          padding: EdgeInsets.only(
+            left: 24.w,
+            right: 24.w,
+            top: 20.w,
           ),
-          padding: EdgeInsetsDirectional.only(start: 24.w, end: 24.w, top: 20.w),
           child: Column(
             children: [
               Text(
@@ -85,31 +93,38 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
               ),
               SizedBox(height: 4.w),
               Text(
-                widget.sell ? 'Select the item you want to sell' : 'Select the item to recycle',
+                widget.sell
+                    ? 'Select the item you want to sell'
+                    : 'Select the item to recycle',
                 style: TextStyle(color: Colors.white70, fontSize: 12.sp),
               ),
               SizedBox(height: 24.w),
               Expanded(
-                child: _datas.isEmpty
-                    ? const AppEmptyHolder.empty(message: 'No items', icon: AppAssets.friendsEmpty)
-                    : GridView.builder(
-                        padding: EdgeInsets.only(bottom: bottom + 60.w),
-                        itemCount: _datas.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 14.w,
-                          mainAxisSpacing: 18.w,
-                          childAspectRatio: 100.w / 148.w,
+                child:
+                    _datas.isEmpty
+                        ? const AppEmptyHolder.empty(
+                          message: 'No items',
+                          icon: AppAssets.friendsEmpty,
+                        )
+                        : GridView.builder(
+                          padding: EdgeInsets.only(bottom: bottom + 60.w),
+                          itemCount: _datas.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 14.w,
+                                mainAxisSpacing: 18.w,
+                                childAspectRatio: 100.w / 148.w,
+                              ),
+                          itemBuilder: (context, index) => _item(index),
                         ),
-                        itemBuilder: (context, index) => _item(index),
-                      ),
               ),
             ],
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 16.w,
-          end: 16.w,
+          right: 16.w,
           child: GestureDetector(
             onTap: () => Get.back(),
             child: Chimo.image(AppAssets.marketClose, width: 28, height: 28),
@@ -123,8 +138,11 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
               width: 327.w,
               height: 48.w,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                image: DecorationImage(image: AssetImage(AppAssets.marketBtn), fit: BoxFit.fill),
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AppImage.providerOf(AppAssets.marketBtn)!,
+                  fit: BoxFit.fill,
+                ),
               ),
               child: Text(
                 'Confirm',
@@ -155,9 +173,12 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(
-                  selected ? AppAssets.marketGoodsSmallBgSelect : AppAssets.marketGoodsSmallBg,
-                ),
+                image:
+                    AppImage.providerOf(
+                      selected
+                          ? AppAssets.marketGoodsSmallBgSelect
+                          : AppAssets.marketGoodsSmallBg,
+                    )!,
               ),
             ),
             child: AppImage.image(item.url, width: 78.w, height: 78.w),
@@ -166,7 +187,11 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
           Text(
             item.name,
             maxLines: 1,
-            style: TextStyle(color: AppColors.white, fontSize: 13.sp, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              color: AppColors.white,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           SizedBox(height: 4.w),
           Row(
@@ -180,7 +205,10 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
               SizedBox(width: 3.w),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 4.w),
-                decoration: const ShapeDecoration(shape: StadiumBorder(), color: Color(0x1AFDF652)),
+                decoration: const ShapeDecoration(
+                  shape: StadiumBorder(),
+                  color: Color(0x1AFDF652),
+                ),
                 child: Text(
                   '×${item.count}',
                   style: TextStyle(
@@ -200,7 +228,10 @@ class _MineGoodsSheetState extends State<MineGoodsSheet> {
   Future<void> _confirm() async {
     if (widget.sell) {
       if (_selectItem == null) return;
-      final result = await GoodsSettingSheet.show(_selectItem!, rate: widget.rate);
+      final result = await GoodsSettingSheet.show(
+        _selectItem!,
+        rate: widget.rate,
+      );
       if (result == true) {
         _selectItem = null;
         await _load();

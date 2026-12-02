@@ -75,9 +75,9 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     }
     return Stack(
       children: [
-        PositionedDirectional(
-          start: 0,
-          end: 0,
+        Positioned(
+          left: 0,
+          right: 0,
           top: 0,
           bottom: 0,
           child: IgnorePointer(
@@ -102,9 +102,9 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
           ),
         ),
         if (widget.config.showPrice && _pagPlaying)
-          PositionedDirectional(
+          Positioned(
             top: 120,
-            end: 10,
+            right: 10,
             child: IgnorePointer(
               child: Text(
                 '${widget.config.price}',
@@ -145,8 +145,8 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
   /// joyride [_renderNormalIn]
   Widget _renderNormalIn() {
     if (_controller.inController == null) return const SizedBox.shrink();
-    return PositionedDirectional(
-      start: 0,
+    return Positioned(
+      left: 0,
       top: 0,
       child: AnimatedBuilder(
         animation: _controller.inController!,
@@ -188,11 +188,11 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
 
   /// joyride [_renderNormalOut]
   Widget _renderNormalOut() {
-    return PositionedDirectional(
+    return Positioned(
       top: 0,
       bottom: 0,
-      start: 0,
-      end: 0,
+      left: 0,
+      right: 0,
       child: Stack(
         children: widget.config.receiverUids.map(_buildOutForUid).toList(),
       ),
@@ -225,7 +225,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
         );
     return Center(
       child: Transform(
-        alignment: AlignmentDirectional.center,
+        alignment: Alignment.center,
         transform: Matrix4.identity()
           ..translateByDouble(tx, ty, 0, 1)
           ..scaleByDouble(scale, scale, 1, 1),
@@ -264,9 +264,9 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     final size = micIconSize * 1.6;
     final top = offset.offset.dy - (size - micIconSize) / 2;
     final left = offset.offset.dx - (size - micIconSize) / 2;
-    return PositionedDirectional(
+    return Positioned(
       top: top,
-      start: left,
+      left: left,
       child: IgnorePointer(
         child: offset.inPosition
             ? Chimo.image(
@@ -282,7 +282,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
 
   Widget _renderGiftNum(int giftNum) {
     return Align(
-      alignment: AlignmentDirectional.bottomEnd,
+      alignment: Alignment.bottomRight,
       child: Text(
         'x$giftNum',
         style: const TextStyle(

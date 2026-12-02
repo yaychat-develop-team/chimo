@@ -66,10 +66,10 @@ class RoomBarrageGiftBody extends StatelessWidget {
         : Stack(
             clipBehavior: Clip.none,
             children: [
-              Padding(padding: const EdgeInsetsDirectional.only(bottom: 6, end: 8), child: bubble),
-              PositionedDirectional(
+              Padding(padding: const EdgeInsets.only(bottom: 6, right: 8), child: bubble),
+              Positioned(
                 bottom: 0,
-                end: 0,
+                right: 0,
                 child: Chimo.image(message.boxIcon, width: 24, height: 24, fit: BoxFit.contain),
               ),
             ],

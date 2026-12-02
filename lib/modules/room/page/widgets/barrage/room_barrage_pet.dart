@@ -64,10 +64,10 @@ class RoomBarragePetBody extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: const BoxDecoration(
                   color: AppColors.black30,
-                  borderRadius: BorderRadiusDirectional.only(
-                    topEnd: Radius.circular(12),
-                    bottomStart: Radius.circular(12),
-                    bottomEnd: Radius.circular(12),
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(12),
+                    bottomLeft: Radius.circular(12),
+                    bottomRight: Radius.circular(12),
                   ),
                 ),
                 child: Text(

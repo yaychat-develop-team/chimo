@@ -62,15 +62,10 @@ flutter:
     - assets/images/auth/
     - assets/images/home/
     - assets/images/me/
-    - assets/images/mount/
-    - assets/images/mount/video/
-    - assets/images/peerage/
-    - assets/images/market/
     - assets/images/dress/
     - assets/images/wallet/
     - assets/images/level/
     - assets/images/profile/
-    - assets/images/profile/gift_wall/
     - assets/images/chat/
     - assets/images/msg/
     - assets/images/tab/
@@ -82,7 +77,6 @@ flutter:
     - assets/images/room/heart_link/
     - assets/images/room/lucky_buff/
     - assets/images/room/tool/
-    - assets/images/room/turntable/
     - assets/images/romance/
     - assets/json/
   fonts:

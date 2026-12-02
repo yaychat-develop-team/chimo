@@ -1,25 +1,21 @@
-import 'dart:async';
 import 'dart:ui';
 
+import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../app/app_jumper.dart';
 import '../../../app/session_info.dart';
 import '../../../common/constants/app_assets.dart';
-import '../../../common/constants/app_links.dart';
 import '../../../common/models/server_client/commodity.pbenum.dart';
+import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
+import '../../../common/widgets/app_loading.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/market_logic.dart';
-import 'bounty_board_page.dart';
-import 'goods_history_page.dart';
-import 'market_board_page.dart';
 import 'market_sub_page.dart';
 
 /// 市集首页。对齐 joyride `MarketPage`。
@@ -34,23 +30,15 @@ class MarketPage extends StatefulWidget {
 
 class _MarketPageState extends State<MarketPage> {
   late final MarketLogic logic;
-  var _broadcastIndex = 0;
-  Timer? _broadcastTimer;
 
   @override
   void initState() {
     super.initState();
     logic = Get.put(MarketLogic(defaultType: widget.defaultType));
-    _broadcastTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-      final n = logic.saleInfos.length;
-      if (!mounted || n <= 1) return;
-      setState(() => _broadcastIndex = (_broadcastIndex + 1) % n);
-    });
   }
 
   @override
   void dispose() {
-    _broadcastTimer?.cancel();
     Get.delete<MarketLogic>(force: true);
     super.dispose();
   }
@@ -61,7 +49,7 @@ class _MarketPageState extends State<MarketPage> {
       backgroundColor: Colors.black,
       appBar: AppNavBar(
         trailing: GestureDetector(
-          onTap: () => Get.to(() => const GoodsHistoryPage()),
+          onTap: logic.openGoodsHistory,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: AppImage.avatar(SessionInfo.currentUser?.avatar, size: 32.w),
@@ -77,57 +65,33 @@ class _MarketPageState extends State<MarketPage> {
         children: [
           Chimo.gap(height: 16.w),
           Obx(_saleInfo),
-          _entrances(),
-          Expanded(child: Obx(_main)),
+          _entrancesSection(),
+          Expanded(child: Obx(_bodyTabView)),
         ],
       ),
     );
   }
 
   Widget _saleInfo() {
-    final list = logic.saleInfos;
+    final list = logic.saleInfos.toList();
     if (list.isEmpty) return const SizedBox.shrink();
-    final item = list[_broadcastIndex % list.length];
     return Container(
       height: 32.w,
-      margin: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, bottom: 7.w),
+      margin: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 7.w),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.w),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
           child: ColoredBox(
             color: Colors.white.withValues(alpha: 0.12),
-            child: GestureDetector(
-              onTap: () {
-                if (item.jumpUrl.isNotEmpty) AppJumper.handleScheme(item.jumpUrl);
-              },
-              child: Row(
-                children: [
-                  SizedBox(width: 3.w),
-                  AppImage.avatar(item.user.avatar, size: 26.w),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: Text(
-                      item.content,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 18.w),
-                  Chimo.image(
-                    AppAssets.halfRightArrow,
-                    width: 12.w,
-                    fit: BoxFit.fitWidth,
-                    color: Colors.white54,
-                  ),
-                  SizedBox(width: 18.w),
-                ],
-              ),
+            child: Swiper(
+              axisDirection: AxisDirection.up,
+              scrollDirection: Axis.vertical,
+              autoplay: list.length > 1,
+              autoplayDelay: 5000,
+              itemCount: list.length,
+              itemBuilder: (context, index) => _saleMarqueeItem(list[index]),
+              onTap: (index) => logic.openBroadcast(list[index]),
             ),
           ),
         ),
@@ -135,14 +99,36 @@ class _MarketPageState extends State<MarketPage> {
     );
   }
 
-  Widget _entrance(String icon, String title, VoidCallback onTap) {
+  Widget _saleMarqueeItem(BroadcastEvent item) {
+    return Row(
+      children: [
+        AppImage.avatar(item.user.avatar, size: 26.w).marginOnly(left: 3.w, right: 8.w),
+        Expanded(
+          child: Text(
+            item.content,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: Colors.white70, fontSize: 13.sp, fontWeight: FontWeight.w600),
+          ),
+        ),
+        Chimo.image(
+          AppAssets.halfRightArrow,
+          width: 12.w,
+          fit: BoxFit.fitWidth,
+          color: Colors.white54,
+        ).marginSymmetric(horizontal: 18.w),
+      ],
+    );
+  }
+
+  Widget _entranceItem(String icon, String title, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: 164.w,
         height: 60.w,
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(icon))),
-        padding: EdgeInsetsDirectional.only(start: 20.w, end: 84.w, top: 12.w),
+        decoration: BoxDecoration(image: Chimo.decorationImage(icon, fit: BoxFit.scaleDown)!),
+        padding: EdgeInsets.only(left: 20.w, right: 84.w, top: 12.w),
         child: Text(
           title,
           style: TextStyle(color: AppColors.white, fontSize: 14.sp, fontWeight: FontWeight.w600),
@@ -151,32 +137,24 @@ class _MarketPageState extends State<MarketPage> {
     );
   }
 
-  Widget _entrances() {
+  Widget _entrancesSection() {
     return Padding(
-      padding: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, bottom: 12.w, top: 8.w),
+      padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 12.w, top: 8.w),
       child: Column(
         children: [
           Row(
             children: [
-              _entrance(AppAssets.marketStellarIcon, 'Stellar', () {
-                AppJumper.toWeb(url: AppLinks.gashapon, title: 'Gacha');
-              }),
+              _entranceItem(AppAssets.marketStellarIcon, 'Stellar', logic.openGacha),
               const Spacer(),
-              _entrance(AppAssets.marketBountyIcon, 'Bounty', () {
-                Get.to(() => const BountyBoardPage());
-              }),
+              _entranceItem(AppAssets.marketBountyIcon, 'Bounty', logic.openBounty),
             ],
           ),
           SizedBox(height: 10.w),
           Row(
             children: [
-              _entrance(AppAssets.marketForgeIcon, 'Forge', () {
-                AppToast.info('Coming soon');
-              }),
+              _entranceItem(AppAssets.marketForgeIcon, 'Forge', logic.openForge),
               const Spacer(),
-              _entrance(AppAssets.marketBoardIcon, 'Board', () {
-                Get.to(() => const MarketBoardPage());
-              }),
+              _entranceItem(AppAssets.marketBoardIcon, 'Board', logic.openBoard),
             ],
           ),
         ],
@@ -184,9 +162,9 @@ class _MarketPageState extends State<MarketPage> {
     );
   }
 
-  Widget _main() {
+  Widget _bodyTabView() {
     if (logic.loading.value && logic.tabs.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xFFFF41FF)));
+      return const AppLoading();
     }
     if (logic.tabs.isEmpty) {
       return const AppEmptyHolder.empty(
@@ -212,7 +190,7 @@ class _MarketPageState extends State<MarketPage> {
               controller: logic.tabController,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
-              padding: EdgeInsetsDirectional.only(start: 10.w),
+              padding: EdgeInsets.only(left: 10.w),
               labelPadding: const EdgeInsets.symmetric(horizontal: 10),
               dividerColor: Colors.transparent,
               labelColor: AppColors.white,

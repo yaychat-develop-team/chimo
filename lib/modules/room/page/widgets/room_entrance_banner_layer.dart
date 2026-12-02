@@ -102,7 +102,7 @@ class _RoomEntranceBannerLayerState extends State<RoomEntranceBannerLayer>
             children: [
               Chimo.image(item.bgUrl, fit: BoxFit.fill),
               Padding(
-                padding: EdgeInsetsDirectional.only(start: 40.w, end: 40.w, top: 93.w),
+                padding: EdgeInsets.only(left: 40.w, right: 40.w, top: 93.w),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

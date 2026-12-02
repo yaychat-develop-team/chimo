@@ -80,7 +80,9 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
         children: [
           Column(
             children: [
-              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
+              SizedBox(
+                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
+              ),
               Expanded(child: _list()),
             ],
           ),
@@ -95,8 +97,11 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                 width: 327.w,
                 height: 48.w,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(image: AssetImage(AppAssets.marketBtn), fit: BoxFit.fill),
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AppImage.providerOf(AppAssets.marketBtn)!,
+                    fit: BoxFit.fill,
+                  ),
                 ),
                 child: Text(
                   'Post Bounty',
@@ -120,14 +125,19 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
       onLoadMore: () => _load(false),
       hasMore: _pager.hasMore,
       loadingMore: _pager.loadingMore,
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 48.w),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom + 48.w,
+      ),
       itemCount: _pager.datas.length,
       emptyBuilder: () {
         if (_pager.loading && _pager.datas.isEmpty) {
           return const Center(child: CupertinoActivityIndicator());
         }
         if (_pager.datas.isEmpty) {
-          return const AppEmptyHolder.empty(message: 'No bounty yet', icon: AppAssets.friendsEmpty);
+          return const AppEmptyHolder.empty(
+            message: 'No bounty yet',
+            icon: AppAssets.friendsEmpty,
+          );
         }
         return null;
       },
@@ -135,7 +145,11 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
         final item = _pager.datas[index];
         final isMine = item.userInfo.id.toInt() == SessionInfo.uid;
         return Padding(
-          padding: EdgeInsetsDirectional.only(start: 16.w, end: 16.w, bottom: 20.w),
+          padding: EdgeInsets.only(
+            left: 16.w,
+            right: 16.w,
+            bottom: 20.w,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -145,15 +159,17 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                     children: [
                       AppImage.avatar(item.userInfo.avatar, size: 38.w),
                       if (item.userInfo.online)
-                        PositionedDirectional(
+                        Positioned(
                           bottom: 0,
-                          end: 0,
+                          right: 0,
                           child: Container(
                             width: 8.w,
                             height: 8.w,
                             decoration: BoxDecoration(
                               color: const Color(0xFF00EE75),
-                              border: Border.all(color: const Color(0xFF0A0A14)),
+                              border: Border.all(
+                                color: const Color(0xFF0A0A14),
+                              ),
                               borderRadius: BorderRadius.circular(4.w),
                             ),
                           ),
@@ -181,14 +197,20 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                             ),
                             if (item.userInfo.genderKnown) ...[
                               SizedBox(width: 4.w),
-                              GenderAgeChip(isMale: item.userInfo.male, age: item.userInfo.age),
+                              GenderAgeChip(
+                                isMale: item.userInfo.male,
+                                age: item.userInfo.age,
+                              ),
                             ],
                           ],
                         ),
                         SizedBox(height: 2.w),
                         Text(
                           '${TimeFmt.recentAgo(item.createTime.toInt())} ago',
-                          style: TextStyle(color: Colors.white54, fontSize: 10.sp),
+                          style: TextStyle(
+                            color: Colors.white54,
+                            fontSize: 10.sp,
+                          ),
                         ),
                       ],
                     ),
@@ -220,14 +242,19 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
               ),
               SizedBox(height: 10.w),
               Container(
-                margin: EdgeInsetsDirectional.only(start: 50.w),
-                padding: EdgeInsetsDirectional.only(start: 14.w, end: 14.w, top: 8.w, bottom: 8.w),
+                margin: EdgeInsets.only(left: 50.w),
+                padding: EdgeInsets.only(
+                  left: 14.w,
+                  right: 14.w,
+                  top: 8.w,
+                  bottom: 8.w,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white10,
-                  borderRadius: BorderRadiusDirectional.only(
-                    topEnd: Radius.circular(12.w),
-                    bottomEnd: Radius.circular(12.w),
-                    bottomStart: Radius.circular(12.w),
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(12.w),
+                    bottomRight: Radius.circular(12.w),
+                    bottomLeft: Radius.circular(12.w),
                   ),
                 ),
                 child: Text(

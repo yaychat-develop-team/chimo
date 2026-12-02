@@ -11,6 +11,8 @@ import '../../../common/theme/app_colors.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/blind_box_logic.dart';
+import 'package:chimo/common/widgets/app_image.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 座驾盲盒。对齐 joyride 生产页 `BlindBoxMainPage` + `BlindBoxSubPage`（全屏 PAG）。
 ///
@@ -57,9 +59,9 @@ class _BlindBoxPageState extends State<BlindBoxPage> {
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration: const BoxDecoration(
-                borderRadius: BorderRadiusDirectional.only(
-                  topStart: Radius.circular(12),
-                  bottomStart: Radius.circular(12),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  bottomLeft: Radius.circular(12),
                 ),
                 color: Color(0x26FFFFFF),
               ),
@@ -73,7 +75,7 @@ class _BlindBoxPageState extends State<BlindBoxPage> {
       ),
       body: Obx(() {
         if (logic.loading.value && logic.boxes.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.white));
+          return const AppLoading();
         }
         final err = logic.error.value;
         if (err != null && logic.boxes.isEmpty) {
@@ -147,9 +149,9 @@ class _BlindBoxPageState extends State<BlindBoxPage> {
 
   Widget _sideTap({required bool left, required VoidCallback onTap}) {
     // 对齐 joyride 主页左右透明热区。
-    return PositionedDirectional(
-      start: left ? 0 : null,
-      end: left ? null : 0,
+    return Positioned(
+      left: left ? 0 : null,
+      right: left ? null : 0,
       top: MediaQuery.sizeOf(context).height / 2 - 30,
       child: GestureDetector(
         onTap: onTap,
@@ -204,8 +206,8 @@ class _TierPageState extends State<_TierPage> {
         children: [
           // 待机 PAG。对齐 joyride `normalAssets`。
           if (st == 0)
-            PAGView.asset(
-              logic.normalPag,
+            PAGView.network(
+              AppImage.resolve(logic.normalPag),
               width: size.width,
               height: size.height,
               autoPlay: true,
@@ -213,32 +215,32 @@ class _TierPageState extends State<_TierPage> {
               texts: [logic.markingText, ''],
             ),
           if (widget.beforeCount > 0)
-            PositionedDirectional(
+            Positioned(
               top: 430.h,
-              start: 10.w,
+              left: 10.w,
               child: _CouponDot(count: widget.beforeCount),
             ),
           if (widget.afterCount > 0)
-            PositionedDirectional(
+            Positioned(
               top: 430.h,
-              end: 10.w,
+              right: 10.w,
               child: _CouponDot(count: widget.afterCount),
             ),
           if (widget.box.couponCount > 0 && st == 0)
-            PositionedDirectional(
+            Positioned(
               top: 500.h,
               child: Container(
                 width: 200,
                 height: 49,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(AppAssets.mountBlindCouponBg),
+                    image: AppImage.providerOf(AppAssets.mountBlindCouponBg)!,
                     fit: BoxFit.cover,
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 10),
+                  padding: const EdgeInsets.only(left: 10),
                   child: Text.rich(
                     TextSpan(
                       children: [
@@ -266,7 +268,7 @@ class _TierPageState extends State<_TierPage> {
             ),
           // 开箱热区。对齐 joyride top: 550.h。
           if (st == 0)
-            PositionedDirectional(
+            Positioned(
               top: 550.h,
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
@@ -276,8 +278,8 @@ class _TierPageState extends State<_TierPage> {
             ),
           // 开箱 PAG。对齐 joyride `openingAssets`。
           if (st >= 1)
-            PAGView.asset(
-              logic.openingPag,
+            PAGView.network(
+              AppImage.resolve(logic.openingPag),
               width: size.width,
               height: size.height,
               autoPlay: true,
@@ -286,7 +288,7 @@ class _TierPageState extends State<_TierPage> {
               onAnimationEnd: logic.onOpeningEnded,
             ),
           if (st == 2)
-            PositionedDirectional(
+            Positioned(
               top: 520.h,
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
@@ -312,7 +314,7 @@ class _TierPageState extends State<_TierPage> {
               ),
             ),
           if (logic.opening.value && st == 0)
-            const Center(child: CircularProgressIndicator(color: AppColors.white)),
+            const AppLoading(),
         ],
       );
     });

@@ -9,6 +9,7 @@ import '../../../../common/theme/app_colors.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../service/room_service.dart';
+import '../../../../common/widgets/app_loading.dart';
 
 /// 房间背景选择。对齐 joyride `ChooseBackgroundPage`。
 Future<void> showRoomBackgroundSheet() {
@@ -107,7 +108,7 @@ class _RoomBackgroundSheetState extends State<_RoomBackgroundSheet> {
             SizedBox(height: 24.w),
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const AppLoading()
                   : GridView.builder(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

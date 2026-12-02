@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/app_jumper.dart';
 import '../../../app/chimo_api.dart';
+import '../../../common/constants/app_links.dart';
 import '../../../common/models/server_client/commodity.pb.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
+import '../../../common/utils/app_toast.dart';
+import '../page/bounty_board_page.dart';
+import '../page/goods_history_page.dart';
+import '../page/market_board_page.dart';
 
 /// 市集首页。对齐 joyride `MarketPageController`。
 class MarketLogic extends GetxController with GetTickerProviderStateMixin {
@@ -29,6 +35,20 @@ class MarketLogic extends GetxController with GetTickerProviderStateMixin {
     tabController?.dispose();
     tabController = null;
     super.onClose();
+  }
+
+  void openGoodsHistory() => Get.to(() => const GoodsHistoryPage());
+
+  void openGacha() => AppJumper.toWeb(url: AppLinks.gashapon, title: 'Gacha');
+
+  void openBounty() => Get.to(() => const BountyBoardPage());
+
+  void openForge() => AppToast.info('Coming soon');
+
+  void openBoard() => Get.to(() => const MarketBoardPage());
+
+  void openBroadcast(BroadcastEvent item) {
+    if (item.jumpUrl.isNotEmpty) AppJumper.handleScheme(item.jumpUrl);
   }
 
   Future<void> _loadTabs() async {

@@ -53,9 +53,9 @@ class RoomBarrageHeartBody extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: const BoxDecoration(
-                      borderRadius: BorderRadiusDirectional.only(
-                        topStart: Radius.circular(8),
-                        bottomEnd: Radius.circular(8),
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(8),
+                        bottomRight: Radius.circular(8),
                       ),
                       gradient: AppColors.roomHeartBadge,
                     ),

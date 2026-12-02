@@ -23,6 +23,7 @@ import 'gift/room_gift_buy_bar.dart';
 import 'gift/room_gift_grids.dart';
 import 'gift/room_gift_lucky_buff.dart';
 import 'gift/room_gift_receivers_bar.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 私聊送礼成功结果，供聊天页插礼物气泡。
 class GiftSendResult {
@@ -535,9 +536,9 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
         child: Container(
           width: double.infinity,
           height: 93.w,
-          padding: EdgeInsetsDirectional.only(start: 104.w, top: 30.w, end: 35.w),
-          decoration: const BoxDecoration(
-            image: DecorationImage(image: AssetImage(AppAssets.htGiftTipsBg), fit: BoxFit.fill),
+          padding: EdgeInsets.only(left: 104.w, top: 30.w, right: 35.w),
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AppImage.providerOf(AppAssets.htGiftTipsBg)!, fit: BoxFit.fill),
           ),
           child: nameIndex < 0
               ? Text(

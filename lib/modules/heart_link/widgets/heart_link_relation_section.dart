@@ -72,13 +72,13 @@ class HeartLinkRelationSection extends StatelessWidget {
   Widget _mine() {
     final list = data!.hearties;
     return ListView.builder(
-      padding: const EdgeInsetsDirectional.only(start: 16, top: 8),
+      padding: const EdgeInsets.only(left: 16, top: 8),
       scrollDirection: Axis.horizontal,
       itemCount: list.length,
       itemBuilder: (context, index) {
         final user = list[index].user;
         return Padding(
-          padding: const EdgeInsetsDirectional.only(end: 20),
+          padding: const EdgeInsets.only(right: 20),
           child: _item(avatar: user.avatar, name: user.nickname, uid: user.id.toInt()),
         );
       },

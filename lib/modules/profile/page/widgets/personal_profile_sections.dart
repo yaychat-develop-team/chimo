@@ -25,7 +25,7 @@ class ProfileRevealCardBanner extends StatelessWidget {
     final who = isMale ? 'His' : 'Her';
     final whom = isMale ? 'him' : 'her';
     return Padding(
-      padding: EdgeInsetsDirectional.only(top: 8.w, end: 16.w, bottom: 8.w),
+      padding: EdgeInsets.only(top: 8.w, right: 16.w, bottom: 8.w),
       child: GestureDetector(
         onTap: onReveal,
         behavior: HitTestBehavior.opaque,
@@ -34,9 +34,9 @@ class ProfileRevealCardBanner extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              PositionedDirectional(
-                start: 0,
-                end: 0,
+              Positioned(
+                left: 0,
+                right: 0,
                 top: 12.w,
                 child: Container(
                   height: 48.w,
@@ -95,8 +95,8 @@ class ProfileRevealCardBanner extends StatelessWidget {
                   ),
                 ),
               ),
-              PositionedDirectional(
-                start: 0,
+              Positioned(
+                left: 0,
                 top: 0,
                 child: Chimo.image(
                   AppAssets.revealCardItem,
@@ -232,14 +232,14 @@ class ProfileRelationshipSection extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             child: relations.isEmpty
                 ? Padding(
-                    padding: EdgeInsetsDirectional.only(end: 16.w),
+                    padding: EdgeInsets.only(right: 16.w),
                     child: Chimo.image(AppAssets.relationHolder, width: 96, fit: BoxFit.fitWidth),
                   )
                 : SizedBox(
                     height: 115.w,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsetsDirectional.only(end: 16),
+                      padding: const EdgeInsets.only(right: 16),
                       itemCount: relations.length,
                       separatorBuilder: (_, _) => SizedBox(width: 8.w),
                       itemBuilder: (context, index) => _RelationEntranceCard(relations[index]),
@@ -260,24 +260,24 @@ class _RelationEntranceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
-      alignment: AlignmentDirectional.topCenter,
+      alignment: Alignment.topCenter,
       children: [
         Padding(
-          padding: EdgeInsetsDirectional.only(top: 33.w),
+          padding: EdgeInsets.only(top: 33.w),
           child: Chimo.image(relation.smallBgAsset, width: 96, height: 82, fit: BoxFit.fill),
         ),
         Stack(
-          alignment: AlignmentDirectional.center,
+          alignment: Alignment.center,
           children: [
             AppImage.avatar(relation.toUser.avatar, size: 60.w),
             Chimo.image(relation.iconAsset, width: 78, fit: BoxFit.fitWidth),
           ],
         ),
         if (!relation.isHearties)
-          PositionedDirectional(
+          Positioned(
             top: 80.w,
             child: Container(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w, vertical: 1.w),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 1.w),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8.w),
                 gradient: LinearGradient(colors: relation.gradientColors),

@@ -8,6 +8,7 @@ import '../../../../../common/models/server_client/mass.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/widgets/app_global_notice.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// GS 侧派单房邀请浮层。对齐 joyride `InviteRoomNotice`。
 abstract final class RomanceInviteRoomNotice {
@@ -45,7 +46,7 @@ class _InviteCard extends StatelessWidget {
       width: 343.w,
       height: 149.w,
       decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(AppAssets.romanceNoticeBg), fit: BoxFit.fill),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceNoticeBg)!, fit: BoxFit.fill),
       ),
       child: Column(
         children: [

@@ -14,6 +14,8 @@ import '../../../../../common/widgets/gender_age_chip.dart';
 import '../../../service/room_service.dart';
 import '../logic/heart_link_logic.dart';
 import 'heart_link_gs_pool_page.dart';
+import 'package:chimo/common/widgets/app_image.dart';
+import '../../../../../common/widgets/app_loading.dart';
 
 /// Host Control
 abstract final class HeartLinkHostControlSheet {
@@ -210,7 +212,7 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
                 if (widget.privateRoom) _privateHeader() else _tabsHeader(),
                 Expanded(
                   child: _loading
-                      ? const Center(child: CircularProgressIndicator(color: AppColors.green00F875))
+                      ? const AppLoading()
                       : widget.privateRoom
                       ? _privateBody()
                       : TabBarView(
@@ -261,9 +263,9 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
               indicatorSize: TabBarIndicatorSize.tab,
               indicatorWeight: 4,
               dividerColor: AppColors.transparent,
-              indicator: const BoxDecoration(
+              indicator: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppAssets.htTabIndicator),
+                  image: AppImage.providerOf(AppAssets.htTabIndicator)!,
                   scale: 3,
                   fit: BoxFit.none,
                   alignment: Alignment.bottomCenter,

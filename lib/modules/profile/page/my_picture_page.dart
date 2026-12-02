@@ -9,6 +9,7 @@ import 'package:chimo/common/utils/chimo.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_toast.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 全尺寸头像预览 / 更换页。
 ///
@@ -113,7 +114,7 @@ class _MyPicturePageState extends State<MyPicturePage> {
                   if (_uploading)
                     const ColoredBox(
                       color: AppColors.black40,
-                      child: Center(child: CircularProgressIndicator(color: Colors.white)),
+                      child: AppLoading(),
                     ),
                 ],
               ),

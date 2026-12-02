@@ -42,8 +42,8 @@ class RomanceProgressBar extends StatelessWidget {
         width: double.infinity,
         height: 93.w,
         child: DecoratedBox(
-          decoration: const BoxDecoration(
-            image: DecorationImage(image: AssetImage(AppAssets.romanceChatBg), fit: BoxFit.fill),
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceChatBg)!, fit: BoxFit.fill),
           ),
           child: Stack(
             alignment: Alignment.topCenter,
@@ -135,9 +135,9 @@ class RomanceProgressBar extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(
+                      image: AppImage.providerOf(
                         _canClaim ? AppAssets.romanceGiftBgSelect : AppAssets.romanceGiftBg,
-                      ),
+                      )!,
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -149,7 +149,7 @@ class RomanceProgressBar extends StatelessWidget {
               Positioned(
                 top: 40.w,
                 left: 14.w + 240.w * progress,
-                child: Image.asset(
+                child: AppImage.image(
                   AppAssets.romanceHeartPoint,
                   width: 28.w,
                   height: 18.w,
@@ -232,8 +232,8 @@ class _ClaimTipState extends State<_ClaimTip> with SingleTickerProviderStateMixi
         height: 20.w,
         alignment: Alignment.center,
         padding: EdgeInsets.only(bottom: 2.w),
-        decoration: const BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.romanceClaimTips), fit: BoxFit.fill),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceClaimTips)!, fit: BoxFit.fill),
         ),
         child: Text(
           'Claim',

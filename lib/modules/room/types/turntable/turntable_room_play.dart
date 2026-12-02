@@ -47,9 +47,9 @@ class TurntableRoomPlay implements RoomPlay {
 
   @override
   Widget buildSlot() => const Align(
-        alignment: AlignmentDirectional.centerEnd,
+        alignment: Alignment.centerRight,
         child: Padding(
-          padding: EdgeInsetsDirectional.only(end: 8),
+          padding: EdgeInsets.only(right: 8),
           child: TurntableEntry(),
         ),
       );

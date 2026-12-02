@@ -22,7 +22,8 @@ class MarketBoardPage extends StatefulWidget {
   State<MarketBoardPage> createState() => _MarketBoardPageState();
 }
 
-class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProviderStateMixin {
+class _MarketBoardPageState extends State<MarketBoardPage>
+    with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   GetRankingListResp? _rankRsp;
   final _tradeInfos = <TradeInfo>[];
@@ -33,10 +34,9 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this)
-      ..addListener(() {
-        if (!_tabController.indexIsChanging) setState(() {});
-      });
+    _tabController = TabController(length: 2, vsync: this)..addListener(() {
+      if (!_tabController.indexIsChanging) setState(() {});
+    });
     _loadRank();
     _loadTrade();
   }
@@ -68,7 +68,8 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      backgroundColor: _firstTab ? const Color(0xFF0B0130) : const Color(0xFF0A0A14),
+      backgroundColor:
+          _firstTab ? const Color(0xFF0B0130) : const Color(0xFF0A0A14),
       extendBody: true,
       backdrop: Chimo.image(
         _firstTab ? AppAssets.marketRankBg : AppAssets.marketGoodsBg,
@@ -76,14 +77,20 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
       ),
       appBar: const AppNavBar(
         title: 'Honor Rank',
-        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
+        titleStyle: TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
         children: [
           Column(
             children: [
-              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
+              SizedBox(
+                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
+              ),
               _tabBar(),
               SizedBox(height: _firstTab ? 242.w : 16.w),
               Expanded(child: _firstTab ? _starsList() : _hotList()),
@@ -92,8 +99,8 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
           if (_firstTab) ...[
             Positioned(bottom: 0, left: 0, right: 0, child: _bottomSelf()),
             Positioned(top: 120.w, child: _topThree(0)),
-            PositionedDirectional(top: 179.w, start: 19.w, child: _topThree(1)),
-            PositionedDirectional(top: 179.w, end: 19.w, child: _topThree(2)),
+            Positioned(top: 179.w, left: 19.w, child: _topThree(1)),
+            Positioned(top: 179.w, right: 19.w, child: _topThree(2)),
           ],
         ],
       ),
@@ -104,19 +111,22 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
     return Container(
       height: 28.w,
       width: 200.w,
-      decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(14.w)),
+      decoration: BoxDecoration(
+        color: Colors.white10,
+        borderRadius: BorderRadius.circular(14.w),
+      ),
       child: TabBar(
         controller: _tabController,
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
-        indicator: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(14.w)),
+        indicator: BoxDecoration(
+          color: Colors.white24,
+          borderRadius: BorderRadius.circular(14.w),
+        ),
         labelColor: AppColors.white,
         unselectedLabelColor: Colors.white54,
         labelStyle: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500),
-        tabs: const [
-          Tab(text: 'Stars'),
-          Tab(text: 'Hot'),
-        ],
+        tabs: const [Tab(text: 'Stars'), Tab(text: 'Hot')],
       ),
     );
   }
@@ -125,16 +135,24 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
     final first = index == 0;
     final item = index < _rankItems.length ? _rankItems[index] : null;
     const colors = [Color(0xFFFFFC60), Color(0xFFE3FDFF), Color(0xFFF7ECDB)];
-    final frames = [AppAssets.marketFrame1, AppAssets.marketFrame2, AppAssets.marketFrame3];
-    final bgs = [AppAssets.marketFrameBg1, AppAssets.marketFrameBg2, AppAssets.marketFrameBg3];
+    final frames = [
+      AppAssets.marketFrame1,
+      AppAssets.marketFrame2,
+      AppAssets.marketFrame3,
+    ];
+    final bgs = [
+      AppAssets.marketFrameBg1,
+      AppAssets.marketFrameBg2,
+      AppAssets.marketFrameBg3,
+    ];
     return Stack(
       alignment: Alignment.topCenter,
       children: [
         Container(
-          margin: EdgeInsetsDirectional.only(
+          margin: EdgeInsets.only(
             top: first ? 15.w : 3.w,
-            start: first ? 10.w : 0,
-            end: first ? 10.w : 0,
+            left: first ? 10.w : 0,
+            right: first ? 10.w : 0,
           ),
           child: AppImage.image(
             bgs[index],
@@ -198,12 +216,16 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
       itemCount: count,
       itemBuilder: (context, index) {
         return Container(
-          margin: EdgeInsetsDirectional.only(bottom: 8.w, start: 16.w, end: 16.w),
+          margin: EdgeInsets.only(
+            bottom: 8.w,
+            left: 16.w,
+            right: 16.w,
+          ),
           width: 343.w,
           height: 72.w,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage(AppAssets.marketRankStartItemBg),
+              image: AppImage.providerOf(AppAssets.marketRankStartItemBg)!,
               fit: BoxFit.fitWidth,
             ),
           ),
@@ -282,13 +304,17 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
       itemBuilder: (context, index) {
         final info = _tradeInfos[index];
         return Container(
-          margin: EdgeInsetsDirectional.only(bottom: 10.w, start: 16.w, end: 16.w),
+          margin: EdgeInsets.only(
+            bottom: 10.w,
+            left: 16.w,
+            right: 16.w,
+          ),
           padding: EdgeInsets.all(12.w),
           width: 343.w,
           height: 132.w,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage(AppAssets.marketRankHotItemBg),
+              image: AppImage.providerOf(AppAssets.marketRankHotItemBg)!,
               fit: BoxFit.fitWidth,
             ),
           ),
@@ -319,10 +345,10 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
                   padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
                     color: Colors.white12,
-                    borderRadius: BorderRadiusDirectional.only(
-                      topEnd: Radius.circular(16.w),
-                      bottomStart: Radius.circular(16.w),
-                      bottomEnd: Radius.circular(16.w),
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(16.w),
+                      bottomLeft: Radius.circular(16.w),
+                      bottomRight: Radius.circular(16.w),
                     ),
                   ),
                   child: Row(
@@ -346,12 +372,17 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
                       Expanded(
                         child: Text.rich(
                           TextSpan(
-                            style: TextStyle(color: AppColors.white, fontSize: 13.sp),
+                            style: TextStyle(
+                              color: AppColors.white,
+                              fontSize: 13.sp,
+                            ),
                             children: [
                               TextSpan(text: 'Sold ${info.itemInfo.name} for '),
                               TextSpan(
                                 text: '${info.price} Coins',
-                                style: const TextStyle(color: Color(0xFFFDF652)),
+                                style: const TextStyle(
+                                  color: Color(0xFFFDF652),
+                                ),
                               ),
                             ],
                           ),
@@ -380,7 +411,10 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
         ),
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.w)),
       ),
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom, top: 8.w),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom,
+        top: 8.w,
+      ),
       child: _rankRow(
         _rankRsp!.isOnRank ? '${_rankRsp!.rank}' : '-',
         _rankRsp?.currentItem,

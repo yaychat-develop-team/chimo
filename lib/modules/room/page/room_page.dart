@@ -366,7 +366,7 @@ class _RoomPageState extends State<RoomPage> {
             // 歌词在上便于拖动；空态 shrink，不挡 PAG。礼物层保持可被 VisibilityDetector 看见。
             const Positioned.fill(child: RoomLyricLayer()),
             Positioned.fill(child: RoomGiftPag(key: _giftPagKey)),
-            // 座驾横条：对齐 joyride，须为 Stack 直接子节点（内部 PositionedDirectional）。
+            // 座驾横条：对齐 joyride，须为 Stack 直接子节点（内部 Positioned）。
             // 放在 GiftPag 之后，避免被全屏座驾 PAG 盖住。
             const RoomJoinLayer(),
             // 开麦气泡用麦钮 GlobalKey 全局坐标，挂在最外层 Stack。

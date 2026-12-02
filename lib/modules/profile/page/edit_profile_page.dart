@@ -23,6 +23,7 @@ import '../../../common/utils/time_fmt.dart';
 import '../../../common/utils/zodiac.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/utils/app_toast.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 编辑资料页（forya MineDataEditPage）。进入后自行拉资料，不接收外部 seed。
 class EditProfilePage extends StatefulWidget {
@@ -188,7 +189,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 completionPercent: 0,
                 onSkip: logic.fromOnboarding ? () => OnboardingState.finishToHome(context) : null,
               ),
-              body: const Center(child: CircularProgressIndicator()),
+              body: const AppLoading(),
             );
           }
           final profile = logic.profile.value;

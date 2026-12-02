@@ -14,6 +14,7 @@ import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/my_agent_logic.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// My Agent。UI 对齐设计稿；数据对齐 `/artist/getAgentInfo`。
 class MyAgentPage extends StatefulWidget {
@@ -53,7 +54,7 @@ class _MyAgentPageState extends State<MyAgentPage> {
       appBar: const AppNavBar(title: 'My Agent'),
       body: Obx(() {
         if (logic.loading.value && logic.info.value == null) {
-          return const Center(child: CircularProgressIndicator());
+          return const AppLoading();
         }
         return AppPullRefresh(
           onRefresh: logic.load,
@@ -100,7 +101,7 @@ class _HeaderCard extends StatelessWidget {
         children: [
           Positioned.fill(child: Chimo.image(AppAssets.echoHallHeaderCard, fit: BoxFit.fill)),
           Padding(
-            padding: EdgeInsetsDirectional.only(start: 16.w, end: 20.w, top: 16.w, bottom: 12.w),
+            padding: EdgeInsets.only(left: 16.w, right: 20.w, top: 16.w, bottom: 12.w),
             child: Row(
               children: [
                 Expanded(
@@ -179,10 +180,10 @@ class _HolderBlock extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Stack(
-            alignment: AlignmentDirectional.bottomCenter,
+            alignment: Alignment.bottomCenter,
             children: [
               Padding(
-                padding: EdgeInsetsDirectional.only(bottom: 4.w),
+                padding: EdgeInsets.only(bottom: 4.w),
                 child: hasAgent
                     ? _Avatar(url: agent?.avatar, size: 42.w, borderColor: AppColors.white50)
                     : Chimo.image(AppAssets.roomSeatEmpty, width: 42, height: 42),

@@ -235,11 +235,11 @@ class _TurntableWheelState extends State<TurntableWheel> with TickerProviderStat
       children: [
         Chimo.image(AppAssets.turntableBg, width: 375.w, fit: BoxFit.fitWidth),
         if (widget.status != TurntableStatus.idle)
-          PositionedDirectional(
+          Positioned(
             top: 46.w,
             child: Chimo.image(AppAssets.turntableLight, width: 112.w, fit: BoxFit.fitWidth),
           ),
-        PositionedDirectional(
+        Positioned(
           top: 61.w,
           child: SizedBox(
             width: _circleSize,
@@ -259,7 +259,7 @@ class _TurntableWheelState extends State<TurntableWheel> with TickerProviderStat
             ),
           ),
         ),
-        PositionedDirectional(
+        Positioned(
           top: 127.w,
           child: GestureDetector(
             onTap: _onIndicatorTap,

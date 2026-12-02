@@ -98,10 +98,10 @@ class RoomBarrageHost {
 
   BorderRadiusGeometry get radius {
     if (!message.showSender) return BorderRadius.circular(16);
-    return const BorderRadiusDirectional.only(
-      topEnd: Radius.circular(12),
-      bottomStart: Radius.circular(12),
-      bottomEnd: Radius.circular(12),
+    return const BorderRadius.only(
+      topRight: Radius.circular(12),
+      bottomLeft: Radius.circular(12),
+      bottomRight: Radius.circular(12),
     );
   }
 

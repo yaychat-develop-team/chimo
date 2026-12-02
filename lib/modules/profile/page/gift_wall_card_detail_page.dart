@@ -10,6 +10,8 @@ import '../../../common/utils/text_fmt.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/gift_wall_logic.dart';
 import 'widgets/gift_wall_cells.dart';
+import 'package:chimo/common/widgets/app_image.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 卡片详情。对齐 oumi `GWCardInfoPage`。
 class GiftWallCardDetailPage extends StatelessWidget {
@@ -52,7 +54,7 @@ class GiftWallCardDetailPage extends StatelessWidget {
               ),
             ),
             if (logic.loading.value && item == null)
-              const Center(child: CircularProgressIndicator(color: AppColors.green29EEAA))
+              const AppLoading()
             else if (item == null)
               Center(
                 child: GestureDetector(
@@ -114,7 +116,7 @@ class GiftWallCardDetailPage extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(AppAssets.giftWallCardTipsBg),
+                        image: AppImage.providerOf(AppAssets.giftWallCardTipsBg)!,
                         fit: BoxFit.fill,
                       ),
                     ),
@@ -192,7 +194,7 @@ class GiftWallCardCheckPage extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AppAssets.giftWallCardBigBg),
+            image: AppImage.providerOf(AppAssets.giftWallCardBigBg)!,
             fit: BoxFit.cover,
           ),
         ),
@@ -205,7 +207,7 @@ class GiftWallCardCheckPage extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppAssets.giftWallCardTipsBg),
+                  image: AppImage.providerOf(AppAssets.giftWallCardTipsBg)!,
                   fit: BoxFit.fill,
                 ),
               ),

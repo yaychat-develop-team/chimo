@@ -99,11 +99,11 @@ class ChatGiftCard extends StatelessWidget {
                   ? const [AppColors.orange33FE8F19, AppColors.pink33FC1192]
                   : const [AppColors.pink33FC1192, AppColors.orange33FE8F19],
             ),
-            borderRadius: BorderRadiusDirectional.only(
-              topStart: Radius.circular(isSelf ? 16 : 0),
-              topEnd: Radius.circular(isSelf ? 0 : 16),
-              bottomStart: const Radius.circular(16),
-              bottomEnd: const Radius.circular(16),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(isSelf ? 16 : 0),
+              topRight: Radius.circular(isSelf ? 0 : 16),
+              bottomLeft: const Radius.circular(16),
+              bottomRight: const Radius.circular(16),
             ),
           ),
           child: Row(
@@ -122,7 +122,7 @@ class ChatGiftCard extends StatelessWidget {
           ),
         ),
         // 对齐 forya 礼物气泡角上的 box-item 徽章。
-        const PositionedDirectional(end: -8, bottom: -8, child: _GiftBoxBadge()),
+        const Positioned(right: -8, bottom: -8, child: _GiftBoxBadge()),
       ],
     );
 

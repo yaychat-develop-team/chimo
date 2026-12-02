@@ -13,6 +13,8 @@ import '../logic/gift_wall_logic.dart';
 import 'gift_wall_card_detail_page.dart';
 import 'gift_wall_edit_page.dart';
 import 'widgets/gift_wall_cells.dart';
+import 'package:chimo/common/widgets/app_image.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 礼物墙详情。对齐 joyride `GiftWallPage`：等级头图 + Gift Wall / Cards 双 Tab。
 class GiftWallPage extends StatefulWidget {
@@ -74,7 +76,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
         body: ColoredBox(
           color: AppColors.purple14102B,
           child: logic.loading.value && !loaded
-              ? const Center(child: CircularProgressIndicator(color: AppColors.green29EEAA))
+              ? const AppLoading()
               : logic.error.value.isNotEmpty && !loaded
                   ? Center(
                       child: GestureDetector(
@@ -113,7 +115,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
             decoration: BoxDecoration(
               color: AppColors.purple1D1045,
               image: DecorationImage(
-                image: AssetImage(AppAssets.giftWallBg),
+                image: AppImage.providerOf(AppAssets.giftWallBg)!,
                 fit: BoxFit.fitWidth,
                 alignment: Alignment.topCenter,
               ),
@@ -160,7 +162,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
       height: 40.w,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(gifts ? AppAssets.giftWallTabGifts : AppAssets.giftWallTabCards),
+          image: AppImage.providerOf(gifts ? AppAssets.giftWallTabGifts : AppAssets.giftWallTabCards)!,
           fit: BoxFit.fill,
         ),
       ),
@@ -294,7 +296,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
         height: 300.w,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AppAssets.giftWallLevelBg(level)),
+            image: AppImage.providerOf(AppAssets.giftWallLevelBg(level))!,
             fit: BoxFit.cover,
           ),
         ),

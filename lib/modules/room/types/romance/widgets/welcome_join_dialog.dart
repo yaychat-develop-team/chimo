@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 用户侧欢迎派对进房弹窗。对齐 joyride `WelcomeJoinDialog`。
 abstract final class RomanceWelcomeJoinDialog {
@@ -67,7 +68,7 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
             children: [
               Positioned(
                 top: 56.w,
-                child: Image.asset(
+                child: AppImage.image(
                   AppAssets.romanceJoinBg,
                   width: 300.w,
                   height: 275.w,
@@ -77,7 +78,7 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
               Positioned(
                 top: 80.w,
                 left: 48.w,
-                child: Image.asset(
+                child: AppImage.image(
                   AppAssets.romanceJoinTitle,
                   width: 136.w,
                   height: 72.w,
@@ -100,7 +101,7 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
               ),
               Positioned(
                 right: 0,
-                child: Image.asset(
+                child: AppImage.image(
                   AppAssets.romanceJoinTips,
                   width: 198.w,
                   height: 188.w,
@@ -115,9 +116,9 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
                     width: 201.w,
                     height: 54.w,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(AppAssets.romanceJoinBtn),
+                        image: AppImage.providerOf(AppAssets.romanceJoinBtn)!,
                         fit: BoxFit.fill,
                       ),
                     ),

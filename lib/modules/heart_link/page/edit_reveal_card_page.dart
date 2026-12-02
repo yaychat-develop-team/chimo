@@ -8,6 +8,7 @@ import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/voice_note_mark.dart';
 import '../logic/edit_reveal_card_logic.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// Reveal Card 编辑页。对齐设计图 + joyride `UploadSecretCardPage`（暗色）。
 class EditRevealCardPage extends StatefulWidget {
@@ -41,7 +42,7 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
       appBar: const AppNavBar(title: 'Reveal Card'),
       body: Obx(() {
         if (logic.loading.value) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.green00F875));
+          return const AppLoading();
         }
         return Column(
           children: [

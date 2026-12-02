@@ -249,6 +249,14 @@ class AppImage extends StatelessWidget {
   /// 配好之后会补成完整地址。未配置时 `/` 开头的 src 按本地文件处理。
   static String? cdnBase;
 
+  /// 同源远程资源 CDN 根（不含末尾 `/`）。
+  ///
+  /// 业务 key：`app_2_res/assets/images/common/telegram_icon.webp`
+  /// → `https://cdn.oumico.com/static/app_2_res/assets/images/common/telegram_icon.webp`
+  static const String remoteAssetCdnRoot = 'https://cdn.oumico.com/static';
+
+  static const String _remoteAssetPrefix = 'app_2_res/';
+
   static String? get _cdnRoot {
     final base = cdnBase?.trim() ?? '';
     if (base.isEmpty) return null;
@@ -275,6 +283,7 @@ class AppImage extends StatelessWidget {
   /// |---|---|
   /// | `logo.webp` | `assets/images/logo.webp` |
   /// | `common/logo.webp` | `assets/images/common/logo.webp` |
+  /// | `app_2_res/assets/images/...` | `$remoteAssetCdnRoot/app_2_res/assets/images/...` |
   /// | `/upload/a.jpg`（配了 [cdnBase]） | `$cdnBase/upload/a.jpg` |
   /// | `/var/mobile/…/a.jpg` | 原样（本地文件） |
   /// | `http(s)://` `file://` `data:` `assets/` `packages/` | 原样 |
@@ -292,12 +301,22 @@ class AppImage extends StatelessWidget {
         s.startsWith('file://')) {
       return s;
     }
+    // 同源远程资源：前缀 app_2_res/ → CDN /static/app_2_res/...（与用户媒体 CDN 无关）。
+    if (s.startsWith(_remoteAssetPrefix)) {
+      return '$remoteAssetCdnRoot/$s';
+    }
     if (s.startsWith('/')) {
       final root = _cdnRoot;
       if (root == null || _isLocalPath(s)) return s;
       return '$root$s';
     }
     return _assetPath(s);
+  }
+
+  /// 是否为 `app_2_res/` 远程资源 key（尚未 resolve 成 URL 时）。
+  static bool isRemoteAsset(String? src) {
+    final s = src?.trim() ?? '';
+    return s.startsWith(_remoteAssetPrefix);
   }
 
   /// 已是 `assets/...` 或 `packages/...` 时原样返回，相对路径补 `assets/images/`。

@@ -24,7 +24,8 @@ class MarketSubPage extends StatefulWidget {
   State<MarketSubPage> createState() => _MarketSubPageState();
 }
 
-class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveClientMixin {
+class _MarketSubPageState extends State<MarketSubPage>
+    with AutomaticKeepAliveClientMixin {
   final _pager = PagerHelper<MerchItem>();
 
   @override
@@ -37,16 +38,19 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
   }
 
   Future<void> _load(bool init) => _pager.load(
-        init,
-        fetchData: (page) async {
-          final rsp = await ChimoApis.merch.getMerchList(widget.tab.type.name, page);
-          if (!rsp.ok || rsp.data == null) return null;
-          return rsp.data!.items;
-        },
-        stateChanged: () {
-          if (mounted) setState(() {});
-        },
+    init,
+    fetchData: (page) async {
+      final rsp = await ChimoApis.merch.getMerchList(
+        widget.tab.type.name,
+        page,
       );
+      if (!rsp.ok || rsp.data == null) return null;
+      return rsp.data!.items;
+    },
+    stateChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -58,13 +62,14 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
       loadingMore: _pager.loadingMore,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       itemCount: _pager.datas.length,
-      empty: _pager.loading
-          ? const Center(child: CupertinoActivityIndicator())
-          : AppEmptyHolder.error(
-              message: 'No items',
-              onRetry: () => _load(true),
-              icon: AppAssets.friendsEmpty,
-            ),
+      empty:
+          _pager.loading
+              ? const Center(child: CupertinoActivityIndicator())
+              : AppEmptyHolder.error(
+                message: 'No items',
+                onRetry: () => _load(true),
+                icon: AppAssets.friendsEmpty,
+              ),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         crossAxisSpacing: 13.w,
@@ -93,8 +98,10 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
               child: Container(
                 width: 106.w,
                 height: 102.w,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(image: AssetImage(AppAssets.marketItemBg)),
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AppImage.providerOf(AppAssets.marketItemBg)!,
+                  ),
                 ),
               ),
             ),
@@ -102,26 +109,35 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
               top: 2.w,
               child: Opacity(
                 opacity: isSold ? 0.3 : 1,
-                child: AppImage.image(item.itemInfo.url, height: 66.w, fit: BoxFit.fitHeight),
+                child: AppImage.image(
+                  item.itemInfo.url,
+                  height: 66.w,
+                  fit: BoxFit.fitHeight,
+                ),
               ),
             ),
             if (isSold)
               Positioned(
                 top: 19.w,
-                child: AppImage.image(AppAssets.marketSold, width: 50.w, height: 33.w),
+                child: AppImage.image(
+                  AppAssets.marketSold,
+                  width: 50.w,
+                  height: 33.w,
+                ),
               ),
             if (isNew || isHot)
-              PositionedDirectional(
-                end: 12.w,
+              Positioned(
+                right: 12.w,
                 child: Container(
                   width: 28.w,
                   height: 14.w,
                   alignment: Alignment.center,
                   decoration: ShapeDecoration(
                     gradient: LinearGradient(
-                      colors: isHot
-                          ? const [Color(0xFFFFDF00), Color(0xFFFF3C00)]
-                          : const [Color(0xFFFF794C), Color(0xFFFF1530)],
+                      colors:
+                          isHot
+                              ? const [Color(0xFFFFDF00), Color(0xFFFF3C00)]
+                              : const [Color(0xFFFF794C), Color(0xFFFF1530)],
                     ),
                     shape: const StadiumBorder(),
                   ),
@@ -161,7 +177,10 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
                     children: [
                       Text(
                         item.period > 0 ? '${item.period} Days' : 'Forever',
-                        style: TextStyle(color: Colors.white54, fontSize: 10.sp),
+                        style: TextStyle(
+                          color: Colors.white54,
+                          fontSize: 10.sp,
+                        ),
                       ),
                       SizedBox(width: 3.w),
                       Container(
@@ -190,7 +209,9 @@ class _MarketSubPageState extends State<MarketSubPage> with AutomaticKeepAliveCl
                       alignment: Alignment.center,
                       decoration: const ShapeDecoration(
                         shape: StadiumBorder(),
-                        gradient: LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]),
+                        gradient: LinearGradient(
+                          colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

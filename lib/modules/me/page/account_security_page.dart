@@ -5,6 +5,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../logic/account_security_logic.dart';
 import '../../../common/widgets/settings_tile.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 账号安全入口（对齐 forya AccountSecurityPage）。
 class AccountSecurityPage extends StatefulWidget {
@@ -35,7 +36,7 @@ class _AccountSecurityPageState extends State<AccountSecurityPage> {
       () => AppScaffold(
         appBar: AppNavBar(title: 'Account Security'),
         body: logic.loading.value
-            ? const Center(child: CircularProgressIndicator())
+            ? const AppLoading()
             : ListView(
                 padding: EdgeInsets.zero,
                 children: [

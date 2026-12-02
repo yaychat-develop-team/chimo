@@ -10,6 +10,7 @@ import '../../../common/theme/app_text.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/my_tags_logic.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// Tag picker page (forya FriendWishPage): load catalog, save by id.
 class MyTagsPage extends StatefulWidget {
@@ -116,7 +117,7 @@ class _MyTagsPageState extends State<MyTagsPage> {
 
   Widget _buildBody() {
     if (logic.loading.value) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.green1BBA77));
+      return const AppLoading();
     }
     final error = logic.error.value;
     if (error != null) {

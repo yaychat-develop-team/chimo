@@ -96,9 +96,9 @@ class _RoomLyricLayerState extends State<RoomLyricLayer> {
                   }),
                 ),
               ),
-              PositionedDirectional(
+              Positioned(
                 top: 0,
-                end: 0,
+                right: 0,
                 child: IconButton(
                   onPressed: onClose,
                   icon: const Icon(Icons.close_rounded, size: 16, color: AppColors.white),

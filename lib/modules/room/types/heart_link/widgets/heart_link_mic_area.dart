@@ -20,6 +20,7 @@ import '../../../service/room_service.dart';
 import '../logic/heart_link_logic.dart';
 import 'heart_link_host_control_sheet.dart';
 import 'heart_link_send_gift_sheet.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// Heart Link 三麦区。主持人视角对齐设计图 + joyride `HtRoomMain`。
 class HeartLinkMicArea extends StatelessWidget {
@@ -744,7 +745,7 @@ class _HeartfeltCard extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(AppAssets.htTopicBg), fit: BoxFit.fill),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.htTopicBg)!, fit: BoxFit.fill),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -841,7 +842,7 @@ class _AudienceBar extends StatelessWidget {
     final users = ht.outlookerUsers;
     return Container(
       height: 44,
-      padding: const EdgeInsetsDirectional.only(start: 12, end: 4),
+      padding: const EdgeInsets.only(left: 12, right: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFD1D2FF).withValues(alpha: 0.2)),

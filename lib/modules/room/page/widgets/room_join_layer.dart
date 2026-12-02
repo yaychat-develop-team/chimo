@@ -18,7 +18,7 @@ import 'package:chimo/common/utils/chimo.dart';
 /// 不走 GetX：`eventCenter` 直达本层，本地 `_buffer` 排队播放，
 /// 避免 `RoomEffectLogic.join` Rx 漏订（表现为要热刷新才有）。
 ///
-/// **必须作为房间全屏 Stack 的直接子节点**（播放时返回 [PositionedDirectional]）。
+/// **必须作为房间全屏 Stack 的直接子节点**（播放时返回 [Positioned]）。
 class RoomJoinLayer extends StatefulWidget {
   const RoomJoinLayer({super.key});
 
@@ -117,8 +117,8 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return PositionedDirectional(
-          start: width * (1 - _slide.value),
+        return Positioned(
+          left: width * (1 - _slide.value),
           top: 73.w,
           child: child!,
         );
@@ -131,7 +131,7 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
     return Container(
       width: width,
       height: 84.w,
-      padding: EdgeInsetsDirectional.only(start: 22.w, end: 16.w),
+      padding: EdgeInsets.only(left: 22.w, right: 16.w),
       // 对齐 joyride：只铺 join_bg 图，不要额外底色（图本身带透明渐变）。
       decoration: BoxDecoration(
         image: Chimo.decorationImage(

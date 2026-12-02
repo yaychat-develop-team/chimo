@@ -112,16 +112,16 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
       child: Container(
         width: 1.sw,
         height: 1.sh,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: Colors.black87,
-          image: DecorationImage(image: AssetImage(AppAssets.romanceCardBg), fit: BoxFit.cover),
+          image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceCardBg)!, fit: BoxFit.cover),
         ),
         alignment: Alignment.center,
         child: _status == 0
             ? _pickCards()
             : _status == 1
-            ? PAGView.asset(
-                AppAssets.romanceCardPag,
+            ? PAGView.network(
+                AppImage.resolve(AppAssets.romanceCardPag),
                 width: 1.sw,
                 height: 1.sh,
                 autoPlay: true,
@@ -137,7 +137,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(AppAssets.romanceCardTitle, width: 271.w, fit: BoxFit.fitWidth),
+        AppImage.image(AppAssets.romanceCardTitle, width: 271.w, fit: BoxFit.fitWidth),
         SizedBox(height: 20.w),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 66.w),
@@ -154,7 +154,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () => _changeStatus(1),
-                child: Image.asset(AppAssets.romanceCard, width: 112.w, fit: BoxFit.fitWidth),
+                child: AppImage.image(AppAssets.romanceCard, width: 112.w, fit: BoxFit.fitWidth),
               );
             },
           ),
@@ -174,16 +174,16 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(AppAssets.romanceCardSuccessTitle, width: 277.w, fit: BoxFit.fitWidth),
+        AppImage.image(AppAssets.romanceCardSuccessTitle, width: 277.w, fit: BoxFit.fitWidth),
         SizedBox(height: 25.w),
         Stack(
           children: [
             Container(
               width: 240.w,
               height: 422.w,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppAssets.romanceCardSuccessBg),
+                  image: AppImage.providerOf(AppAssets.romanceCardSuccessBg)!,
                   fit: BoxFit.fill,
                 ),
               ),
@@ -265,9 +265,9 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
                 height: 27.w,
                 alignment: Alignment.center,
                 padding: EdgeInsets.only(bottom: 6.w),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(AppAssets.romanceCardTipsBg),
+                    image: AppImage.providerOf(AppAssets.romanceCardTipsBg)!,
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -287,7 +287,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
                 right: 30.w,
                 child: SlideTransition(
                   position: _handOffset!,
-                  child: Image.asset(
+                  child: AppImage.image(
                     AppAssets.romanceHand,
                     width: 36.w,
                     height: 33.w,

@@ -12,6 +12,7 @@ import '../../../model/mic_seat.dart';
 import '../../../service/room_service.dart';
 import '../logic/cp_logic.dart';
 import 'cp_mic_seat.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 自我介绍阶段：6 嘉宾环形麦 + 热度心形。对齐 joyride `CPMicIntroduce`。
 class CpMicIntroduce extends StatelessWidget {
@@ -49,7 +50,7 @@ class CpMicIntroduce extends StatelessWidget {
           : const <CPNewHotItem>[];
       final children = <Widget>[
         Chimo.image(AppAssets.cpMainBg, width: 280, height: 246),
-        PAGView.asset(
+        AppImage.image(
           AppAssets.cpHeartBg,
           width: 280.w,
           height: 246.w,

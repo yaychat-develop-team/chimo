@@ -299,8 +299,8 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
             clipBehavior: Clip.none,
             children: [
               AppImage.avatar(target.avatar, size: 44.w),
-              PositionedDirectional(
-                end: -2,
+              Positioned(
+                right: -2,
                 bottom: -2,
                 child: Chimo.image(
                   target.isMale ? AppAssets.genderMan : AppAssets.genderWoman,

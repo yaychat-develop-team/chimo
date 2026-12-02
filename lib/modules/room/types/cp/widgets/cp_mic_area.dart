@@ -10,6 +10,7 @@ import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/time_fmt.dart';
+import '../../../../../common/widgets/app_image.dart';
 import '../../../logic/mic_logic.dart';
 import '../../../service/room_service.dart';
 import '../logic/cp_logic.dart';
@@ -44,7 +45,7 @@ class CpMicArea extends StatelessWidget {
             children: [
               Positioned(
                 top: 68.w,
-                child: PAGView.asset(
+                child: AppImage.image(
                   AppAssets.cpStarBg,
                   width: 1.sw,
                   autoPlay: true,
@@ -59,8 +60,8 @@ class CpMicArea extends StatelessWidget {
               if (anim.isNotEmpty)
                 Positioned(
                   top: 38.w,
-                  child: PAGView.asset(
-                    _stagePag(anim),
+                  child: PAGView.network(
+                    AppImage.resolve(_stagePag(anim)),
                     width: 1.sw,
                     autoPlay: true,
                     onAnimationEnd: logic.clearStageAnim,

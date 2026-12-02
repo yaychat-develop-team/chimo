@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import 'app_scaffold.dart';
 import '../../app/app_jumper.dart';
 import '../utils/app_log.dart';
+import './app_loading.dart';
 
 /// 应用内浏览器，用于 banner / scheme `web` 链接。
 ///
@@ -126,7 +127,7 @@ class _AppWebViewPageState extends State<AppWebViewPage> {
       children: [
         WebViewWidget(controller: _controller),
         if (_loading)
-          const Center(child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white)),
+          const AppLoading(),
       ],
     );
 

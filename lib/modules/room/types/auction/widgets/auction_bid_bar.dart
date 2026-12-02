@@ -8,6 +8,7 @@ import '../../../../../common/utils/chimo.dart';
 import '../../../logic/mic_logic.dart';
 import '../logic/auction_logic.dart';
 import 'auction_bid_sheet.dart';
+import 'package:chimo/common/widgets/app_image.dart';
 
 /// 底栏上方 Place Bid。对齐 joyride `bid_btn_bg.webp`。
 class AuctionBidBar extends StatelessWidget {
@@ -51,8 +52,8 @@ class AuctionBidBar extends StatelessWidget {
         height: 34.w,
         alignment: Alignment.center,
         padding: EdgeInsets.only(bottom: 4.w, left: 10.w, right: 8.w),
-        decoration: const BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.auctionMicTipsBg), fit: BoxFit.fill),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionMicTipsBg)!, fit: BoxFit.fill),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -93,8 +94,8 @@ class AuctionBidBar extends StatelessWidget {
           width: 90.w,
           height: 36.w,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            image: DecorationImage(image: AssetImage(AppAssets.auctionBidBtnBg), fit: BoxFit.fill),
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionBidBtnBg)!, fit: BoxFit.fill),
           ),
           child: Text(
             'Raise Bid',

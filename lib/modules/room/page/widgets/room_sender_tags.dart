@@ -112,7 +112,7 @@ class RoomSenderTagsView extends StatelessWidget {
       child: SizedBox(
         height: 22,
         child: Stack(
-          alignment: AlignmentDirectional.centerStart,
+          alignment: Alignment.centerLeft,
           children: [
             Chimo.image(src, height: 22, fit: BoxFit.fitHeight),
             if (tags.relationName.isNotEmpty)

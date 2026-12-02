@@ -95,7 +95,7 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                             ),
                             Positioned(
                               top: 20.w,
-                              child: Image.asset(
+                              child: AppImage.image(
                                 AppAssets.romanceRelationBg2,
                                 width: 161.w,
                                 fit: BoxFit.fitWidth,
@@ -125,7 +125,7 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                             ),
                             Positioned(
                               top: 30.w,
-                              child: Image.asset(
+                              child: AppImage.image(
                                 AppAssets.romanceHeart,
                                 width: 33.w,
                                 fit: BoxFit.fitWidth,
@@ -189,7 +189,7 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                 ),
               ],
             ),
-            Image.asset(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),
+            AppImage.image(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),
           ],
         ),
       ),

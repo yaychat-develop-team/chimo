@@ -84,8 +84,8 @@ class AuctionMicArea extends StatelessWidget {
       height: 19.w,
       alignment: Alignment.center,
       padding: EdgeInsets.only(bottom: 2.w),
-      decoration: const BoxDecoration(
-        image: DecorationImage(image: AssetImage(AppAssets.auctionPriceTipsBg), fit: BoxFit.fill),
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionPriceTipsBg)!, fit: BoxFit.fill),
       ),
       child: Text.rich(
         TextSpan(
@@ -110,8 +110,8 @@ class AuctionMicArea extends StatelessWidget {
         height: 36.w,
         padding: EdgeInsets.only(left: 16.w),
         alignment: Alignment.centerLeft,
-        decoration: const BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.auctionTimeBg), fit: BoxFit.fill),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionTimeBg)!, fit: BoxFit.fill),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

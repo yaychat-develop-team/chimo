@@ -12,6 +12,7 @@ import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/knapsack_logic.dart';
+import '../../../common/widgets/app_loading.dart';
 
 /// 座驾车卡背包。对齐 joyride `KnapsackScreen`。
 class KnapsackPage extends StatefulWidget {
@@ -55,7 +56,7 @@ class _KnapsackPageState extends State<KnapsackPage> {
 
   Widget _buildBody() {
     if (logic.loading.value && logic.cards.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.green1CFF8A));
+      return const AppLoading();
     }
     final err = logic.error.value;
     if (err != null && logic.cards.isEmpty) {
@@ -102,9 +103,9 @@ class _CardTile extends StatelessWidget {
     return Container(
       width: 343.w,
       height: 136.w,
-      padding: EdgeInsetsDirectional.only(start: 16.w, top: 30.w, end: 16.w),
+      padding: EdgeInsets.only(left: 16.w, top: 30.w, right: 16.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(AppAssets.mountCardBg), fit: BoxFit.fill),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.mountCardBg)!, fit: BoxFit.fill),
       ),
       child: Row(
         children: [
@@ -122,8 +123,8 @@ class _CardTile extends StatelessWidget {
                   ),
                 ),
               ),
-              PositionedDirectional(
-                end: 6.w,
+              Positioned(
+                right: 6.w,
                 bottom: 8.w,
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 5.w),
