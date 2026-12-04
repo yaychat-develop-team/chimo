@@ -9,11 +9,14 @@ import '../../../../app/chimo_api.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_dialog.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../service/room_service.dart';
 import 'room_background_sheet.dart';
 import 'room_privacy_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间设置。对齐 joyride `ToolInformationWidget`。
 Future<void> showRoomSettingSheet() {
@@ -26,10 +29,7 @@ Future<void> showRoomSettingSheet() {
     AppToast.info('No permission');
     return Future.value();
   }
-  return AppBottomSheet.show<void>(
-    isScrollControlled: true,
-    child: const _RoomSettingSheet(),
-  );
+  return AppBottomSheet.show<void>(isScrollControlled: true, child: const _RoomSettingSheet());
 }
 
 class _RoomSettingSheet extends StatelessWidget {
@@ -54,15 +54,8 @@ class _RoomSettingSheet extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'Room Setting',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(height: 20.w),
+                CMText.text('Room Setting').setSpSize(16).setWeight(.w600),
+                20.vGap,
                 _TextField(
                   title: 'Room Name',
                   content: service.title.value,
@@ -185,41 +178,24 @@ class _TextField extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          CMText.text(
             title,
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.8),
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          SizedBox(height: 10.w),
-          GestureDetector(
-            onTap: () => _edit(context),
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              width: double.infinity,
-              height: maxLength > 100 ? 96.w : 48.w,
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w),
-              alignment: Alignment.topLeft,
-              decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-              child: Text(
-                empty ? hint : content,
-                maxLines: maxLines,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: empty
-                      ? AppColors.white.withValues(alpha: 0.38)
-                      : AppColors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
+          ).setSpSize(14).setWeight(.w400).setColor(AppColors.white.withValues(alpha: 0.8)),
+          10.vGap,
+          CmWidget(
+                child: CMText.text(empty ? hint : content)
+                    .setSpSize(14)
+                    .setWeight(.w600)
+                    .setColor(empty ? AppColors.white.withValues(alpha: 0.38) : AppColors.white)
+                    .setMaxLines(maxLines)
+                    .setOverflow(.ellipsis),
+              )
+              .setSize(width: double.infinity, height: maxLength > 100 ? 96.w : 48.w)
+              .setPadding(EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w))
+              .setAlignment(Alignment.topLeft)
+              .setBackground(AppColors.white.withValues(alpha: 0.1))
+              .setRadius(12.r)
+              .setOnTap(() => _edit(context)),
         ],
       ),
     );
@@ -255,11 +231,7 @@ class _TextField extends StatelessWidget {
 }
 
 class _NavRow extends StatelessWidget {
-  const _NavRow({
-    required this.title,
-    required this.value,
-    required this.onTap,
-  });
+  const _NavRow({required this.title, required this.value, required this.onTap});
 
   final String title;
   final String value;
@@ -269,59 +241,43 @@ class _NavRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(bottom: 12.w),
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          height: 48.w,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            color: AppColors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12.r),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.8),
-                    fontSize: 14.sp,
-                  ),
-                ),
-              ),
-              if (value.isNotEmpty)
-                Flexible(
-                  child: Text(
-                    value,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppColors.white.withValues(alpha: 0.5),
-                      fontSize: 13.sp,
+      child:
+          CmWidget(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CMText.text(
+                        title,
+                      ).setSpSize(14).setColor(AppColors.white.withValues(alpha: 0.8)),
                     ),
-                  ),
+                    if (value.isNotEmpty)
+                      Flexible(
+                        child: CMText.text(value)
+                            .setSpSize(13)
+                            .setColor(AppColors.white.withValues(alpha: 0.5))
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
+                      ),
+                    4.hGap,
+                    Icon(
+                      Icons.chevron_right,
+                      color: AppColors.white.withValues(alpha: 0.4),
+                      size: 20.w,
+                    ),
+                  ],
                 ),
-              SizedBox(width: 4.w),
-              Icon(
-                Icons.chevron_right,
-                color: AppColors.white.withValues(alpha: 0.4),
-                size: 20.w,
-              ),
-            ],
-          ),
-        ),
-      ),
+              )
+              .setSize(height: 48.w)
+              .setPadding(EdgeInsets.symmetric(horizontal: 16.w))
+              .setBackground(AppColors.white.withValues(alpha: 0.1))
+              .setRadius(12.r)
+              .setOnTap(onTap),
     );
   }
 }
 
 class _SwitchRow extends StatelessWidget {
-  const _SwitchRow({
-    required this.title,
-    required this.value,
-    required this.onChanged,
-  });
+  const _SwitchRow({required this.title, required this.value, required this.onChanged});
 
   final String title;
   final bool value;
@@ -334,13 +290,9 @@ class _SwitchRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
+            child: CMText.text(
               title,
-              style: TextStyle(
-                color: AppColors.white.withValues(alpha: 0.8),
-                fontSize: 14.sp,
-              ),
-            ),
+            ).setSpSize(14).setColor(AppColors.white.withValues(alpha: 0.8)),
           ),
           CupertinoSwitch(
             value: value,

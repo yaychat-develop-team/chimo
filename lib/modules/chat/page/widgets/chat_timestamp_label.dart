@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/time_fmt.dart';
 import '../../model/chat_line.dart';
 
@@ -10,11 +11,7 @@ import '../../model/chat_line.dart';
 /// **注意区分**：「长什么样 / 写什么字」两边各一份（本类），
 /// 「什么时候插一条」只有一份（[ChatTimestampLabel.shouldShow]）。
 class ChatTimestampStyle {
-  const ChatTimestampStyle({
-    required this.textStyle,
-    required this.padding,
-    required this.format,
-  });
+  const ChatTimestampStyle({required this.textStyle, required this.padding, required this.format});
 
   final TextStyle textStyle;
 
@@ -55,11 +52,7 @@ class ChatTimestampStyle {
 /// [serverTimeMs] ≤ 0 时**不占位**：本地刚发出、还没拿到服务端时间的消息
 /// `Jan 1 8:00 AM`，这里按私聊为基准收敛）。
 class ChatTimestampLabel extends StatelessWidget {
-  const ChatTimestampLabel({
-    super.key,
-    required this.serverTimeMs,
-    required this.style,
-  });
+  const ChatTimestampLabel({super.key, required this.serverTimeMs, required this.style});
 
   final int serverTimeMs;
   final ChatTimestampStyle style;
@@ -92,11 +85,10 @@ class ChatTimestampLabel extends StatelessWidget {
     return Center(
       child: Padding(
         padding: style.padding,
-        child: Text(
+        child: CMText.text(
           style.format(serverTimeMs),
-          textAlign: TextAlign.center,
           style: style.textStyle,
-        ),
+        ).setTextAlign(TextAlign.center),
       ),
     );
   }

@@ -1,11 +1,14 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/network/http/http.dart';
 import '../../../app/network/config/proxy_store.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_toast.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 本地代理配置（对齐 forya `BindConfigureAgentPage`）。
 class ProxyConfigPage extends StatefulWidget {
@@ -80,27 +83,21 @@ class _ProxyConfigPageState extends State<ProxyConfigPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(48, 24, 48, 24),
         children: [
-          const Text(
-            'Local proxy config',
-            style: TextStyle(color: Colors.black, fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Configure IP and port separately',
-            style: TextStyle(color: Colors.black, fontSize: 14),
-          ),
-          const SizedBox(height: 65),
+          CMText.text('Local proxy config').setSpSize(24).setWeight(.bold).setColor(Colors.black),
+          8.vGap,
+          CMText.text('Configure IP and port separately').setSpSize(14).setColor(Colors.black),
+          65.vGap,
           _Field(controller: _ipController, hint: 'Enter IP', enabled: !_busy),
-          const SizedBox(height: 24),
+          24.vGap,
           _Field(
             controller: _portController,
             hint: 'Enter port',
             enabled: !_busy,
             keyboardType: TextInputType.number,
           ),
-          const SizedBox(height: 24),
+          24.vGap,
           _ActionButton(label: _busy ? 'Please wait…' : 'Save', onTap: _busy ? null : _save),
-          const SizedBox(height: 24),
+          24.vGap,
           _ActionButton(label: 'Clear proxy data', onTap: _busy ? null : _clear),
         ],
       ),
@@ -151,27 +148,13 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
+    return CmButton(
+      CMText.text(label).setSpSize(16).setWeight(.w700),
       width: double.infinity,
-      child: Material(
-        color: AppColors.green1CFF8A,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
-          child: Center(
-            child: Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-      ),
+      height: 48,
+      background: AppColors.green1CFF8A,
+      borderRadius: BorderRadius.circular(24),
+      onTap: onTap,
     );
   }
 }

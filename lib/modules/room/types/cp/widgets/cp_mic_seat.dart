@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
 import '../../../../../common/widgets/app_image.dart';
@@ -15,6 +16,7 @@ import '../../../model/mic_seat.dart';
 import '../../../page/widgets/room_mic_grid.dart';
 import '../logic/cp_logic.dart';
 import 'cp_util.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// CP 麦位。对照 Cosmic Lounge 设计图 + joyride `CPMicSeatItemWidget`。
 ///
@@ -92,12 +94,8 @@ class CpMicSeat extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(key: _anchor, width: avatar, height: avatar, child: _face(avatar)),
-            if (showName) ...[SizedBox(height: 6.w), _nameRow(avatar)],
-            if (showHot && seat.occupied) ...[
-              SizedBox(height: 5.w),
-              _hotPill(),
-            ] else if (showHot)
-              SizedBox(height: 16.w),
+            if (showName) ...[6.vGap, _nameRow(avatar)],
+            if (showHot && seat.occupied) ...[5.vGap, _hotPill()] else if (showHot) 16.vGap,
           ],
         ),
       ),
@@ -202,26 +200,17 @@ class CpMicSeat extends StatelessWidget {
               height: 10.w,
               alignment: Alignment.center,
               decoration: BoxDecoration(shape: BoxShape.circle, color: _posColor),
-              child: Text(
-                '$position',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 7.sp,
-                  fontWeight: FontWeight.w700,
-                  height: 1,
-                ),
-              ),
+              child: CMText.text('$position').setSpSize(7).setWeight(.w700).setHeight(1),
             ),
-            SizedBox(width: 3.w),
+            3.hGap,
           ],
           Flexible(
-            child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.white, fontSize: 9.sp, height: 1.1),
-            ),
+            child: CMText.text(name)
+                .setSpSize(9)
+                .setHeight(1.1)
+                .setMaxLines(1)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
           ),
         ],
       ),
@@ -235,16 +224,9 @@ class CpMicSeat extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 6.w),
         alignment: Alignment.center,
         decoration: const ShapeDecoration(shape: StadiumBorder(), color: Color(0xFFFF5780)),
-        child: Text(
+        child: CMText.text(
           TextFmt.roomCount(seat.contribution),
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: 10.sp,
-            color: AppColors.white,
-            height: 1,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        ).setSpSize(10).setWeight(.w600).setHeight(1).setMaxLines(1),
       ),
     );
   }

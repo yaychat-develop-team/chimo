@@ -19,6 +19,7 @@ import '../../room/types/romance/widgets/romance_progress_bar.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/dm/dm_app_bar.dart';
 import 'widgets/dm/dm_chat_body.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 私聊详情：黑色应用栏 + 白色消息区（拖动手柄）+ 输入栏。
 class ChatDetailPage extends StatefulWidget {
@@ -290,7 +291,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> with SingleTickerProvid
       resizeToAvoidBottomInset: false,
       body: Column(
         children: [
-          SizedBox(height: topPadding),
+          topPadding.vGap,
           AnimatedBuilder(
             animation: _introCollapse,
             builder: (context, _) {

@@ -6,9 +6,11 @@ import 'package:get/get.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../logic/cp_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// CP 浮层：配对变更条 + 结局 PAG。对齐 joyride page builder overlays。
 class CpOverlay extends StatelessWidget {
@@ -31,10 +33,7 @@ class CpOverlay extends StatelessWidget {
               left: 0,
               right: 0,
               top: 458.w,
-              child: _PairChangeBanner(
-                change: pair,
-                onDone: logic.clearPairEffect,
-              ),
+              child: _PairChangeBanner(change: pair, onDone: logic.clearPairEffect),
             ),
           if (stage == CPStage.end &&
               end != null &&
@@ -69,18 +68,15 @@ class _PairChangeBanner extends StatefulWidget {
   State<_PairChangeBanner> createState() => _PairChangeBannerState();
 }
 
-class _PairChangeBannerState extends State<_PairChangeBanner>
-    with SingleTickerProviderStateMixin {
+class _PairChangeBannerState extends State<_PairChangeBanner> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _anim;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    )..addStatusListener((status) {
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2500))
+      ..addStatusListener((status) {
         if (status == AnimationStatus.completed) widget.onDone();
       });
     _anim = TweenSequence<double>([
@@ -113,16 +109,13 @@ class _PairChangeBannerState extends State<_PairChangeBanner>
             width: 280.w,
             height: 60.w,
             decoration: BoxDecoration(
-              image: Chimo.decorationImage(
-                AppAssets.cpChooseChangeBg,
-                fit: BoxFit.cover,
-              ),
+              image: Chimo.decorationImage(AppAssets.cpChooseChangeBg, fit: BoxFit.cover),
             ),
             padding: EdgeInsets.only(left: 19.w),
             child: Row(
               children: [
                 AppImage.avatar(widget.change.avatar, size: 42.w),
-                SizedBox(width: 8.w),
+                8.hGap,
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -131,51 +124,33 @@ class _PairChangeBannerState extends State<_PairChangeBanner>
                       Row(
                         children: [
                           Flexible(
-                            child: Text(
-                              _clip(widget.change.fromNickName),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: const Color(0xFFFCFF54),
-                                fontWeight: FontWeight.w600,
-                                height: 1,
-                              ),
-                            ),
+                            child: CMText.text(_clip(widget.change.fromNickName))
+                                .setSpSize(12)
+                                .setWeight(.w600)
+                                .setColor(const Color(0xFFFCFF54))
+                                .setHeight(1)
+                                .setMaxLines(1)
+                                .setOverflow(.ellipsis),
                           ),
-                          Text(
-                            ' to ',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: AppColors.white,
-                            ),
-                          ),
+                          CMText.text(' to ').setSpSize(12),
                           Flexible(
-                            child: Text(
-                              _clip(widget.change.toNickName),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: const Color(0xFFFCFF54),
-                                fontWeight: FontWeight.w600,
-                                height: 1,
-                              ),
-                            ),
+                            child: CMText.text(_clip(widget.change.toNickName))
+                                .setSpSize(12)
+                                .setWeight(.w600)
+                                .setColor(const Color(0xFFFCFF54))
+                                .setHeight(1)
+                                .setMaxLines(1)
+                                .setOverflow(.ellipsis),
                           ),
                         ],
                       ),
                       if (widget.change.desc.isNotEmpty) ...[
-                        SizedBox(height: 4.w),
-                        Text(
-                          widget.change.desc,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11.sp,
-                            color: AppColors.white.withValues(alpha: 0.85),
-                          ),
-                        ),
+                        4.vGap,
+                        CMText.text(widget.change.desc)
+                            .setSpSize(11)
+                            .setColor(AppColors.white.withValues(alpha: 0.85))
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
                       ],
                     ],
                   ),

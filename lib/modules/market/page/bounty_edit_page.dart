@@ -6,6 +6,8 @@ import '../../../app/app_jumper.dart';
 import '../../../app/chimo_api.dart';
 import '../../../common/models/server_client/merch/gacha.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -58,24 +60,17 @@ class _BountyEditPageState extends State<BountyEditPage> {
       backgroundColor: const Color(0xFF0A0A14),
       appBar: AppNavBar(
         title: 'Post Bounty',
-        titleStyle: const TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
-        trailing: GestureDetector(
-          onTap: _publish,
-          child: Container(
-            margin: EdgeInsets.only(right: 16.w),
-            width: 60.w,
-            height: 28.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14.w),
-              gradient: const LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]),
-            ),
-            child: Text(
-              'Post',
-              style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
-            ),
-          ),
+        titleStyle: const TextStyle(
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
         ),
+        trailing: CmButton(CMText.text('Post').setSpSize(12).setWeight(.w600))
+            .setSize(width: 60, height: 28)
+            .setMargin(EdgeInsets.only(right: 16.w))
+            .setRadius(14.w)
+            .setGradient(const LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]))
+            .setOnTap(_publish),
       ),
       body: Padding(
         padding: EdgeInsets.all(16.w),

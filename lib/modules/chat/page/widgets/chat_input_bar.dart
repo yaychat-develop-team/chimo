@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -12,6 +13,7 @@ import '../../../../app/app_jumper.dart';
 import '../../../../common/utils/app_audio_playback.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_input.dart';
 import '../../../../common/theme/app_emoji.dart';
 import '../../../../app/service/im_service.dart';
@@ -23,6 +25,7 @@ import 'panels/emoji_panel.dart';
 import 'panels/photo_panel.dart';
 import 'panels/voice_panel.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 私聊页要构造 [ChatStickerSource]（贴纸包的取数与发送），从这里转出去 ——
 /// 和 `core/network/app_apis.dart` 一样的做法：调用方 import 输入栏一个文件就够。
@@ -895,13 +898,7 @@ class ChatInputBarState extends State<ChatInputBar> {
     }
     final onTap = _toolTap(tool);
     if (onTap == null) return child;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: widget.style.iconTapPadding == EdgeInsets.zero
-          ? child
-          : Padding(padding: widget.style.iconTapPadding, child: child),
-    );
+    return CmWidget(child: child).setPadding(widget.style.iconTapPadding).setOnTap(onTap);
   }
 
   /// 图标之间垫 [ChatInputBarStyle.iconGap]。
@@ -909,48 +906,45 @@ class ChatInputBarState extends State<ChatInputBar> {
     return tools.indexed.expand((entry) {
       final (index, tool) = entry;
       return [
-        if (index > 0 && widget.style.iconGap > 0) SizedBox(width: widget.style.iconGap),
+        if (index > 0 && widget.style.iconGap > 0) widget.style.iconGap.hGap,
         _toolIcon(tool, size: size),
       ];
     }).toList();
   }
 
   Widget _quoteCard(ImQuoteMsg quote) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: widget.style.quoteColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              quote.showContent,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.gray9A9A9A,
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                height: 1.3,
+    return CmWidget(
+          child: Row(
+            children: [
+              Expanded(
+                child: CMText.text(quote.showContent)
+                    .setSpSize(12)
+                    .setWeight(.w400)
+                    .setColor(AppColors.gray9A9A9A)
+                    .setHeight(1.3)
+                    .setMaxLines(2)
+                    .setOverflow(.ellipsis),
               ),
-            ),
+              GestureDetector(
+                onTap: widget.onClearQuote,
+                child: Container(
+                  width: 16,
+                  height: 16,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: AppColors.gray9A9A9A,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.close_rounded, size: 12, color: Colors.white),
+                ),
+              ),
+            ],
           ),
-          GestureDetector(
-            onTap: widget.onClearQuote,
-            child: Container(
-              width: 16,
-              height: 16,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(color: AppColors.gray9A9A9A, shape: BoxShape.circle),
-              child: const Icon(Icons.close_rounded, size: 12, color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    );
+        )
+        .setSize(width: double.infinity)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 12, vertical: 8))
+        .setBackground(widget.style.quoteColor)
+        .setRadius(8);
   }
 
   Widget _sendButton() {
@@ -987,7 +981,7 @@ class ChatInputBarState extends State<ChatInputBar> {
       child: Row(
         children: [
           ..._iconRun(style.leading, size: style.inPillIconSize),
-          if (style.leading.isNotEmpty && style.leadingGap > 0) SizedBox(width: style.leadingGap),
+          if (style.leading.isNotEmpty && style.leadingGap > 0) style.leadingGap.hGap,
           Expanded(
             child: TextField(
               controller: widget.controller,
@@ -1007,10 +1001,10 @@ class ChatInputBarState extends State<ChatInputBar> {
             ),
           ),
           if (showSend) ...[
-            SizedBox(width: style.sendGap),
+            style.sendGap.hGap,
             _sendButton(),
           ] else ...[
-            if (style.trailingGap > 0) SizedBox(width: style.trailingGap),
+            if (style.trailingGap > 0) style.trailingGap.hGap,
             ..._iconRun(style.trailing, size: style.inPillIconSize),
           ],
         ],
@@ -1084,7 +1078,7 @@ class ChatInputBarState extends State<ChatInputBar> {
         Padding(padding: style.quotePadding, child: _quoteCard(quote)),
       _pill(),
       if (style.toolRow case final tools?) ...[
-        SizedBox(height: style.toolRowGap),
+        style.toolRowGap.vGap,
         Padding(
           padding: style.toolRowPadding,
           child: Row(

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../model/room_message.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 座驾小图和昵称之间的身份标。
 class RoomSenderTagsView extends StatelessWidget {
@@ -69,10 +71,7 @@ class RoomSenderTagsView extends StatelessWidget {
           borderRadius: BorderRadius.circular(9),
           gradient: AppColors.auctionActorScore,
         ),
-        child: const Text(
-          'Heartie',
-          style: TextStyle(color: AppColors.white, fontSize: 10, fontWeight: FontWeight.w700),
-        ),
+        child: CMText.text('Heartie').setSpSize(10).setWeight(.w700),
       ),
     );
   }
@@ -90,17 +89,13 @@ class RoomSenderTagsView extends StatelessWidget {
     final text = label.trim();
     if (text.isEmpty) return const SizedBox.shrink();
     return UnconstrainedBox(
-      child: Container(
-        height: 22,
-        margin: const EdgeInsets.only(right: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: AppColors.white20, borderRadius: BorderRadius.circular(4)),
-        child: Text(
-          text,
-          style: const TextStyle(color: AppColors.white, fontSize: 10, fontWeight: FontWeight.w600),
-        ),
-      ),
+      child: CmWidget(child: CMText.text(text).setSpSize(10).setWeight(.w600))
+          .setSize(height: 22)
+          .setMargin(const EdgeInsets.only(right: 4))
+          .setPadding(const EdgeInsets.symmetric(horizontal: 6))
+          .setAlignment(Alignment.center)
+          .setBackground(AppColors.white20)
+          .setRadius(4),
     );
   }
 
@@ -120,16 +115,9 @@ class RoomSenderTagsView extends StatelessWidget {
                 padding: EdgeInsets.only(left: tags.relationInset.toDouble()),
                 child: SizedBox(
                   width: 30,
-                  child: Text(
+                  child: CMText.text(
                     tags.relationName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  ).setSpSize(10).setWeight(.w500).setMaxLines(1).setOverflow(.ellipsis),
                 ),
               ),
           ],
@@ -149,7 +137,7 @@ class RoomSenderTagsView extends StatelessWidget {
     );
     final text = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 80),
-      child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+      child: CMText.text(label, style: style).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
     );
     final colors = tags.nameColors.map(_parseColor).whereType<Color>().toList();
     Widget child;
@@ -158,12 +146,10 @@ class RoomSenderTagsView extends StatelessWidget {
     } else if (colors.length == 1) {
       child = ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 80),
-        child: Text(
+        child: CMText.text(
           label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: style.copyWith(color: colors.first),
-        ),
+        ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
       );
     } else {
       child = ShaderMask(
@@ -175,7 +161,7 @@ class RoomSenderTagsView extends StatelessWidget {
       );
     }
     if (onNameTap == null) return child;
-    return GestureDetector(onTap: onNameTap, behavior: HitTestBehavior.opaque, child: child);
+    return CmWidget(child: child).setOnTap(onNameTap);
   }
 
   Color? _parseColor(String raw) {

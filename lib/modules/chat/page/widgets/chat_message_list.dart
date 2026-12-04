@@ -1,8 +1,10 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../profile/page/album_photo_viewer_page.dart';
 import '../../model/chat_line.dart';
 import 'chat_bubble.dart';
@@ -15,6 +17,7 @@ import 'chat_recall_tip.dart';
 import 'chat_timestamp_label.dart';
 import 'chat_voice_bubble.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 头像从哪儿取。
 enum ChatAvatarSource {
@@ -355,8 +358,8 @@ class ChatMessageList extends StatelessWidget {
     if (historyLoadingRx != null) {
       return Obx(() {
         final loading = historyLoadingRx!.value;
-        final hasMore = (historyHasMoreRx?.value ?? false) &&
-            (allowHistoryLoadMoreRx?.value ?? true);
+        final hasMore =
+            (historyHasMoreRx?.value ?? false) && (allowHistoryLoadMoreRx?.value ?? true);
         return _list(context, loading || hasMore);
       });
     }
@@ -381,7 +384,10 @@ class ChatMessageList extends StatelessWidget {
   }
 
   Widget _empty() {
-    final text = Text('No messages yet', textAlign: TextAlign.center, style: style.emptyTextStyle);
+    final text = CMText.text(
+      'No messages yet',
+      style: style.emptyTextStyle,
+    ).setTextAlign(TextAlign.center);
     final padding = style.emptyPadding;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -418,7 +424,7 @@ class ChatMessageList extends StatelessWidget {
           children: [
             if (showTimestamp) ...[
               ChatTimestampLabel(serverTimeMs: line.serverTimeMs, style: style.timestampStyle),
-              if (gapBelowLabel > 0) SizedBox(height: gapBelowLabel),
+              if (gapBelowLabel > 0) gapBelowLabel.vGap,
             ],
             // 这一层 Builder 的 context 就是「整行」—— 私聊的长按菜单锚在它上。
             Builder(builder: (rowContext) => _row(listContext, rowContext, line, index)),
@@ -454,7 +460,7 @@ class ChatMessageList extends StatelessWidget {
           emoji: line.giftEmoji,
           giftName: line.giftName,
           giftIconUrl: line.giftIconUrl,
-          avatar: showAvatar ? _avatar(line) : const SizedBox(width: avatarSize),
+          avatar: showAvatar ? _avatar(line) : avatarSize.hGap,
         );
       case ChatLineKind.text:
       case ChatLineKind.voice:
@@ -510,15 +516,10 @@ class ChatMessageList extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            GestureDetector(
-              onTap: () => onRetry!(index),
-              behavior: HitTestBehavior.opaque,
-              child: const Padding(
-                padding: EdgeInsets.all(4),
-                child: Icon(Icons.error, color: AppColors.redFF3B30, size: 20),
-              ),
-            ),
-            const SizedBox(width: 2),
+            CmWidget(
+              child: const Icon(Icons.error, color: AppColors.redFF3B30, size: 20),
+            ).setPadding(const EdgeInsets.all(4)).setOnTap(() => onRetry!(index)),
+            2.hGap,
             bubble,
           ],
         );
@@ -533,8 +534,8 @@ class ChatMessageList extends StatelessWidget {
             )
           else
             body,
-          const SizedBox(width: avatarGap),
-          showAvatar ? _avatar(line) : const SizedBox(width: avatarSize),
+          avatarGap.hGap,
+          showAvatar ? _avatar(line) : avatarSize.hGap,
         ],
       );
     }
@@ -543,15 +544,15 @@ class ChatMessageList extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        showAvatar ? _avatar(line) : const SizedBox(width: avatarSize),
-        const SizedBox(width: avatarGap),
+        showAvatar ? _avatar(line) : avatarSize.hGap,
+        avatarGap.hGap,
         Flexible(
           child: nameRow == null
               ? Align(alignment: Alignment.centerLeft, child: bubble)
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [nameRow, const SizedBox(height: 6), bubble],
+                  children: [nameRow, 6.vGap, bubble],
                 ),
         ),
       ],
@@ -627,7 +628,7 @@ class ChatMessageList extends StatelessWidget {
     final tap = onAvatarTap;
     // 自己那侧不给点（点了也是自己）。
     if (tap == null || line.isSelf) return avatar;
-    return GestureDetector(onTap: () => tap(line), behavior: HitTestBehavior.opaque, child: avatar);
+    return CmWidget(child: avatar).setOnTap(() => tap(line));
   }
 
   static Rect? _anchorRect(BuildContext context) {
@@ -676,20 +677,16 @@ class _SenderNameRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Flexible(
-          child: Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppColors.grayB0B0B0,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              height: 1.2,
-            ),
-          ),
+          child: CMText.text(name)
+              .setSpSize(12)
+              .setWeight(.w500)
+              .setColor(AppColors.grayB0B0B0)
+              .setHeight(1.2)
+              .setMaxLines(1)
+              .setOverflow(.ellipsis),
         ),
         if (line.hasSenderGender) ...[
-          const SizedBox(width: 2),
+          2.hGap,
           Chimo.image(
             line.senderIsMale ? AppAssets.genderMan : AppAssets.genderWoman,
             width: 16,

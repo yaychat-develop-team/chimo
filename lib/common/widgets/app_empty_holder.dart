@@ -1,7 +1,10 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../utils/chimo.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 列表空态 / 错误态占位。
 ///
@@ -64,12 +67,18 @@ class AppEmptyHolder extends StatelessWidget {
           children: [
             if (icon != null) ...[
               Chimo.image(icon!, width: iconWidth, fit: BoxFit.contain),
-              const SizedBox(height: 16),
+              16.vGap,
             ],
-            Text(message, textAlign: TextAlign.center, style: messageStyle),
+            CMText.text(message, style: messageStyle).setTextAlign(TextAlign.center),
             if (onRetry != null) ...[
-              const SizedBox(height: 12),
-              TextButton(onPressed: onRetry, child: Text(retryLabel)),
+              12.vGap,
+              CmButton(
+                CMText.text(
+                  retryLabel,
+                ).setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+                padding: const EdgeInsets.all(12),
+                onTap: onRetry,
+              ),
             ],
           ],
         ),

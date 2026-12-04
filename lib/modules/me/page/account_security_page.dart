@@ -5,6 +5,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../logic/account_security_logic.dart';
 import '../../../common/widgets/settings_tile.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_loading.dart';
 
 /// 账号安全入口（对齐 forya AccountSecurityPage）。
@@ -42,13 +43,9 @@ class _AccountSecurityPageState extends State<AccountSecurityPage> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.black1C1C1E,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                    child: CmWidget(
                       child: SettingsTile(title: 'Cancel Account', onTap: logic.openCancelAccount),
-                    ),
+                    ).setBackground(AppColors.black1C1C1E).setRadius(16),
                   ),
                 ],
               ),

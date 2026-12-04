@@ -1,21 +1,11 @@
-import 'package:chimo/common/theme/app_button.dart';
 import 'package:chimo/common/widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 资源整合工具类（间距 / 图片 / 按钮），图片能力委托 [AppImage]。
-class Chimo with AppButton {
+class Chimo {
   Chimo._();
   static final Chimo s = Chimo._();
-
-  /// 间距、颜色容器
-  static Widget gap({double? width, double? height, Color? color, double? radius}) {
-    return Container(
-      height: height?.w,
-      width: width?.w,
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius ?? 0)),
-    );
-  }
 
   /// 图片加载：SVG、PAG、网络、本地、data URI
   static Widget image(
@@ -136,15 +126,5 @@ class Chimo with AppButton {
       memWidth: memWidth,
       memHeight: memHeight,
     );
-  }
-
-  static Widget text(
-    String text, {
-    TextStyle? style,
-    TextAlign? textAlign,
-    int? maxLines,
-    TextOverflow? overflow,
-  }) {
-    return Text(text, style: style, textAlign: textAlign, maxLines: maxLines, overflow: overflow);
   }
 }

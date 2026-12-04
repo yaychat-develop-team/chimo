@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -5,7 +6,10 @@ import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/cash.pb.dart';
 import '../../../../../common/models/server_client/commodity.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// 普通礼物 4 列网格。
 class RoomGiftCashGrid extends StatelessWidget {
@@ -27,11 +31,8 @@ class RoomGiftCashGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (gifts.isEmpty) {
-      return const Center(
-        child: Text(
-          'No gifts available',
-          style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 14),
-        ),
+      return Center(
+        child: CMText.text('No gifts available').setSpSize(14).setColor(AppColors.gray9A9A9A),
       );
     }
     return GridView.builder(
@@ -72,43 +73,33 @@ class RoomGiftCashGrid extends StatelessWidget {
                           width: 56.w,
                           height: 56.w,
                           fit: BoxFit.contain,
-                          error: const Text('🎁', style: TextStyle(fontSize: 28)),
+                          error: CMText.text('🎁').setSpSize(28),
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      4.vGap,
                       Opacity(
                         opacity: locked ? 0.5 : 1,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Text(
-                            gift.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                          child: CMText.text(gift.name)
+                              .setSpSize(12)
+                              .setWeight(.w500)
+                              .setMaxLines(1)
+                              .setTextAlign(.center)
+                              .setOverflow(.ellipsis),
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      2.vGap,
                       Opacity(
                         opacity: locked ? 0.3 : 1,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Chimo.image(AppAssets.coin, width: 12, height: 12),
-                            const SizedBox(width: 3),
-                            Text(
+                            3.hGap,
+                            CMText.text(
                               '${gift.price}',
-                              style: const TextStyle(
-                                color: AppColors.gray9A9A9A,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            ).setSpSize(11).setWeight(.w500).setColor(AppColors.gray9A9A9A),
                           ],
                         ),
                       ),
@@ -158,10 +149,7 @@ class _LuckyTag extends StatelessWidget {
         gradient: LinearGradient(colors: [Color(0xFFEB436C), Color(0xFFFF5C24)]),
       ),
       alignment: Alignment.center,
-      child: const Text(
-        'Lucky',
-        style: TextStyle(color: AppColors.white, fontSize: 9, fontWeight: FontWeight.w500),
-      ),
+      child: CMText.text('Lucky').setSpSize(9).setWeight(.w500),
     );
   }
 }
@@ -188,10 +176,7 @@ class _VipTag extends StatelessWidget {
         ),
       ),
       alignment: Alignment.center,
-      child: const Text(
-        'VIP',
-        style: TextStyle(color: Color(0xFF7D2729), fontSize: 9, fontWeight: FontWeight.w500),
-      ),
+      child: CMText.text('VIP').setSpSize(9).setWeight(.w500).setColor(Color(0xFF7D2729)),
     );
   }
 }
@@ -212,11 +197,8 @@ class RoomGiftInteractiveList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (gifts.isEmpty) {
-      return const Center(
-        child: Text(
-          'No gifts available',
-          style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 14),
-        ),
+      return Center(
+        child: CMText.text('No gifts available').setSpSize(14).setColor(AppColors.gray9A9A9A),
       );
     }
     const iconSize = 72.0;
@@ -228,77 +210,63 @@ class RoomGiftInteractiveList extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           scrollDirection: Axis.horizontal,
           itemCount: gifts.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => 10.hGap,
           itemBuilder: (context, index) {
             final gift = gifts[index];
             final on = index == selected;
-            return GestureDetector(
-              onTap: () => onSelect(index),
-              child: Container(
-                width: 115,
-                height: 182,
-                alignment: Alignment.topCenter,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: on ? AppColors.green29EEAA : Colors.white24, width: 1),
-                  color: on ? AppColors.black2A2A2A.withValues(alpha: 0.55) : null,
-                ),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 4),
-                    SizedBox(
-                      width: iconSize,
-                      height: iconSize,
-                      child: Chimo.image(
-                        gift.icon,
+            return CmWidget(
+                  child: Column(
+                    children: [
+                      4.vGap,
+                      SizedBox(
                         width: iconSize,
                         height: iconSize,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                        error: const SizedBox(
+                        child: Chimo.image(
+                          gift.icon,
                           width: iconSize,
                           height: iconSize,
-                          child: Center(child: Text('🎁', style: TextStyle(fontSize: 32))),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      gift.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.white, fontSize: 15),
-                    ),
-                    const SizedBox(height: 5),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Text(
-                          gift.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: AppColors.gray9A9A9A,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w400,
+                          fit: BoxFit.contain,
+                          alignment: Alignment.center,
+                          error: SizedBox(
+                            width: iconSize,
+                            height: iconSize,
+                            child: Center(child: CMText.text('🎁').setSpSize(32)),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${gift.price} Coin/Person',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.white, fontSize: 11),
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                ),
-              ),
-            );
+                      10.vGap,
+                      CMText.text(
+                        gift.name,
+                      ).setSpSize(15).setMaxLines(1).setTextAlign(.center).setOverflow(.ellipsis),
+                      5.vGap,
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: CMText.text(gift.description)
+                              .setSpSize(11)
+                              .setWeight(.w400)
+                              .setColor(AppColors.gray9A9A9A)
+                              .setMaxLines(2)
+                              .setTextAlign(.center)
+                              .setOverflow(.ellipsis),
+                        ),
+                      ),
+                      3.vGap,
+                      CMText.text(
+                        '${gift.price} Coin/Person',
+                      ).setSpSize(11).setMaxLines(1).setOverflow(.ellipsis),
+                      10.vGap,
+                    ],
+                  ),
+                )
+                .setSize(width: 115, height: 182)
+                .setAlignment(Alignment.topCenter)
+                .setBackground(
+                  on ? AppColors.black2A2A2A.withValues(alpha: 0.55) : Colors.transparent,
+                )
+                .setRadius(16)
+                .setBorder(Border.all(color: on ? AppColors.green29EEAA : Colors.white24, width: 1))
+                .setOnTap(() => onSelect(index));
           },
         ),
       ),
@@ -345,11 +313,12 @@ class RoomGiftBagGrid extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Package is empty',
-              style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 14),
+            CMText.text('Package is empty').setSpSize(14).setColor(AppColors.gray9A9A9A),
+            CmButton(
+              CMText.text('Retry').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+              padding: const EdgeInsets.all(12),
+              onTap: onRetry,
             ),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
           ],
         ),
       );
@@ -367,88 +336,69 @@ class RoomGiftBagGrid extends StatelessWidget {
         final item = items[index];
         final on = index == selected;
         final privilege = isPrivilegeCard(item);
-        return GestureDetector(
-          onTap: () => onSelect(index),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: on ? AppColors.green29EEAA : Colors.transparent,
-                width: 1.5,
-              ),
-              color: on ? AppColors.black2A2A2A.withValues(alpha: 0.55) : null,
-            ),
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Chimo.image(
-                        item.url,
-                        width: 52,
-                        height: 52,
-                        fit: BoxFit.contain,
-                        error: const Text('🎁', style: TextStyle(fontSize: 28)),
-                      ),
-                      const SizedBox(height: 4),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(
-                          item.name,
-                          maxLines: privilege ? 2 : 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
+        return CmWidget(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Chimo.image(
+                          item.url,
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.contain,
+                          error: CMText.text('🎁').setSpSize(28),
                         ),
-                      ),
-                      if (item.type != CommodityType.GIFT && !privilege) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          validityLabel(item),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.gray9A9A9A,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                          ),
+                        4.vGap,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: CMText.text(item.name)
+                              .setSpSize(12)
+                              .setWeight(.w500)
+                              .setMaxLines(privilege ? 2 : 1)
+                              .setTextAlign(.center)
+                              .setOverflow(.ellipsis),
                         ),
+                        if (item.type != CommodityType.GIFT && !privilege) ...[
+                          2.vGap,
+                          CMText.text(validityLabel(item))
+                              .setSpSize(10)
+                              .setWeight(.w400)
+                              .setColor(AppColors.gray9A9A9A)
+                              .setMaxLines(1)
+                              .setOverflow(.ellipsis),
+                        ],
                       ],
-                    ],
-                  ),
-                ),
-                if (item.num > 1 && !privilege)
-                  Positioned(
-                    right: 4,
-                    top: 4,
-                    child: Container(
-                      constraints: const BoxConstraints(minWidth: 16),
-                      height: 16,
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: AppColors.green29EEAA,
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                      ),
-                      child: Text(
-                        '${item.num}',
-                        style: const TextStyle(
-                          color: AppColors.black,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
                     ),
                   ),
-              ],
-            ),
-          ),
-        );
+                  if (item.num > 1 && !privilege)
+                    Positioned(
+                      right: 4,
+                      top: 4,
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 16),
+                        height: 16,
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: AppColors.green29EEAA,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        child: CMText.text(
+                          '${item.num}',
+                        ).setSpSize(10).setWeight(.w700).setColor(AppColors.black),
+                      ),
+                    ),
+                ],
+              ),
+            )
+            .setBackground(on ? AppColors.black2A2A2A.withValues(alpha: 0.55) : Colors.transparent)
+            .setRadius(14)
+            .setBorder(
+              Border.all(color: on ? AppColors.green29EEAA : Colors.transparent, width: 1.5),
+            )
+            .setOnTap(() => onSelect(index));
       },
     );
   }

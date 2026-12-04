@@ -8,6 +8,7 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/utils/text_fmt.dart';
 import '../../../../common/widgets/app_image.dart';
@@ -15,6 +16,8 @@ import '../../../../common/widgets/app_pull_refresh.dart';
 import '../../logic/room_rank_logic.dart';
 import '../../service/room_service.dart';
 import '../../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间排行榜。UI 对齐 Cosmic Lounge；数据对齐 joyride `getChannelUserList`。
 ///
@@ -61,19 +64,19 @@ class RoomRankSheet extends StatelessWidget {
             }),
             Column(
               children: [
-                SizedBox(height: 24.w),
+                24.vGap,
                 _Tabs(logic: logic),
                 Obx(() {
                   if (!logic.showPeriod) return const SizedBox.shrink();
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const SizedBox(height: 12),
+                      12.vGap,
                       _PeriodSwitch(logic: logic),
                     ],
                   );
                 }),
-                const SizedBox(height: 8),
+                8.vGap,
                 Expanded(
                   child: _Body(logic: logic, bottomInset: bottom),
                 ),
@@ -107,23 +110,17 @@ class _Tabs extends StatelessWidget {
           children: _items.map((item) {
             final selected = tab == item.$1;
             return Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => logic.selectTab(item.$1),
+              child: CmWidget(
                 child: Column(
                   children: [
-                    Text(
-                      item.$2,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: selected ? AppColors.white : AppColors.white60,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
+                    CMText.text(item.$2)
+                        .setSpSize(13)
+                        .setWeight(.w600)
+                        .setColor(selected ? AppColors.white : AppColors.white60)
+                        .setMaxLines(1)
+                        .setTextAlign(.center)
+                        .setOverflow(.ellipsis),
+                    6.vGap,
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
                       height: 3,
@@ -135,7 +132,7 @@ class _Tabs extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
+              ).setOnTap(() => logic.selectTab(item.$1)),
             );
           }).toList(),
         ),
@@ -153,21 +150,18 @@ class _PeriodSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       final period = logic.period.value;
-      return Container(
-        height: 32,
-        width: 168,
-        padding: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          color: AppColors.rgba(255, 255, 255, 0.12),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            _chip('Daily', RoomRankPeriod.daily, period),
-            _chip('Weekly', RoomRankPeriod.weekly, period),
-          ],
-        ),
-      );
+      return CmWidget(
+            child: Row(
+              children: [
+                _chip('Daily', RoomRankPeriod.daily, period),
+                _chip('Weekly', RoomRankPeriod.weekly, period),
+              ],
+            ),
+          )
+          .setSize(width: 168, height: 32)
+          .setPadding(const EdgeInsets.all(2))
+          .setBackground(AppColors.rgba(255, 255, 255, 0.12))
+          .setRadius(16);
     });
   }
 
@@ -183,14 +177,9 @@ class _PeriodSwitch extends StatelessWidget {
             color: on ? AppColors.white : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
           ),
-          child: Text(
+          child: CMText.text(
             label,
-            style: TextStyle(
-              color: on ? AppColors.black1F2518 : AppColors.white70,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          ).setSpSize(12).setWeight(.w700).setColor(on ? AppColors.black1F2518 : AppColors.white70),
         ),
       ),
     );
@@ -211,19 +200,13 @@ class _Body extends StatelessWidget {
       }
       if (logic.error.value.isNotEmpty && logic.users.isEmpty) {
         return Center(
-          child: GestureDetector(
-            onTap: logic.load,
-            child: Text(
-              logic.error.value,
-              style: const TextStyle(color: AppColors.white60, fontSize: 13),
-            ),
-          ),
+          child: CmWidget(
+            child: CMText.text(logic.error.value).setSpSize(13).setColor(AppColors.white60),
+          ).setOnTap(logic.load),
         );
       }
       if (logic.users.isEmpty) {
-        return const Center(
-          child: Text('No data yet', style: TextStyle(color: AppColors.white60)),
-        );
+        return Center(child: CMText.text('No data yet').setColor(AppColors.white60));
       }
 
       final self = logic.myself.value;
@@ -244,7 +227,7 @@ class _Body extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _Podium(users: logic.topThree),
-                      const SizedBox(height: 12),
+                      12.vGap,
                     ],
                   ),
                 ),
@@ -297,9 +280,9 @@ class _Podium extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           _PodiumSlot(user: second, rank: 2),
-          SizedBox(width: 12.w),
+          12.hGap,
           _PodiumSlot(user: first, rank: 1, elevate: true),
-          SizedBox(width: 12.w),
+          12.hGap,
           _PodiumSlot(user: third, rank: 3),
         ],
       ),
@@ -366,33 +349,23 @@ class _PodiumSlot extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Text(
-                      user!.nickname,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
+                    CMText.text(user!.nickname)
+                        .setSpSize(12)
+                        .setWeight(.w700)
+                        .setMaxLines(1)
+                        .setTextAlign(.center)
+                        .setOverflow(.ellipsis),
+                    3.vGap,
                     _UserTags(user: user!),
-                    const SizedBox(height: 4),
+                    4.vGap,
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Chimo.image(AppAssets.coin, width: 12, height: 12),
-                        const SizedBox(width: 2),
-                        Text(
+                        2.hGap,
+                        CMText.text(
                           TextFmt.roomCount(user!.contributionValue),
-                          style: const TextStyle(
-                            color: AppColors.yellowFFD400,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                        ).setSpSize(11).setWeight(.w700).setColor(AppColors.yellowFFD400),
                       ],
                     ),
                   ],
@@ -417,90 +390,60 @@ class _RankRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rankText = (user.rank > 0 ? user.rank : index + 1).toString().padLeft(2, '0');
-    return GestureDetector(
-      onTap: () => _openUser(user),
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        height: 64,
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(
-          color: AppColors.rgba(255, 255, 255, 0.04),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 28,
-              child: Text(
-                rankText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.white60,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
+    return CmWidget(
+          child: Row(
+            children: [
+              SizedBox(
+                width: 28,
+                child: CMText.text(
+                  rankText,
+                ).setSpSize(14).setWeight(.w700).setColor(AppColors.white60).setTextAlign(.center),
+              ),
+              6.hGap,
+              AppImage.avatar(user.avatar, size: 40.w),
+              10.hGap,
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text(
+                      user.nickname,
+                    ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                    3.vGap,
+                    _UserTags(user: user),
+                  ],
                 ),
               ),
-            ),
-            const SizedBox(width: 6),
-            AppImage.avatar(user.avatar, size: 40.w),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    user.nickname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  _UserTags(user: user),
-                ],
-              ),
-            ),
-            if (showValue)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Chimo.image(AppAssets.coin, width: 14, height: 14),
-                  const SizedBox(width: 3),
-                  Text(
-                    TextFmt.roomCount(user.contributionValue),
-                    style: const TextStyle(
-                      color: AppColors.yellowFFD400,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              )
-            else if (seatNo != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.white12,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  'Seat $seatNo',
-                  style: const TextStyle(
-                    color: AppColors.white70,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
+              if (showValue)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Chimo.image(AppAssets.coin, width: 14, height: 14),
+                    3.hGap,
+                    CMText.text(
+                      TextFmt.roomCount(user.contributionValue),
+                    ).setSpSize(13).setWeight(.w700).setColor(AppColors.yellowFFD400),
+                  ],
+                )
+              else if (seatNo != null)
+                CmWidget(
+                      child: CMText.text(
+                        'Seat $seatNo',
+                      ).setSpSize(11).setWeight(.w600).setColor(AppColors.white70),
+                    )
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 10, vertical: 4))
+                    .setBackground(AppColors.white12)
+                    .setRadius(12),
+            ],
+          ),
+        )
+        .setSize(height: 64)
+        .setMargin(const EdgeInsets.only(bottom: 8))
+        .setPadding(const EdgeInsets.symmetric(horizontal: 10))
+        .setBackground(AppColors.rgba(255, 255, 255, 0.04))
+        .setRadius(14)
+        .setOnTap(() => _openUser(user));
   }
 }
 
@@ -521,42 +464,25 @@ class _SelfBar extends StatelessWidget {
         color: AppColors.rgba(35, 39, 96, 1),
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
       ),
-      child: GestureDetector(
-        onTap: () => _openUser(user),
-        behavior: HitTestBehavior.opaque,
+      child: CmWidget(
         child: Row(
           children: [
             SizedBox(
               width: 28,
-              child: Text(
-                rank,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: CMText.text(rank).setSpSize(14).setWeight(.w700).setTextAlign(.center),
             ),
-            const SizedBox(width: 6),
+            6.hGap,
             AppImage.avatar(user.avatar, size: 40.w),
-            const SizedBox(width: 10),
+            10.hGap,
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  CMText.text(
                     user.nickname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
+                  ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                  3.vGap,
                   _UserTags(user: user),
                 ],
               ),
@@ -565,20 +491,15 @@ class _SelfBar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Chimo.image(AppAssets.coin, width: 14, height: 14),
-                const SizedBox(width: 3),
-                Text(
+                3.hGap,
+                CMText.text(
                   TextFmt.roomCount(user.contributionValue),
-                  style: const TextStyle(
-                    color: AppColors.yellowFFD400,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                ).setSpSize(13).setWeight(.w700).setColor(AppColors.yellowFFD400),
               ],
             ),
           ],
         ),
-      ),
+      ).setOnTap(() => _openUser(user)),
     );
   }
 }
@@ -616,27 +537,16 @@ class _UserTags extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Chimo.image(male ? AppAssets.roomMale : AppAssets.roomFemale, width: 14, height: 14),
-        const SizedBox(width: 4),
+        4.hGap,
         if (vipIcon.isNotEmpty)
           Chimo.image(vipIcon, height: 16, fit: BoxFit.fitHeight)
         else if (user.vipLevel > 0)
-          Container(
-            height: 16,
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.white20,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              '${user.vipLevel}',
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
+          CmWidget(child: CMText.text('${user.vipLevel}').setSpSize(10).setWeight(.w700))
+              .setSize(height: 16)
+              .setPadding(const EdgeInsets.symmetric(horizontal: 5))
+              .setAlignment(Alignment.center)
+              .setBackground(AppColors.white20)
+              .setRadius(8),
       ],
     );
   }

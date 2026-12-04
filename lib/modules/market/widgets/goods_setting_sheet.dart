@@ -12,11 +12,14 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
 import 'market_sheet_frame.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 上架设置。对齐 joyride `GoodsSettingPage`。
 class GoodsSettingSheet extends StatefulWidget {
@@ -68,25 +71,12 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
             ),
             child: Column(
               children: [
-                AppImage.image(
-                  widget.item.url,
-                  width: 120.w,
-                  height: 120.w,
-                  fit: BoxFit.contain,
-                ),
-                SizedBox(height: 16.w),
-                Text(
-                  widget.item.name,
-                  maxLines: 1,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 6.w),
+                AppImage.image(widget.item.url, width: 120.w, height: 120.w, fit: BoxFit.contain),
+                16.vGap,
+                CMText.text(widget.item.name).setSpSize(18).setWeight(.w700).setMaxLines(1),
+                6.vGap,
                 _periodCount,
-                SizedBox(height: 42.w),
+                42.vGap,
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text.rich(
@@ -102,18 +92,15 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                         ),
                         TextSpan(
                           text: '(Max: $_maxCount)',
-                          style: TextStyle(
-                            color: Colors.white54,
-                            fontSize: 13.sp,
-                          ),
+                          style: TextStyle(color: Colors.white54, fontSize: 13.sp),
                         ),
                       ],
                     ),
                   ),
                 ),
-                SizedBox(height: 12.w),
+                12.vGap,
                 _stepper(_countCtrl, 1, _maxCount),
-                SizedBox(height: 24.w),
+                24.vGap,
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text.rich(
@@ -129,61 +116,50 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                         ),
                         TextSpan(
                           text: '(Maximum: $_maxPrice coins)',
-                          style: TextStyle(
-                            color: Colors.white54,
-                            fontSize: 13.sp,
-                          ),
+                          style: TextStyle(color: Colors.white54, fontSize: 13.sp),
                         ),
                       ],
                     ),
                   ),
                 ),
-                SizedBox(height: 12.w),
-                Container(
-                  height: 40.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20.w),
-                    border: Border.all(color: Colors.white24),
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 20.w),
-                      Chimo.image(AppAssets.coin, width: 18, height: 18),
-                      Expanded(
-                        child: TextField(
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          keyboardType: TextInputType.number,
-                          controller: _priceCtrl,
-                          cursorColor: Colors.white,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          decoration: InputDecoration(
-                            contentPadding: EdgeInsets.only(bottom: 8.w),
-                            border: InputBorder.none,
-                            hintText: 'Enter price',
-                            hintStyle: TextStyle(
-                              color: Colors.white30,
-                              fontSize: 13.sp,
+                12.vGap,
+                CmWidget(
+                      child: Row(
+                        children: [
+                          20.hGap,
+                          Chimo.image(AppAssets.coin, width: 18, height: 18),
+                          Expanded(
+                            child: TextField(
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: AppColors.white,
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              keyboardType: TextInputType.number,
+                              controller: _priceCtrl,
+                              cursorColor: Colors.white,
+                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              decoration: InputDecoration(
+                                contentPadding: EdgeInsets.only(bottom: 8.w),
+                                border: InputBorder.none,
+                                hintText: 'Enter price',
+                                hintStyle: TextStyle(color: Colors.white30, fontSize: 13.sp),
+                              ),
                             ),
                           ),
-                        ),
+                          38.hGap,
+                        ],
                       ),
-                      SizedBox(width: 38.w),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 12.w),
-                Text(
+                    )
+                    .setSize(height: 40.w)
+                    .setBorder(Border.all(color: Colors.white24))
+                    .setRadius(20.w),
+                12.vGap,
+                CMText.text(
                   'Tip: ${widget.rate ?? 0}% service fee will be charged for this transaction.',
-                  style: TextStyle(color: Colors.white54, fontSize: 11.sp),
-                ),
-                SizedBox(height: 24.w),
+                ).setSpSize(11).setColor(Colors.white54),
+                24.vGap,
                 GestureDetector(
                   onTap: _submit,
                   child: Container(
@@ -196,14 +172,7 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                         fit: BoxFit.fill,
                       ),
                     ),
-                    child: Text(
-                      'Sell',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: CMText.text('Sell').setSpSize(16).setWeight(.w700),
                   ),
                 ),
               ],
@@ -212,10 +181,9 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
           Positioned(
             top: 16.w,
             right: 16.w,
-            child: GestureDetector(
-              onTap: () => Get.back(),
+            child: CmWidget(
               child: Chimo.image(AppAssets.marketClose, width: 28, height: 28),
-            ),
+            ).setOnTap(() => Get.back()),
           ),
         ],
       ),
@@ -226,25 +194,14 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
     mainAxisSize: MainAxisSize.min,
     children: [
       if (widget.item.period > 0)
-        Text(
-          '${widget.item.period} Days',
-          style: TextStyle(color: Colors.white54, fontSize: 10.sp),
-        ),
-      SizedBox(width: 3.w),
+        CMText.text('${widget.item.period} Days').setSpSize(10).setColor(Colors.white54),
+      3.hGap,
       Container(
         padding: EdgeInsets.symmetric(horizontal: 4.w),
-        decoration: const ShapeDecoration(
-          shape: StadiumBorder(),
-          color: Color(0x1AFDF652),
-        ),
-        child: Text(
+        decoration: const ShapeDecoration(shape: StadiumBorder(), color: Color(0x1AFDF652)),
+        child: CMText.text(
           '×${widget.item.count}',
-          style: TextStyle(
-            color: const Color(0xFFFDF652),
-            fontSize: 9.sp,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
+        ).setSpSize(9).setWeight(.w900).setColor(const Color(0xFFFDF652)),
       ),
     ],
   );
@@ -254,28 +211,19 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
       height: 40.w,
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () {
-              final v = int.tryParse(ctrl.text) ?? min;
-              if (v > min) {
-                ctrl.text = '${v - 1}';
-              } else {
-                AppToast.info('Minimum is $min');
-              }
-            },
-            child: AppImage.image(
-              AppAssets.marketReduce,
-              width: 40.w,
-              height: 40.w,
-            ),
-          ),
-          SizedBox(width: 6.w),
+          CmWidget(
+            child: AppImage.image(AppAssets.marketReduce, width: 40.w, height: 40.w),
+          ).setOnTap(() {
+            final v = int.tryParse(ctrl.text) ?? min;
+            if (v > min) {
+              ctrl.text = '${v - 1}';
+            } else {
+              AppToast.info('Minimum is $min');
+            }
+          }),
+          6.hGap,
           Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.w),
-                border: Border.all(color: Colors.white24),
-              ),
+            child: CmWidget(
               child: TextField(
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -292,24 +240,19 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                   border: InputBorder.none,
                 ),
               ),
-            ),
+            ).setBorder(Border.all(color: Colors.white24)).setRadius(20.w),
           ),
-          SizedBox(width: 6.w),
-          GestureDetector(
-            onTap: () {
-              final v = int.tryParse(ctrl.text) ?? min;
-              if (v < max) {
-                ctrl.text = '${v + 1}';
-              } else {
-                AppToast.info('Maximum is $max');
-              }
-            },
-            child: AppImage.image(
-              AppAssets.marketPlus,
-              width: 40.w,
-              height: 40.w,
-            ),
-          ),
+          6.hGap,
+          CmWidget(
+            child: AppImage.image(AppAssets.marketPlus, width: 40.w, height: 40.w),
+          ).setOnTap(() {
+            final v = int.tryParse(ctrl.text) ?? min;
+            if (v < max) {
+              ctrl.text = '${v + 1}';
+            } else {
+              AppToast.info('Maximum is $max');
+            }
+          }),
         ],
       ),
     );

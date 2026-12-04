@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 import '../../../../../app/app_jumper.dart';
 import '../../../../../app/chimo_api.dart';
@@ -8,6 +10,8 @@ import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
@@ -82,16 +86,10 @@ class _CpRankSheetState extends State<CpRankSheet> {
           Positioned.fill(child: Chimo.image(AppAssets.cpHeartRankBg, fit: BoxFit.cover)),
           Column(
             children: [
-              SizedBox(height: 16.w),
-              Text(
+              16.vGap,
+              CMText.text(
                 'Heart Rank',
-                style: TextStyle(
-                  color: AppColors.black111111,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                ),
-              ),
+              ).setSpSize(16).setWeight(.w800).setColor(AppColors.black111111).setHeight(1.2),
               Expanded(
                 child: Column(
                   children: [
@@ -109,13 +107,14 @@ class _CpRankSheetState extends State<CpRankSheet> {
                         emptyBuilder: () => _loading
                             ? const Center(child: CupertinoActivityIndicator(color: _rankPink))
                             : Center(
-                                child: TextButton(
-                                  onPressed: _loadData,
-                                  child: const Text(
-                                    'No data\nRetry',
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(color: _rankPink),
-                                  ),
+                                child: CmButton(
+                                  CMText.text('No data\nRetry')
+                                      .setSize(14)
+                                      .setWeight(.w500)
+                                      .setColor(_rankPink)
+                                      .setTextAlign(.center),
+                                  padding: const EdgeInsets.all(12),
+                                  onTap: _loadData,
                                 ),
                               ),
                         itemBuilder: (context, index) => _rankItem(index + 2, _rankList[index + 1]),
@@ -158,11 +157,7 @@ class _CpRankSheetState extends State<CpRankSheet> {
             child: Center(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  _topUser(item.from),
-                  Chimo.gap(width: 4.w),
-                  _topUser(item.to),
-                ],
+                children: [_topUser(item.from), 4.hGap, _topUser(item.to)],
               ),
             ),
           ),
@@ -177,18 +172,14 @@ class _CpRankSheetState extends State<CpRankSheet> {
             left: 0,
             right: 0,
             child: Center(
-              child: Text(
-                TextFmt.wan(item.heart.toInt()),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: _scoreBrown,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w800,
-                  fontStyle: FontStyle.italic,
-                  height: 1,
-                  shadows: [Shadow(color: Colors.white.withValues(alpha: 0.55), blurRadius: 2)],
-                ),
-              ),
+              child: CMText.text(TextFmt.wan(item.heart.toInt()))
+                  .setColor(_scoreBrown)
+                  .setSpSize(14)
+                  .setWeight(FontWeight.w800)
+                  .setFontStyle(FontStyle.italic)
+                  .setHeight(1)
+                  .setShadows([Shadow(color: Colors.white.withValues(alpha: 0.55), blurRadius: 2)])
+                  .setTextAlign(TextAlign.center),
             ),
           ),
         ],
@@ -197,12 +188,7 @@ class _CpRankSheetState extends State<CpRankSheet> {
   }
 
   Widget _topUser(RankUser user) {
-    return GestureDetector(
-      onTap: () => AppJumper.showUserProfileSheet(
-        uid: '${user.id}',
-        name: user.nickname,
-        avatar: user.avatar,
-      ),
+    return CmWidget(
       child: SizedBox(
         width: _avatarSize,
         child: Column(
@@ -226,76 +212,68 @@ class _CpRankSheetState extends State<CpRankSheet> {
                   borderRadius: BorderRadius.circular(10.r),
                   gradient: const LinearGradient(colors: [Color(0xFFFF7AB8), Color(0xFFFF4D9A)]),
                 ),
-                child: Text(
-                  _nick(user.nickname),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w600,
-                    height: 1.1,
-                  ),
-                ),
+                child: CMText.text(_nick(user.nickname))
+                    .setSpSize(10)
+                    .setWeight(.w600)
+                    .setHeight(1.1)
+                    .setMaxLines(1)
+                    .setTextAlign(.center)
+                    .setOverflow(.ellipsis),
               ),
             ),
           ],
         ),
+      ),
+    ).setOnTap(
+      () => AppJumper.showUserProfileSheet(
+        uid: '${user.id}',
+        name: user.nickname,
+        avatar: user.avatar,
       ),
     );
   }
 
   /// 2+：排名 | 叠头像+心 | 双昵称 | 心动值
   Widget _rankItem(int rank, CPHeartRankItem item) {
-    return Container(
-      height: 64.w,
-      margin: EdgeInsets.only(bottom: 8.w),
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(36.r), color: _rowBg),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 28.w,
-            child: Text(
-              '$rank',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: _rankPink,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w900,
-                height: 1,
+    return CmWidget(
+          child: Row(
+            children: [
+              SizedBox(
+                width: 28.w,
+                child: CMText.text('$rank')
+                    .setSpSize(16)
+                    .setWeight(.w900)
+                    .setColor(_rankPink)
+                    .setHeight(1)
+                    .setTextAlign(.center),
               ),
-            ),
+              4.hGap,
+              _pairAvatars(item.from, item.to),
+              10.hGap,
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _nameLine(item.from.nickname, _nameTop),
+                    4.vGap,
+                    _nameLine(item.to.nickname, _nameBottom),
+                  ],
+                ),
+              ),
+              Chimo.image(AppAssets.cpRankLoveIcon, width: 14, height: 12),
+              4.hGap,
+              CMText.text(
+                TextFmt.wan(item.heart.toInt()),
+              ).setSpSize(13).setWeight(.w700).setColor(_rankPink).setHeight(1),
+            ],
           ),
-          SizedBox(width: 4.w),
-          _pairAvatars(item.from, item.to),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _nameLine(item.from.nickname, _nameTop),
-                SizedBox(height: 4.w),
-                _nameLine(item.to.nickname, _nameBottom),
-              ],
-            ),
-          ),
-          Chimo.image(AppAssets.cpRankLoveIcon, width: 14, height: 12),
-          SizedBox(width: 4.w),
-          Text(
-            TextFmt.wan(item.heart.toInt()),
-            style: TextStyle(
-              color: _rankPink,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w700,
-              height: 1,
-            ),
-          ),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 64.w)
+        .setMargin(EdgeInsets.only(bottom: 8.w))
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
+        .setBackground(_rowBg)
+        .setRadius(36.r);
   }
 
   Widget _nameLine(String name, Color color) {
@@ -303,17 +281,13 @@ class _CpRankSheetState extends State<CpRankSheet> {
       child: Container(
         height: 17.w,
         alignment: Alignment.center,
-        child: Text(
-          _nick(name),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: color,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w600,
-            height: 1.15,
-          ),
-        ),
+        child: CMText.text(_nick(name))
+            .setSpSize(12)
+            .setWeight(.w600)
+            .setColor(color)
+            .setHeight(1.15)
+            .setMaxLines(1)
+            .setOverflow(.ellipsis),
       ),
     );
   }

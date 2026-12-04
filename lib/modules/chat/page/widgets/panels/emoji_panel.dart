@@ -1,12 +1,14 @@
-
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../app/network/http/api_result.dart';
 import '../../../../../common/models/server_client/emote.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/theme/app_emoji.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 贴纸（表情包）的取数与发送。私聊传入，群聊传 null，面板就只剩 emoji 网格。
 class ChatStickerSource {
@@ -218,23 +220,16 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
 
   // ------------------------------------------------------------- 贴纸 tab 行
   Widget _tabChip({required bool selected, required Widget child, required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: UnconstrainedBox(
-        child: Container(
-          width: 32,
-          height: 32,
-          margin: const EdgeInsets.symmetric(horizontal: 5),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.white30 : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          alignment: Alignment.center,
-          child: child,
-        ),
+        child: CmWidget(child: child)
+            .setSize(width: 32, height: 32)
+            .setMargin(const EdgeInsets.symmetric(horizontal: 5))
+            .setBackground(selected ? AppColors.white30 : Colors.transparent)
+            .setRadius(8)
+            .setAlignment(Alignment.center),
       ),
-    );
+    ).setOnTap(onTap);
   }
 
   Widget _packCover(Emoticons pack) {
@@ -294,7 +289,7 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
           child: Chimo.image(AppAssets.voiceDeleteIcon, width: 18, fit: BoxFit.fitWidth),
         ),
       ),
-      const SizedBox(width: 10),
+      10.hGap,
       GestureDetector(
         onTap: widget.canSend ? widget.onSend : null,
         child: Opacity(
@@ -304,14 +299,9 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
             height: 36,
             decoration: const ShapeDecoration(shape: StadiumBorder(), color: AppColors.green00F875),
             alignment: Alignment.center,
-            child: const Text(
+            child: CMText.text(
               'Send',
-              style: TextStyle(
-                color: AppColors.black111111,
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            ).setSpSize(14).setWeight(.w500).setColor(AppColors.black111111),
           ),
         ),
       ),
@@ -324,40 +314,27 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
       child: Row(
         children: [
           const Spacer(),
-          GestureDetector(
-            onTap: widget.onBackspace,
-            child: Container(
-              width: 44,
-              height: 36,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.grayE8E8E8),
-              ),
-              child: const Icon(Icons.backspace_outlined, size: 20, color: AppColors.gray6E6E6E),
-            ),
-          ),
-          const SizedBox(width: 10),
-          GestureDetector(
-            onTap: widget.canSend ? widget.onSend : null,
-            child: Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: widget.canSend ? AppColors.green00F875 : AppColors.grayE8E8E8,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Text(
-                'Send',
-                style: TextStyle(
-                  color: widget.canSend ? Colors.black : AppColors.gray9A9A9A,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          ),
+          CmWidget(
+                child: const Icon(Icons.backspace_outlined, size: 20, color: AppColors.gray6E6E6E),
+              )
+              .setSize(width: 44, height: 36)
+              .setBackground(Colors.white)
+              .setRadius(10)
+              .setBorder(Border.all(color: AppColors.grayE8E8E8))
+              .setOnTap(widget.onBackspace),
+          10.hGap,
+          CmWidget(
+                child: CMText.text('Send')
+                    .setSpSize(14)
+                    .setWeight(.w800)
+                    .setColor(widget.canSend ? Colors.black : AppColors.gray9A9A9A),
+              )
+              .setSize(height: 36)
+              .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+              .setAlignment(Alignment.center)
+              .setBackground(widget.canSend ? AppColors.green00F875 : AppColors.grayE8E8E8)
+              .setRadius(18)
+              .setOnTap(widget.canSend ? widget.onSend : null),
         ],
       ),
     );
@@ -381,16 +358,13 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
       itemCount: _glyphs.length,
       itemBuilder: (context, index) {
         final emoji = _glyphs[index];
-        return GestureDetector(
-          onTap: () => widget.onEmojiTap(emoji),
-          behavior: HitTestBehavior.opaque,
+        return CmWidget(
           child: Center(
-            child: Text(
+            child: CMText.text(
               emoji,
-              style: TextStyle(fontSize: widget.style.glyphFontSize).withAppEmojiFont,
-            ),
+            ).setSpSize(widget.style.glyphFontSize).setFontFamily(AppEmoji.fontFamily),
           ),
-        );
+        ).setOnTap(() => widget.onEmojiTap(emoji));
       },
     );
     if (widget.style.actions != ChatEmojiActions.floatingPills) return grid;
@@ -419,9 +393,7 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
       );
     }
     if (stickers.isEmpty) {
-      return const Center(
-        child: Text('No stickers', style: TextStyle(color: AppColors.grayB0B0B0, fontSize: 13)),
-      );
+      return Center(child: CMText.text('No stickers').setSpSize(13).setColor(AppColors.grayB0B0B0));
     }
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
@@ -436,9 +408,7 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
         final sticker = stickers[index];
         final show = sticker.showUrl.trim();
         final thumb = show.isNotEmpty ? show : sticker.url.trim();
-        return GestureDetector(
-          onTap: () => source.onSend(pack, sticker),
-          behavior: HitTestBehavior.opaque,
+        return CmWidget(
           child: Center(
             child: SizedBox(
               width: 50,
@@ -468,7 +438,7 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
                     ),
             ),
           ),
-        );
+        ).setOnTap(() => source.onSend(pack, sticker));
       },
     );
   }
@@ -494,10 +464,9 @@ class _ChatEmojiPanelState extends State<ChatEmojiPanel> {
                   ? _glyphGrid()
                   : activePack == null
                   ? Center(
-                      child: Text(
+                      child: CMText.text(
                         _packsError ?? 'No sticker packs',
-                        style: const TextStyle(color: AppColors.grayB0B0B0, fontSize: 13),
-                      ),
+                      ).setSpSize(13).setColor(AppColors.grayB0B0B0),
                     )
                   : _stickerGrid(source, activePack),
             ),

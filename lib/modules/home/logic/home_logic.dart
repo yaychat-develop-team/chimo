@@ -1,4 +1,3 @@
-
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
@@ -67,17 +66,14 @@ class HomeLogic extends GetxController {
     final ids = chats.joinedGroupIds;
     final joinedIds = {for (final group in joinedGroups) group.gid};
     final staleJoined = joinedGroups.any((group) => !ids.contains(group.gid));
-    final popularMismatch = popularGroups.any(
-      (group) => group.isJoin != ids.contains(group.gid),
-    );
+    final popularMismatch = popularGroups.any((group) => group.isJoin != ids.contains(group.gid));
     final missingJoined = popularGroups.any(
       (group) => ids.contains(group.gid) && !joinedIds.contains(group.gid),
     );
     if (!staleJoined && !popularMismatch && !missingJoined) return;
 
     final nextPopular = [
-      for (final group in popularGroups)
-        group.withJoined(ids.contains(group.gid)),
+      for (final group in popularGroups) group.withJoined(ids.contains(group.gid)),
     ];
     final nextJoined = [
       for (final group in joinedGroups)
@@ -106,21 +102,14 @@ class HomeLogic extends GetxController {
 
   /// 两张列表和会话列表一起改。加群失败时再调一次（`joined: false`）回滚。
   void setJoined(GroupInfo group, bool joined) {
-    final popularIndex = popularGroups.indexWhere(
-      (item) => item.gid == group.gid,
-    );
+    final popularIndex = popularGroups.indexWhere((item) => item.gid == group.gid);
     if (popularIndex >= 0) {
-      popularGroups[popularIndex] = popularGroups[popularIndex].withJoined(
-        joined,
-      );
+      popularGroups[popularIndex] = popularGroups[popularIndex].withJoined(joined);
     }
 
     if (joined) {
-      final updated = (popularIndex >= 0 ? popularGroups[popularIndex] : group)
-          .withJoined(true);
-      final joinedIndex = joinedGroups.indexWhere(
-        (item) => item.gid == group.gid,
-      );
+      final updated = (popularIndex >= 0 ? popularGroups[popularIndex] : group).withJoined(true);
+      final joinedIndex = joinedGroups.indexWhere((item) => item.gid == group.gid);
       if (joinedIndex < 0) {
         joinedGroups.add(updated);
       } else {
@@ -274,10 +263,7 @@ class HomeLogic extends GetxController {
     try {
       await chats.ensureBoundToCurrentUser();
       final requestPage = pageNum;
-      final popularRes = await ChimoApis.group.list(
-        pageNum: requestPage,
-        pageSize: pageSize,
-      );
+      final popularRes = await ChimoApis.group.list(pageNum: requestPage, pageSize: pageSize);
       final mineRes = await ChimoApis.group.myGroups();
 
       if (!popularRes.ok && popularRes.isNotLogin) {
@@ -287,10 +273,7 @@ class HomeLogic extends GetxController {
 
       final popular = popularRes.data ?? const <GroupInfo>[];
       final mine = mineRes.data ?? const <GroupInfo>[];
-      final joinedFlagIds = {
-        for (final group in mine) group.gid,
-        ...chats.joinedGroupIds,
-      };
+      final joinedFlagIds = {for (final group in mine) group.gid, ...chats.joinedGroupIds};
       final mergedPopularPage = [
         for (final group in popular)
           group.withJoined(group.isJoin || joinedFlagIds.contains(group.gid)),
@@ -322,9 +305,7 @@ class HomeLogic extends GetxController {
       pageNum = requestPage + 1;
       loadError.value = popularRes.ok
           ? null
-          : (popularRes.message.isEmpty
-                ? 'Failed to load groups'
-                : popularRes.message);
+          : (popularRes.message.isEmpty ? 'Failed to load groups' : popularRes.message);
 
       for (final group in joined) {
         if (!chats.joinedGroupIds.contains(group.gid)) chats.joinGroup(group);

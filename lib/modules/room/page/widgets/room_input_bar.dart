@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +9,7 @@ import '../../../../app/chimo_api.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/emote.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_emoji.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../chat/page/widgets/panels/emoji_panel.dart';
@@ -15,6 +17,8 @@ import '../../logic/mic_logic.dart';
 import '../../service/room_service.dart';
 import 'mic_queue_sheet.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 
 /// 房间底栏。顺序：主持排麦管理、上麦、输入框、礼物、消息、功能。
 class RoomInputBar extends StatelessWidget {
@@ -49,13 +53,13 @@ class RoomInputBar extends StatelessWidget {
           children: [
             _manageMic(),
             _mic(),
-            const SizedBox(width: 8),
+            8.hGap,
             Expanded(child: _field(context)),
-            const SizedBox(width: 10),
+            10.hGap,
             _asset(AppAssets.roomGiftMenu, 32.w, onGift, showBgColor: false),
-            const SizedBox(width: 16),
+            16.hGap,
             _asset(AppAssets.roomMsgMenu, 24.w, onMessages),
-            const SizedBox(width: 16),
+            16.hGap,
             _asset(AppAssets.roomFuncMenu, 26.w, onTools),
           ],
         ),
@@ -78,24 +82,12 @@ class RoomInputBar extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Container(
-                height: _barHeight.w,
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  'Wait',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                    height: 1,
-                  ),
-                ),
-              ),
+              CmWidget(child: CMText.text('Wait').setSpSize(12).setWeight(.w600).setHeight(1))
+                  .setSize(height: _barHeight.w)
+                  .setPadding(EdgeInsets.symmetric(horizontal: 10.w))
+                  .setAlignment(Alignment.center)
+                  .setBackground(AppColors.white.withValues(alpha: 0.1))
+                  .setRadius(20),
               if (count > 0)
                 Positioned(
                   top: -4.w,
@@ -109,15 +101,9 @@ class RoomInputBar extends StatelessWidget {
                       shape: StadiumBorder(),
                       color: AppColors.redFF3B30,
                     ),
-                    child: Text(
+                    child: CMText.text(
                       count > 99 ? '99+' : '$count',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 9.sp,
-                        fontWeight: FontWeight.w700,
-                        height: 1,
-                      ),
-                    ),
+                    ).setSpSize(9).setWeight(.w700).setHeight(1),
                   ),
                 ),
             ],
@@ -128,63 +114,58 @@ class RoomInputBar extends StatelessWidget {
   }
 
   Widget _field(BuildContext context) {
-    return GestureDetector(
-      onTap: () => RoomMessageInput.show(context, controller: controller, onSend: onSend),
-      child: Container(
-        height: _barHeight,
-        padding: const EdgeInsets.only(left: 16, right: 10),
-        decoration: BoxDecoration(
-          color: AppColors.black35,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: ValueListenableBuilder<TextEditingValue>(
-                valueListenable: controller,
-                builder: (context, value, child) {
-                  final text = value.text;
-                  if (text.isEmpty) {
-                    return const Text(
-                      'Say Something...',
+    return CmWidget(
+          child: Row(
+            children: [
+              Expanded(
+                child: ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: controller,
+                  builder: (context, value, child) {
+                    final text = value.text;
+                    if (text.isEmpty) {
+                      return CMText.text('Say Something...')
+                          .setSpSize(14)
+                          .setColor(AppColors.gray8A8A8A)
+                          .setHeight(1.2)
+                          .setMaxLines(1)
+                          .setOverflow(.ellipsis);
+                    }
+                    return AppEmojiText(
+                      text,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: AppColors.gray8A8A8A, fontSize: 14, height: 1.2),
+                      style: const TextStyle(color: AppColors.white, fontSize: 14, height: 1.2),
                     );
-                  }
-                  return AppEmojiText(
-                    text,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: AppColors.white, fontSize: 14, height: 1.2),
-                  );
-                },
+                  },
+                ),
               ),
-            ),
-            GestureDetector(
-              onTap: () => RoomMessageInput.show(
-                context,
-                controller: controller,
-                onSend: onSend,
-                showEmoji: true,
+              CmWidget(
+                child: Chimo.image(
+                  AppAssets.roomEmojiMenu,
+                  width: 22,
+                  height: 22,
+                  fit: BoxFit.contain,
+                ),
+              ).setOnTap(
+                () => RoomMessageInput.show(
+                  context,
+                  controller: controller,
+                  onSend: onSend,
+                  showEmoji: true,
+                ),
               ),
-              child: Chimo.image(
-                AppAssets.roomEmojiMenu,
-                width: 22,
-                height: 22,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+            ],
+          ),
+        )
+        .setSize(height: _barHeight)
+        .setPadding(const EdgeInsets.only(left: 16, right: 10))
+        .setBackground(AppColors.black35)
+        .setRadius(20)
+        .setOnTap(() => RoomMessageInput.show(context, controller: controller, onSend: onSend));
   }
 
   Widget _asset(String asset, double size, VoidCallback onTap, {bool showBgColor = true}) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Container(
         height: 32.w,
         width: 32.w,
@@ -192,7 +173,7 @@ class RoomInputBar extends StatelessWidget {
         decoration: BoxDecoration(shape: .circle, color: showBgColor ? AppColors.white10 : null),
         child: Chimo.image(asset, width: size, height: size, fit: BoxFit.contain),
       ),
-    );
+    ).setOnTap(onTap);
   }
 
   Widget _mic() {
@@ -201,13 +182,8 @@ class RoomInputBar extends StatelessWidget {
     return Obx(() {
       if (!logic.onMic) return _join();
       final open = logic.localOpen;
-      return GestureDetector(
+      return CmWidget(
         key: logic.micButtonKey,
-        onTap: () {
-          logic.dismissOpenMicTip();
-          onToggleMic();
-        },
-        behavior: HitTestBehavior.opaque,
         child: SizedBox(
           width: _barHeight.w,
           height: _barHeight.w,
@@ -228,32 +204,24 @@ class RoomInputBar extends StatelessWidget {
             ),
           ),
         ),
-      );
+      ).setOnTap(() {
+        logic.dismissOpenMicTip();
+        onToggleMic();
+      });
     });
   }
 
   Widget _join() {
-    return GestureDetector(
-      onTap: onJoinMic,
-      child: Container(
-        height: _barHeight.w,
-        width: 72.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green29EEAA,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          'Join Mic',
-          style: TextStyle(
-            color: AppColors.black1F2518,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
-            height: 1,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(
+            'Join Mic',
+          ).setSpSize(13).setWeight(.w700).setColor(AppColors.black1F2518).setHeight(1),
+        )
+        .setSize(width: 72.w, height: _barHeight.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.green29EEAA)
+        .setRadius(20)
+        .setOnTap(onJoinMic);
   }
 }
 
@@ -417,18 +385,19 @@ class _RoomMessageInputState extends State<RoomMessageInput> {
                   child: Row(
                     children: [
                       Expanded(child: _field()),
-                      IconButton(
-                        onPressed: () {
-                          _focus.unfocus();
-                          setState(() => _showEmoji = true);
-                        },
-                        icon: Chimo.image(
+                      CmButton(
+                        Chimo.image(
                           AppAssets.roomEmojiMenu,
                           width: 26,
                           height: 26,
                           fit: BoxFit.contain,
                         ),
-                        padding: EdgeInsets.zero,
+                        width: 48,
+                        height: 48,
+                        onTap: () {
+                          _focus.unfocus();
+                          setState(() => _showEmoji = true);
+                        },
                       ),
                       GestureDetector(
                         onTap: _send,
@@ -440,17 +409,12 @@ class _RoomMessageInputState extends State<RoomMessageInput> {
                             shape: StadiumBorder(),
                             color: AppColors.green29EEAA,
                           ),
-                          child: const Text(
+                          child: CMText.text(
                             'Send',
-                            style: TextStyle(
-                              color: AppColors.black1F2518,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                          ).setSpSize(13).setWeight(.w500).setColor(AppColors.black1F2518),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      8.hGap,
                     ],
                   ),
                 ),

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../logic/mic_logic.dart';
 import '../../../model/mic_seat.dart';
@@ -122,10 +123,7 @@ class CpMicChoose extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 6.w),
             alignment: Alignment.center,
             decoration: const ShapeDecoration(shape: StadiumBorder(), color: Color(0xFFFF5780)),
-            child: Text(
-              'Points: $heart',
-              style: TextStyle(fontSize: 10.sp, color: AppColors.white),
-            ),
+            child: CMText.text('Points: $heart').setSpSize(10),
           ),
         ),
       ),

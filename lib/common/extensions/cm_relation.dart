@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../constants/app_assets.dart';
 import '../models/server_client/user_realtion.pb.dart';
 
-/// 关系类型展示。对齐 joyride `RelationExtension`（关系 UI 改版后的资源映射）。
+/// 关系类型展示
 extension RelationStyle on Relation {
   String get iconAsset => AppAssets.relationIcon(type);
   String get smallBgAsset => AppAssets.relationBgSmall(type);

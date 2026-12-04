@@ -4,11 +4,13 @@ import 'package:get/get.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../logic/mic_logic.dart';
 import '../logic/auction_logic.dart';
 import 'auction_bid_sheet.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 底栏上方 Place Bid。对齐 joyride `bid_btn_bg.webp`。
 class AuctionBidBar extends StatelessWidget {
@@ -53,20 +55,16 @@ class AuctionBidBar extends StatelessWidget {
         alignment: Alignment.center,
         padding: EdgeInsets.only(bottom: 4.w, left: 10.w, right: 8.w),
         decoration: BoxDecoration(
-          image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionMicTipsBg)!, fit: BoxFit.fill),
+          image: DecorationImage(
+            image: AppImage.providerOf(AppAssets.auctionMicTipsBg)!,
+            fit: BoxFit.fill,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'Take the Stage',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(width: 8.w),
+            CMText.text('Take the Stage').setSpSize(12).setWeight(.w500),
+            8.hGap,
             Chimo.image(AppAssets.auctionClose, width: 10.w, height: 10.w),
           ],
         ),
@@ -95,12 +93,12 @@ class AuctionBidBar extends StatelessWidget {
           height: 36.w,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionBidBtnBg)!, fit: BoxFit.fill),
+            image: DecorationImage(
+              image: AppImage.providerOf(AppAssets.auctionBidBtnBg)!,
+              fit: BoxFit.fill,
+            ),
           ),
-          child: Text(
-            'Raise Bid',
-            style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
-          ),
+          child: CMText.text('Raise Bid').setSpSize(12).setWeight(.w600),
         ),
       ),
     );

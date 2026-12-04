@@ -17,6 +17,7 @@ import '../logic/flavor_label_store.dart';
 import 'personal_relation_page.dart';
 import 'widgets/personal_profile_sections.dart';
 import 'widgets/user_profile_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 个人主页（自己 / 他人共用）
 class UserProfilePage extends StatefulWidget {
@@ -135,7 +136,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
           Expanded(
             child: ProfilePrimaryAction(label: 'Chat', onTap: logic.openChat),
           ),
-          const SizedBox(width: 10),
+          10.hGap,
           ProfileGiftAction(
             onTap: () => AppGift.show(
               context,
@@ -154,11 +155,11 @@ class _UserProfilePageState extends State<UserProfilePage> {
         Expanded(
           child: ProfilePrimaryAction(label: 'Follow', onTap: () => logic.toggleFollow()),
         ),
-        const SizedBox(width: 10),
+        10.hGap,
         Expanded(
           child: ProfileOutlineAction(label: 'Chat', onTap: logic.openChat),
         ),
-        const SizedBox(width: 10),
+        10.hGap,
         ProfileGiftAction(
           onTap: () => AppGift.show(
             context,
@@ -225,10 +226,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                   ? ProfilePartyBanner(title: logic.partyTitle, onTap: _openParty)
                   : null,
               revealBanner: logic.hasUnlockRevealCard.value
-                  ? ProfileRevealCardBanner(
-                      isMale: profile.male,
-                      onReveal: _openRevealCard,
-                    )
+                  ? ProfileRevealCardBanner(isMale: profile.male, onReveal: _openRevealCard)
                   : null,
               extraSections: extra,
               bottomBar: _buildBottomBar(context),

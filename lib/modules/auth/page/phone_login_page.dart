@@ -1,15 +1,17 @@
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/app_toast.dart';
-import '../../../common/utils/phone_utils.dart';
+import '../../../common/utils/cm_utils.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 手机登录页（与邮箱登录同款背景）。
 class PhoneLoginPage extends StatefulWidget {
@@ -20,8 +22,6 @@ class PhoneLoginPage extends StatefulWidget {
 }
 
 class _PhoneLoginPageState extends State<PhoneLoginPage> {
-  static final RegExp _phonePattern = RegExp(r'^1[3-9]\d{9}$');
-
   final TextEditingController _phoneController = TextEditingController();
 
   @override
@@ -30,7 +30,7 @@ class _PhoneLoginPageState extends State<PhoneLoginPage> {
     super.dispose();
   }
 
-  bool get _valid => _phonePattern.hasMatch(_phoneController.text.trim());
+  bool get _valid => CmUtils.chinaMobilePattern.hasMatch(_phoneController.text.trim());
 
   String? get _errorText {
     final value = _phoneController.text.trim();
@@ -46,7 +46,7 @@ class _PhoneLoginPageState extends State<PhoneLoginPage> {
       return;
     }
     // 先进入验证码页。测试服短信通道不可用时仍可输入验证码。
-    AppJumper.toVerify(PhoneUtils.digitsOnly(value));
+    AppJumper.toVerify(CmUtils.digitsOnly(value));
   }
 
   @override
@@ -66,100 +66,60 @@ class _PhoneLoginPageState extends State<PhoneLoginPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 28),
-            const Text(
-              'Welcome Back!',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.w800,
-                height: 1.2,
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
+            28.vGap,
+            CMText.text('Welcome Back!').setSpSize(32).setWeight(.w800).setHeight(1.2),
+            10.vGap,
+            CMText.text(
               'Enter your phone number to begin your journey.',
-              style: TextStyle(
-                color: AppColors.grayB0B0B0,
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(height: 28),
+            ).setSpSize(15).setWeight(.w400).setColor(AppColors.grayB0B0B0),
+            28.vGap,
             Row(
               children: [
-                Container(
-                  height: 54,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.black2A2A2A,
+                CmWidget()
+                    .setChild(
+                      CMText.text(
+                        '+86',
+                      ).setSpSize(16).setWeight(.w500).setColor(AppColors.gray8A8A8A),
+                    )
+                    .setSize(height: 54)
+                    .setPadding(EdgeInsets.symmetric(horizontal: 16))
+                    .setBackground(AppColors.black2A2A2A)
+                    .setAlignment(.center)
+                    .setRadius(27),
+                10.hGap,
+                Expanded(
+                  child: CmInputText(
+                    controller: _phoneController,
+                    height: 54,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    backgroundColor: AppColors.black2A2A2A,
+                    borderColor: AppColors.black2A2A2A,
                     borderRadius: BorderRadius.circular(27),
-                  ),
-                  child: const Text(
-                    '+86',
-                    style: TextStyle(
+                    keyboardType: TextInputType.phone,
+                    onTextChanged: (_) => setState(() {}),
+                    showDelete: false,
+                    divider: false,
+                    cursorColor: AppColors.green1CFF8A,
+                    textStyle: CMText.field,
+                    hintText: 'Please enter your phone number.',
+                    hintStyle: const TextStyle(
                       color: AppColors.gray8A8A8A,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Container(
-                    height: 54,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    alignment: Alignment.centerLeft,
-                    decoration: BoxDecoration(
-                      color: AppColors.black2A2A2A,
-                      borderRadius: BorderRadius.circular(27),
-                    ),
-                    child: TextField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(11),
-                      ],
-                      onChanged: (_) => setState(() {}),
-                      style: AppText.field,
-                      cursorColor: AppColors.green1CFF8A,
-                      decoration: const AppInputDecoration(
-                        isDense: true,
-                        hintText: 'Please enter your phone number.',
-                        hintStyle: TextStyle(
-                          color: AppColors.gray8A8A8A,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               ],
             ),
             if (errorText != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                errorText,
-                style: const TextStyle(
-                  color: AppColors.redE44E50,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
+              8.vGap,
+              CMText.text(errorText).setSpSize(13).setWeight(.w400).setColor(AppColors.redE44E50),
             ],
-            const SizedBox(height: 20),
-            Chimo.s.primaryButton(
-              label: 'Get Verification Code',
-              onTap: _login,
-              enabled: _valid,
-              color: AppColors.green1CFF8A,
-              disabledColor: AppColors.gray333333,
-              disabledLabelColor: AppColors.gray8A8A8A,
-              borderRadius: 27,
-            ),
+            20.vGap,
+            CmButton.primary
+                .setChild(CMText.button('Get Verification Code'))
+                .setOnTap(_login)
+                .setEnabled(_valid),
           ],
         ),
       ),

@@ -10,9 +10,12 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../chat/logic/chats_list_logic.dart';
 import '../../chat/model/conversation_model.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 个人主页 Hearties 关系区。对齐 joyride `HeartLinkRelationWidget`。
 class HeartLinkRelationSection extends StatelessWidget {
@@ -50,19 +53,14 @@ class HeartLinkRelationSection extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            height: 32,
-            alignment: Alignment.center,
-            color: AppColors.pinkFC5CC6.withValues(alpha: 0.3),
-            child: Text(
-              _isMine ? 'My Hearties' : 'Heartie',
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
+          CmWidget(
+                child: CMText.text(
+                  _isMine ? 'My Hearties' : 'Heartie',
+                ).setSpSize(14).setWeight(.w800),
+              )
+              .setSize(height: 32)
+              .setAlignment(Alignment.center)
+              .setBackground(AppColors.pinkFC5CC6.withValues(alpha: 0.3)),
           Expanded(child: _isMine ? _mine() : _other()),
         ],
       ),
@@ -102,11 +100,7 @@ class HeartLinkRelationSection extends StatelessWidget {
   }
 
   Widget _item({required String avatar, required String name, required int uid}) {
-    return GestureDetector(
-      onTap: () {
-        if (uid <= 0) return;
-        AppJumper.toProfile('$uid');
-      },
+    return CmWidget(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -119,20 +113,19 @@ class HeartLinkRelationSection extends StatelessWidget {
               fallbackAsset: AppAssets.avatarPlace,
             ),
           ),
-          const SizedBox(height: 2),
+          2.vGap,
           SizedBox(
             width: 54,
-            child: Text(
+            child: CMText.text(
               name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.white, fontSize: 12),
-            ),
+            ).setSpSize(12).setMaxLines(1).setTextAlign(.center).setOverflow(.ellipsis),
           ),
         ],
       ),
-    );
+    ).setOnTap(() {
+      if (uid <= 0) return;
+      AppJumper.toProfile('$uid');
+    });
   }
 }
 
@@ -202,12 +195,9 @@ class _HeartLinkChatsStripState extends State<HeartLinkChatsStrip> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 6),
-              child: Text(
-                'My Heartie',
-                style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w700),
-              ),
+              child: CMText.text('My Heartie').setSpSize(14).setWeight(.w700),
             ),
             SizedBox(
               height: 78,
@@ -218,8 +208,7 @@ class _HeartLinkChatsStripState extends State<HeartLinkChatsStrip> {
                 itemBuilder: (context, index) {
                   final user = _list[index].user;
                   final unread = _unreadOf(user);
-                  return GestureDetector(
-                    onTap: () => _openChat(user),
+                  return CmWidget(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: Column(
@@ -255,34 +244,27 @@ class _HeartLinkChatsStripState extends State<HeartLinkChatsStrip> {
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     alignment: Alignment.center,
-                                    child: Text(
+                                    child: CMText.text(
                                       unread > 99 ? '99+' : '$unread',
-                                      style: const TextStyle(
-                                        color: AppColors.white,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700,
-                                        height: 1,
-                                      ),
-                                    ),
+                                    ).setSpSize(10).setWeight(.w700).setHeight(1),
                                   ),
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 4),
+                          4.vGap,
                           SizedBox(
                             width: 56,
-                            child: Text(
-                              user.nickname,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(color: AppColors.white70, fontSize: 11),
-                            ),
+                            child: CMText.text(user.nickname)
+                                .setSpSize(11)
+                                .setColor(AppColors.white70)
+                                .setMaxLines(1)
+                                .setTextAlign(.center)
+                                .setOverflow(.ellipsis),
                           ),
                         ],
                       ),
                     ),
-                  );
+                  ).setOnTap(() => _openChat(user));
                 },
               ),
             ),

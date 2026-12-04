@@ -10,9 +10,13 @@ import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/extensions/wire_view.dart';
 import '../../../../../common/models/server_client/user.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_button.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/zodiac.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../../../../chat/model/conversation_model.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 翻牌匹配 GS。对齐 joyride `CardFlipWidget`。
 abstract final class RomanceCardFlip {
@@ -114,7 +118,10 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
         height: 1.sh,
         decoration: BoxDecoration(
           color: Colors.black87,
-          image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceCardBg)!, fit: BoxFit.cover),
+          image: DecorationImage(
+            image: AppImage.providerOf(AppAssets.romanceCardBg)!,
+            fit: BoxFit.cover,
+          ),
         ),
         alignment: Alignment.center,
         child: _status == 0
@@ -138,7 +145,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
       mainAxisSize: MainAxisSize.min,
       children: [
         AppImage.image(AppAssets.romanceCardTitle, width: 271.w, fit: BoxFit.fitWidth),
-        SizedBox(height: 20.w),
+        20.vGap,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 66.w),
           child: GridView.builder(
@@ -152,18 +159,14 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
               childAspectRatio: 112 / 196,
             ),
             itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () => _changeStatus(1),
+              return CmWidget(
                 child: AppImage.image(AppAssets.romanceCard, width: 112.w, fit: BoxFit.fitWidth),
-              );
+              ).setOnTap(() => _changeStatus(1));
             },
           ),
         ),
-        SizedBox(height: 24.w),
-        Text(
-          'Auto-flip in ${_autoFlipSec}s',
-          style: TextStyle(color: AppColors.white70, fontSize: 12.sp),
-        ),
+        24.vGap,
+        CMText.text('Auto-flip in ${_autoFlipSec}s').setSpSize(12).setColor(AppColors.white70),
       ],
     );
   }
@@ -175,7 +178,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
       mainAxisSize: MainAxisSize.min,
       children: [
         AppImage.image(AppAssets.romanceCardSuccessTitle, width: 277.w, fit: BoxFit.fitWidth),
-        SizedBox(height: 25.w),
+        25.vGap,
         Stack(
           children: [
             Container(
@@ -189,7 +192,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
               ),
               child: Column(
                 children: [
-                  SizedBox(height: 70.w),
+                  70.vGap,
                   Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -197,16 +200,9 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
                     ),
                     child: AppImage.avatar(user.avatar, size: 72.w),
                   ),
-                  SizedBox(height: 10.w),
-                  Text(
-                    user.nickname,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(height: 10.w),
+                  10.vGap,
+                  CMText.text(user.nickname).setSpSize(16).setWeight(.w700),
+                  10.vGap,
                   Wrap(
                     spacing: 5.w,
                     children: [
@@ -215,45 +211,33 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
                       if (user.weight > 0) _chip('${user.weight} lb'),
                     ],
                   ),
-                  SizedBox(height: 16.w),
+                  16.vGap,
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Text(
+                    child: CMText.text(
                       'I love listening to songs and playing games.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppColors.white, fontSize: 14.sp),
-                    ),
+                    ).setSpSize(14).setTextAlign(.center),
                   ),
-                  SizedBox(height: 30.w),
-                  GestureDetector(
-                    onTap: _gotoChat,
-                    child: Container(
-                      width: 172.w,
-                      height: 48.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24.w),
-                        gradient: const LinearGradient(
+                  30.vGap,
+                  CmButton(
+                        CMText.text(
+                          'Chat Now',
+                        ).setSpSize(16).setWeight(.w700).setColor(AppColors.brown912910),
+                      )
+                      .setSize(width: 172, height: 48)
+                      .setRadius(24.w)
+                      .setGradient(
+                        const LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [AppColors.yellowFBC469, AppColors.yellowFFFFD2],
                         ),
-                      ),
-                      child: Text(
-                        'Chat Now',
-                        style: TextStyle(
-                          color: AppColors.brown912910,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 12.w),
-                  Text(
+                      )
+                      .setOnTap(_gotoChat),
+                  12.vGap,
+                  CMText.text(
                     'Auto-redirect in ${_autoChatSec}s',
-                    style: TextStyle(color: AppColors.white70, fontSize: 11.sp),
-                  ),
+                  ).setSpSize(11).setColor(AppColors.white70),
                 ],
               ),
             ),
@@ -271,14 +255,7 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
                     fit: BoxFit.fill,
                   ),
                 ),
-                child: Text(
-                  'Matched',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                child: CMText.text('Matched').setSpSize(11).setWeight(.w600),
               ),
             ),
             if (_handOffset != null)
@@ -302,16 +279,9 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
   }
 
   Widget _chip(String text) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.w),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(4.w),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-      ),
-    );
+    return CmWidget(child: CMText.text(text).setSpSize(11))
+        .setPadding(EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.w))
+        .setBackground(AppColors.white.withValues(alpha: 0.2))
+        .setRadius(4.w);
   }
 }

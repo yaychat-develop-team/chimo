@@ -1,12 +1,15 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:chimo/common/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/zodiac.dart';
 import '../../../model/conversation_model.dart';
 import '../../../../profile/page/album_photo_viewer_page.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 私聊导航栏：头像 / 昵称 / 在线点 / 关注 / 更多，下面挂一段可收起的简介。
 ///
@@ -51,8 +54,7 @@ class DmAppBar extends StatelessWidget {
             child: Row(
               children: [
                 const AppBackButton(),
-                GestureDetector(
-                  onTap: onAvatarTap,
+                CmWidget(
                   child: ClipOval(
                     child: Chimo.image(
                       conversation.avatarUrl,
@@ -63,12 +65,10 @@ class DmAppBar extends StatelessWidget {
                       fadeIn: Duration.zero,
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
+                ).setOnTap(onAvatarTap),
+                10.hGap,
                 Expanded(
-                  child: GestureDetector(
-                    onTap: onAvatarTap,
-                    behavior: HitTestBehavior.opaque,
+                  child: CmWidget(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,26 +77,22 @@ class DmAppBar extends StatelessWidget {
                           children: [
                             // Flexible：昵称只占自身宽度，性别紧跟其后；过长再截断。
                             Flexible(
-                              child: Text(
-                                conversation.title,
-                                maxLines: 1,
-                                softWrap: false,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                              child: CMText.text(conversation.title)
+                                  .setColor(Colors.white)
+                                  .setSpSize(14)
+                                  .setWeight(FontWeight.w600)
+                                  .setSoftWrap(false)
+                                  .setMaxLines(1)
+                                  .setOverflow(TextOverflow.ellipsis),
                             ),
-                            const SizedBox(width: 4),
+                            4.hGap,
                             Chimo.image(
                               conversation.isMale ? AppAssets.genderMan : AppAssets.genderWoman,
                               width: 16,
                               height: 16,
                             ),
                             if (isHeartie) ...[
-                              const SizedBox(width: 4),
+                              4.hGap,
                               Container(
                                 height: 16,
                                 padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -105,21 +101,14 @@ class DmAppBar extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8),
                                   gradient: AppColors.auctionActorScore,
                                 ),
-                                child: const Text(
-                                  'Heartie',
-                                  style: TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                                child: CMText.text('Heartie').setSpSize(9).setWeight(.w700),
                               ),
                             ],
                           ],
                         ),
                         // 对齐 forya：仅在线时展示在线状态。
                         if (conversation.isOnline) ...[
-                          const SizedBox(height: 2),
+                          2.vGap,
                           Row(
                             children: [
                               Container(
@@ -130,21 +119,17 @@ class DmAppBar extends StatelessWidget {
                                   shape: BoxShape.circle,
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Online',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.5),
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
+                              4.hGap,
+                              CMText.text('Online')
+                                  .setSpSize(10)
+                                  .setWeight(.w400)
+                                  .setColor(Colors.white.withValues(alpha: 0.5)),
                             ],
                           ),
                         ],
                       ],
                     ),
-                  ),
+                  ).setOnTap(onAvatarTap),
                 ),
                 ClipRect(
                   child: Align(
@@ -167,33 +152,23 @@ class DmAppBar extends StatelessWidget {
                                     gradient: AppColors.primaryGradient,
                                     borderRadius: BorderRadius.circular(16),
                                   ),
-                                  child: const Text(
+                                  child: CMText.text(
                                     'Follow',
-                                    style: TextStyle(
-                                      color: AppColors.black1C1C1E,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
+                                  ).setSpSize(12).setWeight(.w600).setColor(AppColors.black1C1C1E),
                                 ),
                               ),
                             ),
                     ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: onMoreTap,
-                  behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Chimo.image(
-                      AppAssets.chatDmMore,
-                      width: 18,
-                      height: 18,
-                      fit: BoxFit.contain,
-                    ),
+                CmWidget(
+                  child: Chimo.image(
+                    AppAssets.chatDmMore,
+                    width: 18,
+                    height: 18,
+                    fit: BoxFit.contain,
                   ),
-                ),
+                ).setPadding(const EdgeInsets.all(8)).setOnTap(onMoreTap),
               ],
             ),
           ),
@@ -208,17 +183,10 @@ class DmAppBar extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      CMText.text(
                         conversation.signatureDisplay,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
+                      ).setSpSize(12).setWeight(.w400).setMaxLines(1).setOverflow(.ellipsis),
+                      8.vGap,
                       Wrap(
                         spacing: 6,
                         runSpacing: 6,
@@ -238,7 +206,7 @@ class DmAppBar extends StatelessWidget {
                         ],
                       ),
                       if (loading) ...[
-                        const SizedBox(height: 10),
+                        10.vGap,
                         const SizedBox(
                           width: 16,
                           height: 16,
@@ -246,20 +214,15 @@ class DmAppBar extends StatelessWidget {
                         ),
                       ],
                       if (conversation.momentUrls.isNotEmpty) ...[
-                        const SizedBox(height: 12),
+                        12.vGap,
                         SizedBox(
                           height: 72,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: conversation.momentUrls.length,
-                            separatorBuilder: (_, _) => const SizedBox(width: 6),
+                            separatorBuilder: (_, _) => 6.hGap,
                             itemBuilder: (context, i) {
-                              return GestureDetector(
-                                onTap: () => AlbumPhotoViewerPage.open(
-                                  context,
-                                  paths: conversation.momentUrls,
-                                  initialIndex: i,
-                                ),
+                              return CmWidget(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(8),
                                   child: Chimo.image(
@@ -271,25 +234,26 @@ class DmAppBar extends StatelessWidget {
                                     fadeIn: Duration.zero,
                                   ),
                                 ),
+                              ).setOnTap(
+                                () => AlbumPhotoViewerPage.open(
+                                  context,
+                                  paths: conversation.momentUrls,
+                                  initialIndex: i,
+                                ),
                               );
                             },
                           ),
                         ),
                       ] else if (conversation.momentAssets.isNotEmpty) ...[
-                        const SizedBox(height: 12),
+                        12.vGap,
                         SizedBox(
                           height: 72,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: conversation.momentAssets.length,
-                            separatorBuilder: (_, _) => const SizedBox(width: 6),
+                            separatorBuilder: (_, _) => 6.hGap,
                             itemBuilder: (context, i) {
-                              return GestureDetector(
-                                onTap: () => AlbumPhotoViewerPage.open(
-                                  context,
-                                  paths: conversation.momentAssets,
-                                  initialIndex: i,
-                                ),
+                              return CmWidget(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(8),
                                   child: Chimo.image(
@@ -298,6 +262,12 @@ class DmAppBar extends StatelessWidget {
                                     height: 72,
                                     fit: BoxFit.cover,
                                   ),
+                                ),
+                              ).setOnTap(
+                                () => AlbumPhotoViewerPage.open(
+                                  context,
+                                  paths: conversation.momentAssets,
+                                  initialIndex: i,
                                 ),
                               );
                             },
@@ -325,26 +295,18 @@ class _ProfileTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 不要设置 Container.alignment — 在 Wrap 内会撑满最大宽度。
-    return Container(
-      height: 22,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (iconAsset != null) ...[
-            Chimo.image(iconAsset!, width: 14, height: 14),
-            const SizedBox(width: 3),
-          ],
-          Text(
-            label,
-            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w400),
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (iconAsset != null) ...[Chimo.image(iconAsset!, width: 14, height: 14), 3.hGap],
+              CMText.text(label).setSpSize(12).setWeight(.w400),
+            ],
           ),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 22)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 10))
+        .setBackground(Colors.white.withValues(alpha: 0.12))
+        .setRadius(4);
   }
 }

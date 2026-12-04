@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
+import '../../../../common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 
 class HomeSearchHeader extends StatelessWidget {
@@ -20,16 +21,14 @@ class HomeSearchHeader extends StatelessWidget {
         children: [
           Chimo.image(AppAssets.homeTitle, height: logoHeight, fit: BoxFit.contain),
           const Spacer(),
-          GestureDetector(
-            onTap: onSearchTap,
-            behavior: HitTestBehavior.opaque,
+          CmWidget(
             child: Chimo.image(
               AppAssets.homeSearchBtn,
               width: searchSize,
               height: searchSize,
               fit: BoxFit.contain,
             ),
-          ),
+          ).setOnTap(onSearchTap),
         ],
       ),
     );

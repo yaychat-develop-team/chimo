@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
-import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/widgets/app_image.dart';
 
 /// 用户侧欢迎派对进房弹窗。对齐 joyride `WelcomeJoinDialog`。
@@ -89,15 +89,9 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
                 top: 168.w,
                 left: 48.w,
                 right: 48.w,
-                child: Text(
+                child: CMText.text(
                   "We've set up a special Welcome Party just for you.\nCome dive into the best of Chimo and meet some super nice new friends!",
-                  style: TextStyle(
-                    color: const Color(0xFF180423),
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    height: 1.35,
-                  ),
-                ),
+                ).setSpSize(14).setWeight(.w500).setColor(const Color(0xFF180423)).setHeight(1.35),
               ),
               Positioned(
                 right: 0,
@@ -122,14 +116,7 @@ class _RomanceWelcomeJoinDialogBodyState extends State<RomanceWelcomeJoinDialogB
                         fit: BoxFit.fill,
                       ),
                     ),
-                    child: Text(
-                      'Join Now ($_sec)',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
+                    child: CMText.text('Join Now ($_sec)').setSpSize(18).setWeight(.w900),
                   ),
                 ),
               ),

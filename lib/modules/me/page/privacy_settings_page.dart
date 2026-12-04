@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 
 import '../../../app/app_jumper.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/settings_tile.dart';
 import '../logic/privacy_settings_logic.dart';
@@ -44,17 +46,10 @@ class _PrivacySettingsPageState extends State<PrivacySettingsPage> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.black1C1C1E,
-                borderRadius: BorderRadius.circular(16),
-              ),
+            CmWidget(
               child: Column(
                 children: [
-                  SettingsTile(
-                    title: 'Blacklist',
-                    onTap: AppJumper.toBlacklist,
-                  ),
+                  SettingsTile(title: 'Blacklist', onTap: AppJumper.toBlacklist),
                   const _RowDivider(),
                   _SwitchRow(
                     title: 'Online status: Invisible',
@@ -81,7 +76,7 @@ class _PrivacySettingsPageState extends State<PrivacySettingsPage> {
                   ),
                 ],
               ),
-            ),
+            ).setBackground(AppColors.black1C1C1E).setRadius(16),
           ],
         ),
       ),
@@ -104,11 +99,7 @@ class _RowDivider extends StatelessWidget {
 }
 
 class _SwitchRow extends StatelessWidget {
-  const _SwitchRow({
-    required this.title,
-    required this.value,
-    required this.onChanged,
-  });
+  const _SwitchRow({required this.title, required this.value, required this.onChanged});
 
   final String title;
   final bool value;
@@ -120,16 +111,7 @@ class _SwitchRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
+          Expanded(child: CMText.text(title).setSpSize(15).setWeight(.w500)),
           CupertinoSwitch(
             value: value,
             activeTrackColor: AppColors.green1BBA77,

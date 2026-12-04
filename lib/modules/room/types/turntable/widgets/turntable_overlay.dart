@@ -3,11 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../common/constants/app_assets.dart';
-import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../service/room_service.dart';
 import '../logic/turntable_logic.dart';
 import 'turntable_wheel.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 转盘全屏蒙层。对齐 joyride `RoomTurntableWidget`。
 class TurntableOverlay extends StatelessWidget {
@@ -47,42 +49,30 @@ class TurntableOverlay extends StatelessWidget {
                   Positioned(
                     top: 18.w,
                     right: 20.w,
-                    child: GestureDetector(
-                      onTap: logic.hide,
+                    child: CmWidget(
                       child: Chimo.image(AppAssets.turntableHide, width: 28, height: 28),
-                    ),
+                    ).setOnTap(logic.hide),
                   ),
                 ],
               ),
               if (room?.isStaff ?? false)
-                GestureDetector(
-                  onTap: () async {
-                    await logic.disable();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 8.w),
-                    decoration: BoxDecoration(
-                      color: const Color(0x80270140),
-                      borderRadius: BorderRadius.circular(24.w),
-                      border: Border.all(color: Colors.white38),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Chimo.image(AppAssets.turntableClose, width: 20, height: 20),
-                        SizedBox(width: 4.w),
-                        Text(
-                          'End Game',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                CmWidget(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Chimo.image(AppAssets.turntableClose, width: 20, height: 20),
+                          4.hGap,
+                          CMText.text('End Game').setSpSize(14).setWeight(.w500),
+                        ],
+                      ),
+                    )
+                    .setPadding(EdgeInsets.symmetric(horizontal: 32.w, vertical: 8.w))
+                    .setBackground(const Color(0x80270140))
+                    .setRadius(24.w)
+                    .setBorder(Border.all(color: Colors.white38))
+                    .setOnTap(() async {
+                      await logic.disable();
+                    }),
             ],
           ),
         ),

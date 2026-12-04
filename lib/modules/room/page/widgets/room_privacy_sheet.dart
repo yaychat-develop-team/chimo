@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,8 +7,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../app/app_jumper.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房间隐私。对齐 joyride `ToolPrivacyWidget`。
 Future<void> showRoomPrivacySheet() {
@@ -85,15 +88,8 @@ class _RoomPrivacySheetState extends State<_RoomPrivacySheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'Privacy',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 16.w),
+            CMText.text('Privacy').setSpSize(16).setWeight(.w600),
+            16.vGap,
             _row(
               'Room Password',
               CupertinoSwitch(
@@ -102,7 +98,7 @@ class _RoomPrivacySheetState extends State<_RoomPrivacySheet> {
                 onChanged: (v) => setState(() => _lock = v),
               ),
             ),
-            SizedBox(height: 10.w),
+            10.vGap,
             TextField(
               controller: _pwd,
               enabled: _lock && !_loading,
@@ -128,7 +124,7 @@ class _RoomPrivacySheetState extends State<_RoomPrivacySheet> {
                 contentPadding: EdgeInsets.symmetric(vertical: 14.w),
               ),
             ),
-            SizedBox(height: 20.w),
+            20.vGap,
             _row(
               'Privacy Mode',
               CupertinoSwitch(
@@ -137,23 +133,15 @@ class _RoomPrivacySheetState extends State<_RoomPrivacySheet> {
                 onChanged: (v) => setState(() => _privacy = v),
               ),
             ),
-            SizedBox(height: 20.w),
+            20.vGap,
             SizedBox(
               width: double.infinity,
               height: 48.w,
-              child: FilledButton(
-                onPressed: _save,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.green29EEAA,
-                  foregroundColor: AppColors.black111111,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24.r),
-                  ),
-                ),
-                child: Text(
-                  'Save',
-                  style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
-                ),
+              child: CmButton(
+                CMText.text('Save').setSpSize(16).setWeight(.w600).setColor(AppColors.black111111),
+                background: AppColors.green29EEAA,
+                borderRadius: BorderRadius.circular(24.r),
+                onTap: _save,
               ),
             ),
           ],
@@ -166,13 +154,7 @@ class _RoomPrivacySheetState extends State<_RoomPrivacySheet> {
     return Row(
       children: [
         Expanded(
-          child: Text(
-            title,
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.8),
-              fontSize: 14.sp,
-            ),
-          ),
+          child: CMText.text(title).setSpSize(14).setColor(AppColors.white.withValues(alpha: 0.8)),
         ),
         trailing,
       ],

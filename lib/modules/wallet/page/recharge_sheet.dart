@@ -12,9 +12,13 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/cash.pb.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_blur_backdrop.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 金币不足充值半屏。对齐 oumi `RechargeDialog` / `OumiRechargeDialog`，UI 按设计稿。
 Future<void> showRechargeSheet({int? price, int? diffCoin, VoidCallback? onSuccess}) {
@@ -140,7 +144,7 @@ class _RechargeSheetState extends State<_RechargeSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _header(),
-            SizedBox(height: 16.w),
+            16.vGap,
             if (_loading)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 48),
@@ -151,13 +155,11 @@ class _RechargeSheetState extends State<_RechargeSheet> {
             else if (_options.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 48),
-                child: GestureDetector(
-                  onTap: () => _load(),
-                  child: const Text(
+                child: CmWidget(
+                  child: CMText.text(
                     'No packages. Tap to retry.',
-                    style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 13),
-                  ),
-                ),
+                  ).setSpSize(13).setColor(AppColors.gray9A9A9A),
+                ).setOnTap(() => _load()),
               )
             else
               ConstrainedBox(
@@ -181,9 +183,15 @@ class _RechargeSheetState extends State<_RechargeSheet> {
                   },
                 ),
               ),
-            SizedBox(height: 20.w),
-            Chimo.s.gradientButton(
-              label: selected == null ? 'Top Up' : 'Top Up ${chargePriceLabel(selected)} Now',
+            20.vGap,
+            CmButton(
+              CMText.text(
+                selected == null ? 'Top Up' : 'Top Up ${chargePriceLabel(selected)} Now',
+              ).setSize(14).setWeight(.w600).setColor(AppColors.black1C1C1E),
+              height: 54,
+              width: double.infinity,
+              gradient: AppColors.primaryGradient,
+              borderRadius: BorderRadius.circular(27),
               onTap: () => _topUp(),
             ),
           ],
@@ -196,38 +204,25 @@ class _RechargeSheetState extends State<_RechargeSheet> {
     final short = _shortOf;
     return Row(
       children: [
-        Text(
-          'My Coins',
-          style: TextStyle(color: AppColors.white50, fontSize: 12.sp, fontWeight: FontWeight.w400),
-        ),
-        SizedBox(width: 4.w),
+        CMText.text('My Coins').setSpSize(12).setWeight(.w400).setColor(AppColors.white50),
+        4.hGap,
         Chimo.image(AppAssets.coin, width: 16.w, height: 16.w),
-        SizedBox(width: 4.w),
-        Text(
-          '$_balance',
-          style: TextStyle(color: AppColors.white, fontSize: 14.sp, fontWeight: FontWeight.w500),
-        ),
+        4.hGap,
+        CMText.text('$_balance').setSpSize(14).setWeight(.w500),
         if (short > 0) ...[
-          SizedBox(width: 4.w),
-          Text(
+          4.hGap,
+          CMText.text(
             '(Short of $short Coins)',
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.54),
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
+          ).setSpSize(10).setWeight(.w400).setColor(AppColors.white.withValues(alpha: 0.54)),
         ],
         const Spacer(),
-        GestureDetector(
-          onTap: AppJumper.toCoinsDetails,
-          behavior: HitTestBehavior.opaque,
+        CmWidget(
           child: Icon(
             Icons.info_outline_rounded,
             size: 18.w,
             color: AppColors.white.withValues(alpha: 0.7),
           ),
-        ),
+        ).setOnTap(AppJumper.toCoinsDetails),
       ],
     );
   }
@@ -242,54 +237,36 @@ class _ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        height: 74.w,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: AppColors.white10,
-          border: Border.all(
-            color: selected ? AppColors.green00FEA8 : Colors.transparent,
-            width: 1,
+    return CmWidget(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Chimo.image(AppAssets.coin, width: 28.w, height: 28.w),
+                10.hGap,
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text('${option.coin.toInt()}').setSpSize(18).setWeight(.w700),
+                    2.vGap,
+                    CMText.text(
+                      chargePriceLabel(option),
+                    ).setSpSize(13).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 14.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Chimo.image(AppAssets.coin, width: 28.w, height: 28.w),
-              SizedBox(width: 10.w),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${option.coin.toInt()}',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(height: 2.w),
-                  Text(
-                    chargePriceLabel(option),
-                    style: TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+        )
+        .setSize(height: 74.w)
+        .setBackground(AppColors.white10)
+        .setRadius(16)
+        .setBorder(
+          Border.all(color: selected ? AppColors.green00FEA8 : Colors.transparent, width: 1),
+        )
+        .setOnTap(onTap);
   }
 }

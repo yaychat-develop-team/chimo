@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_image.dart';
@@ -12,6 +14,7 @@ import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/visits_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Me → 访客：谁看过我的资料列表（`GET /user-relation/viewedBy`）。
 ///
@@ -52,7 +55,7 @@ class VisitsPage extends GetView<VisitsLogic> {
             padding: EdgeInsets.fromLTRB(16.w, 8.w, 16.w, 24.w),
             sliver: SliverList.separated(
               itemCount: items.length,
-              separatorBuilder: (_, _) => SizedBox(height: 10.w),
+              separatorBuilder: (_, _) => 10.vGap,
               itemBuilder: (context, index) {
                 final item = items[index];
                 return _VisitorItem(
@@ -82,61 +85,46 @@ class _VisitorItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.w),
-        decoration: BoxDecoration(
-          color: AppColors.rgba(255, 255, 255, 0.04),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            AppImage.avatar(item.avatar, fallbackAsset: AppAssets.avatarPlace, size: 48.w),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.nickname.isEmpty ? 'User' : item.nickname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(height: 6.w),
-                  Text(
-                    '${TimeFmt.recentAgo(item.lastViewTimestamp.toInt())} visited you  |  $_timesLabel',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white60,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
+    return CmWidget(
+          child: Row(
+            children: [
+              AppImage.avatar(item.avatar, fallbackAsset: AppAssets.avatarPlace, size: 48.w),
+              12.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text(
+                      item.nickname.isEmpty ? 'User' : item.nickname,
+                    ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                    6.vGap,
+                    CMText.text(
+                          '${TimeFmt.recentAgo(item.lastViewTimestamp.toInt())} visited you  |  $_timesLabel',
+                        )
+                        .setSpSize(12)
+                        .setWeight(.w400)
+                        .setColor(AppColors.white60)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(width: 8.w),
-            GestureDetector(
-              onTap: onDelete,
-              behavior: HitTestBehavior.opaque,
-              child: Chimo.image(
-                AppAssets.msgDelete,
-                width: 36.w,
-                height: 36.w,
-                color: AppColors.green1CFF8A,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+              8.hGap,
+              CmWidget(
+                child: Chimo.image(
+                  AppAssets.msgDelete,
+                  width: 36.w,
+                  height: 36.w,
+                  color: AppColors.green1CFF8A,
+                  fit: BoxFit.contain,
+                ),
+              ).setOnTap(onDelete),
+            ],
+          ),
+        )
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.w))
+        .setBackground(AppColors.rgba(255, 255, 255, 0.04))
+        .setRadius(12)
+        .setOnTap(onTap);
   }
 }

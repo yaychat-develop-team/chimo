@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../app/app_jumper.dart';
@@ -103,14 +103,9 @@ class _AlbumPhotoViewerPageState extends State<AlbumPhotoViewerPage> {
                 children: [
                   Align(alignment: Alignment.centerLeft, child: const AppBackButton()),
                   if (widget.showPageIndicator)
-                    Text(
+                    CMText.text(
                       total > 1 ? '${_currentIndex + 1}/$total' : 'Photo',
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    ).setSpSize(17).setWeight(.w600),
                 ],
               ),
             ),

@@ -1,11 +1,12 @@
-
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../logic/report_logic.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../model/report_target.dart';
 import '../../profile/page/widgets/photo_pick_sheet.dart';
@@ -13,6 +14,7 @@ import 'package:chimo/common/utils/chimo.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_toast.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 举报页：选择类型、上传凭证图、填写反馈。
 class ReportPage extends StatefulWidget {
@@ -84,8 +86,8 @@ class _ReportPageState extends State<ReportPage> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  const Text('Type', style: AppText.title),
-                  const SizedBox(height: 12),
+                  CMText.text('Type', style: CMText.darkTitle),
+                  12.vGap,
                   Wrap(
                     spacing: 10,
                     runSpacing: 10,
@@ -99,12 +101,12 @@ class _ReportPageState extends State<ReportPage> {
                         )
                         .toList(),
                   ),
-                  const SizedBox(height: 28),
-                  Text(
+                  28.vGap,
+                  CMText.text(
                     'Feedback (${images.length}/${ReportLogic.maxImages})',
-                    style: AppText.title,
+                    style: CMText.darkTitle,
                   ),
-                  const SizedBox(height: 12),
+                  12.vGap,
                   Wrap(
                     spacing: 10,
                     runSpacing: 10,
@@ -114,15 +116,12 @@ class _ReportPageState extends State<ReportPage> {
                         return _ImageThumb(item: item, onRemove: () => logic.removeImage(index));
                       }),
                       if (images.length < ReportLogic.maxImages)
-                        _AddImageButton(
-                          onTap: busy ? null : () => _addImage(),
-                          loading: picking,
-                        ),
+                        _AddImageButton(onTap: busy ? null : () => _addImage(), loading: picking),
                     ],
                   ),
-                  const SizedBox(height: 28),
-                  const Text('Feedback', style: AppText.title),
-                  const SizedBox(height: 12),
+                  28.vGap,
+                  CMText.text('Feedback', style: CMText.darkTitle),
+                  12.vGap,
                   _FeedbackField(
                     controller: _feedbackController,
                     maxLength: ReportLogic.maxFeedbackLength,
@@ -133,26 +132,12 @@ class _ReportPageState extends State<ReportPage> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 12 + bottom),
-              child: SizedBox(
+              child: CmButton(
+                CMText.text(submitting ? 'Submitting…' : 'Submit').setSpSize(17).setWeight(.w700),
                 height: 52,
-                child: Material(
-                  color: AppColors.green1BBA77,
-                  borderRadius: BorderRadius.circular(26),
-                  child: InkWell(
-                    onTap: busy ? null : () => _submit(),
-                    borderRadius: BorderRadius.circular(26),
-                    child: Center(
-                      child: Text(
-                        submitting ? 'Submitting…' : 'Submit',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                background: AppColors.green1BBA77,
+                borderRadius: BorderRadius.circular(26),
+                onTap: busy ? null : () => _submit(),
               ),
             ),
           ],
@@ -171,24 +156,15 @@ class _TypeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? Colors.white : AppColors.black2A2A2A,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected ? Colors.black : AppColors.gray9A9A9A,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(
+            label,
+          ).setSpSize(14).setWeight(.w500).setColor(selected ? Colors.black : AppColors.gray9A9A9A),
+        )
+        .setPadding(const EdgeInsets.symmetric(horizontal: 14, vertical: 10))
+        .setBackground(selected ? Colors.white : AppColors.black2A2A2A)
+        .setRadius(12)
+        .setOnTap(onTap);
   }
 }
 
@@ -202,26 +178,21 @@ class _AddImageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: AppColors.black2A2A2A,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: loading
-            ? const Center(
-                child: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              )
-            : const Icon(Icons.add_rounded, color: AppColors.white, size: 32),
-      ),
-    );
+    return CmWidget(
+          child: loading
+              ? const Center(
+                  child: SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                )
+              : const Icon(Icons.add_rounded, color: AppColors.white, size: 32),
+        )
+        .setSize(width: size, height: size)
+        .setBackground(AppColors.black2A2A2A)
+        .setRadius(14)
+        .setOnTap(onTap);
   }
 }
 
@@ -305,11 +276,7 @@ class _ImageThumb extends StatelessWidget {
 }
 
 class _FeedbackField extends StatelessWidget {
-  const _FeedbackField({
-    required this.controller,
-    required this.maxLength,
-    this.enabled = true,
-  });
+  const _FeedbackField({required this.controller, required this.maxLength, this.enabled = true});
 
   final TextEditingController controller;
   final int maxLength;
@@ -317,44 +284,41 @@ class _FeedbackField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 160,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-      decoration: BoxDecoration(
-        color: AppColors.black2A2A2A,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Stack(
-        children: [
-          TextField(
-            controller: controller,
-            enabled: enabled,
-            maxLength: maxLength,
-            maxLines: null,
-            expands: true,
-            textAlignVertical: TextAlignVertical.top,
-            style: const TextStyle(color: AppColors.white, fontSize: 15, height: 1.4),
-            cursorColor: AppColors.green1BBA77,
-            decoration: const AppInputDecoration(
-              isCollapsed: true,
-              counterText: '',
-              hintText: 'Please enter here',
-              hintStyle: TextStyle(color: AppColors.gray6E6E6E, fontSize: 15),
-            ),
-          ),
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: ValueListenableBuilder<TextEditingValue>(
-              valueListenable: controller,
-              builder: (context, value, _) => Text(
-                '${value.text.length}/$maxLength',
-                style: const TextStyle(color: AppColors.gray6E6E6E, fontSize: 12),
+    return CmWidget(
+          child: Stack(
+            children: [
+              TextField(
+                controller: controller,
+                enabled: enabled,
+                maxLength: maxLength,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                style: const TextStyle(color: AppColors.white, fontSize: 15, height: 1.4),
+                cursorColor: AppColors.green1BBA77,
+                decoration: const AppInputDecoration(
+                  isCollapsed: true,
+                  counterText: '',
+                  hintText: 'Please enter here',
+                  hintStyle: TextStyle(color: AppColors.gray6E6E6E, fontSize: 15),
+                ),
               ),
-            ),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: controller,
+                  builder: (context, value, _) => CMText.text(
+                    '${value.text.length}/$maxLength',
+                  ).setSpSize(12).setColor(AppColors.gray6E6E6E),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 160)
+        .setPadding(const EdgeInsets.fromLTRB(14, 12, 14, 10))
+        .setBackground(AppColors.black2A2A2A)
+        .setRadius(16);
   }
 }

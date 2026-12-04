@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
-import '../../../../common/theme/app_text.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/models/server_client/group/group.pb.dart';
 import '../../../../common/widgets/group_level_badge.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 热门群大卡片：固定高度，视觉风格与设计稿一致。
 class PopularGroupCard extends StatelessWidget {
@@ -65,7 +67,7 @@ class PopularGroupCard extends StatelessWidget {
                 fadeIn: Duration.zero,
               ),
             ),
-            const SizedBox(width: 12),
+            12.hGap,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,82 +80,59 @@ class PopularGroupCard extends StatelessWidget {
                         child: Row(
                           children: [
                             Flexible(
-                              child: Text(
+                              child: CMText.text(
                                 group.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppText.title.copyWith(height: 1.2),
-                              ),
+                                style: CMText.darkTitle.copyWith(height: 1.2),
+                              ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
                             ),
-                            const SizedBox(width: 6),
+                            6.hGap,
                             GroupLevelBadge(level: group.level),
                           ],
                         ),
                       ),
                       if (showJoinAction) ...[
-                        const SizedBox(width: 4),
+                        4.hGap,
                         // Joined = 灰色仅展示，吞掉点击（不可再点）。Join = 可点的 +。
                         if (group.isJoin)
-                          GestureDetector(
-                            onTap: () {},
-                            behavior: HitTestBehavior.opaque,
-                            child: Opacity(
-                              opacity: 0.9,
-                              child: _JoinIcon(asset: AppAssets.homeJoined),
-                            ),
-                          )
+                          CmWidget(
+                            child: _JoinIcon(asset: AppAssets.homeJoined),
+                          ).setOpacity(0.9).setOnTap(() {})
                         else
-                          GestureDetector(
-                            onTap: onJoinTap,
-                            behavior: HitTestBehavior.opaque,
-                            child: _JoinIcon(asset: AppAssets.homeJoin),
-                          ),
+                          CmWidget(child: _JoinIcon(asset: AppAssets.homeJoin)).setOnTap(onJoinTap),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  6.vGap,
                   // 分类胶囊标签
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: AppColors.black2A2A2A,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      group.type,
-                      style: const TextStyle(
-                        color: AppColors.gray9A9A9A,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        height: 1.2,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
+                  CmWidget(
+                        child: CMText.text(group.type)
+                            .setSpSize(11)
+                            .setWeight(.w500)
+                            .setColor(AppColors.gray9A9A9A)
+                            .setHeight(1.2),
+                      )
+                      .setPadding(const EdgeInsets.symmetric(horizontal: 8, vertical: 3))
+                      .setBackground(AppColors.black2A2A2A)
+                      .setRadius(20),
+                  8.vGap,
                   // 简介：固定两行槽位，避免半截裁切。
-                  Text(
-                    group.desc,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 13,
-                      height: 18 / 13,
-                    ),
-                  ),
+                  CMText.text(group.desc)
+                      .setSpSize(13)
+                      .setColor(AppColors.gray9A9A9A)
+                      .setHeight(18 / 13)
+                      .setMaxLines(2)
+                      .setOverflow(.ellipsis),
                   const Spacer(),
                   // 成员数 / 帖子数
                   Row(
                     children: [
-                      GestureDetector(
-                        onTap: onMembersTap,
-                        behavior: HitTestBehavior.opaque,
+                      CmWidget(
                         child: _Stat(
                           iconAsset: AppAssets.homePerson,
                           value: '${group.memberCount.toInt()}',
                         ),
-                      ),
-                      const SizedBox(width: 14),
+                      ).setOnTap(onMembersTap),
+                      14.hGap,
                       _Stat(iconAsset: AppAssets.homeImg, value: '${group.picCount.toInt()}'),
                     ],
                   ),
@@ -202,15 +181,8 @@ class _Stat extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Chimo.image(iconAsset, width: 12, height: 12),
-        const SizedBox(width: 4),
-        Text(
-          value,
-          style: const TextStyle(
-            color: AppColors.gray6E6E6E,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        4.hGap,
+        CMText.text(value).setSpSize(12).setWeight(.w500).setColor(AppColors.gray6E6E6E),
       ],
     );
   }

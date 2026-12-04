@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/constants/app_assets.dart';
-import '../../../../common/extensions/relation_style.dart';
+import '../../../../common/extensions/cm_relation.dart';
 import '../../../../common/models/server_client/gift_wall.pb.dart';
 import '../../../../common/models/server_client/user_realtion.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_button.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 资料页神秘卡入口。对齐 joyride `_revealCardWidget` + 设计图。
 class ProfileRevealCardBanner extends StatelessWidget {
-  const ProfileRevealCardBanner({
-    super.key,
-    required this.isMale,
-    required this.onReveal,
-  });
+  const ProfileRevealCardBanner({super.key, required this.isMale, required this.onReveal});
 
   final bool isMale;
   final VoidCallback onReveal;
@@ -46,30 +46,20 @@ class ProfileRevealCardBanner extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      SizedBox(width: 84.w),
+                      84.hGap,
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
+                            CMText.text(
                               '$who Reveal Card',
-                              style: TextStyle(
-                                color: AppColors.white,
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
-                                height: 1.2,
-                              ),
-                            ),
-                            Text(
-                              'Your match value with $whom is 99%',
-                              style: TextStyle(
-                                color: AppColors.white70,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w400,
-                                height: 1.2,
-                              ),
-                            ),
+                            ).setSpSize(13).setWeight(.w600).setHeight(1.2),
+                            CMText.text('Your match value with $whom is 99%')
+                                .setSpSize(10)
+                                .setWeight(.w400)
+                                .setColor(AppColors.white70)
+                                .setHeight(1.2),
                           ],
                         ),
                       ),
@@ -81,16 +71,11 @@ class ProfileRevealCardBanner extends StatelessWidget {
                           shape: StadiumBorder(),
                           color: AppColors.white,
                         ),
-                        child: Text(
+                        child: CMText.text(
                           'Reveal',
-                          style: TextStyle(
-                            color: AppColors.pinkFF42D9,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                        ).setSpSize(12).setWeight(.w500).setColor(AppColors.pinkFF42D9),
                       ),
-                      SizedBox(width: 9.w),
+                      9.hGap,
                     ],
                   ),
                 ),
@@ -98,11 +83,7 @@ class ProfileRevealCardBanner extends StatelessWidget {
               Positioned(
                 left: 0,
                 top: 0,
-                child: Chimo.image(
-                  AppAssets.revealCardItem,
-                  height: 60.w,
-                  fit: BoxFit.fitHeight,
-                ),
+                child: Chimo.image(AppAssets.revealCardItem, height: 60.w, fit: BoxFit.fitHeight),
               ),
             ],
           ),
@@ -121,59 +102,52 @@ class ProfilePartyBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        height: 30.w,
-        margin: const EdgeInsets.only(right: 16),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
+    return CmButton(
+          Row(
+            children: [
+              36.hGap,
+              Chimo.image(
+                AppAssets.roomFloatWave,
+                width: 12.w,
+                fit: BoxFit.fitWidth,
+                color: AppColors.green00F875,
+                colorBlendMode: BlendMode.srcIn,
+              ),
+              6.hGap,
+              Expanded(
+                child: CMText.text(title.isEmpty ? 'In Party' : 'In Party: $title')
+                    .setSpSize(12)
+                    .setWeight(.w500)
+                    .setColor(AppColors.green00F875)
+                    .setHeight(1.2)
+                    .setMaxLines(1)
+                    .setOverflow(.ellipsis),
+              ),
+              8.hGap,
+              Container(
+                height: 14.w,
+                width: 14.w,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.green00F875,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.arrow_forward_ios, size: 10.w, color: Colors.black),
+              ),
+            ],
+          ),
+        )
+        .setHeight(30)
+        .setMargin(const EdgeInsets.only(right: 16))
+        .setPadding(const EdgeInsets.symmetric(horizontal: 12))
+        .setGradient(
+          LinearGradient(
             colors: [AppColors.rgba(0, 254, 168, 0.2), AppColors.rgba(0, 248, 117, 0.2)],
           ),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.rgba(0, 248, 117, 0.5), width: 0.5),
-        ),
-        child: Row(
-          children: [
-            SizedBox(width: 36.w),
-            Chimo.image(
-              AppAssets.roomFloatWave,
-              width: 12.w,
-              fit: BoxFit.fitWidth,
-              color: AppColors.green00F875,
-              colorBlendMode: BlendMode.srcIn,
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                title.isEmpty ? 'In Party' : 'In Party: $title',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.green00F875,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  height: 1.2,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              height: 14.w,
-              width: 14.w,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.green00F875,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.arrow_forward_ios, size: 10.w, color: Colors.black),
-            ),
-          ],
-        ),
-      ),
-    );
+        )
+        .setRadius(18)
+        .setBorder(Border.all(color: AppColors.rgba(0, 248, 117, 0.5), width: 0.5))
+        .setOnTap(onTap);
   }
 }
 
@@ -193,30 +167,15 @@ class ProfileRelationshipSection extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 16, bottom: 8),
-            child: GestureDetector(
-              onTap: onTap,
-              behavior: HitTestBehavior.opaque,
+            child: CmWidget(
               child: Row(
                 children: [
-                  const Text(
-                    'Relationship',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      height: 21 / 14,
-                    ),
-                  ),
+                  CMText.text('Relationship').setSpSize(14).setWeight(.w600).setHeight(21 / 14),
                   const Spacer(),
-                  Text(
+                  CMText.text(
                     '${relations.length}',
-                    style: const TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
+                  ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A),
+                  4.hGap,
                   Chimo.image(
                     AppAssets.roomArrowRight,
                     width: 6,
@@ -225,11 +184,9 @@ class ProfileRelationshipSection extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
+            ).setOnTap(onTap),
           ),
-          GestureDetector(
-            onTap: onTap,
-            behavior: HitTestBehavior.opaque,
+          CmWidget(
             child: relations.isEmpty
                 ? Padding(
                     padding: EdgeInsets.only(right: 16.w),
@@ -241,11 +198,11 @@ class ProfileRelationshipSection extends StatelessWidget {
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.only(right: 16),
                       itemCount: relations.length,
-                      separatorBuilder: (_, _) => SizedBox(width: 8.w),
+                      separatorBuilder: (_, _) => 8.hGap,
                       itemBuilder: (context, index) => _RelationEntranceCard(relations[index]),
                     ),
                   ),
-          ),
+          ).setOnTap(onTap),
         ],
       ),
     );
@@ -282,14 +239,7 @@ class _RelationEntranceCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.w),
                 gradient: LinearGradient(colors: relation.gradientColors),
               ),
-              child: Text(
-                'Lv.${relation.level}',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: CMText.text('Lv.${relation.level}').setSpSize(12).setWeight(.w700),
             ),
           ),
       ],
@@ -338,25 +288,13 @@ class ProfileGiftWallBanner extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Gift Wall',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        height: 1.2,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Unlocked: $unlocked/$total',
-                      style: TextStyle(
-                        color: AppColors.white.withValues(alpha: 0.85),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        height: 1.2,
-                      ),
-                    ),
+                    CMText.text('Gift Wall').setSpSize(15).setWeight(.w800).setHeight(1.2),
+                    2.vGap,
+                    CMText.text('Unlocked: $unlocked/$total')
+                        .setSpSize(12)
+                        .setWeight(.w500)
+                        .setColor(AppColors.white.withValues(alpha: 0.85))
+                        .setHeight(1.2),
                   ],
                 ),
               ),
@@ -364,19 +302,22 @@ class ProfileGiftWallBanner extends StatelessWidget {
                 ...List.generate(icons.length, (i) {
                   return Padding(
                     padding: EdgeInsets.only(left: i == 0 ? 0 : 6),
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: AppColors.black30,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Chimo.image(icons[i], width: 32, height: 32, fit: BoxFit.contain),
-                    ),
+                    child:
+                        CmWidget(
+                              child: Chimo.image(
+                                icons[i],
+                                width: 32,
+                                height: 32,
+                                fit: BoxFit.contain,
+                              ),
+                            )
+                            .setSize(width: 40, height: 40)
+                            .setPadding(const EdgeInsets.all(4))
+                            .setBackground(AppColors.black30)
+                            .setRadius(10),
                   );
                 }),
-                const SizedBox(width: 6),
+                6.hGap,
               ],
               Chimo.image(AppAssets.roomArrowRight, width: 6, height: 12, color: AppColors.white),
             ],

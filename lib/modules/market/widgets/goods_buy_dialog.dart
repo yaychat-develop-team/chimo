@@ -3,8 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../common/models/server_client/merch/merch.pb.dart';
-import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/text_fmt.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 高价购买确认。对齐 joyride `GoodsBuyDialog`。
 class GoodsBuyDialog extends StatelessWidget {
@@ -23,104 +26,86 @@ class GoodsBuyDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final priceText = '${TextFmt.toCommaValue(item.price)} ${item.currency.name}';
     return Center(
-      child: Container(
-        width: 280.w,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.w), color: Colors.white),
-        padding: EdgeInsets.only(top: 24.w, bottom: 20.w, left: 16.w, right: 16.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Confirm Purchase',
-              style: TextStyle(color: const Color(0xFF333333), fontSize: 16.sp, fontWeight: FontWeight.w700),
-            ),
-            SizedBox(height: 10.w),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 6.w),
-              child: RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: TextStyle(color: const Color(0xFF666666), fontSize: 13.sp),
+      child:
+          CmWidget(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    const TextSpan(text: 'You will spend '),
-                    TextSpan(
-                      text: '$priceText ',
-                      style: TextStyle(
-                        color: const Color(0xFF333333),
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
+                    CMText.text(
+                      'Confirm Purchase',
+                    ).setSpSize(16).setWeight(.w700).setColor(const Color(0xFF333333)),
+                    10.vGap,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 6.w),
+                      child: RichText(
+                        textAlign: TextAlign.center,
+                        text: TextSpan(
+                          style: TextStyle(color: const Color(0xFF666666), fontSize: 13.sp),
+                          children: [
+                            const TextSpan(text: 'You will spend '),
+                            TextSpan(
+                              text: '$priceText ',
+                              style: TextStyle(
+                                color: const Color(0xFF333333),
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const TextSpan(text: 'to buy '),
+                            TextSpan(
+                              text: item.itemInfo.name,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w500,
+                                foreground: Paint()
+                                  ..shader = const LinearGradient(
+                                    colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
+                                  ).createShader(const Rect.fromLTWH(0, 0, 200, 20)),
+                              ),
+                            ),
+                            const TextSpan(text: '.'),
+                          ],
+                        ),
                       ),
                     ),
-                    const TextSpan(text: 'to buy '),
-                    TextSpan(
-                      text: item.itemInfo.name,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                        foreground: Paint()
-                          ..shader = const LinearGradient(
-                            colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
-                          ).createShader(const Rect.fromLTWH(0, 0, 200, 20)),
-                      ),
+                    20.vGap,
+                    Row(
+                      children: [
+                        Expanded(
+                          child:
+                              CmWidget(
+                                    child: CMText.text('Cancel')
+                                        .setSpSize(16)
+                                        .setWeight(.w600)
+                                        .setColor(const Color(0xFF333333)),
+                                  )
+                                  .setSize(height: 42.w)
+                                  .setAlignment(Alignment.center)
+                                  .setBackground(const Color(0xFFECEDFF))
+                                  .setRadius(21.w)
+                                  .setOnTap(() => Get.back()),
+                        ),
+                        8.hGap,
+                        Expanded(
+                          child: CmButton(CMText.text('Confirm').setSpSize(16).setWeight(.w600))
+                              .setSize(height: 42)
+                              .setRadius(21.w)
+                              .setGradient(
+                                const LinearGradient(
+                                  colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
+                                ),
+                              )
+                              .setOnTap(() => Get.back(result: true)),
+                        ),
+                      ],
                     ),
-                    const TextSpan(text: '.'),
                   ],
                 ),
-              ),
-            ),
-            SizedBox(height: 20.w),
-            Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Container(
-                      height: 42.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFECEDFF),
-                        borderRadius: BorderRadius.circular(21.w),
-                      ),
-                      child: Text(
-                        'Cancel',
-                        style: TextStyle(
-                          color: const Color(0xFF333333),
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => Get.back(result: true),
-                    child: Container(
-                      height: 42.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(21.w),
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
-                        ),
-                      ),
-                      child: Text(
-                        'Confirm',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+              )
+              .setSize(width: 280.w)
+              .setPadding(EdgeInsets.only(top: 24.w, bottom: 20.w, left: 16.w, right: 16.w))
+              .setBackground(Colors.white)
+              .setRadius(16.w),
     );
   }
 }

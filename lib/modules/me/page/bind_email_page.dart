@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../logic/bind_email_logic.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'package:chimo/common/utils/chimo.dart';
 
@@ -33,61 +36,47 @@ class BindEmailPage extends GetView<BindEmailLogic> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 28),
-              const Text(
-                'Welcome Back!',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 10),
-              const Text(
+              28.vGap,
+              CMText.text('Welcome Back!').setSpSize(32).setWeight(.w800).setHeight(1.2),
+              10.vGap,
+              CMText.text(
                 'Enter your email to begin your journey.',
-                style: TextStyle(
-                  color: AppColors.grayB0B0B0,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: 28),
-              Container(
-                height: 54,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.centerLeft,
-                decoration: BoxDecoration(
-                  color: AppColors.black2A2A2A,
-                  borderRadius: BorderRadius.circular(27),
-                ),
-                child: TextField(
-                  controller: controller.input,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  style: AppText.field,
-                  cursorColor: _green,
-                  decoration: const AppInputDecoration(
-                    isDense: true,
-                    hintText: 'Enter your Email',
-                    hintStyle: TextStyle(
-                      color: AppColors.gray8A8A8A,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+              ).setSpSize(15).setWeight(.w400).setColor(AppColors.grayB0B0B0),
+              28.vGap,
+              CmWidget(
+                    child: TextField(
+                      controller: controller.input,
+                      keyboardType: TextInputType.emailAddress,
+                      autocorrect: false,
+                      style: CMText.field,
+                      cursorColor: _green,
+                      decoration: const AppInputDecoration(
+                        isDense: true,
+                        hintText: 'Enter your Email',
+                        hintStyle: TextStyle(
+                          color: AppColors.gray8A8A8A,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Chimo.s.primaryButton(
-                label: 'Get Verification Code',
+                  )
+                  .setSize(height: 54)
+                  .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                  .setAlignment(Alignment.centerLeft)
+                  .setBackground(AppColors.black2A2A2A)
+                  .setRadius(27),
+              20.vGap,
+              CmButton(
+                CMText.text(
+                  'Get Verification Code',
+                ).setSpSize(17).setWeight(.w700).setColor(Colors.black),
+                height: 54,
+                width: double.infinity,
+                background: _green,
+                borderRadius: BorderRadius.circular(27),
+                enabled: canSubmit && !controller.sending.value,
                 onTap: controller.getCode,
-                enabled: canSubmit,
-                loading: controller.sending.value,
-                color: _green,
-                disabledColor: AppColors.gray333333,
-                disabledLabelColor: AppColors.gray8A8A8A,
-                borderRadius: 27,
               ),
             ],
           ),
@@ -120,17 +109,9 @@ class BindEmailCodePage extends GetView<EmailCodeLogic> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Chimo.gap(height: 28),
-              const Text(
-                'Check your email!',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                ),
-              ),
-              Chimo.gap(height: 12),
+              28.vGap,
+              CMText.text('Check your email!').setSpSize(32).setWeight(.w800).setHeight(1.2),
+              12.vGap,
               Text.rich(
                 TextSpan(
                   style: const TextStyle(
@@ -152,74 +133,66 @@ class BindEmailCodePage extends GetView<EmailCodeLogic> {
                   ],
                 ),
               ),
-              Chimo.gap(height: 28),
-              Container(
-                height: 54,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.centerLeft,
-                decoration: BoxDecoration(
-                  color: AppColors.black2A2A2A,
-                  borderRadius: BorderRadius.circular(27),
-                ),
-                child: TextField(
-                  controller: controller.input,
-                  focusNode: controller.focusNode,
-                  keyboardType: TextInputType.number,
-                  maxLength: EmailCodeLogic.codeLength,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  style: AppText.field.copyWith(letterSpacing: 2),
-                  cursorColor: AppColors.green1CFF8A,
-                  decoration: const AppInputDecoration(
-                    isDense: true,
-                    counterText: '',
-                    hintText: 'Enter 6-digit code',
-                    hintStyle: TextStyle(
-                      color: AppColors.gray8A8A8A,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 0,
+              28.vGap,
+              CmWidget(
+                    child: TextField(
+                      controller: controller.input,
+                      focusNode: controller.focusNode,
+                      keyboardType: TextInputType.number,
+                      maxLength: EmailCodeLogic.codeLength,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: CMText.field.copyWith(letterSpacing: 2),
+                      cursorColor: AppColors.green1CFF8A,
+                      decoration: const AppInputDecoration(
+                        isDense: true,
+                        counterText: '',
+                        hintText: 'Enter 6-digit code',
+                        hintStyle: TextStyle(
+                          color: AppColors.gray8A8A8A,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              Chimo.gap(height: 20),
-              Chimo.s.primaryButton(
-                label: 'Verify & Continue',
+                  )
+                  .setSize(height: 54)
+                  .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                  .setAlignment(Alignment.centerLeft)
+                  .setBackground(AppColors.black2A2A2A)
+                  .setRadius(27),
+              20.vGap,
+              CmButton(
+                CMText.text(
+                  'Verify & Continue',
+                ).setSpSize(17).setWeight(.w700).setColor(Colors.black),
+                height: 54,
+                width: double.infinity,
+                background: AppColors.green1CFF8A,
+                borderRadius: BorderRadius.circular(27),
+                enabled: canVerify && !controller.verifying.value,
                 onTap: controller.verify,
-                enabled: canVerify,
-                loading: controller.verifying.value,
-                color: AppColors.green1CFF8A,
-                disabledColor: AppColors.gray333333,
-                disabledLabelColor: AppColors.gray8A8A8A,
-                borderRadius: 27,
               ),
-              Chimo.gap(height: 22),
+              22.vGap,
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  const Text(
-                    "Didn't receive it? ",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: controller.canResend ? controller.resend : null,
-                    child: Text(
-                      controller.canResend
-                          ? 'Resend code'
-                          : 'Resend code (${controller.resendLeft.value}s)',
-                      style: TextStyle(
-                        color: controller.canResend
-                            ? AppColors.green1CFF8A
-                            : AppColors.green1CFF8A.withValues(alpha: 0.7),
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                  CMText.text("Didn't receive it? ").setSpSize(14).setWeight(.w400),
+                  CmWidget(
+                    child:
+                        CMText.text(
+                              controller.canResend
+                                  ? 'Resend code'
+                                  : 'Resend code (${controller.resendLeft.value}s)',
+                            )
+                            .setSpSize(14)
+                            .setWeight(.w600)
+                            .setColor(
+                              controller.canResend
+                                  ? AppColors.green1CFF8A
+                                  : AppColors.green1CFF8A.withValues(alpha: 0.7),
+                            ),
+                  ).setOnTap(controller.canResend ? controller.resend : null),
                 ],
               ),
             ],

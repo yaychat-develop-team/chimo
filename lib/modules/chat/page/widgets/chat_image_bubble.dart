@@ -1,12 +1,15 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/widgets/app_image.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 图片气泡的形状与解码预算。私聊四角 12 + 一层浅投影，群聊尾角 4 / 其余 18、
 /// 无投影 —— 两边设计稿本来就不一样， 合并时照抄，没有统一（同
@@ -83,17 +86,14 @@ class ChatImageBubble extends StatelessWidget {
   static const double height = 176;
 
   Widget _expired() {
-    return Container(
-      width: width,
-      height: height,
-      color: AppColors.black2A2A2A,
-      alignment: Alignment.center,
-      child: const Text(
-        'Picture expired',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: AppColors.gray6E6E6E, fontSize: 12, fontWeight: FontWeight.w600),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(
+            'Picture expired',
+          ).setSpSize(12).setWeight(.w600).setColor(AppColors.gray6E6E6E).setTextAlign(.center),
+        )
+        .setSize(width: width, height: height)
+        .setBackground(AppColors.black2A2A2A)
+        .setAlignment(Alignment.center);
   }
 
   Widget _rawImage() {
@@ -157,26 +157,25 @@ class ChatImageBubble extends StatelessWidget {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: Container(
-                    height: 32,
-                    color: Colors.black.withValues(alpha: 0.28),
-                    alignment: Alignment.center,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Chimo.image(AppAssets.lockIcon, width: 14, height: 14, color: Colors.white),
-                        const SizedBox(width: 5),
-                        const Text(
-                          'Join to view',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  child:
+                      CmWidget(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Chimo.image(
+                                  AppAssets.lockIcon,
+                                  width: 14,
+                                  height: 14,
+                                  color: Colors.white,
+                                ),
+                                5.hGap,
+                                CMText.text('Join to view').setSpSize(12).setWeight(.w600),
+                              ],
+                            ),
+                          )
+                          .setSize(height: 32)
+                          .setBackground(Colors.black.withValues(alpha: 0.28))
+                          .setAlignment(Alignment.center),
                 ),
               ],
             ),

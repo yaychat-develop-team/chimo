@@ -12,8 +12,9 @@ import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/state/pager_helper.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
-import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
@@ -21,6 +22,7 @@ import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/gender_age_chip.dart';
 import 'market_sheet_frame.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 分享商品给好友。对齐 joyride `ShareFriendDarkPage`（仅 Friends 列表）。
 class ShareFriendSheet extends StatefulWidget {
@@ -29,10 +31,7 @@ class ShareFriendSheet extends StatefulWidget {
   final Int64 gid;
 
   static Future<void> show(Int64 gid) {
-    return AppBottomSheet.show(
-      isScrollControlled: true,
-      child: ShareFriendSheet(gid),
-    );
+    return AppBottomSheet.show(isScrollControlled: true, child: ShareFriendSheet(gid));
   }
 
   @override
@@ -52,10 +51,7 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
   Future<void> _load(bool init) => _pager.load(
     init,
     fetchData: (page) async {
-      final rsp = await ChimoApis.relation.searchFriends(
-        pageNum: page,
-        pageSize: 20,
-      );
+      final rsp = await ChimoApis.relation.searchFriends(pageNum: page, pageSize: 20);
       if (!rsp.ok || rsp.data == null) return null;
       return rsp.data!;
     },
@@ -71,9 +67,7 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
       return;
     }
     AppDialog.blockingProgress();
-    final rsp = await ChimoApis.merch.shareMerch(
-      ShareMerchReq(toEmId: em, merchId: widget.gid),
-    );
+    final rsp = await ChimoApis.merch.shareMerch(ShareMerchReq(toEmId: em, merchId: widget.gid));
     AppJumper.backIfPossible();
     if (rsp.ok) {
       _shared.add(em);
@@ -93,28 +87,16 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
         children: [
           Row(
             children: [
-              SizedBox(width: 28.w),
+              28.hGap,
               const Spacer(),
-              Text(
-                'Share',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              CMText.text('Share').setSpSize(18).setWeight(.w600),
               const Spacer(),
-              GestureDetector(
-                onTap: () => Get.back(),
-                child: Chimo.image(
-                  AppAssets.marketClose,
-                  width: 28,
-                  height: 28,
-                ),
-              ),
+              CmWidget(
+                child: Chimo.image(AppAssets.marketClose, width: 28, height: 28),
+              ).setOnTap(() => Get.back()),
             ],
           ),
-          SizedBox(height: 24.w),
+          24.vGap,
           Expanded(child: _body()),
         ],
       ),
@@ -133,10 +115,7 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
           return const Center(child: CupertinoActivityIndicator());
         }
         if (_pager.datas.isEmpty) {
-          return const AppEmptyHolder.empty(
-            message: 'No friends',
-            icon: AppAssets.friendsEmpty,
-          );
+          return const AppEmptyHolder.empty(message: 'No friends', icon: AppAssets.friendsEmpty);
         }
         return null;
       },
@@ -148,7 +127,7 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
           child: Row(
             children: [
               AppImage.avatar(user.avatar, size: 42.w),
-              SizedBox(width: 14.w),
+              14.hGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,51 +136,31 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Flexible(
-                          child: Text(
+                          child: CMText.text(
                             user.nickname,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                         ),
                         if (user.genderKnown) ...[
-                          SizedBox(width: 4.w),
+                          4.hGap,
                           GenderAgeChip(isMale: user.male, age: user.age),
                         ],
                       ],
                     ),
-                    Text(
-                      'ID: ${user.id}',
-                      style: TextStyle(color: Colors.white54, fontSize: 12.sp),
-                    ),
+                    CMText.text('ID: ${user.id}').setSpSize(12).setColor(Colors.white54),
                   ],
                 ),
               ),
-              GestureDetector(
-                onTap: () => _share(user),
-                child: Container(
-                  width: 66.w,
-                  height: 32.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: selected ? Colors.white24 : const Color(0xFFFDF652),
-                    borderRadius: BorderRadius.circular(16.w),
-                  ),
-                  child: Text(
-                    'Share',
-                    style: TextStyle(
-                      color:
-                          selected ? Colors.white54 : const Color(0xFF111111),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
+              CmWidget(
+                    child: CMText.text('Share')
+                        .setSpSize(12)
+                        .setWeight(.w600)
+                        .setColor(selected ? Colors.white54 : const Color(0xFF111111)),
+                  )
+                  .setSize(width: 66.w, height: 32.w)
+                  .setAlignment(Alignment.center)
+                  .setBackground(selected ? Colors.white24 : const Color(0xFFFDF652))
+                  .setRadius(16.w)
+                  .setOnTap(() => _share(user)),
             ],
           ),
         );

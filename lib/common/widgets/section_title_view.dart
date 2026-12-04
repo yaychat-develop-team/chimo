@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 区块标题：左侧标题，右侧可选操作（如更多）。
 class SectionTitleView extends StatelessWidget {
@@ -22,17 +24,7 @@ class SectionTitleView extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
       child: Row(
         children: [
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                height: 27 / 20,
-              ),
-            ),
-          ),
+          Expanded(child: CMText.text(title).setSpSize(20).setWeight(.w700).setHeight(27 / 20)),
           if (actionLabel != null)
             GestureDetector(
               onTap: onActionTap,
@@ -40,16 +32,12 @@ class SectionTitleView extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    actionLabel!,
-                    style: const TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      height: 15 / 13,
-                    ),
-                  ),
-                  const SizedBox(width: 2),
+                  CMText.text(actionLabel!)
+                      .setSpSize(13)
+                      .setWeight(.w500)
+                      .setColor(AppColors.gray9A9A9A)
+                      .setHeight(15 / 13),
+                  2.hGap,
                   const Icon(Icons.chevron_right_rounded, color: AppColors.gray9A9A9A, size: 14),
                 ],
               ),

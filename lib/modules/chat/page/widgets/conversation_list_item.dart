@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,9 +6,11 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_emoji.dart';
 import '../../../room/types/romance/widgets/romance_level_tag.dart';
 import '../../model/conversation_model.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 列表行：胶囊卡片、徽章、在线点、未读；左滑置顶/删除。
 /// 规格来自 Figma 39:428 — 高 72，圆角 36，头像 54。
@@ -95,23 +98,21 @@ class ConversationListItem extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(10, 9, 16, 9),
                     child: Row(
                       children: [
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            if (onAvatarTap != null) {
-                              onAvatarTap!();
-                            } else {
-                              onTap?.call();
-                            }
-                          },
+                        CmWidget(
                           child: _Avatar(
                             asset: conversation.avatarAsset,
                             url: conversation.avatarUrl,
                             isOnline: conversation.isOnline,
                             isGroup: conversation.badge == ChatBadgeType.group,
                           ),
-                        ),
-                        const SizedBox(width: 12),
+                        ).setOnTap(() {
+                          if (onAvatarTap != null) {
+                            onAvatarTap!();
+                          } else {
+                            onTap?.call();
+                          }
+                        }),
+                        12.hGap,
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,11 +128,11 @@ class ConversationListItem extends StatelessWidget {
                                     ),
                                   ),
                                   RomanceLevelTag(conversation.coupleRelationLevel),
-                                  const SizedBox(width: 4),
+                                  4.hGap,
                                   _TitleBadge(type: conversation.badge),
                                 ],
                               ),
-                              const SizedBox(height: 4),
+                              4.vGap,
                               AppEmojiText(
                                 conversation.listSubtitle,
                                 maxLines: 1,
@@ -146,21 +147,16 @@ class ConversationListItem extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        8.hGap,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             SizedBox(
                               height: 18.w,
-                              child: Text(
+                              child: CMText.text(
                                 conversation.timeLabel,
-                                style: const TextStyle(
-                                  color: AppColors.white36,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
+                              ).setSpSize(11).setWeight(.w400).setColor(AppColors.white36),
                             ),
                             SizedBox(
                               height: 18.w,
@@ -308,15 +304,7 @@ class _UnreadBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 5),
       decoration: BoxDecoration(color: AppColors.redFD4B4B, borderRadius: BorderRadius.circular(8)),
       alignment: Alignment.center,
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          height: 1,
-        ),
-      ),
+      child: CMText.text(label).setSpSize(11).setWeight(.w600).setHeight(1),
     );
   }
 }

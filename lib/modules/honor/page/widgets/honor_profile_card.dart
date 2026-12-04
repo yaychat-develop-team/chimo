@@ -4,8 +4,11 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/extensions/wire_view.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/widgets/app_image.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 顶部资料卡：头像 / 昵称 / Manage Honors / Earned 计数。
 class HonorProfileCard extends StatelessWidget {
@@ -51,55 +54,42 @@ class HonorProfileCard extends StatelessWidget {
               child: AppImage.avatar(avatar, fallbackAsset: AppAssets.avatarPlace, size: _avatar),
             ),
           ),
-          const SizedBox(width: 12),
+          12.hGap,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    height: 1.15,
-                  ),
-                ),
+                CMText.text(name)
+                    .setSpSize(17)
+                    .setWeight(.w700)
+                    .setHeight(1.15)
+                    .setMaxLines(1)
+                    .setOverflow(.ellipsis),
                 if (showManage) ...[
-                  const SizedBox(height: 6),
-                  GestureDetector(
-                    onTap: onManageTap,
-                    behavior: HitTestBehavior.opaque,
-                    child: const Row(
+                  6.vGap,
+                  CmWidget(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Manage Honors',
-                          style: TextStyle(
-                            color: AppColors.gray9A9A9A,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            height: 1.2,
-                          ),
-                        ),
-                        SizedBox(width: 1),
+                        CMText.text('Manage Honors')
+                            .setSpSize(12)
+                            .setWeight(.w500)
+                            .setColor(AppColors.gray9A9A9A)
+                            .setHeight(1.2),
+                        1.hGap,
                         Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.gray9A9A9A),
                       ],
                     ),
-                  ),
+                  ).setOnTap(onManageTap),
                 ],
               ],
             ),
           ),
-          Container(
-            width: 1,
-            height: 40,
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            color: AppColors.white20,
-          ),
+          CmWidget()
+              .setSize(width: 1, height: 40)
+              .setMargin(const EdgeInsets.symmetric(horizontal: 10))
+              .setBackground(AppColors.white20),
           SizedBox(
             width: _earnedW,
             height: _earnedH,
@@ -110,26 +100,18 @@ class HonorProfileCard extends StatelessWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '$earnedCount',
-                      style: const TextStyle(
-                        color: AppColors.yellowFFD400,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        height: 1,
-                        letterSpacing: -0.5,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Earned',
-                      style: TextStyle(
-                        color: AppColors.yellowFFD400,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        height: 1.2,
-                      ),
-                    ),
+                    CMText.text('$earnedCount')
+                        .setSpSize(26)
+                        .setWeight(.w800)
+                        .setColor(AppColors.yellowFFD400)
+                        .setHeight(1)
+                        .setLetterSpacing(-0.5),
+                    2.vGap,
+                    CMText.text('Earned')
+                        .setSpSize(10)
+                        .setWeight(.w600)
+                        .setColor(AppColors.yellowFFD400)
+                        .setHeight(1.2),
                   ],
                 ),
               ],

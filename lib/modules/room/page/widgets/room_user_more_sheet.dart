@@ -11,6 +11,7 @@ import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_dialog.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../heart_link/widgets/heart_link_secret_card_dialog.dart';
@@ -19,6 +20,8 @@ import '../../types/heart_link/logic/heart_link_logic.dart';
 import 'mic_select_sheet.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:get/get.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间资料卡「更多」操作面板。对齐 joyride `RoomUserMoreBtns`。
 Future<void> showRoomUserMoreSheet({required User profile, SimpleChannelUser? channelUser}) {
@@ -90,11 +93,9 @@ class _RoomUserMoreSheetState extends State<_RoomUserMoreSheet> {
   bool get _htIncrease => SessionInfo.currentUser?.heartLinkRole == 'INCREASE';
 
   /// 对齐 Host Control：0 号麦即主持人（不单靠 heartLinkRole，避免角色字段未下发时丢入口）。
-  bool get _htSeatHost =>
-      Get.isRegistered<HeartLinkLogic>() && Get.find<HeartLinkLogic>().isHost;
+  bool get _htSeatHost => Get.isRegistered<HeartLinkLogic>() && Get.find<HeartLinkLogic>().isHost;
 
-  bool get _showSecretType =>
-      (_channelUser?.secretUser ?? 0) == 1 && !_isSelf;
+  bool get _showSecretType => (_channelUser?.secretUser ?? 0) == 1 && !_isSelf;
 
   bool get _isShowNumCard => SessionInfo.currentUser?.isShowNumCard ?? false;
 
@@ -103,10 +104,7 @@ class _RoomUserMoreSheetState extends State<_RoomUserMoreSheet> {
   /// HT：仅对 Boss 麦（position==2）。操作者需 HOST / INCREASE / 当前主持麦。
   /// 对齐 joyride `htRoom && onMic && (htIncrease || htHost) && micPosition == 2`。
   bool get _showHtTimer =>
-      _htRoom &&
-      _onMic &&
-      _micPosition == 2 &&
-      (_htHost || _htIncrease || _htSeatHost);
+      _htRoom && _onMic && _micPosition == 2 && (_htHost || _htIncrease || _htSeatHost);
 
   bool get _showNormalTimer => _isManager && !_htRoom && _onMic;
 
@@ -309,33 +307,48 @@ class _RoomUserMoreSheetState extends State<_RoomUserMoreSheet> {
     },
   );
 
-  _MoreItem _banUserItem() => _MoreItem(
-    icon: AppAssets.roomUserBan,
-    label: 'Ban',
-    onTap: _banUserFlow,
-  );
+  _MoreItem _banUserItem() =>
+      _MoreItem(icon: AppAssets.roomUserBan, label: 'Ban', onTap: _banUserFlow);
 
   Future<void> _banUserFlow() async {
     final room = _room;
     if (room == null) return;
     final reason = await AppBottomSheet.actions<String>(
       buildItems: () => [
-        AppSheetAction(label: 'Break law', onTap: () => AppJumper.back(result: 'Break law')),
-        AppSheetAction(label: 'Fraud', onTap: () => AppJumper.back(result: 'Fraud')),
-        AppSheetAction(label: 'Abuse', onTap: () => AppJumper.back(result: 'Abuse')),
-        AppSheetAction(label: 'Other', onTap: () => AppJumper.back(result: 'Other')),
+        AppSheetAction(
+          label: 'Break law',
+          onTap: () => AppJumper.back(result: 'Break law'),
+        ),
+        AppSheetAction(
+          label: 'Fraud',
+          onTap: () => AppJumper.back(result: 'Fraud'),
+        ),
+        AppSheetAction(
+          label: 'Abuse',
+          onTap: () => AppJumper.back(result: 'Abuse'),
+        ),
+        AppSheetAction(
+          label: 'Other',
+          onTap: () => AppJumper.back(result: 'Other'),
+        ),
         AppSheetAction(label: 'Cancel', onTap: () => AppJumper.back()),
       ],
     );
     if (reason == null || reason.isEmpty) return;
     final type = await AppBottomSheet.actions<BanType>(
       buildItems: () => [
-        AppSheetAction(label: 'Ban mic', onTap: () => AppJumper.back(result: BanType.UP_MIC)),
+        AppSheetAction(
+          label: 'Ban mic',
+          onTap: () => AppJumper.back(result: BanType.UP_MIC),
+        ),
         AppSheetAction(
           label: 'Ban private chat',
           onTap: () => AppJumper.back(result: BanType.PRIVATE_CHAT),
         ),
-        AppSheetAction(label: 'Ban account', onTap: () => AppJumper.back(result: BanType.ACCOUNT)),
+        AppSheetAction(
+          label: 'Ban account',
+          onTap: () => AppJumper.back(result: BanType.ACCOUNT),
+        ),
         AppSheetAction(label: 'Cancel', onTap: () => AppJumper.back()),
       ],
     );
@@ -352,13 +365,8 @@ class _RoomUserMoreSheetState extends State<_RoomUserMoreSheet> {
     if (days == null || days <= 0) return;
     final endMs = DateTime.now().millisecondsSinceEpoch + days * 24 * 3600 * 1000;
     await _run(
-      () => room.banTarget(
-        busId: _uid,
-        type: type,
-        level: BanLevel.S,
-        reason: reason,
-        endMs: endMs,
-      ),
+      () =>
+          room.banTarget(busId: _uid, type: type, level: BanLevel.S, reason: reason, endMs: endMs),
       done: 'Banned',
     );
   }
@@ -481,16 +489,10 @@ class _RoomUserMoreSheetState extends State<_RoomUserMoreSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            CMText.text(
               'More',
-              style: TextStyle(
-                color: AppColors.white70,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w400,
-                height: 1.2,
-              ),
-            ),
-            SizedBox(height: 20.w),
+            ).setSpSize(14).setWeight(.w400).setColor(AppColors.white70).setHeight(1.2),
+            20.vGap,
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -525,9 +527,7 @@ class _MoreCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: item.onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -537,21 +537,16 @@ class _MoreCell extends StatelessWidget {
             alignment: Alignment.center,
             child: Chimo.image(item.icon),
           ),
-          SizedBox(height: 8.w),
-          Text(
-            item.label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
-              height: 1.2,
-            ),
-          ),
+          8.vGap,
+          CMText.text(item.label)
+              .setSpSize(11)
+              .setWeight(.w500)
+              .setHeight(1.2)
+              .setMaxLines(2)
+              .setTextAlign(.center)
+              .setOverflow(.ellipsis),
         ],
       ),
-    );
+    ).setOnTap(item.onTap);
   }
 }

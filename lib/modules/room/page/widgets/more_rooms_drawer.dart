@@ -1,4 +1,6 @@
 import 'package:chimo/common/widgets/app_blur_backdrop.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,10 +9,12 @@ import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/utils/text_fmt.dart';
 import '../../../../common/widgets/app_pull_refresh.dart';
 import '../../logic/more_rooms_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房间内 More Rooms 右侧抽屉。像素对齐 Cosmic Lounge 设计稿。
 class MoreRoomsDrawer extends StatefulWidget {
@@ -26,10 +30,10 @@ class MoreRoomsDrawer extends StatefulWidget {
       pageBuilder: (context, _, _) => const MoreRoomsDrawer(),
       transitionBuilder: (context, animation, _, child) {
         return SlideTransition(
-          position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
-              .animate(
-                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-              ),
+          position: Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
           child: child,
         );
       },
@@ -43,8 +47,7 @@ class MoreRoomsDrawer extends StatefulWidget {
   State<MoreRoomsDrawer> createState() => _MoreRoomsDrawerState();
 }
 
-class _MoreRoomsDrawerState extends State<MoreRoomsDrawer>
-    with SingleTickerProviderStateMixin {
+class _MoreRoomsDrawerState extends State<MoreRoomsDrawer> with SingleTickerProviderStateMixin {
   late final MoreRoomsLogic logic;
   late final AnimationController _drag;
   var _dx = 0.0;
@@ -99,11 +102,7 @@ class _MoreRoomsDrawerState extends State<MoreRoomsDrawer>
       return;
     }
     _drag.value = _dx;
-    _drag.animateTo(
-      0,
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-    );
+    _drag.animateTo(0, duration: const Duration(milliseconds: 220), curve: Curves.easeOutCubic);
   }
 
   @override
@@ -151,24 +150,14 @@ class _MoreRoomsDrawerState extends State<MoreRoomsDrawer>
                                 loadMoreThreshold: 120,
                                 slivers: [
                                   if (logic.saved.isNotEmpty) ...[
-                                    const SliverToBoxAdapter(
-                                      child: _SectionTitle('Saved'),
-                                    ),
+                                    const SliverToBoxAdapter(child: _SectionTitle('Saved')),
                                     SliverToBoxAdapter(
-                                      child: _SavedRow(
-                                        rooms: logic.saved,
-                                        onTap: _open,
-                                      ),
+                                      child: _SavedRow(rooms: logic.saved, onTap: _open),
                                     ),
-                                    const SliverToBoxAdapter(
-                                      child: SizedBox(height: 24),
-                                    ),
+                                    SliverToBoxAdapter(child: 24.vGap),
                                   ],
-                                  const SliverToBoxAdapter(
-                                    child: _SectionTitle('For You'),
-                                  ),
-                                  if (logic.error.value != null &&
-                                      logic.forYou.isEmpty)
+                                  const SliverToBoxAdapter(child: _SectionTitle('For You')),
+                                  if (logic.error.value != null && logic.forYou.isEmpty)
                                     SliverFillRemaining(
                                       hasScrollBody: false,
                                       child: _ErrorView(
@@ -177,35 +166,24 @@ class _MoreRoomsDrawerState extends State<MoreRoomsDrawer>
                                       ),
                                     )
                                   else if (logic.forYou.isEmpty)
-                                    const SliverFillRemaining(
+                                    SliverFillRemaining(
                                       hasScrollBody: false,
                                       child: Center(
-                                        child: Text(
+                                        child: CMText.text(
                                           'No rooms yet',
-                                          style: TextStyle(
-                                            color: AppColors.gray9A9A9A,
-                                            fontSize: 14,
-                                          ),
-                                        ),
+                                        ).setSpSize(14).setColor(AppColors.gray9A9A9A),
                                       ),
                                     )
                                   else
                                     SliverPadding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                        16,
-                                        0,
-                                        16,
-                                        24,
-                                      ),
+                                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                                       sliver: SliverList.separated(
                                         itemCount: logic.forYou.length,
-                                        separatorBuilder: (_, _) =>
-                                            const SizedBox(height: 12),
+                                        separatorBuilder: (_, _) => 12.vGap,
                                         itemBuilder: (context, index) {
                                           return _ForYouCard(
                                             channel: logic.forYou[index],
-                                            onTap: () =>
-                                                _open(logic.forYou[index]),
+                                            onTap: () => _open(logic.forYou[index]),
                                           );
                                         },
                                       ),
@@ -232,26 +210,12 @@ class _MoreRoomsDrawerState extends State<MoreRoomsDrawer>
       padding: const EdgeInsets.fromLTRB(16, 10, 6, 16),
       child: Row(
         children: [
-          const Expanded(
-            child: Text(
-              'More Rooms',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
-          ),
-          IconButton(
-            onPressed: AppJumper.back,
-            padding: const EdgeInsets.all(8),
-            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-            icon: const Icon(
-              Icons.close,
-              color: AppColors.gray8A8A8A,
-              size: 22,
-            ),
+          Expanded(child: CMText.text('More Rooms').setSpSize(22).setWeight(.w700).setHeight(1.2)),
+          CmButton(
+            const Icon(Icons.close, color: AppColors.gray8A8A8A, size: 22),
+            width: 36,
+            height: 36,
+            onTap: AppJumper.back,
           ),
         ],
       ),
@@ -268,15 +232,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          height: 1.2,
-        ),
-      ),
+      child: CMText.text(label).setSpSize(16).setWeight(.w600).setHeight(1.2),
     );
   }
 }
@@ -297,13 +253,11 @@ class _SavedRow extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: rooms.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        separatorBuilder: (_, _) => 12.hGap,
         itemBuilder: (context, index) {
           final room = rooms[index];
           final title = room.title.trim().isEmpty ? 'Room' : room.title.trim();
-          return GestureDetector(
-            onTap: () => onTap(room),
-            behavior: HitTestBehavior.opaque,
+          return CmWidget(
             child: SizedBox(
               width: _thumb,
               child: Column(
@@ -318,23 +272,19 @@ class _SavedRow extends StatelessWidget {
                           : Chimo.image(room.icon, fit: BoxFit.cover),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      height: 1.2,
-                    ),
-                  ),
+                  8.vGap,
+                  CMText.text(title)
+                      .setSpSize(12)
+                      .setWeight(.w400)
+                      .setColor(AppColors.gray9A9A9A)
+                      .setHeight(1.2)
+                      .setMaxLines(1)
+                      .setTextAlign(.center)
+                      .setOverflow(.ellipsis),
                 ],
               ),
             ),
-          );
+          ).setOnTap(() => onTap(room));
         },
       ),
     );
@@ -369,85 +319,59 @@ class _ForYouCard extends StatelessWidget {
         child: Stack(
           alignment: Alignment.centerLeft,
           children: [
-            Container(
-              height: 80.w,
-              margin: EdgeInsets.only(left: 32.w),
-              padding: EdgeInsets.only(
-                left: 42.w,
-                right: 12.w,
-                top: 10.w,
-                bottom: 10.w,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
-                  ),
-                  if (theme.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      theme,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.gray9A9A9A,
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w400,
-                        height: 1.2,
-                      ),
-                    ),
-                  ],
-                  const Spacer(),
-                  Row(
+            CmWidget(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (faces.isNotEmpty) ...[
-                        _AvatarStack(
-                          urls: faces,
-                          borderColor: AppColors.rgba(43, 39, 49, 1),
-                          trailing: _OnlineCountBadge(count: online),
-                        ),
-                      ] else
-                        _OnlineCountBadge(count: online),
+                      CMText.text(title)
+                          .setSpSize(14)
+                          .setWeight(.w700)
+                          .setHeight(1.2)
+                          .setMaxLines(1)
+                          .setOverflow(.ellipsis),
+                      if (theme.isNotEmpty) ...[
+                        4.vGap,
+                        CMText.text(theme)
+                            .setSpSize(11)
+                            .setWeight(.w400)
+                            .setColor(AppColors.gray9A9A9A)
+                            .setHeight(1.2)
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
+                      ],
                       const Spacer(),
-                      Chimo.image(AppAssets.roomFire, width: 12, height: 12),
-                      const SizedBox(width: 3),
-                      Text(
-                        TextFmt.roomCount(hot),
-                        style: const TextStyle(
-                          color: AppColors.gray9A9A9A,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          height: 1,
-                        ),
+                      Row(
+                        children: [
+                          if (faces.isNotEmpty) ...[
+                            _AvatarStack(
+                              urls: faces,
+                              borderColor: AppColors.rgba(43, 39, 49, 1),
+                              trailing: _OnlineCountBadge(count: online),
+                            ),
+                          ] else
+                            _OnlineCountBadge(count: online),
+                          const Spacer(),
+                          Chimo.image(AppAssets.roomFire, width: 12, height: 12),
+                          3.hGap,
+                          CMText.text(TextFmt.roomCount(hot))
+                              .setSpSize(12)
+                              .setWeight(.w500)
+                              .setColor(AppColors.gray9A9A9A)
+                              .setHeight(1),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
-            Container(
-              width: 64.w,
-              height: 64.w,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: AppColors.black1F2518,
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-              child: Chimo.image(cover, fit: BoxFit.cover),
-            ),
+                )
+                .setSize(height: 80.w)
+                .setMargin(EdgeInsets.only(left: 32.w))
+                .setPadding(EdgeInsets.only(left: 42.w, right: 12.w, top: 10.w, bottom: 10.w))
+                .setBackground(AppColors.white.withValues(alpha: 0.06))
+                .setRadius(16.r),
+            CmWidget(child: Chimo.image(cover, fit: BoxFit.cover))
+                .setSize(width: 64.w, height: 64.w)
+                .setBackground(AppColors.black1F2518)
+                .setRadius(12.r),
           ],
         ),
       ),
@@ -473,26 +397,14 @@ class _OnlineCountBadge extends StatelessWidget {
         border: Border.all(color: AppColors.rgba(43, 39, 49, 1), width: 1),
       ),
       alignment: Alignment.center,
-      child: Text(
-        '$count',
-        style: const TextStyle(
-          color: AppColors.white,
-          fontSize: 10,
-          fontWeight: FontWeight.w600,
-          height: 1,
-        ),
-      ),
+      child: CMText.text('$count').setSpSize(10).setWeight(.w600).setHeight(1),
     );
   }
 }
 
 /// 重叠头像栈；[trailing]（在线人数）叠在最后一枚头像上。
 class _AvatarStack extends StatelessWidget {
-  const _AvatarStack({
-    required this.urls,
-    required this.borderColor,
-    this.trailing,
-  });
+  const _AvatarStack({required this.urls, required this.borderColor, this.trailing});
 
   final List<String> urls;
   final Color borderColor;
@@ -522,12 +434,7 @@ class _AvatarStack extends StatelessWidget {
                   border: Border.all(color: borderColor, width: 1.5),
                 ),
                 child: ClipOval(
-                  child: Chimo.image(
-                    urls[i],
-                    width: _size,
-                    height: _size,
-                    fit: BoxFit.cover,
-                  ),
+                  child: Chimo.image(urls[i], width: _size, height: _size, fit: BoxFit.cover),
                 ),
               ),
             );
@@ -553,18 +460,12 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.gray9A9A9A, fontSize: 14),
-            ),
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: onRetry,
-              child: const Text(
-                'Retry',
-                style: TextStyle(color: AppColors.green29EEAA),
-              ),
+            CMText.text(message).setSpSize(14).setColor(AppColors.gray9A9A9A).setTextAlign(.center),
+            12.vGap,
+            CmButton(
+              CMText.text('Retry').setSize(14).setWeight(.w500).setColor(AppColors.green29EEAA),
+              padding: const EdgeInsets.all(12),
+              onTap: onRetry,
             ),
           ],
         ),

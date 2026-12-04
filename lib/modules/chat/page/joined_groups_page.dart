@@ -5,6 +5,7 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/group/group.pb.dart';
 import '../../home/page/widgets/popular_group_card.dart';
 import '../../../app/app_jumper.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 已加入群组列表（首页我的群组 → 更多）。
 class JoinedGroupsPage extends StatelessWidget {
@@ -32,7 +33,7 @@ class JoinedGroupsPage extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
         itemCount: groups.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        separatorBuilder: (_, _) => 12.vGap,
         itemBuilder: (_, index) {
           final group = groups[index];
           return PopularGroupCard(

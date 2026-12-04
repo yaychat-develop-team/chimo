@@ -6,6 +6,8 @@ import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/auction.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
 import '../../../../../common/widgets/app_image.dart';
@@ -14,6 +16,7 @@ import '../../../logic/room_logic.dart';
 import '../../../model/mic_seat.dart';
 import '../../../page/widgets/room_mic_grid.dart';
 import '../logic/auction_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 拍卖中间 seat 区。布局对齐 joyride；出价 Top3 皇冠对齐设计图。
 class AuctionMicArea extends StatelessWidget {
@@ -32,7 +35,7 @@ class AuctionMicArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!Get.isRegistered<AuctionLogic>() || !Get.isRegistered<MicLogic>()) {
-      return SizedBox(height: 280.w);
+      return 280.vGap;
     }
     final auction = Get.find<AuctionLogic>();
     final mic = Get.find<MicLogic>();
@@ -50,9 +53,9 @@ class AuctionMicArea extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: 16.w),
+                16.vGap,
                 _openingBid(auction),
-                SizedBox(height: 2.w),
+                2.vGap,
                 _AuctionSeat(
                   key: ValueKey('auction-artist-${artist.uid ?? 0}-${artist.avatar}'),
                   seat: artist,
@@ -61,9 +64,9 @@ class AuctionMicArea extends StatelessWidget {
                   emoteUrl: _emoteOf(emotes, artist.uid),
                   onTap: () => _onTap(artist),
                 ),
-                SizedBox(height: 16.w),
+                16.vGap,
                 _bidRanks(auction.info.value.bidList),
-                SizedBox(height: 12.w),
+                12.vGap,
                 _bottomMics(auction, mic, emotes),
               ],
             ),
@@ -77,7 +80,7 @@ class AuctionMicArea extends StatelessWidget {
   }
 
   Widget _openingBid(AuctionLogic auction) {
-    if (!auction.showPriceTips) return SizedBox(height: 19.w);
+    if (!auction.showPriceTips) return 19.vGap;
     final value = auction.info.value.artist.value;
     return Container(
       width: 145.w,
@@ -85,7 +88,10 @@ class AuctionMicArea extends StatelessWidget {
       alignment: Alignment.center,
       padding: EdgeInsets.only(bottom: 2.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionPriceTipsBg)!, fit: BoxFit.fill),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.auctionPriceTipsBg)!,
+          fit: BoxFit.fill,
+        ),
       ),
       child: Text.rich(
         TextSpan(
@@ -111,34 +117,27 @@ class AuctionMicArea extends StatelessWidget {
         padding: EdgeInsets.only(left: 16.w),
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AppImage.providerOf(AppAssets.auctionTimeBg)!, fit: BoxFit.fill),
+          image: DecorationImage(
+            image: AppImage.providerOf(AppAssets.auctionTimeBg)!,
+            fit: BoxFit.fill,
+          ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              auction.stageTitle,
-              style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-            ),
+            CMText.text(auction.stageTitle).setSpSize(11),
             if (auction.showTimeInfo)
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Chimo.image(AppAssets.auctionClock, width: 11.w, height: 11.w),
-                  SizedBox(width: 2.w),
-                  Text(
-                    auction.remainTimeStr,
-                    style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-                  ),
+                  2.hGap,
+                  CMText.text(auction.remainTimeStr).setSpSize(11),
                   if (auction.showPlusBtn)
-                    GestureDetector(
-                      onTap: auction.addTime,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 12.w),
-                        child: Chimo.image(AppAssets.auctionPlus, width: 24.w, height: 16.w),
-                      ),
-                    ),
+                    CmWidget(
+                      child: Chimo.image(AppAssets.auctionPlus, width: 24.w, height: 16.w),
+                    ).setPadding(EdgeInsets.only(left: 12.w)).setOnTap(auction.addTime),
                 ],
               ),
           ],
@@ -164,14 +163,7 @@ class AuctionMicArea extends StatelessWidget {
                 height: 14,
                 child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
               )
-            : Text(
-                auction.btnLabel,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+            : CMText.text(auction.btnLabel).setSpSize(11).setWeight(.w500),
       ),
     );
   }
@@ -205,24 +197,15 @@ class AuctionMicArea extends StatelessWidget {
                 ),
               ),
             ),
-            Container(
-              width: 54.w,
-              height: 14.w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(7.w),
-                color: AppColors.rgba(255, 237, 44, 1),
-              ),
-              child: Text(
-                'Manager',
-                style: TextStyle(
-                  color: AppColors.black111111,
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w700,
-                  height: 1,
-                ),
-              ),
-            ),
+            CmWidget(
+                  child: CMText.text(
+                    'Manager',
+                  ).setSpSize(10).setWeight(.w700).setColor(AppColors.black111111).setHeight(1),
+                )
+                .setSize(width: 54.w, height: 14.w)
+                .setAlignment(Alignment.center)
+                .setBackground(AppColors.rgba(255, 237, 44, 1))
+                .setRadius(7.w),
           ],
         ),
       ),
@@ -258,29 +241,25 @@ class AuctionMicArea extends StatelessWidget {
       );
     }
 
-    return Container(
-      height: 90.w,
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.w),
-        color: AppColors.white8,
-        border: Border.all(color: AppColors.white12),
-      ),
-      child: Row(
-        children: [
-          cell(0),
-          Container(
-            height: 24.w,
-            width: 1.w,
-            margin: EdgeInsets.only(bottom: 16.w),
-            color: AppColors.white.withValues(alpha: 0.12),
+    return CmWidget(
+          child: Row(
+            children: [
+              cell(0),
+              CmWidget()
+                  .setSize(width: 1.w, height: 24.w)
+                  .setMargin(EdgeInsets.only(bottom: 16.w))
+                  .setBackground(AppColors.white.withValues(alpha: 0.12)),
+              cell(2),
+              cell(3),
+              cell(4),
+            ],
           ),
-          cell(2),
-          cell(3),
-          cell(4),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 90.w)
+        .setMargin(EdgeInsets.symmetric(horizontal: 16.w))
+        .setBackground(AppColors.white8)
+        .setRadius(16.w)
+        .setBorder(Border.all(color: AppColors.white12));
   }
 
   static String _emoteOf(Map<int, String> emotes, int? uid) {
@@ -316,8 +295,7 @@ class _AuctionSeat extends StatelessWidget {
 
   double get _h => _actor ? 118.w : 90.w;
 
-  bool _showScoreAt(int remain) =>
-      seat.occupied && !_host && !(remain > 0 && remain <= 30);
+  bool _showScoreAt(int remain) => seat.occupied && !_host && !(remain > 0 && remain <= 30);
 
   @override
   Widget build(BuildContext context) {
@@ -384,27 +362,21 @@ class _AuctionSeat extends StatelessWidget {
             if (!seat.occupied)
               Positioned(
                 top: _actor ? 74.w : 65.w,
-                child: Text(
+                child: CMText.text(
                   'Empty',
-                  style: TextStyle(color: AppColors.white.withValues(alpha: 0.5), fontSize: 10.sp),
-                ),
+                ).setSpSize(10).setColor(AppColors.white.withValues(alpha: 0.5)),
               ),
             if (seat.occupied)
               Positioned(
                 top: _actor ? 70.w : 65.w,
                 left: 0,
                 right: 0,
-                child: Text(
-                  seat.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                child: CMText.text(seat.name)
+                    .setSpSize(12)
+                    .setWeight(.w600)
+                    .setMaxLines(1)
+                    .setTextAlign(.center)
+                    .setOverflow(.ellipsis),
               ),
           ],
         ),
@@ -518,16 +490,8 @@ class _AuctionSeat extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Chimo.image(AppAssets.roomMicRemain, width: 14, height: 14),
-              const SizedBox(width: 3),
-              Text(
-                '${remain}s',
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
-              ),
+              3.hGap,
+              CMText.text('${remain}s').setSpSize(10).setWeight(.w500).setHeight(1),
             ],
           ),
         ),
@@ -561,16 +525,10 @@ class _AuctionSeat extends StatelessWidget {
             height: 10,
             fit: BoxFit.contain,
           ),
-          SizedBox(width: 3.w),
-          Text(
+          3.hGap,
+          CMText.text(
             TextFmt.roomCount(seat.contribution),
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w600,
-              height: 1,
-            ),
-          ),
+          ).setSpSize(10).setWeight(.w600).setHeight(1),
         ],
       ),
     );
@@ -625,7 +583,7 @@ class _BidRank extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: _crownHang),
+                _crownHang.vGap,
                 Container(
                   width: _avatar,
                   height: _avatar,
@@ -652,7 +610,7 @@ class _BidRank extends StatelessWidget {
                         : Chimo.image(AppAssets.roomSeatEmpty, width: 45.w, height: 45.w),
                   ),
                 ),
-                SizedBox(height: 6.w),
+                6.vGap,
                 if (_has)
                   Container(
                     constraints: BoxConstraints(minWidth: 54.w),
@@ -668,16 +626,8 @@ class _BidRank extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Chimo.image(AppAssets.auctionCoin, width: 12, height: 12),
-                        const SizedBox(width: 2),
-                        Text(
-                          '${_info!.bid}',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w600,
-                            height: 1,
-                          ),
-                        ),
+                        2.hGap,
+                        CMText.text('${_info!.bid}').setSpSize(10).setWeight(.w600).setHeight(1),
                       ],
                     ),
                   )
@@ -686,13 +636,9 @@ class _BidRank extends StatelessWidget {
                     width: 54.w,
                     height: 16.w,
                     child: Center(
-                      child: Text(
+                      child: CMText.text(
                         'Waiting',
-                        style: TextStyle(
-                          color: AppColors.white.withValues(alpha: 0.5),
-                          fontSize: 9.sp,
-                        ),
-                      ),
+                      ).setSpSize(9).setColor(AppColors.white.withValues(alpha: 0.5)),
                     ),
                   ),
               ],

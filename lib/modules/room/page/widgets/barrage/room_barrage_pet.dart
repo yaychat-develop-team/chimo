@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 class RoomBarragePetBody extends StatelessWidget {
   const RoomBarragePetBody({super.key, required this.host});
@@ -17,7 +20,7 @@ class RoomBarragePetBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Chimo.image(pet.icon, width: 30, height: 30, fit: BoxFit.contain),
-        const SizedBox(width: 8),
+        8.hGap,
         Flexible(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,18 +30,15 @@ class RoomBarragePetBody extends StatelessWidget {
                 children: [
                   Container(
                     constraints: const BoxConstraints(maxWidth: 120),
-                    child: Text(
-                      pet.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.white70, fontSize: 11),
-                    ),
+                    child: CMText.text(pet.name)
+                        .setSpSize(11)
+                        .setColor(AppColors.white70)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
                   ),
-                  const SizedBox(width: 6),
+                  6.hGap,
                   UnconstrainedBox(
-                    child: GestureDetector(
-                      onTap: () => host.openProfile(uid: pet.ownerUid, name: pet.tag),
-                      behavior: HitTestBehavior.opaque,
+                    child: CmWidget(
                       child: Container(
                         height: 16,
                         constraints: const BoxConstraints(maxWidth: 120),
@@ -47,18 +47,17 @@ class RoomBarragePetBody extends StatelessWidget {
                           shape: StadiumBorder(),
                           color: AppColors.yellow29FDF652,
                         ),
-                        child: Text(
-                          pet.tag,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: AppColors.green29EEAA, fontSize: 11),
-                        ),
+                        child: CMText.text(pet.tag)
+                            .setSpSize(11)
+                            .setColor(AppColors.green29EEAA)
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
                       ),
-                    ),
+                    ).setOnTap(() => host.openProfile(uid: pet.ownerUid, name: pet.tag)),
                   ),
                 ],
               ),
-              const SizedBox(height: 4),
+              4.vGap,
               Container(
                 constraints: const BoxConstraints(maxWidth: 213),
                 padding: const EdgeInsets.all(8),
@@ -70,14 +69,7 @@ class RoomBarragePetBody extends StatelessWidget {
                     bottomRight: Radius.circular(12),
                   ),
                 ),
-                child: Text(
-                  pet.text,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                child: CMText.text(pet.text).setSpSize(12).setWeight(.w500),
               ),
             ],
           ),

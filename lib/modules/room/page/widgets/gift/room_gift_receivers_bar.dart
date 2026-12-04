@@ -3,9 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../../../model/room_gift_receiver.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// 房间礼物面板顶部 To 多选（对齐 joyride showUserList）。
 class RoomGiftReceiversBar extends StatelessWidget {
@@ -32,18 +35,15 @@ class RoomGiftReceiversBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
         child: Row(
           children: [
-            const Text(
-              'To',
-              style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w500),
-            ),
-            const SizedBox(width: 10),
+            CMText.text('To').setSpSize(14).setWeight(.w500),
+            10.hGap,
             Expanded(
               child: SizedBox(
                 height: 36,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: receivers.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  separatorBuilder: (_, _) => 10.hGap,
                   itemBuilder: (context, index) {
                     final user = receivers[index];
                     final selected = selectedUids.contains(user.uid);
@@ -86,27 +86,19 @@ class RoomGiftReceiversBar extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            GestureDetector(
-              onTap: onToggleAll,
-              child: Container(
-                height: 28.w,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.white12,
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
-                child: Text(
-                  allSelected ? 'Cancel' : 'All',
-                  style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.85),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ),
+            8.hGap,
+            CmWidget(
+                  child: CMText.text(allSelected ? 'Cancel' : 'All')
+                      .setSpSize(13)
+                      .setWeight(.w500)
+                      .setColor(AppColors.white.withValues(alpha: 0.85)),
+                )
+                .setSize(height: 28.w)
+                .setPadding(const EdgeInsets.symmetric(horizontal: 14))
+                .setAlignment(Alignment.center)
+                .setBackground(AppColors.white12)
+                .setRadius(14.r)
+                .setOnTap(onToggleAll),
           ],
         ),
       ),

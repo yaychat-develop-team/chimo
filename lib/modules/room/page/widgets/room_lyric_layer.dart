@@ -1,9 +1,11 @@
 import 'dart:ui';
 
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../logic/room_effect_logic.dart';
 
 /// 可拖动的歌词卡片。没有歌词文本时不显示。
@@ -82,16 +84,12 @@ class _RoomLyricLayerState extends State<RoomLyricLayer> {
                   children: List.generate(lines.length < 3 ? lines.length : 3, (i) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Text(
-                        lines[i],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: i == 0 ? AppColors.white : AppColors.white50,
-                          fontSize: i == 0 ? 16 : 14,
-                        ),
-                      ),
+                      child: CMText.text(lines[i])
+                          .setSpSize(i == 0 ? 16 : 14)
+                          .setColor(i == 0 ? AppColors.white : AppColors.white50)
+                          .setMaxLines(1)
+                          .setTextAlign(.center)
+                          .setOverflow(.ellipsis),
                     );
                   }),
                 ),
@@ -99,9 +97,11 @@ class _RoomLyricLayerState extends State<RoomLyricLayer> {
               Positioned(
                 top: 0,
                 right: 0,
-                child: IconButton(
-                  onPressed: onClose,
-                  icon: const Icon(Icons.close_rounded, size: 16, color: AppColors.white),
+                child: CmButton(
+                  const Icon(Icons.close_rounded, size: 16, color: AppColors.white),
+                  width: 48,
+                  height: 48,
+                  onTap: onClose,
                 ),
               ),
             ],

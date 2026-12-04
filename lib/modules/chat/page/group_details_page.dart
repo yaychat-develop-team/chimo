@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -6,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../app/app_jumper.dart';
 import '../../../app/service/im_service.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
@@ -24,6 +24,7 @@ import 'widgets/group/group_chat_body.dart';
 import 'widgets/group/group_details_app_bar.dart';
 import 'widgets/group/group_join_bar.dart';
 import 'widgets/group/group_profile_header.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群聊页：未加入 = 有限浏览 + 加入；已加入 = 消息 + 输入。
 class GroupDetailsPage extends StatefulWidget {
@@ -266,7 +267,7 @@ class _GroupDetailsPageState extends State<GroupDetailsPage> {
           Obx(
             () => Column(
               children: [
-                SizedBox(height: topPadding),
+                topPadding.vGap,
                 GroupDetailsAppBar(
                   group: _group,
                   isJoined: logic.isJoined.value,
@@ -293,18 +294,14 @@ class _GroupDetailsPageState extends State<GroupDetailsPage> {
                     child: Column(
                       children: [
                         if (!logic.isJoined.value)
-                          const SizedBox(
+                          SizedBox(
                             height: 43,
                             child: Center(
-                              child: Text(
-                                'Not a member? Viewing is limited to 10 messages',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: AppColors.greenC7EF4C,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                              child: CMText.text('Not a member? Viewing is limited to 10 messages')
+                                  .setSpSize(12)
+                                  .setWeight(.w500)
+                                  .setColor(AppColors.greenC7EF4C)
+                                  .setTextAlign(.center),
                             ),
                           ),
                         Expanded(

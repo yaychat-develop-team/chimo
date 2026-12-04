@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // LengthLimitingTextInputFormatter
@@ -7,9 +8,11 @@ import '../../../common/constants/app_assets.dart';
 import '../logic/almost_in_logic.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../profile/page/widgets/photo_pick_sheet.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 注册收尾：头像 + 昵称（Figma 完善资料 — You're almost in!）。
 class AlmostInPage extends StatefulWidget {
@@ -96,7 +99,7 @@ class _AlmostInPageState extends State<AlmostInPage> {
         backgroundColor: AppColors.black111111,
         appBar: AppNavBar(
           title: "You're almost in!",
-          trailing: Chimo.s.skipButton(enabled: !logic.busy, onPressed: logic.skip),
+          trailing: CmButton(CMText.button('Skip')).setEnabled(!logic.busy).setOnTap(logic.skip),
         ),
         body: LayoutBuilder(
           builder: (context, constraints) {
@@ -108,76 +111,36 @@ class _AlmostInPageState extends State<AlmostInPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(height: 12),
-                    const Text(
-                      "You're almost in!",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
+                    12.vGap,
+                    CMText.text("You're almost in!").setSpSize(26).setWeight(.w700).setHeight(1.5),
+                    4.vGap,
+                    CMText.text(
                       'A great profile picture and nickname help you stand out.',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        height: 1.5,
-                      ),
-                    ),
-                    SizedBox(height: keyboardOpen ? 20 : 40),
-                    Center(
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: _pickAvatar,
-                          customBorder: const CircleBorder(),
-                          child: _buildAvatar(),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: keyboardOpen ? 20 : 36),
-                    Container(
+                    ).setSpSize(14).setWeight(.w400).setHeight(1.5),
+                    (keyboardOpen ? 20 : 40).vGap,
+                    Center(child: CmWidget(child: _buildAvatar()).setOnTap(_pickAvatar)),
+                    (keyboardOpen ? 20 : 36).vGap,
+                    CmInputText(
+                      controller: _nickController,
                       height: 54,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AppColors.black2A2A2A,
-                        borderRadius: BorderRadius.circular(27),
-                      ),
-                      child: TextField(
-                        controller: _nickController,
-                        enabled: !logic.submitting.value,
-                        textAlign: TextAlign.center,
-                        style: AppText.field,
-                        cursorColor: AppColors.green00F875,
-                        inputFormatters: [LengthLimitingTextInputFormatter(20)],
-                        decoration: const AppInputDecoration(
-                          isCollapsed: true,
-                          hintText: 'Enter a nickname',
-                          hintStyle: TextStyle(color: AppColors.gray8A8A8A, fontSize: 14),
-                        ),
-                      ),
+                      borderColor: AppColors.black2A2A2A,
+                      backgroundColor: AppColors.black2A2A2A,
+                      borderRadius: BorderRadius.circular(27),
+                      divider: false,
+                      showDelete: false,
+                      enabled: !logic.submitting.value,
+                      textAlign: TextAlign.center,
+                      cursorColor: AppColors.green00F875,
+                      textStyle: CMText.field,
+                      hintText: 'Enter a nickname',
+                      hintStyle: const TextStyle(color: AppColors.gray8A8A8A, fontSize: 14),
+                      inputFormatters: [LengthLimitingTextInputFormatter(20)],
                     ),
-                    SizedBox(height: keyboardOpen ? 28 : 48),
-                    Center(
-                      child: Chimo.s.gradientButton(
-                        label: logic.submitting.value ? 'Saving…' : "Let's Go!",
-                        onTap: logic.submitting.value
-                            ? null
-                            : () => logic.letsGo(_nickController.text),
-                        enabled: !logic.submitting.value,
-                        width: 134,
-                        labelStyle: TextStyle(
-                          color: AppColors.black1C1C1E,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                    (keyboardOpen ? 28 : 48).vGap,
+                    CmButton.primary
+                        .setChild(CMText.button(logic.submitting.value ? 'Saving…' : "Let's Go!"))
+                        .setEnabled(!logic.submitting.value)
+                        .setOnTap(() => logic.letsGo(_nickController.text)),
                   ],
                 ),
               ),

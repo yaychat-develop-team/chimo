@@ -8,7 +8,9 @@ import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/message.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_audio_playback.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 新人进房弹窗。`NewbieUserJoinDialog`（音效改本地 AssetSource）。
 abstract final class RoomNewbieJoinDialog {
@@ -97,15 +99,10 @@ class _NewbieJoinBodyState extends State<_NewbieJoinBody> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            CMText.text(
               'New Guest In',
-              style: TextStyle(
-                color: AppColors.black1F2518,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 10),
+            ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1F2518),
+            10.vGap,
             Text.rich(
               TextSpan(
                 style: const TextStyle(
@@ -123,14 +120,7 @@ class _NewbieJoinBodyState extends State<_NewbieJoinBody> {
                       shaderCallback: (rect) => const LinearGradient(
                         colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
                       ).createShader(rect),
-                      child: Text(
-                        name,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      child: CMText.text(name).setSpSize(13).setWeight(.w400),
                     ),
                   ),
                   const TextSpan(text: ' is here. Take the mic and\n start the vibe check.'),
@@ -138,7 +128,7 @@ class _NewbieJoinBodyState extends State<_NewbieJoinBody> {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
+            24.vGap,
             GestureDetector(
               onTap: () => AppJumper.back(),
               child: Container(
@@ -149,14 +139,9 @@ class _NewbieJoinBodyState extends State<_NewbieJoinBody> {
                   borderRadius: BorderRadius.circular(22),
                   gradient: AppColors.primaryGradient,
                 ),
-                child: const Text(
+                child: CMText.text(
                   'Got it',
-                  style: TextStyle(
-                    color: AppColors.black1F2518,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                ).setSpSize(16).setWeight(.w600).setColor(AppColors.black1F2518),
               ),
             ),
           ],

@@ -8,10 +8,14 @@ import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/widgets/app_blur_backdrop.dart';
 import '../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
+import '../../../../common/theme/cm_button.dart';
 
 /// 抱上麦选位。UI 对齐 Cosmic Lounge 设计图；逻辑对齐 joyride `MicSelectPage`。
 class MicSelectSheet extends StatefulWidget {
@@ -71,82 +75,50 @@ class _MicSelectSheetState extends State<MicSelectSheet> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Text(
-                    'Mic Queue',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 17.sp,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
-                  ),
+                  CMText.text('Mic Queue').setSpSize(17).setWeight(.w700).setHeight(1.2),
                   Positioned(
                     right: 0,
-                    child: GestureDetector(
-                      onTap: AppJumper.back,
-                      behavior: HitTestBehavior.opaque,
-                      child: Padding(
-                        padding: EdgeInsets.all(4.w),
-                        child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
+                    child: CmWidget(
+                      child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
+                    ).setPadding(EdgeInsets.all(4.w)).setOnTap(AppJumper.back),
+                  ),
+                ],
+              ),
+            ),
+            16.vGap,
+            CmWidget(
+                  child: Row(
+                    children: [
+                      _AvatarWithGender(profile: _profile),
+                      12.hGap,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CMText.text(_profile.nickname)
+                                .setSpSize(15)
+                                .setWeight(.w600)
+                                .setHeight(1.2)
+                                .setMaxLines(1)
+                                .setOverflow(.ellipsis),
+                            4.vGap,
+                            CMText.text('ID: ${_profile.uid}')
+                                .setSpSize(12)
+                                .setWeight(.w500)
+                                .setColor(AppColors.gray9A9A9A)
+                                .setHeight(1.2),
+                          ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-            SizedBox(height: 16.w),
-            Container(
-              padding: EdgeInsets.all(12.w),
-              decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              child: Row(
-                children: [
-                  _AvatarWithGender(profile: _profile),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _profile.nickname,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.w600,
-                            height: 1.2,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        Text(
-                          'ID: ${_profile.uid}',
-                          style: TextStyle(
-                            color: AppColors.gray9A9A9A,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w500,
-                            height: 1.2,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 20.w),
-            Text(
-              'Assign Mic Type',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
-              ),
-            ),
-            SizedBox(height: 12.w),
+                )
+                .setPadding(EdgeInsets.all(12.w))
+                .setBackground(AppColors.white.withValues(alpha: 0.06))
+                .setRadius(16.r),
+            20.vGap,
+            CMText.text('Assign Mic Type').setSpSize(14).setWeight(.w600).setHeight(1.2),
+            12.vGap,
             Row(
               children: [
                 Expanded(
@@ -157,7 +129,7 @@ class _MicSelectSheetState extends State<MicSelectSheet> {
                     onTap: () => setState(() => _type = QueueType.CAR_OWNER_QUEUE),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                12.hGap,
                 Expanded(
                   child: _TypeCard(
                     label: 'Audience',
@@ -168,30 +140,17 @@ class _MicSelectSheetState extends State<MicSelectSheet> {
                 ),
               ],
             ),
-            SizedBox(height: 28.w),
-            GestureDetector(
-              onTap: _busy ? null : _confirm,
-              child: Opacity(
-                opacity: _busy ? 0.55 : 1,
-                child: Container(
-                  height: 48.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(24.r),
-                  ),
-                  child: Text(
+            28.vGap,
+            CmButton(
+                  CMText.text(
                     'Confirm',
-                    style: TextStyle(
-                      color: AppColors.black1C1C1E,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+                  ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1C1C1E).setHeight(1),
+                )
+                .setHeight(48)
+                .setGradient(AppColors.primaryGradient)
+                .setBorderRadius(BorderRadius.circular(24.r))
+                .setOpacity(_busy ? 0.55 : 1)
+                .setOnTap(_busy ? null : _confirm),
           ],
         ),
       ),
@@ -263,46 +222,39 @@ class _TypeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        height: 108.w,
-        decoration: BoxDecoration(
-          color: AppColors.white.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
+    return CmWidget(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (selected)
+                Chimo.image(
+                  avatar,
+                  fallbackAsset: AppAssets.avatarPlace,
+                  width: 48.w,
+                  height: 48.w,
+                  fit: BoxFit.cover,
+                  circle: true,
+                )
+              else
+                Chimo.image(AppAssets.roomSeatEmpty, width: 48.w, height: 48.w),
+              10.vGap,
+              CMText.text(label)
+                  .setSpSize(13)
+                  .setWeight(.w600)
+                  .setColor(selected ? AppColors.green00F875 : AppColors.white70)
+                  .setHeight(1.2),
+            ],
+          ),
+        )
+        .setSize(height: 108.w)
+        .setBackground(AppColors.white.withValues(alpha: 0.06))
+        .setRadius(16.r)
+        .setBorder(
+          Border.all(
             color: selected ? AppColors.green00F875 : AppColors.white.withValues(alpha: 0.08),
             width: 0.5,
           ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (selected)
-              Chimo.image(
-                avatar,
-                fallbackAsset: AppAssets.avatarPlace,
-                width: 48.w,
-                height: 48.w,
-                fit: BoxFit.cover,
-                circle: true,
-              )
-            else
-              Chimo.image(AppAssets.roomSeatEmpty, width: 48.w, height: 48.w),
-            SizedBox(height: 10.w),
-            Text(
-              label,
-              style: TextStyle(
-                color: selected ? AppColors.green00F875 : AppColors.white70,
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+        )
+        .setOnTap(onTap);
   }
 }

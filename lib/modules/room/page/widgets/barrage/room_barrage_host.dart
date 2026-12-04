@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../../../model/room_message.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 公屏一行的共用能力：气泡、头像、颜色、资料卡 / 链接回调。
 /// 各 kind 的 body 只负责布局，不复制这些细节。
@@ -135,18 +137,7 @@ class RoomBarrageHost {
         mainAxisSize: MainAxisSize.min,
         children: [
           Chimo.image(male ? AppAssets.roomMale : AppAssets.roomFemale, width: 16, height: 16),
-          if (age > 0) ...[
-            const SizedBox(width: 2),
-            Text(
-              '$age',
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                height: 1,
-              ),
-            ),
-          ],
+          if (age > 0) ...[2.hGap, CMText.text('$age').setSpSize(11).setWeight(.w600).setHeight(1)],
         ],
       ),
     );

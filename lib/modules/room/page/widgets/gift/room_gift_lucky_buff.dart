@@ -9,9 +9,12 @@ import '../../../../../common/constants/app_links.dart';
 import '../../../../../common/models/server_client/cash.pb.dart';
 import '../../../../../common/models/server_client/commodity.pbenum.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/app_log.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// Lucky 礼物顶部关联：头像框 / 麦位光圈 / 气泡 / 座驾。
 /// 对齐 joyride `BoxLuckyBuffWidget`。
@@ -101,29 +104,22 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          SizedBox(height: 18.h),
+                          18.vGap,
                           Chimo.image(
                             AppAssets.luckyBuffTitle,
                             width: 73.w,
                             height: 30.h,
                             fit: BoxFit.fill,
                           ),
-                          Text(
+                          CMText.text(
                             _enabled
                                 ? '${_boxInfo?.grandTimes ?? 0} chances for grand prize'
                                 : 'Wear dress & car for Lucky Buff',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                          ).setSpSize(10).setWeight(.w400).setMaxLines(1).setOverflow(.ellipsis),
                         ],
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    8.hGap,
                     if (_enabled)
                       ..._bigGiftSlots()
                     else
@@ -136,15 +132,15 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
             Positioned(
               left: 10.w,
               top: 16.h,
-              child: GestureDetector(
-                onTap: () {
-                  AppJumper.toWeb(
-                    url: AppLinks.luckyBuffHelp(payCurrency: widget.box.payCurrency),
-                    title: 'Lucky Buff',
-                  );
-                },
-                child: Chimo.image(AppAssets.luckyBuffHelp, width: 14.w, height: 14.w),
-              ),
+              child:
+                  CmWidget(
+                    child: Chimo.image(AppAssets.luckyBuffHelp, width: 14.w, height: 14.w),
+                  ).setOnTap(() {
+                    AppJumper.toWeb(
+                      url: AppLinks.luckyBuffHelp(payCurrency: widget.box.payCurrency),
+                      title: 'Lucky Buff',
+                    );
+                  }),
             ),
           ],
         ),
@@ -159,7 +155,7 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
         Stack(
           alignment: Alignment.topCenter,
           children: [
-            SizedBox(height: 68.h),
+            68.vGap,
             Padding(
               padding: EdgeInsets.only(top: 16.h),
               child: Container(
@@ -200,14 +196,9 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Chimo.image(AppAssets.luckyBuffCoin, width: 8.w, height: 8.w),
-                          Text(
+                          CMText.text(
                             '${item.prize}',
-                            style: TextStyle(
-                              color: const Color(0xFF9C2119),
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                          ).setSpSize(9).setWeight(.w500).setColor(const Color(0xFF9C2119)),
                         ],
                       ),
                     ),
@@ -231,7 +222,7 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
     return Stack(
       alignment: Alignment.topCenter,
       children: [
-        SizedBox(height: 68.h),
+        68.vGap,
         Padding(
           padding: EdgeInsets.only(top: 16.h),
           child: GestureDetector(
@@ -258,17 +249,10 @@ class _RoomGiftLuckyBuffState extends State<RoomGiftLuckyBuff> {
                   : Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(height: 8.h),
+                        8.vGap,
                         Chimo.image(AppAssets.luckyBuffAdd, width: 14.w, height: 14.w),
-                        SizedBox(height: 4.h),
-                        Text(
-                          _label(type),
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 9.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                        4.vGap,
+                        CMText.text(_label(type)).setSpSize(9).setWeight(.w400),
                       ],
                     ),
             ),
@@ -328,27 +312,19 @@ class RoomGiftLuckyTips extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const SizedBox(width: 12),
-                Text(
-                  'Open the lucky gift chance to get: ',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                12.hGap,
+                CMText.text('Open the lucky gift chance to get: ').setSpSize(12).setWeight(.w600),
                 Chimo.image(boxMaxItem.icon, width: 36, height: 36, fit: BoxFit.contain),
                 const Spacer(),
-                GestureDetector(
-                  onTap: () {
-                    AppJumper.toWeb(
-                      url: AppLinks.luckyBoxHelp(payCurrency: payCurrency),
-                      title: 'Lucky Gift',
-                    );
-                  },
+                CmWidget(
                   child: const Icon(Icons.help_outline, size: 20, color: AppColors.white),
-                ),
-                const SizedBox(width: 12),
+                ).setOnTap(() {
+                  AppJumper.toWeb(
+                    url: AppLinks.luckyBoxHelp(payCurrency: payCurrency),
+                    title: 'Lucky Gift',
+                  );
+                }),
+                12.hGap,
               ],
             ),
           ),
@@ -356,14 +332,22 @@ class RoomGiftLuckyTips extends StatelessWidget {
             right: 0,
             top: 0,
             child: IgnorePointer(
-              child: Image(image: AppImage.providerOf(AppAssets.luckyTipsFlashRight)!, width: 58, height: 58),
+              child: Image(
+                image: AppImage.providerOf(AppAssets.luckyTipsFlashRight)!,
+                width: 58,
+                height: 58,
+              ),
             ),
           ),
           Positioned(
             left: 0,
             bottom: 0,
             child: IgnorePointer(
-              child: Image(image: AppImage.providerOf(AppAssets.luckyTipsFlashLeft)!, width: 58, height: 58),
+              child: Image(
+                image: AppImage.providerOf(AppAssets.luckyTipsFlashLeft)!,
+                width: 58,
+                height: 58,
+              ),
             ),
           ),
         ],

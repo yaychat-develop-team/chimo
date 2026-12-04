@@ -1,10 +1,13 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/group/group.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/widgets/app_empty_holder.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群相册：按 `periodName` 分段的 4 列网格；未加入时是一把锁 + 引导加群。
 class GroupPhotosGrid extends StatelessWidget {
@@ -34,17 +37,13 @@ class GroupPhotosGrid extends StatelessWidget {
                 height: 140,
                 fit: BoxFit.contain,
               ),
-              const SizedBox(height: 20),
-              const Text(
-                'Want to see everything?\nJoin the group!',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.gray9A9A9A,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  height: 1.45,
-                ),
-              ),
+              20.vGap,
+              CMText.text('Want to see everything?\nJoin the group!')
+                  .setSpSize(15)
+                  .setWeight(.w400)
+                  .setColor(AppColors.gray9A9A9A)
+                  .setHeight(1.45)
+                  .setTextAlign(.center),
             ],
           ),
         ),
@@ -76,20 +75,14 @@ class GroupPhotosGrid extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(top: 24, bottom: 12),
               child: Center(
-                child: Text(
+                child: CMText.text(
                   label,
-                  style: const TextStyle(
-                    color: AppColors.grayC8C8C8,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    height: 1.2,
-                  ),
-                ),
+                ).setSpSize(12).setWeight(.w400).setColor(AppColors.grayC8C8C8).setHeight(1.2),
               ),
             ),
           )
         else
-          const SliverToBoxAdapter(child: SizedBox(height: 12)),
+          SliverToBoxAdapter(child: 12.vGap),
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 5),
           sliver: SliverGrid(
@@ -101,8 +94,7 @@ class GroupPhotosGrid extends StatelessWidget {
             ),
             delegate: SliverChildBuilderDelegate((context, gridIndex) {
               final flatIndex = startIndex + gridIndex;
-              return GestureDetector(
-                onTap: () => onPhotoTap(flatIndex),
+              return CmWidget(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Chimo.image(
@@ -114,12 +106,12 @@ class GroupPhotosGrid extends StatelessWidget {
                     error: const ColoredBox(color: AppColors.black2A2A2A),
                   ),
                 ),
-              );
+              ).setOnTap(() => onPhotoTap(flatIndex));
             }, childCount: count),
           ),
         ),
       ];
-    }).toList()..add(const SliverToBoxAdapter(child: SizedBox(height: 20)));
+    }).toList()..add(SliverToBoxAdapter(child: 20.vGap));
 
     return CustomScrollView(slivers: slivers);
   }

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 class RoomBarrageCardBody extends StatelessWidget {
   const RoomBarrageCardBody({super.key, required this.host});
@@ -35,54 +38,30 @@ class RoomBarrageCardBody extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                     child: Chimo.image(card.cover, width: 56, height: 56, fit: BoxFit.cover),
                   ),
-                if (card.cover.isNotEmpty) const SizedBox(width: 10),
+                if (card.cover.isNotEmpty) 10.hGap,
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        card.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppColors.white, fontSize: 12),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        card.content,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppColors.white, fontSize: 10),
-                      ),
-                      const SizedBox(height: 7),
+                      CMText.text(card.title).setSpSize(12).setMaxLines(1).setOverflow(.ellipsis),
+                      5.vGap,
+                      CMText.text(card.content).setSpSize(10).setMaxLines(1).setOverflow(.ellipsis),
+                      7.vGap,
                       Row(
                         children: [
                           if (card.label.isNotEmpty)
-                            Container(
-                              height: 14,
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(2),
-                                border: Border.all(color: AppColors.white),
-                              ),
-                              child: Text(
-                                card.label,
-                                style: const TextStyle(
-                                  color: AppColors.white,
-                                  fontSize: 8,
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          if (card.label.isNotEmpty) const SizedBox(width: 8),
+                            CmWidget(child: CMText.text(card.label).setSpSize(8).setHeight(1))
+                                .setSize(height: 14)
+                                .setPadding(const EdgeInsets.symmetric(horizontal: 4))
+                                .setAlignment(Alignment.center)
+                                .setRadius(2)
+                                .setBorder(Border.all(color: AppColors.white)),
+                          if (card.label.isNotEmpty) 8.hGap,
                           Flexible(
-                            child: Text(
+                            child: CMText.text(
                               '${card.count} people',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: AppColors.white, fontSize: 10),
-                            ),
+                            ).setSpSize(10).setMaxLines(1).setOverflow(.ellipsis),
                           ),
                         ],
                       ),

@@ -4,12 +4,13 @@ import 'package:get/get.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/cash.pb.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/coins_details_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 钱包 → Details：金币流水（对齐 forya `CashHistoryPage`）。
 ///
@@ -71,50 +72,34 @@ class _HistoryTile extends StatelessWidget {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 180),
-                child: Text(
+                child: CMText.text(
                   item.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.field,
-                ),
+                  style: CMText.field,
+                ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
               ),
               Expanded(
-                child: Text(
-                  '${item.coin} Coins',
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: positive ? AppColors.green1BBA77 : AppColors.white,
-                  ),
-                ),
+                child: CMText.text('${item.coin} Coins')
+                    .setSpSize(16)
+                    .setWeight(.w600)
+                    .setColor(positive ? AppColors.green1BBA77 : AppColors.white)
+                    .setTextAlign(.end),
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          6.vGap,
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: CMText.text(
                   item.type,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.white70,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
+                ).setSpSize(13).setWeight(.w400).setColor(Colors.white70),
               ),
-              Text(
+              CMText.text(
                 TimeFmt.dateTimeSeconds(item.timestamp.toInt()),
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Colors.white70,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
+              ).setSpSize(13).setWeight(.w400).setColor(Colors.white70),
             ],
           ),
-          const SizedBox(height: 18),
+          18.vGap,
           const ColoredBox(
             color: Colors.white10,
             child: SizedBox(height: 0.5, width: double.infinity),

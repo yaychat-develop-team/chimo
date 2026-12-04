@@ -7,9 +7,12 @@ import '../../../../app/chimo_api.dart';
 import '../../../../common/models/server_client/activity_share.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 活动分享。对齐 joyride `ActivityShareDialog`。
 ///
@@ -74,10 +77,7 @@ class _ActivityShareBodyState extends State<_ActivityShareBody> {
         AppToast.info('Not in a room');
         return;
       }
-      final result = await ChimoApis.room.shareActivityToRoom(
-        activityId: activityId,
-        rid: rid,
-      );
+      final result = await ChimoApis.room.shareActivityToRoom(activityId: activityId, rid: rid);
       _sharing = false;
       if (!mounted) return;
       if (!result.ok) {
@@ -94,10 +94,7 @@ class _ActivityShareBodyState extends State<_ActivityShareBody> {
       AppToast.info('Invalid user');
       return;
     }
-    final result = await ChimoApis.room.shareActivityToChat(
-      activityId: activityId,
-      toUid: uid,
-    );
+    final result = await ChimoApis.room.shareActivityToChat(activityId: activityId, toUid: uid);
     _sharing = false;
     if (!mounted) return;
     if (!result.ok) {
@@ -125,22 +122,17 @@ class _ActivityShareBodyState extends State<_ActivityShareBody> {
             children: [
               Row(
                 children: [
-                  SizedBox(width: 16.w),
+                  16.hGap,
                   Expanded(
-                    child: Text(
-                      'Choose a Event to share',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppColors.black1F2518,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: CMText.text('Choose a Event to share')
+                        .setSpSize(14)
+                        .setWeight(.w700)
+                        .setColor(AppColors.black1F2518)
+                        .setTextAlign(.center),
                   ),
-                  GestureDetector(
-                    onTap: () => AppJumper.back(),
+                  CmWidget(
                     child: const Icon(Icons.close, color: Color(0xFFD5D5D5), size: 16),
-                  ),
+                  ).setOnTap(() => AppJumper.back()),
                 ],
               ),
               Expanded(child: _content()),
@@ -157,36 +149,28 @@ class _ActivityShareBodyState extends State<_ActivityShareBody> {
     }
     if (_list.isEmpty) {
       return Center(
-        child: GestureDetector(
-          onTap: _load,
-          child: Text(
+        child: CmWidget(
+          child: CMText.text(
             'No events\nTap to retry',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.gray6E6E6E, fontSize: 13.sp),
-          ),
-        ),
+          ).setSpSize(13).setColor(AppColors.gray6E6E6E).setTextAlign(.center),
+        ).setOnTap(_load),
       );
     }
     return ListView.separated(
       padding: EdgeInsets.only(top: 20.w, bottom: 24.w),
       itemCount: _list.length,
-      separatorBuilder: (_, _) => SizedBox(height: 10.w),
+      separatorBuilder: (_, _) => 10.vGap,
       itemBuilder: (context, index) {
         final item = _list[index];
-        return GestureDetector(
-          onTap: () => _share(item),
+        return CmWidget(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
             child: AspectRatio(
               aspectRatio: 343 / 100,
-              child: Chimo.image(
-                item.cardImageUrl,
-                fit: BoxFit.cover,
-                width: double.infinity,
-              ),
+              child: Chimo.image(item.cardImageUrl, fit: BoxFit.cover, width: double.infinity),
             ),
           ),
-        );
+        ).setOnTap(() => _share(item));
       },
     );
   }

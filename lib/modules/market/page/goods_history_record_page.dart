@@ -12,6 +12,8 @@ import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../widgets/market_goods_tile.dart';
+import '../../../common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 购买记录。对齐 joyride `GoodsHistoryRecordPage`。
 class GoodsHistoryRecordPage extends StatefulWidget {
@@ -76,12 +78,7 @@ class _GoodsHistoryRecordPageState extends State<GoodsHistoryRecordPage>
   Widget _card(TradeInfo item) {
     return Container(
       margin: EdgeInsets.only(bottom: 12.w, left: 16.w, right: 16.w),
-      padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        bottom: 20.w,
-        top: 18.w,
-      ),
+      padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 18.w),
       width: 343.w,
       height: 158.w,
       decoration: BoxDecoration(
@@ -95,19 +92,14 @@ class _GoodsHistoryRecordPageState extends State<GoodsHistoryRecordPage>
           MarketGoodsTile(
             itemInfo: item.itemInfo,
             footer: [
-              SizedBox(height: 12.w),
+              12.vGap,
               Row(
                 children: [
                   Chimo.image(AppAssets.coin, width: 12, height: 12),
-                  SizedBox(width: 3.w),
-                  Text(
+                  3.hGap,
+                  CMText.text(
                     item.price.toString(),
-                    style: TextStyle(
-                      color: const Color(0xFFFDF652),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w500).setColor(const Color(0xFFFDF652)),
                 ],
               ),
             ],
@@ -115,45 +107,23 @@ class _GoodsHistoryRecordPageState extends State<GoodsHistoryRecordPage>
           const Spacer(),
           Row(
             children: [
-              Text(
-                'Seller',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 11.sp,
-                ),
-              ),
+              CMText.text('Seller').setSpSize(11).setColor(Colors.white.withValues(alpha: 0.8)),
               const Spacer(),
               AppImage.avatar(item.seller.avatar, size: 18.w),
-              SizedBox(width: 4.w),
-              Text(
+              4.hGap,
+              CMText.text(
                 item.seller.nickname,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 11.sp,
-                ),
-              ),
+              ).setSpSize(11).setColor(Colors.white.withValues(alpha: 0.8)),
             ],
           ),
-          SizedBox(height: 4.w),
+          4.vGap,
           Row(
             children: [
-              Text(
-                'Trade Time',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 11.sp,
-                ),
-              ),
+              CMText.text('Trade Time').setSpSize(11).setColor(Colors.white.withValues(alpha: 0.8)),
               const Spacer(),
-              Text(
-                TimeFmt.monthDayYearClock(
-                  TimeFmt.toMilliseconds(item.tradeTime.toInt()),
-                ),
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 11.sp,
-                ),
-              ),
+              CMText.text(
+                TimeFmt.monthDayYearClock(TimeFmt.toMilliseconds(item.tradeTime.toInt())),
+              ).setSpSize(11).setColor(Colors.white.withValues(alpha: 0.8)),
             ],
           ),
         ],

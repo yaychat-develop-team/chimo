@@ -5,7 +5,10 @@ import '../../../../app/app_jumper.dart';
 import '../../../../app/chimo_api.dart';
 import '../../../../common/models/server_client/mass.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 上麦邀请弹窗。对齐 joyride `MicInviteDialog`。
 abstract final class RoomMicInviteDialog {
@@ -28,15 +31,10 @@ abstract final class RoomMicInviteDialog {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                CMText.text(
                   'Mic Invitation',
-                  style: TextStyle(
-                    color: AppColors.black1F2518,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 10),
+                ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1F2518),
+                10.vGap,
                 Text.rich(
                   TextSpan(
                     style: const TextStyle(
@@ -53,14 +51,7 @@ abstract final class RoomMicInviteDialog {
                           shaderCallback: (rect) => const LinearGradient(
                             colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
                           ).createShader(rect),
-                          child: Text(
-                            name,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                          child: CMText.text(name).setSpSize(13).setWeight(.w400),
                         ),
                       ),
                       const TextSpan(text: ' invited you to speak'),
@@ -68,31 +59,23 @@ abstract final class RoomMicInviteDialog {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
+                24.vGap,
                 Row(
                   children: [
                     Expanded(
-                      child: GestureDetector(
-                        onTap: () => _handle(info, 0),
-                        child: Container(
-                          height: 42,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFECEDFF),
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: const Text(
-                            'Not Now',
-                            style: TextStyle(
-                              color: AppColors.black1F2518,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
+                      child:
+                          CmWidget(
+                                child: CMText.text(
+                                  'Not Now',
+                                ).setSpSize(16).setWeight(.w600).setColor(AppColors.black1F2518),
+                              )
+                              .setSize(height: 42)
+                              .setAlignment(Alignment.center)
+                              .setBackground(const Color(0xFFECEDFF))
+                              .setRadius(22)
+                              .setOnTap(() => _handle(info, 0)),
                     ),
-                    const SizedBox(width: 8),
+                    8.hGap,
                     Expanded(
                       child: GestureDetector(
                         onTap: () => _handle(info, 1),
@@ -103,14 +86,9 @@ abstract final class RoomMicInviteDialog {
                             borderRadius: BorderRadius.circular(22),
                             gradient: AppColors.primaryGradient,
                           ),
-                          child: const Text(
+                          child: CMText.text(
                             'Got it',
-                            style: TextStyle(
-                              color: AppColors.black1F2518,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSpSize(16).setWeight(.w600).setColor(AppColors.black1F2518),
                         ),
                       ),
                     ),

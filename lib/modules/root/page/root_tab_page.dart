@@ -3,8 +3,11 @@ import 'package:chimo/modules/root/logic/root_tab_logic.dart';
 import 'package:chimo/modules/root/model/root_tab_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../chat/logic/chats_list_logic.dart';
 import '../../chat/page/message_list_page.dart';
 import '../../home/logic/home_logic.dart';
@@ -77,8 +80,7 @@ class _RootTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.black1C1C1E,
+    return CmWidget(
       child: SafeArea(
         child: SizedBox(
           height: barHeight,
@@ -95,7 +97,7 @@ class _RootTabBar extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).setBackground(AppColors.black1C1C1E);
   }
 }
 
@@ -114,13 +116,11 @@ class _RootTabItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = TextStyle(
-      color: selected ? Colors.white : AppColors.white70,
-      fontSize: 10,
-      fontWeight: FontWeight.w400,
-      height: 1.2,
-    );
-    Widget label = Text(tab.label, style: labelStyle);
+    Widget label = CMText.text(tab.label)
+        .setColor(selected ? Colors.white : AppColors.white70)
+        .setSize(10)
+        .setWeight(FontWeight.w400)
+        .setHeight(1.2);
     if (selected) {
       label = ShaderMask(
         blendMode: BlendMode.srcIn,
@@ -130,9 +130,7 @@ class _RootTabItem extends StatelessWidget {
     }
 
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
+      child: CmWidget(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -158,11 +156,11 @@ class _RootTabItem extends StatelessWidget {
                 ],
               ),
             ),
-            Chimo.gap(height: 4),
+            4.vGap,
             SizedBox(height: 15, child: label),
           ],
         ),
-      ),
+      ).setOnTap(onTap),
     );
   }
 }
@@ -179,15 +177,7 @@ class _NavBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(color: AppColors.redFD4B4B, borderRadius: BorderRadius.circular(8)),
       alignment: Alignment.center,
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          height: 1.1,
-        ),
-      ),
+      child: CMText.text(label).setSpSize(11).setWeight(.w600).setHeight(1.1),
     );
   }
 }

@@ -14,12 +14,15 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/gender_age_chip.dart';
 import '../../room/service/room_service.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房内神秘资料卡预览 / 解锁。对齐 joyride `SecretCardDialog`。
 abstract final class HeartLinkSecretCardDialog {
@@ -117,17 +120,11 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
       final coin = cash.data!.coin.toInt();
       if (coin < _unlockPrice) {
         Get.back();
-        await AppJumper.showRechargeSheet(
-          price: _unlockPrice,
-          diffCoin: _unlockPrice - coin,
-        );
+        await AppJumper.showRechargeSheet(price: _unlockPrice, diffCoin: _unlockPrice - coin);
         return;
       }
       final rid = RoomService.findOrNull()?.rid ?? 0;
-      final result = await ChimoApis.heartLink.unlock(
-        rid: rid,
-        gsId: widget.targetUid,
-      );
+      final result = await ChimoApis.heartLink.unlock(rid: rid, gsId: widget.targetUid);
       if (!result.ok) {
         AppToast.error(result.message.isEmpty ? 'Unlock failed' : result.message);
         return;
@@ -167,14 +164,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
     return Center(
       child: Material(
         color: AppColors.transparent,
-        child: Container(
-          width: 300.w,
-          height: 534.w,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: AppColors.grayF5F6F7,
-            borderRadius: BorderRadius.circular(16.w),
-          ),
+        child: CmWidget(
           child: _loading || _data == null
               ? const AppLoading()
               : Stack(
@@ -185,7 +175,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
                       height: 534.w,
                       child: Column(
                         children: [
-                          SizedBox(height: 199.w),
+                          199.vGap,
                           _cta(),
                           const Spacer(),
                           Container(
@@ -216,19 +206,13 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
                     Positioned(
                       top: 16.w,
                       right: 16.w,
-                      child: GestureDetector(
-                        onTap: () => Get.back(),
-                        behavior: HitTestBehavior.opaque,
-                        child: Icon(
-                          Icons.close,
-                          size: 16.w,
-                          color: AppColors.white50,
-                        ),
-                      ),
+                      child: CmWidget(
+                        child: Icon(Icons.close, size: 16.w, color: AppColors.white50),
+                      ).setOnTap(() => Get.back()),
                     ),
                   ],
                 ),
-        ),
+        ).setSize(width: 300.w, height: 534.w).setBackground(AppColors.grayF5F6F7).setRadius(16.w),
       ),
     );
   }
@@ -245,45 +229,28 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
       fallbackAsset: AppAssets.avatarPlace,
     );
     if (!_lock) return image;
-    return ImageFiltered(
-      imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-      child: image,
-    );
+    return ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8), child: image);
   }
 
   Widget _cta() {
     final female = !(_user?.male ?? true);
-    final label = _busy
-        ? 'Unlocking...'
-        : (female ? 'Reveal Her World' : 'Reveal His World');
-    return GestureDetector(
-      onTap: _busy ? null : _onCta,
-      child: Container(
-        width: 228.w,
-        height: 42.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.white10,
-          border: Border.all(color: AppColors.white, width: 1.w),
-          borderRadius: BorderRadius.circular(20.w),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(width: 12.w),
-            Chimo.image(AppAssets.htArrowRightCircle, width: 18.w, fit: BoxFit.fitWidth),
-          ],
-        ),
-      ),
-    );
+    final label = _busy ? 'Unlocking...' : (female ? 'Reveal Her World' : 'Reveal His World');
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CMText.text(label).setSpSize(16).setWeight(.w600),
+              12.hGap,
+              Chimo.image(AppAssets.htArrowRightCircle, width: 18.w, fit: BoxFit.fitWidth),
+            ],
+          ),
+        )
+        .setSize(width: 228.w, height: 42.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.white10)
+        .setBorder(Border.all(color: AppColors.white, width: 1.w))
+        .setRadius(20.w)
+        .setOnTap(_busy ? null : _onCta);
   }
 
   Widget _priceTip() {
@@ -303,11 +270,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
         ),
         child: Text.rich(
           TextSpan(
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w500,
-            ),
+            style: TextStyle(color: AppColors.white, fontSize: 10.sp, fontWeight: FontWeight.w500),
             children: [
               const TextSpan(text: 'Only '),
               TextSpan(
@@ -324,11 +287,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
 
 /// 底部信息区。对齐 joyride `SecretCardInfoWidget`。
 class _SecretCardInfo extends StatelessWidget {
-  const _SecretCardInfo({
-    required this.data,
-    required this.locked,
-    this.onOpen,
-  });
+  const _SecretCardInfo({required this.data, required this.locked, this.onOpen});
 
   final HeartLinkCard data;
   final bool locked;
@@ -367,38 +326,25 @@ class _SecretCardInfo extends StatelessWidget {
         Row(
           children: [
             Flexible(
-              child: Text(
+              child: CMText.text(
                 _user.nickname.trim().isEmpty ? 'Guest' : _user.nickname,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.w700,
-                  height: 1.1,
-                ),
-              ),
+              ).setSpSize(24).setWeight(.w700).setHeight(1.1).setMaxLines(1).setOverflow(.ellipsis),
             ),
-            if (age > 0) ...[
-              SizedBox(width: 4.w),
-              GenderAgeChip(isMale: _user.male, age: age),
-            ],
+            if (age > 0) ...[4.hGap, GenderAgeChip(isMale: _user.male, age: age)],
           ],
         ),
-        SizedBox(height: 4.w),
+        4.vGap,
         Padding(
           padding: EdgeInsets.only(bottom: 10.w),
           child: Row(children: _tags()),
         ),
         _telegramRow(),
-        SizedBox(height: 18.w),
+        18.vGap,
         Row(
           children: [
-            if (data.hasVideo() && data.video.url.trim().isNotEmpty)
-              _tapThumb(_videoThumb()),
+            if (data.hasVideo() && data.video.url.trim().isNotEmpty) _tapThumb(_videoThumb()),
             _tapThumb(_photoThumb()),
-            if (data.hasAudio() && data.audio.url.trim().isNotEmpty)
-              _tapThumb(_cdThumb()),
+            if (data.hasAudio() && data.audio.url.trim().isNotEmpty) _tapThumb(_cdThumb()),
           ],
         ),
       ],
@@ -415,27 +361,18 @@ class _SecretCardInfo extends StatelessWidget {
     for (var i = 0; i < items.length; i++) {
       if (i > 0) {
         widgets.add(
-          Container(
-            width: 1.w,
-            height: 8.w,
-            margin: EdgeInsets.symmetric(horizontal: 8.w),
-            color: AppColors.white20,
-          ),
+          CmWidget()
+              .setSize(width: 1.w, height: 8.w)
+              .setMargin(EdgeInsets.symmetric(horizontal: 8.w))
+              .setBackground(AppColors.white20),
         );
       }
       widgets.add(
         ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 100.w),
-          child: Text(
+          child: CMText.text(
             items[i],
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
+          ).setSpSize(12).setWeight(.w400).setMaxLines(1).setOverflow(.ellipsis),
         ),
       );
     }
@@ -445,48 +382,33 @@ class _SecretCardInfo extends StatelessWidget {
   Widget _telegramRow() {
     return Container(
       height: 24.w,
-      decoration: const ShapeDecoration(
-        shape: StadiumBorder(),
-        color: AppColors.white10,
-      ),
+      decoration: const ShapeDecoration(shape: StadiumBorder(), color: AppColors.white10),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Chimo.image(AppAssets.telegramIcon, height: 24.w, fit: BoxFit.fitHeight),
-          SizedBox(width: 6.w),
-          Text(
-            'Telegram:',
-            style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w400),
-          ),
-          SizedBox(width: 4.w),
-          Text(
-            _telegram,
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w700,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-          SizedBox(width: 8.w),
+          6.hGap,
+          CMText.text('Telegram:').setSpSize(12).setWeight(.w400),
+          4.hGap,
+          CMText.text(_telegram).setSpSize(12).setWeight(.w700).setFontStyle(.italic),
+          8.hGap,
           if (locked)
             _lockLabel(withBg: false)
           else
-            GestureDetector(
-              onTap: () async {
-                final text = data.telegram.trim();
-                if (text.isEmpty) return;
-                await Clipboard.setData(ClipboardData(text: text));
-                AppToast.info('Saved to the clipboard');
-              },
+            CmWidget(
               child: Chimo.image(
                 AppAssets.mineCopy,
                 width: 10.w,
                 fit: BoxFit.fitWidth,
                 color: AppColors.white70,
               ),
-            ),
-          SizedBox(width: 12.w),
+            ).setOnTap(() async {
+              final text = data.telegram.trim();
+              if (text.isEmpty) return;
+              await Clipboard.setData(ClipboardData(text: text));
+              AppToast.info('Saved to the clipboard');
+            }),
+          12.hGap,
         ],
       ),
     );
@@ -497,47 +419,30 @@ class _SecretCardInfo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Chimo.image(AppAssets.lockIcon, width: 14.w, height: 14.w, color: AppColors.yellowFFE24B),
-        SizedBox(width: 2.w),
-        Text(
-          'Locked',
-          style: TextStyle(
-            color: AppColors.yellowFFE24B,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
+        2.hGap,
+        CMText.text('Locked').setSpSize(12).setWeight(.w400).setColor(AppColors.yellowFFE24B),
       ],
     );
     if (!withBg) return row;
-    return Container(
-      height: 20.w,
-      width: 72.w,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.black50,
-        borderRadius: BorderRadius.circular(10.w),
-      ),
-      child: row,
-    );
+    return CmWidget(child: row)
+        .setSize(width: 72.w, height: 20.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.black50)
+        .setRadius(10.w);
   }
 
   Widget _tapThumb(Widget child) {
-    return GestureDetector(
-      onTap: onOpen,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Padding(
         padding: EdgeInsets.only(right: 8.w),
         child: child,
       ),
-    );
+    ).setOnTap(onOpen);
   }
 
   Widget _blurThumb(Widget child) {
     if (!locked) return child;
-    return ImageFiltered(
-      imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-      child: child,
-    );
+    return ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5), child: child);
   }
 
   Widget _videoThumb() {
@@ -550,9 +455,7 @@ class _SecretCardInfo extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12.w),
-            child: _blurThumb(
-              Chimo.image(cover, width: 84.w, height: 84.w, fit: BoxFit.cover),
-            ),
+            child: _blurThumb(Chimo.image(cover, width: 84.w, height: 84.w, fit: BoxFit.cover)),
           ),
           if (locked) _lockLabel(withBg: true),
           Positioned(
@@ -580,15 +483,8 @@ class _SecretCardInfo extends StatelessWidget {
             child: Row(
               children: [
                 Chimo.image(AppAssets.htPlayIcon, width: 8.w),
-                SizedBox(width: 4.w),
-                Text(
-                  _fmt(data.video.duration),
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
+                4.hGap,
+                CMText.text(_fmt(data.video.duration)).setSpSize(10).setWeight(.w400),
               ],
             ),
           ),
@@ -632,35 +528,32 @@ class _SecretCardInfo extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Container(
-            width: 84.w,
-            height: 84.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.white10,
-              borderRadius: BorderRadius.circular(12.w),
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6.w),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Chimo.image(AppAssets.htCdBg, width: 63.w, height: 63.w),
-                      AppImage.avatar(_user.avatar, size: 27.w),
-                    ],
-                  ),
+          CmWidget(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 6.w),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Chimo.image(AppAssets.htCdBg, width: 63.w, height: 63.w),
+                          AppImage.avatar(_user.avatar, size: 27.w),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      top: 2.w,
+                      right: 0,
+                      child: Chimo.image(AppAssets.htCdPause, width: 24.w, fit: BoxFit.fitWidth),
+                    ),
+                  ],
                 ),
-                Positioned(
-                  top: 2.w,
-                  right: 0,
-                  child: Chimo.image(AppAssets.htCdPause, width: 24.w, fit: BoxFit.fitWidth),
-                ),
-              ],
-            ),
-          ),
+              )
+              .setSize(width: 84.w, height: 84.w)
+              .setAlignment(Alignment.center)
+              .setBackground(AppColors.white10)
+              .setRadius(12.w),
           if (locked) _lockLabel(withBg: true),
         ],
       ),

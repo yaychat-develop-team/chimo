@@ -1,11 +1,14 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/im/im_custom_payload.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房间邀请卡片。UI 对齐 Cosmic Lounge 聊天设计稿（淡黄底 + Join）。
 class ChatRoomInviteCard extends StatelessWidget {
@@ -75,41 +78,33 @@ class ChatRoomInviteCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 _coverThumb(),
-                const SizedBox(width: 10),
+                10.hGap,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        _title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: AppColors.black1C1C1E,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          height: 1.25,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _desc,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: AppColors.gray9A9A9A,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          height: 1.3,
-                        ),
-                      ),
+                      CMText.text(_title)
+                          .setSpSize(15)
+                          .setWeight(.w700)
+                          .setColor(AppColors.black1C1C1E)
+                          .setHeight(1.25)
+                          .setMaxLines(1)
+                          .setOverflow(.ellipsis),
+                      4.vGap,
+                      CMText.text(_desc)
+                          .setSpSize(12)
+                          .setWeight(.w400)
+                          .setColor(AppColors.gray9A9A9A)
+                          .setHeight(1.3)
+                          .setMaxLines(2)
+                          .setOverflow(.ellipsis),
                     ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            12.vGap,
             _joinButton(),
           ],
         ),
@@ -150,27 +145,12 @@ class ChatRoomInviteCard extends StatelessWidget {
   }
 
   Widget _joinButton() {
-    return Material(
-      color: AppColors.black1C1C1E,
+    return CmButton(
+      CMText.text('Join').setSpSize(14).setWeight(.w600).setHeight(1.2),
+      height: 36,
+      background: AppColors.black1C1C1E,
       borderRadius: BorderRadius.circular(22),
-      child: InkWell(
-        onTap: _openRoom,
-        borderRadius: BorderRadius.circular(22),
-        child: const SizedBox(
-          height: 36,
-          child: Center(
-            child: Text(
-              'Join',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
-              ),
-            ),
-          ),
-        ),
-      ),
+      onTap: _openRoom,
     );
   }
 }

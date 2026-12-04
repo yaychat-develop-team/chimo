@@ -7,6 +7,7 @@ import '../../../app/session_info.dart';
 import '../../../common/models/server_client/base.pbenum.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/settings_tile.dart';
@@ -82,7 +83,8 @@ class _VerificationCenterPageState extends State<VerificationCenterPage> {
   Widget build(BuildContext context) {
     final user = _user;
     final isBoss = user?.job == Job.BOSS;
-    final showJoinGuild = user != null &&
+    final showJoinGuild =
+        user != null &&
         !isBoss &&
         (user.joinGroupUrl.trim().isNotEmpty || user.gsGroupId.toInt() > 0);
 
@@ -93,11 +95,7 @@ class _VerificationCenterPageState extends State<VerificationCenterPage> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16.w, 12.w, 16.w, 24.w),
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.black1C1C1E,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                CmWidget(
                   child: Column(
                     children: [
                       SettingsTile(
@@ -115,7 +113,7 @@ class _VerificationCenterPageState extends State<VerificationCenterPage> {
                       ],
                     ],
                   ),
-                ),
+                ).setBackground(AppColors.black1C1C1E).setRadius(16),
               ],
             ),
     );

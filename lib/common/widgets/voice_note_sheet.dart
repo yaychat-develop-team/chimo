@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,6 +19,8 @@ import '../utils/app_audio_playback.dart';
 import '../utils/app_log.dart';
 import '../utils/app_toast.dart';
 import '../utils/time_fmt.dart';
+import 'package:chimo/common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 enum _VoicePhase { idle, recording, preview }
 
@@ -303,10 +306,7 @@ class _VoiceNoteSheetState extends State<VoiceNoteSheet> {
             Container(
               height: 66,
               alignment: .center,
-              child: const Text(
-                'Voice Note',
-                style: TextStyle(color: AppColors.white, fontSize: 20, fontWeight: FontWeight.w700),
-              ),
+              child: CMText.text('Voice Note').setSpSize(20).setWeight(.w700),
             ),
             SizedBox(
               height: 48.w,
@@ -325,19 +325,13 @@ class _VoiceNoteSheetState extends State<VoiceNoteSheet> {
                           )
                         : null,
                   ),
-                  Text(
+                  CMText.text(
                     _timeLabel,
-                    style: const TextStyle(
-                      color: AppColors.white50,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 1,
-                    ),
-                  ),
+                  ).setSpSize(13).setWeight(.w500).setColor(AppColors.white50).setLetterSpacing(1),
                 ],
               ),
             ),
-            const SizedBox(height: 28),
+            28.vGap,
             SizedBox(
               height: _RecordButton.outer,
               child: isPreview
@@ -353,15 +347,8 @@ class _VoiceNoteSheetState extends State<VoiceNoteSheet> {
                       onTap: _onMainTap,
                     ),
             ),
-            const SizedBox(height: 20),
-            Text(
-              _hintText,
-              style: const TextStyle(
-                color: AppColors.gray9A9A9A,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
+            20.vGap,
+            CMText.text(_hintText).setSpSize(14).setWeight(.w400).setColor(AppColors.gray9A9A9A),
           ],
         ),
       ),
@@ -468,7 +455,7 @@ class _PreviewControls extends StatelessWidget {
                 onTap: onReset,
                 child: const Icon(Icons.refresh_rounded, color: AppColors.white, size: 22),
               ),
-              const SizedBox(width: 28),
+              28.hGap,
               Material(
                 color: _RecordButton.accent,
                 shape: const CircleBorder(),
@@ -486,7 +473,7 @@ class _PreviewControls extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 28),
+              28.hGap,
               _SideCircleButton(
                 size: _side,
                 onTap: onConfirm,
@@ -509,18 +496,13 @@ class _SideCircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0xFF3A3A3A),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: Center(child: child),
-        ),
-      ),
+    return CmButton(
+      child,
+      width: size,
+      height: size,
+      background: const Color(0xFF3A3A3A),
+      borderRadius: BorderRadius.circular(size / 2),
+      onTap: onTap,
     );
   }
 }

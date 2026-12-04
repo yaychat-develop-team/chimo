@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../app/chimo_api.dart';
 import '../../../common/utils/app_toast.dart';
-import '../../../common/utils/phone_utils.dart';
+import '../../../common/utils/cm_utils.dart';
 import 'package:chimo/common/utils/event_center.dart';
 import 'package:chimo/common/utils/event_constant.dart';
 
@@ -66,9 +66,7 @@ class VerificationLogic extends GetxController {
     if (!initial && !canResend) return;
     resending.value = true;
     try {
-      final res = await ChimoApis.auth.sendSms(
-        phone: PhoneUtils.toApiPhone(phone),
-      );
+      final res = await ChimoApis.auth.sendSms(phone: CmUtils.toApiPhone(phone));
       resending.value = false;
       if (!res.ok) {
         AppToast.error(res.message.isEmpty ? 'SMS send failed' : res.message);
@@ -88,20 +86,17 @@ class VerificationLogic extends GetxController {
     if (submitting.value) return;
     submitting.value = true;
     try {
-      final res = await ChimoApis.auth.smsAuth(
-        phone: PhoneUtils.toApiPhone(phone),
-        code: value,
-      );
+      final res = await ChimoApis.auth.smsAuth(phone: CmUtils.toApiPhone(phone), code: value);
       if (res.ok) {
+        // 登录成功后保持 loading，直到登录流程收尾并跳走，避免这段时间重复提交。
         eventCenter.emit(Event(EventConstant.loginGetAuthRsp, data: res.data));
-      } else {
-        AppToast.error(res.message);
+        return;
       }
+      AppToast.error(res.message);
     } catch (error) {
       AppToast.error('Verification failed: $error');
-    } finally {
-      submitting.value = false;
     }
+    submitting.value = false;
   }
 
   void _startCountdown() {

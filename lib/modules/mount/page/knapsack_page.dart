@@ -6,6 +6,8 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/car.pb.dart';
 import '../../../common/models/server_client/common/car.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
@@ -13,6 +15,7 @@ import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/knapsack_logic.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 座驾车卡背包。对齐 joyride `KnapsackScreen`。
 class KnapsackPage extends StatefulWidget {
@@ -63,10 +66,7 @@ class _KnapsackPageState extends State<KnapsackPage> {
       return AppEmptyHolder.error(message: err, onRetry: logic.load);
     }
     if (logic.cards.isEmpty) {
-      return const AppEmptyHolder.empty(
-        message: 'Go get your mount',
-        icon: AppAssets.friendsEmpty,
-      );
+      return const AppEmptyHolder.empty(message: 'Go get your mount', icon: AppAssets.friendsEmpty);
     }
     return AppPullRefresh(
       onRefresh: logic.load,
@@ -75,7 +75,7 @@ class _KnapsackPageState extends State<KnapsackPage> {
       slivers: [
         SliverList.separated(
           itemCount: logic.cards.length,
-          separatorBuilder: (_, _) => SizedBox(height: 16.w),
+          separatorBuilder: (_, _) => 16.vGap,
           itemBuilder: (context, index) {
             final card = logic.cards[index];
             return _CardTile(
@@ -105,7 +105,10 @@ class _CardTile extends StatelessWidget {
       height: 136.w,
       padding: EdgeInsets.only(left: 16.w, top: 30.w, right: 16.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AppImage.providerOf(AppAssets.mountCardBg)!, fit: BoxFit.fill),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.mountCardBg)!,
+          fit: BoxFit.fill,
+        ),
       ),
       child: Row(
         children: [
@@ -132,19 +135,14 @@ class _CardTile extends StatelessWidget {
                     shape: const StadiumBorder(),
                     color: const Color(0xFFFDF652).withValues(alpha: 0.1),
                   ),
-                  child: Text(
+                  child: CMText.text(
                     '×${card.num}',
-                    style: const TextStyle(
-                      color: Color(0xFFFDF652),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w700).setColor(Color(0xFFFDF652)),
                 ),
               ),
             ],
           ),
-          SizedBox(width: 10.w),
+          10.hGap,
           Expanded(
             child: SizedBox(
               height: 88.w,
@@ -154,46 +152,27 @@ class _CardTile extends StatelessWidget {
                   Row(
                     children: [
                       Flexible(
-                        child: Text(
+                        child: CMText.text(
                           meta.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(16).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                       ),
-                      SizedBox(width: 4.w),
+                      4.hGap,
                       _levelBadge(meta.level),
                     ],
                   ),
-                  SizedBox(height: 4.w),
-                  Text(
-                    '${card.days} days',
-                    style: const TextStyle(color: AppColors.white70, fontSize: 12),
-                  ),
+                  4.vGap,
+                  CMText.text('${card.days} days').setSpSize(12).setColor(AppColors.white70),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: busy ? null : onOpen,
-                    child: Container(
-                      height: 28.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFCBE00),
-                        borderRadius: BorderRadius.circular(4.w),
-                      ),
-                      child: const Text(
-                        'Open now',
-                        style: TextStyle(
-                          color: Color(0xFF111111),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ),
+                  CmWidget(
+                        child: CMText.text(
+                          'Open now',
+                        ).setSpSize(12).setWeight(.w500).setColor(Color(0xFF111111)),
+                      )
+                      .setSize(height: 28.w)
+                      .setAlignment(Alignment.center)
+                      .setBackground(const Color(0xFFFCBE00))
+                      .setRadius(4.w)
+                      .setOnTap(busy ? null : onOpen),
                 ],
               ),
             ),

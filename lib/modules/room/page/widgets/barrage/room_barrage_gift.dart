@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../model/room_message.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 class RoomBarrageGiftBody extends StatelessWidget {
   const RoomBarrageGiftBody({super.key, required this.host});
@@ -26,36 +29,27 @@ class RoomBarrageGiftBody extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Send ', style: TextStyle(color: AppColors.white, fontSize: 12)),
+                    CMText.text('Send ').setSpSize(12),
                     Flexible(
-                      child: GestureDetector(
-                        onTap: host.openGiftTo,
-                        behavior: HitTestBehavior.opaque,
-                        child: Text(
-                          message.giftTo,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.yellowFFD400,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
+                      child: CmWidget(
+                        child: CMText.text(message.giftTo)
+                            .setSpSize(12)
+                            .setWeight(.w600)
+                            .setColor(AppColors.yellowFFD400)
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
+                      ).setOnTap(host.openGiftTo),
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
-                Text(
+                2.vGap,
+                CMText.text(
                   message.giftName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: AppColors.white70, fontSize: 12),
-                ),
+                ).setSpSize(12).setColor(AppColors.white70).setMaxLines(1).setOverflow(.ellipsis),
               ],
             ),
           ),
-          const SizedBox(width: 6),
+          6.hGap,
           if (message.giftIcon.trim().isNotEmpty)
             Chimo.image(message.giftIcon, width: 42, height: 42, fit: BoxFit.contain),
         ],
@@ -79,29 +73,13 @@ class RoomBarrageGiftBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Flexible(child: boxed),
-        const SizedBox(width: 5),
-        const Padding(
+        5.hGap,
+        Padding(
           padding: EdgeInsets.only(top: 10),
-          child: Text(
-            '×',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 10,
-              height: 1,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          child: CMText.text('×').setSpSize(10).setWeight(.w700).setHeight(1),
         ),
-        const SizedBox(width: 1),
-        Text(
-          '${message.giftCount}',
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            fontStyle: FontStyle.italic,
-          ),
-        ),
+        1.hGap,
+        CMText.text('${message.giftCount}').setSpSize(24).setWeight(.w700).setFontStyle(.italic),
       ],
     );
   }

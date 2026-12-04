@@ -5,12 +5,15 @@ import 'package:get/get.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/rtc.pbenum.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/utils/text_fmt.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../logic/mic_logic.dart';
 import '../../model/mic_seat.dart';
 import '../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 class RoomMicGrid extends StatelessWidget {
   const RoomMicGrid({super.key, required this.onTap});
@@ -19,7 +22,7 @@ class RoomMicGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!Get.isRegistered<MicLogic>()) return const SizedBox(height: 220);
+    if (!Get.isRegistered<MicLogic>()) return 220.vGap;
     final logic = Get.find<MicLogic>();
     return Obx(() {
       // 必须在 Obx 回调里读完整 map，否则只改 value、length 不变时不会刷新。
@@ -30,7 +33,7 @@ class RoomMicGrid extends StatelessWidget {
       service?.hostOnTop.value;
       final layout = service?.micLayout;
       final seats = logic.seats.toList();
-      if (seats.isEmpty) return const SizedBox(height: 220);
+      if (seats.isEmpty) return 220.vGap;
 
       final ctx = _MicLayoutCtx(seats: seats, logic: logic, emotes: emotes, onTap: onTap);
       switch (layout) {
@@ -68,11 +71,7 @@ class RoomMicGrid extends StatelessWidget {
     final host = ctx.seats.first;
     final guests = ctx.seats.skip(1).toList();
     return Column(
-      children: [
-        ctx.seat(host, host: true),
-        const SizedBox(height: 6),
-        _flatGrid(ctx, guests, host: false),
-      ],
+      children: [ctx.seat(host, host: true), 6.vGap, _flatGrid(ctx, guests, host: false)],
     );
   }
 
@@ -97,38 +96,22 @@ class RoomMicGrid extends StatelessWidget {
     Widget pair(int a, int b, double gap) {
       return Row(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          ctx.seat(ctx.at(a)),
-          SizedBox(width: gap),
-          ctx.seat(ctx.at(b)),
-        ],
+        children: [ctx.seat(ctx.at(a)), gap.hGap, ctx.seat(ctx.at(b))],
       );
     }
 
     return Padding(
       padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Column(
-        children: [
-          pair(0, 5, 68),
-          const SizedBox(height: 16),
-          pair(1, 4, 181),
-          const SizedBox(height: 16),
-          pair(2, 3, 68),
-        ],
-      ),
+      child: Column(children: [pair(0, 5, 68), 16.vGap, pair(1, 4, 181), 16.vGap, pair(2, 3, 68)]),
     );
   }
 
   /// 按行平铺。
-  Widget _buildTiledRows(
-    _MicLayoutCtx ctx,
-    List<int> rows, {
-    double? seatWidth,
-  }) {
+  Widget _buildTiledRows(_MicLayoutCtx ctx, List<int> rows, {double? seatWidth}) {
     final children = <Widget>[];
     var index = 0;
     for (var r = 0; r < rows.length; r++) {
-      if (r > 0) children.add(SizedBox(height: rows.length >= 3 ? 15 : 16));
+      if (r > 0) children.add((rows.length >= 3 ? 15 : 16).vGap);
       final count = rows[r];
       final rowSeats = <Widget>[];
       for (var i = 0; i < count; i++) {
@@ -139,12 +122,7 @@ class RoomMicGrid extends StatelessWidget {
               : SizedBox(width: seatWidth + 20, child: ctx.seat(seat)),
         );
       }
-      children.add(
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: rowSeats,
-        ),
-      );
+      children.add(Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: rowSeats));
     }
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 8),
@@ -159,19 +137,15 @@ class RoomMicGrid extends StatelessWidget {
       child: Column(
         children: [
           ctx.seat(ctx.at(0), host: true),
-          const SizedBox(height: 16),
+          16.vGap,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              for (var i = 1; i <= 4; i++) Expanded(child: ctx.seat(ctx.at(i))),
-            ],
+            children: [for (var i = 1; i <= 4; i++) Expanded(child: ctx.seat(ctx.at(i)))],
           ),
-          const SizedBox(height: 16),
+          16.vGap,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              for (var i = 5; i <= 8; i++) Expanded(child: ctx.seat(ctx.at(i))),
-            ],
+            children: [for (var i = 5; i <= 8; i++) Expanded(child: ctx.seat(ctx.at(i)))],
           ),
         ],
       ),
@@ -221,15 +195,11 @@ class RoomMicGrid extends StatelessWidget {
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ctx.seat(ctx.at(0)),
-                      const SizedBox(width: 32),
-                      ctx.seat(ctx.at(1)),
-                    ],
+                    children: [ctx.seat(ctx.at(0)), 32.hGap, ctx.seat(ctx.at(1))],
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              6.hGap,
               Expanded(
                 child: Container(
                   height: 122,
@@ -253,13 +223,10 @@ class RoomMicGrid extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 24),
+          24.vGap,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              for (var i = 3; i < 8; i++)
-                SizedBox(width: 60, child: ctx.seat(ctx.at(i))),
-            ],
+            children: [for (var i = 3; i < 8; i++) SizedBox(width: 60, child: ctx.seat(ctx.at(i)))],
           ),
         ],
       ),
@@ -327,34 +294,27 @@ class RoomMicSeat extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(key: anchor, width: size, height: size, child: _face(size)),
-          const SizedBox(height: 4),
+          4.vGap,
           _label(),
-          if (seat.occupied &&
-              (RoomService.findOrNull()?.giftValueCountSwitch.value ?? false)) ...[
-            const SizedBox(height: 2),
+          if (seat.occupied && (RoomService.findOrNull()?.giftValueCountSwitch.value ?? false)) ...[
+            2.vGap,
             UnconstrainedBox(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Chimo.image(AppAssets.roomLove, width: 11, height: 10),
-                    const SizedBox(width: 2),
-                    Text(
-                      TextFmt.roomCount(seat.contribution),
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 10,
-                        height: 1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              child:
+                  CmWidget(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Chimo.image(AppAssets.roomLove, width: 11, height: 10),
+                            2.hGap,
+                            CMText.text(
+                              TextFmt.roomCount(seat.contribution),
+                            ).setSpSize(10).setHeight(1),
+                          ],
+                        ),
+                      )
+                      .setPadding(const EdgeInsets.symmetric(horizontal: 5, vertical: 2))
+                      .setBackground(Colors.white.withValues(alpha: 0.12))
+                      .setRadius(10),
             ),
           ],
         ],
@@ -398,12 +358,7 @@ class RoomMicSeat extends StatelessWidget {
         if (frame.isNotEmpty) IgnorePointer(child: _frame(frame, size)),
         if (emote.isNotEmpty)
           IgnorePointer(
-            child: Chimo.image(
-              emote,
-              width: size * 1.3,
-              height: size * 1.3,
-              fit: BoxFit.contain,
-            ),
+            child: Chimo.image(emote, width: size * 1.3, height: size * 1.3, fit: BoxFit.contain),
           ),
         if (!seat.micOpen)
           Positioned(
@@ -413,10 +368,7 @@ class RoomMicSeat extends StatelessWidget {
               width: 18.w,
               height: 18.w,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-              ),
+              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
               child: Chimo.image(
                 AppAssets.roomMicOff,
                 width: 14.w,
@@ -454,16 +406,8 @@ class RoomMicSeat extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Chimo.image(AppAssets.roomMicRemain, width: 14, height: 14),
-              const SizedBox(width: 3),
-              Text(
-                '${remain}s',
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
-              ),
+              3.hGap,
+              CMText.text('${remain}s').setSpSize(10).setWeight(.w500).setHeight(1),
             ],
           ),
         ),
@@ -478,12 +422,7 @@ class RoomMicSeat extends StatelessWidget {
       minHeight: size,
       maxWidth: size * 1.6,
       maxHeight: size * 1.6,
-      child: Chimo.image(
-        url,
-        width: size * 1.25,
-        height: size * 1.25,
-        fit: BoxFit.cover,
-      ),
+      child: Chimo.image(url, width: size * 1.25, height: size * 1.25, fit: BoxFit.cover),
     );
   }
 
@@ -491,20 +430,16 @@ class RoomMicSeat extends StatelessWidget {
 
   Widget _label() {
     if (!seat.occupied && seat.boss) {
-      return const Row(
+      return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Flexible(
-            child: Text(
-              'Boss Seat',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.yellowFFC83D,
-                fontSize: 11,
-                height: 1.1,
-              ),
-            ),
+            child: CMText.text('Boss Seat')
+                .setSpSize(11)
+                .setColor(AppColors.yellowFFC83D)
+                .setHeight(1.1)
+                .setMaxLines(1)
+                .setOverflow(.ellipsis),
           ),
         ],
       );
@@ -514,18 +449,14 @@ class RoomMicSeat extends StatelessWidget {
         : host
         ? ''
         : 'Seat ${seat.index}';
-    if (text.isEmpty) return const SizedBox(height: 14);
-    return Text(
-      text,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        color: seat.occupied ? AppColors.white : AppColors.white30,
-        fontSize: 11,
-        height: 1.1,
-      ),
-    );
+    if (text.isEmpty) return 14.vGap;
+    return CMText.text(text)
+        .setSpSize(11)
+        .setColor(seat.occupied ? AppColors.white : AppColors.white30)
+        .setHeight(1.1)
+        .setMaxLines(1)
+        .setTextAlign(.center)
+        .setOverflow(.ellipsis);
   }
 }
 
@@ -566,20 +497,15 @@ class RoomSeatSpeakingFx extends StatelessWidget {
             }
           }
           final open = live?.micOpen ?? micOpen;
-          final speaking = open &&
+          final speaking =
+              open &&
               seatUid > 0 &&
-              (ids.contains(seatUid) ||
-                  (ids.contains(0) && seatUid == logic.myUid));
+              (ids.contains(seatUid) || (ids.contains(0) && seatUid == logic.myUid));
           if (!speaking) return const SizedBox.shrink();
           final effect = (live?.micEffect ?? micEffect).trim();
           if (effect.isNotEmpty) {
             return IgnorePointer(
-              child: Chimo.image(
-                effect,
-                width: size * 1.6,
-                height: size * 1.6,
-                fit: BoxFit.cover,
-              ),
+              child: Chimo.image(effect, width: size * 1.6, height: size * 1.6, fit: BoxFit.cover),
             );
           }
           return RoomSeatWave(size: size);
@@ -600,8 +526,7 @@ class RoomSeatWave extends StatefulWidget {
   State<RoomSeatWave> createState() => _RoomSeatWaveState();
 }
 
-class _RoomSeatWaveState extends State<RoomSeatWave>
-    with SingleTickerProviderStateMixin {
+class _RoomSeatWaveState extends State<RoomSeatWave> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1000),

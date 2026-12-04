@@ -7,8 +7,10 @@ import 'package:get/get.dart';
 import '../../../../../app/chimo_api.dart';
 import '../../../../../common/models/server_client/blind_box.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/app_toast.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 背包盲盒开启结果。对齐 joyride `BlindBoxResultDialog`。
 class RoomGiftBlindBoxDialog extends StatefulWidget {
@@ -76,20 +78,10 @@ class _RoomGiftBlindBoxDialogState extends State<RoomGiftBlindBoxDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Chimo.image(data.itemIcon, width: 120, height: 120, fit: BoxFit.contain),
-                  const SizedBox(height: 16),
-                  Text(
-                    "You've got ${data.itemName}",
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${data.period} Days',
-                    style: const TextStyle(color: AppColors.white70, fontSize: 13),
-                  ),
+                  16.vGap,
+                  CMText.text("You've got ${data.itemName}").setSpSize(16).setWeight(.w600),
+                  6.vGap,
+                  CMText.text('${data.period} Days').setSpSize(13).setColor(AppColors.white70),
                 ],
               ),
       ),

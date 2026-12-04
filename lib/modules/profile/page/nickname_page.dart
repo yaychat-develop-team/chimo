@@ -1,13 +1,16 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_toast.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 编辑昵称页。
 class NicknamePage extends StatefulWidget {
@@ -74,16 +77,10 @@ class _NicknamePageState extends State<NicknamePage> {
     return AppScaffold(
       appBar: AppNavBar(
         title: 'Nickname',
-        trailing: TextButton(
-          onPressed: _onConfirm,
-          child: const Text(
-            'Confirm',
-            style: TextStyle(
-              color: AppColors.green1BBA77,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+        trailing: CmButton(
+          CMText.text('Confirm').setSpSize(16).setWeight(.w600).setColor(AppColors.green1BBA77),
+          padding: const EdgeInsets.all(12),
+          onTap: _onConfirm,
         ),
       ),
       body: Column(
@@ -91,94 +88,71 @@ class _NicknamePageState extends State<NicknamePage> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Container(
-              height: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                color: AppColors.black2A2A2A,
-                borderRadius: BorderRadius.circular(26),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      focusNode: _focusNode,
-                      maxLength: NicknamePage.maxLength,
-                      buildCounter: (_, {required currentLength, required isFocused, maxLength}) =>
-                          const SizedBox.shrink(),
-                      onChanged: (_) => setState(() {}),
-                      style: AppText.field,
-                      cursorColor: AppColors.green1BBA77,
-                      decoration: const AppInputDecoration(
-                        isCollapsed: true,
-                        hintText: 'Enter nickname',
-                        hintStyle: TextStyle(color: AppColors.gray8A8A8A, fontSize: 16),
+            child:
+                CmWidget(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _controller,
+                              focusNode: _focusNode,
+                              maxLength: NicknamePage.maxLength,
+                              buildCounter:
+                                  (_, {required currentLength, required isFocused, maxLength}) =>
+                                      const SizedBox.shrink(),
+                              onChanged: (_) => setState(() {}),
+                              style: CMText.field,
+                              cursorColor: AppColors.green1BBA77,
+                              decoration: const AppInputDecoration(
+                                isCollapsed: true,
+                                hintText: 'Enter nickname',
+                                hintStyle: TextStyle(color: AppColors.gray8A8A8A, fontSize: 16),
+                              ),
+                            ),
+                          ),
+                          if (_controller.text.isNotEmpty)
+                            CmWidget(
+                              child: Chimo.image(AppAssets.closeCircle, width: 18, height: 18),
+                            ).setOnTap(() {
+                              _controller.clear();
+                              setState(() {});
+                            }),
+                        ],
                       ),
-                    ),
-                  ),
-                  if (_controller.text.isNotEmpty)
-                    GestureDetector(
-                      onTap: () {
-                        _controller.clear();
-                        setState(() {});
-                      },
-                      child: Chimo.image(AppAssets.closeCircle, width: 18, height: 18),
-                    ),
-                ],
-              ),
-            ),
+                    )
+                    .setSize(height: 52)
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                    .setBackground(AppColors.black2A2A2A)
+                    .setRadius(26),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
             child: Row(
               children: [
-                const Expanded(
-                  child: Text(
+                Expanded(
+                  child: CMText.text(
                     'It will be displayed after review.',
-                    style: TextStyle(
-                      color: AppColors.gray6E6E6E,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray6E6E6E),
                 ),
-                Text(
+                CMText.text(
                   '$length/${NicknamePage.maxLength}',
-                  style: const TextStyle(
-                    color: AppColors.gray6E6E6E,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
+                ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray6E6E6E),
               ],
             ),
           ),
           if (widget.showRules)
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(20, 28, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  CMText.text(
                     'Nickname Modification Rules:',
-                    style: TextStyle(
-                      color: AppColors.gray6E6E6E,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      height: 1.4,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
+                  ).setSpSize(13).setWeight(.w600).setColor(AppColors.gray6E6E6E).setHeight(1.4),
+                  8.vGap,
+                  CMText.text(
                     NicknamePage.rulesText,
-                    style: TextStyle(
-                      color: AppColors.gray6E6E6E,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      height: 1.5,
-                    ),
-                  ),
+                  ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray6E6E6E).setHeight(1.5),
                 ],
               ),
             ),

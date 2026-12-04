@@ -7,9 +7,12 @@ import '../../../../../app/network/services/romance_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/couple.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../app/storage/app_storage.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../../../../chat/logic/chats_list_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 21 日解锁成功弹窗。对齐 joyride `RomanceSuccessDialog`。
 abstract final class RomanceSuccessDialog {
@@ -60,7 +63,7 @@ class RomanceSuccessDialogBody extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: 82.w),
+                82.vGap,
                 Container(
                   width: 300.w,
                   height: 362.w,
@@ -74,7 +77,7 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      SizedBox(height: 62.w),
+                      62.vGap,
                       SizedBox(
                         width: 268.w,
                         height: 88.w,
@@ -134,59 +137,41 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: 12.w),
-                      Text(
-                        'Congratulations! 21-Day\nRomance Achieved!',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: const Color(0xFFFF007E),
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(height: 6.w),
+                      12.vGap,
+                      CMText.text('Congratulations! 21-Day\nRomance Achieved!')
+                          .setSpSize(16)
+                          .setWeight(.w700)
+                          .setColor(const Color(0xFFFF007E))
+                          .setTextAlign(.center),
+                      6.vGap,
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text(
-                          'Complete intimacy tasks to earn exclusive rewards and deepen your bond!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: const Color(0xFFFF007E),
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                        child:
+                            CMText.text(
+                                  'Complete intimacy tasks to earn exclusive rewards and deepen your bond!',
+                                )
+                                .setSpSize(14)
+                                .setWeight(.w400)
+                                .setColor(const Color(0xFFFF007E))
+                                .setTextAlign(.center),
                       ),
                       const Spacer(),
-                      GestureDetector(
-                        onTap: _openMission,
-                        child: Container(
-                          width: 240.w,
-                          height: 48.w,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF007E),
-                            borderRadius: BorderRadius.circular(24.w),
-                          ),
-                          child: Text(
-                            'Go to View Tasks',
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 20.w),
+                      CmWidget(
+                            child: CMText.text('Go to View Tasks').setSpSize(16).setWeight(.w700),
+                          )
+                          .setSize(width: 240.w, height: 48.w)
+                          .setAlignment(Alignment.center)
+                          .setBackground(const Color(0xFFFF007E))
+                          .setRadius(24.w)
+                          .setOnTap(_openMission),
+                      20.vGap,
                     ],
                   ),
                 ),
-                SizedBox(height: 20.w),
-                GestureDetector(
-                  onTap: () => Get.back(),
+                20.vGap,
+                CmWidget(
                   child: Icon(Icons.cancel, color: AppColors.white70, size: 28.w),
-                ),
+                ).setOnTap(() => Get.back()),
               ],
             ),
             AppImage.image(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),

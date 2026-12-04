@@ -1,11 +1,13 @@
 import 'package:chimo/app/app_jumper.dart';
 import 'package:chimo/common/constants/app_assets.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/cm_text.dart';
 
 class AppScaffold extends StatelessWidget {
   const AppScaffold({
@@ -102,18 +104,19 @@ class AppNavBar extends StatelessWidget {
       bottom: false,
       child: SizedBox(
         height: 44.w,
+        width: double.infinity,
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Align(alignment: Alignment.centerLeft, child: back),
+            Positioned(left: 0, child: back),
             if (title.isNotEmpty)
-              Text(
+              CMText.text(
                 title,
                 style:
                     titleStyle ??
                     TextStyle(color: foregroundColor, fontSize: 18, fontWeight: FontWeight.w700),
               ),
-            if (trailing != null) Align(alignment: Alignment.centerRight, child: trailing),
+            if (trailing != null) Positioned(right: 16.w, child: trailing!),
           ],
         ),
       ),
@@ -154,12 +157,7 @@ class AppBackButton extends StatelessWidget {
     if (!circled) {
       return Container(
         padding: EdgeInsets.only(left: 4),
-        child: IconButton(
-          onPressed: onTap,
-          padding: const EdgeInsets.all(8),
-          constraints: BoxConstraints(minWidth: 48.w, minHeight: 48.w),
-          icon: icon,
-        ),
+        child: CmButton(icon, width: 48, height: 48, onTap: onTap),
       );
     }
     return UnconstrainedBox(

@@ -1,16 +1,19 @@
 import 'dart:async';
 
 import 'package:chimo/common/widgets/tag_chip.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/my_tags_logic.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Tag picker page (forya FriendWishPage): load catalog, save by id.
 class MyTagsPage extends StatefulWidget {
@@ -67,19 +70,17 @@ class _MyTagsPageState extends State<MyTagsPage> {
         child: Center(
           child: Material(
             color: Colors.transparent,
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: BoxDecoration(
-                color: AppColors.blackE62A2A2A,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: const Text(
-                'You can select up to 6 tags.',
-                textAlign: TextAlign.center,
-                style: AppText.label,
-              ),
-            ),
+            child:
+                CmWidget(
+                      child: CMText.text(
+                        'You can select up to 6 tags.',
+                        style: CMText.label,
+                      ).setTextAlign(TextAlign.center),
+                    )
+                    .setMargin(const EdgeInsets.symmetric(horizontal: 48))
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 20, vertical: 14))
+                    .setBackground(AppColors.blackE62A2A2A)
+                    .setRadius(24),
           ),
         ),
       ),
@@ -98,16 +99,13 @@ class _MyTagsPageState extends State<MyTagsPage> {
         title: 'My Tags',
         trailing: Obx(() {
           final busy = logic.loading.value || logic.saving.value;
-          return TextButton(
-            onPressed: busy ? null : logic.confirm,
-            child: Text(
-              logic.saving.value ? 'Saving…' : 'Confirm',
-              style: TextStyle(
-                color: busy ? AppColors.gray6E6E6E : AppColors.green1BBA77,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          return CmButton(
+            CMText.text(logic.saving.value ? 'Saving…' : 'Confirm')
+                .setSpSize(16)
+                .setWeight(.w600)
+                .setColor(busy ? AppColors.gray6E6E6E : AppColors.green1BBA77),
+            padding: const EdgeInsets.all(12),
+            onTap: busy ? null : logic.confirm,
           );
         }),
       ),
@@ -127,18 +125,10 @@ class _MyTagsPageState extends State<MyTagsPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
-        const Text(
-          'Build your own tag set',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            height: 1.25,
-          ),
-        ),
-        const SizedBox(height: 10),
-        const Text('Pick tags to find like-minded friends!', style: AppText.body),
-        const SizedBox(height: 28),
+        CMText.text('Build your own tag set').setSpSize(26).setWeight(.w700).setHeight(1.25),
+        10.vGap,
+        CMText.text('Pick tags to find like-minded friends!', style: CMText.body),
+        28.vGap,
         Wrap(
           spacing: 10,
           runSpacing: 10,

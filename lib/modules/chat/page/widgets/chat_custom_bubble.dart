@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../common/im/im_custom_events.dart';
 import '../../../../common/im/im_custom_payload.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../model/chat_line.dart';
 import 'chat_heart_link_invite_card.dart';
 import 'chat_room_invite_card.dart';
@@ -12,10 +13,7 @@ import 'chat_room_invite_card.dart';
 /// 新增类型：在 [ImCustomEvents] / [ImCustomPayload] 注册后，这里加分支即可；
 /// 不要把业务卡片逻辑塞进 [ChatMessageList]。
 class ChatCustomBubble extends StatelessWidget {
-  const ChatCustomBubble({
-    super.key,
-    required this.line,
-  });
+  const ChatCustomBubble({super.key, required this.line});
 
   final ChatLine line;
 
@@ -39,15 +37,9 @@ class ChatCustomBubble extends StatelessWidget {
     final text = line.text.trim().isNotEmpty ? line.text : '[Unsupported message]';
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 240),
-      child: Text(
+      child: CMText.text(
         text,
-        style: const TextStyle(
-          color: AppColors.gray9A9A9A,
-          fontSize: 13,
-          fontWeight: FontWeight.w400,
-          height: 1.3,
-        ),
-      ),
+      ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray9A9A9A).setHeight(1.3),
     );
   }
 }

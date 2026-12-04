@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 构建复杂列表主体（任意 [Sliver] 组合）。
 typedef AppPullSliverBuilder = List<Widget> Function(BuildContext context);
@@ -485,19 +487,13 @@ class _SpinnerRefreshHeader extends StatelessWidget {
                   color: accentColor,
                 ),
                 if (hint.isNotEmpty) ...[
-                  const SizedBox(width: 10),
+                  10.hGap,
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 160),
-                    child: Text(
+                    child: CMText.text(
                       hint,
                       key: ValueKey(hint),
-                      style: TextStyle(
-                        color: hintColor,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        height: 1.2,
-                      ),
-                    ),
+                    ).setColor(hintColor).setSpSize(13).setWeight(FontWeight.w400).setHeight(1.2),
                   ),
                 ],
               ],
@@ -630,13 +626,10 @@ class _NoMoreFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.fromLTRB(0, 8, 0, 28),
       child: Center(
-        child: Text(
-          'No more',
-          style: TextStyle(color: AppColors.gray6E6E6E, fontSize: 12, fontWeight: FontWeight.w400),
-        ),
+        child: CMText.text('No more').setSpSize(12).setWeight(.w400).setColor(AppColors.gray6E6E6E),
       ),
     );
   }

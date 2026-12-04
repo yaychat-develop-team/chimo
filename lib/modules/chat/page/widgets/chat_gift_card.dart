@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 礼物消息卡片（对齐 forya `GiftItemV2`：padding 16、图标 56、间距 16、字号 14）。
 ///
@@ -51,10 +53,10 @@ class ChatGiftCard extends StatelessWidget {
         width: 56,
         height: 56,
         fit: BoxFit.contain,
-        error: Text(emoji.isEmpty ? '🎁' : emoji, style: const TextStyle(fontSize: 36, height: 1)),
+        error: CMText.text(emoji.isEmpty ? '🎁' : emoji).setSpSize(36).setHeight(1),
       );
     }
-    return Text(emoji.isEmpty ? '🎁' : emoji, style: const TextStyle(fontSize: 36, height: 1));
+    return CMText.text(emoji.isEmpty ? '🎁' : emoji).setSpSize(36).setHeight(1);
   }
 
   Widget _content() {
@@ -111,11 +113,11 @@ class ChatGiftCard extends StatelessWidget {
             children: [
               if (isSelf) ...[
                 _content(),
-                const SizedBox(width: 16),
+                16.hGap,
                 _giftIcon(),
               ] else ...[
                 _giftIcon(),
-                const SizedBox(width: 16),
+                16.hGap,
                 _content(),
               ],
             ],
@@ -130,21 +132,13 @@ class ChatGiftCard extends StatelessWidget {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          card,
-          const SizedBox(width: _avatarGap),
-          avatar,
-        ],
+        children: [card, _avatarGap.hGap, avatar],
       );
     }
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        avatar,
-        const SizedBox(width: _avatarGap),
-        card,
-      ],
+      children: [avatar, _avatarGap.hGap, card],
     );
   }
 }

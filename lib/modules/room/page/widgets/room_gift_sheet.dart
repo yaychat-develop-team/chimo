@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/cash.pb.dart';
 import '../../../../common/models/server_client/commodity.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_log.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/widgets/app_blur_backdrop.dart';
@@ -24,6 +26,7 @@ import 'gift/room_gift_grids.dart';
 import 'gift/room_gift_lucky_buff.dart';
 import 'gift/room_gift_receivers_bar.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 私聊送礼成功结果，供聊天页插礼物气泡。
 class GiftSendResult {
@@ -298,14 +301,10 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
             (q) => PopupMenuItem<int>(
               value: q,
               child: Center(
-                child: Text(
-                  '$q',
-                  style: TextStyle(
-                    color: q == logic.qty.value ? AppColors.green29EEAA : AppColors.white,
-                    fontSize: 15,
-                    fontWeight: q == logic.qty.value ? FontWeight.w800 : FontWeight.w500,
-                  ),
-                ),
+                child: CMText.text('$q')
+                    .setSpSize(15)
+                    .setWeight(q == logic.qty.value ? FontWeight.w800 : FontWeight.w500)
+                    .setColor(q == logic.qty.value ? AppColors.green29EEAA : AppColors.white),
               ),
             ),
           )
@@ -440,7 +439,7 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
     final text = await Get.dialog<String>(
       AlertDialog(
         backgroundColor: AppColors.black2A2A2A,
-        title: const Text('Floating Message', style: TextStyle(color: AppColors.white)),
+        title: CMText.text('Floating Message'),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -452,10 +451,15 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back<String>(), child: const Text('Cancel')),
-          TextButton(
-            onPressed: () => Get.back<String>(result: controller.text.trim()),
-            child: const Text('Send'),
+          CmButton(
+            CMText.text('Cancel').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+            padding: const EdgeInsets.all(12),
+            onTap: () => Get.back<String>(),
+          ),
+          CmButton(
+            CMText.text('Send').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+            padding: const EdgeInsets.all(12),
+            onTap: () => Get.back<String>(result: controller.text.trim()),
           ),
         ],
       ),
@@ -538,18 +542,13 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
           height: 93.w,
           padding: EdgeInsets.only(left: 104.w, top: 30.w, right: 35.w),
           decoration: BoxDecoration(
-            image: DecorationImage(image: AppImage.providerOf(AppAssets.htGiftTipsBg)!, fit: BoxFit.fill),
+            image: DecorationImage(
+              image: AppImage.providerOf(AppAssets.htGiftTipsBg)!,
+              fit: BoxFit.fill,
+            ),
           ),
           child: nameIndex < 0
-              ? Text(
-                  text,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w500,
-                    height: 1.3,
-                  ),
-                )
+              ? CMText.text(text).setSpSize(11).setWeight(.w500).setHeight(1.3)
               : Text.rich(
                   TextSpan(
                     style: TextStyle(
@@ -577,7 +576,7 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
     final tabs = logic.tabs;
     final controller = _tabs;
     if (tabs.isEmpty || controller == null) {
-      return const SizedBox(height: 40);
+      return 40.vGap;
     }
     return Padding(
       padding: const EdgeInsets.only(top: 4, right: 12),
@@ -622,8 +621,12 @@ class _RoomGiftSheetState extends State<RoomGiftSheet> with SingleTickerProvider
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(error, style: const TextStyle(color: AppColors.gray9A9A9A, fontSize: 13)),
-            TextButton(onPressed: () => logic.load(), child: const Text('Retry')),
+            CMText.text(error).setSpSize(13).setColor(AppColors.gray9A9A9A),
+            CmButton(
+              CMText.text('Retry').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+              padding: const EdgeInsets.all(12),
+              onTap: () => logic.load(),
+            ),
           ],
         ),
       );

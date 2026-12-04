@@ -1,10 +1,13 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/models/server_client/group/group.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../model/chat_line.dart';
 import '../chat_message_list.dart';
 import 'group_photos_grid.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群聊那块白底容器：Messages / Photos 两个页签 + 页签下的内容。
 class GroupChatBody extends StatelessWidget {
@@ -55,7 +58,7 @@ class GroupChatBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _TabLabel(label: 'Messages', selected: tabIndex == 0, onTap: () => onTabChanged(0)),
-                const SizedBox(width: 28),
+                28.hGap,
                 _TabLabel(label: 'Photos', selected: tabIndex == 1, onTap: () => onTabChanged(1)),
               ],
             ),
@@ -95,20 +98,14 @@ class _TabLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+    return CmWidget(
       child: Column(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: selected ? AppColors.black111111 : AppColors.gray6E6E6E,
-              fontSize: 16,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 6),
+          CMText.text(label)
+              .setSpSize(16)
+              .setWeight(selected ? FontWeight.w700 : FontWeight.w500)
+              .setColor(selected ? AppColors.black111111 : AppColors.gray6E6E6E),
+          6.vGap,
           AnimatedContainer(
             duration: const Duration(milliseconds: 160),
             height: 3,
@@ -120,6 +117,6 @@ class _TabLabel extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ).setOnTap(onTap);
   }
 }

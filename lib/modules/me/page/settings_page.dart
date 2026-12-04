@@ -1,4 +1,5 @@
 import 'package:chimo/app/session_info.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -6,8 +7,11 @@ import '../../../app/app_jumper.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/settings_tile.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 设置：账号安全、隐私、清除缓存、退出登录。
 class SettingsPage extends StatefulWidget {
@@ -66,11 +70,7 @@ class _SettingsPageState extends State<SettingsPage> {
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.black1C1C1E,
-              borderRadius: BorderRadius.circular(16),
-            ),
+          CmWidget(
             child: Column(
               children: [
                 SettingsTile(
@@ -102,29 +102,18 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsTile(title: 'Clear Cache', onTap: () => _onClearCache(context)),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          Material(
-            color: AppColors.black1C1C1E,
+          ).setBackground(AppColors.black1C1C1E).setRadius(16),
+          16.vGap,
+          CmButton(
+            CMText.text('Log out')
+                .setSpSize(16)
+                .setWeight(.w600)
+                .setColor(_loggingOut ? AppColors.red66E44E50 : AppColors.redE44E50),
+            width: double.infinity,
+            height: 54,
+            background: AppColors.black1C1C1E,
             borderRadius: BorderRadius.circular(16),
-            child: InkWell(
-              onTap: _loggingOut ? null : () => _onLogout(context),
-              borderRadius: BorderRadius.circular(16),
-              child: SizedBox(
-                height: 54,
-                width: double.infinity,
-                child: Center(
-                  child: Text(
-                    'Log out',
-                    style: TextStyle(
-                      color: _loggingOut ? AppColors.red66E44E50 : AppColors.redE44E50,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            onTap: _loggingOut ? null : () => _onLogout(context),
           ),
         ],
       ),

@@ -8,11 +8,14 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/models/server_client/ranking_list.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/text_fmt.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 市集排行榜。对齐 joyride `MarketBoardPage`。
 class MarketBoardPage extends StatefulWidget {
@@ -22,8 +25,7 @@ class MarketBoardPage extends StatefulWidget {
   State<MarketBoardPage> createState() => _MarketBoardPageState();
 }
 
-class _MarketBoardPageState extends State<MarketBoardPage>
-    with SingleTickerProviderStateMixin {
+class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   GetRankingListResp? _rankRsp;
   final _tradeInfos = <TradeInfo>[];
@@ -34,9 +36,10 @@ class _MarketBoardPageState extends State<MarketBoardPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this)..addListener(() {
-      if (!_tabController.indexIsChanging) setState(() {});
-    });
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (!_tabController.indexIsChanging) setState(() {});
+      });
     _loadRank();
     _loadTrade();
   }
@@ -68,8 +71,7 @@ class _MarketBoardPageState extends State<MarketBoardPage>
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      backgroundColor:
-          _firstTab ? const Color(0xFF0B0130) : const Color(0xFF0A0A14),
+      backgroundColor: _firstTab ? const Color(0xFF0B0130) : const Color(0xFF0A0A14),
       extendBody: true,
       backdrop: Chimo.image(
         _firstTab ? AppAssets.marketRankBg : AppAssets.marketGoodsBg,
@@ -77,22 +79,16 @@ class _MarketBoardPageState extends State<MarketBoardPage>
       ),
       appBar: const AppNavBar(
         title: 'Honor Rank',
-        titleStyle: TextStyle(
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
         children: [
           Column(
             children: [
-              SizedBox(
-                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
-              ),
+              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
               _tabBar(),
-              SizedBox(height: _firstTab ? 242.w : 16.w),
+              (_firstTab ? 242.w : 16.w).vGap,
               Expanded(child: _firstTab ? _starsList() : _hotList()),
             ],
           ),
@@ -108,43 +104,29 @@ class _MarketBoardPageState extends State<MarketBoardPage>
   }
 
   Widget _tabBar() {
-    return Container(
-      height: 28.w,
-      width: 200.w,
-      decoration: BoxDecoration(
-        color: Colors.white10,
-        borderRadius: BorderRadius.circular(14.w),
-      ),
+    return CmWidget(
       child: TabBar(
         controller: _tabController,
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
-        indicator: BoxDecoration(
-          color: Colors.white24,
-          borderRadius: BorderRadius.circular(14.w),
-        ),
+        indicator: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(14.w)),
         labelColor: AppColors.white,
         unselectedLabelColor: Colors.white54,
         labelStyle: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500),
-        tabs: const [Tab(text: 'Stars'), Tab(text: 'Hot')],
+        tabs: const [
+          Tab(text: 'Stars'),
+          Tab(text: 'Hot'),
+        ],
       ),
-    );
+    ).setSize(width: 200.w, height: 28.w).setBackground(Colors.white10).setRadius(14.w);
   }
 
   Widget _topThree(int index) {
     final first = index == 0;
     final item = index < _rankItems.length ? _rankItems[index] : null;
     const colors = [Color(0xFFFFFC60), Color(0xFFE3FDFF), Color(0xFFF7ECDB)];
-    final frames = [
-      AppAssets.marketFrame1,
-      AppAssets.marketFrame2,
-      AppAssets.marketFrame3,
-    ];
-    final bgs = [
-      AppAssets.marketFrameBg1,
-      AppAssets.marketFrameBg2,
-      AppAssets.marketFrameBg3,
-    ];
+    final frames = [AppAssets.marketFrame1, AppAssets.marketFrame2, AppAssets.marketFrame3];
+    final bgs = [AppAssets.marketFrameBg1, AppAssets.marketFrameBg2, AppAssets.marketFrameBg3];
     return Stack(
       alignment: Alignment.topCenter,
       children: [
@@ -177,31 +159,13 @@ class _MarketBoardPageState extends State<MarketBoardPage>
             top: first ? 121.w : 84.w,
             child: Column(
               children: [
-                Text(
-                  item.nickname,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  item.carLevel.name,
-                  style: TextStyle(color: Colors.white70, fontSize: 10.sp),
-                ),
-                SizedBox(height: 4.w),
-                Text(
-                  'Volume',
-                  style: TextStyle(color: colors[index], fontSize: 9.sp),
-                ),
-                Text(
+                CMText.text(item.nickname).setSpSize(12).setWeight(.w600),
+                CMText.text(item.carLevel.name).setSpSize(10).setColor(Colors.white70),
+                4.vGap,
+                CMText.text('Volume').setSpSize(9).setColor(colors[index]),
+                CMText.text(
                   TextFmt.compact(item.contribution.toInt()),
-                  style: TextStyle(
-                    color: colors[index],
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                ).setSpSize(14).setWeight(.w700).setColor(colors[index]),
               ],
             ),
           ),
@@ -216,11 +180,7 @@ class _MarketBoardPageState extends State<MarketBoardPage>
       itemCount: count,
       itemBuilder: (context, index) {
         return Container(
-          margin: EdgeInsets.only(
-            bottom: 8.w,
-            left: 16.w,
-            right: 16.w,
-          ),
+          margin: EdgeInsets.only(bottom: 8.w, left: 16.w, right: 16.w),
           width: 343.w,
           height: 72.w,
           decoration: BoxDecoration(
@@ -240,36 +200,22 @@ class _MarketBoardPageState extends State<MarketBoardPage>
       children: [
         SizedBox(
           width: bottom ? 45.w : 38.w,
-          child: Text(
-            rank,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: bottom ? AppColors.white : Colors.white54,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          child: CMText.text(rank)
+              .setSpSize(16)
+              .setWeight(.w700)
+              .setColor(bottom ? AppColors.white : Colors.white54)
+              .setTextAlign(.center),
         ),
         AppImage.avatar(item?.avatar, size: 48.w),
-        SizedBox(width: 12.w),
+        12.hGap,
         Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                item?.nickname ?? '',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              CMText.text(item?.nickname ?? '').setSpSize(14).setWeight(.w600),
               if (item != null)
-                Text(
-                  item.carLevel.name,
-                  style: TextStyle(color: Colors.white54, fontSize: 11.sp),
-                ),
+                CMText.text(item.carLevel.name).setSpSize(11).setColor(Colors.white54),
             ],
           ),
         ),
@@ -277,22 +223,14 @@ class _MarketBoardPageState extends State<MarketBoardPage>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              'Volume',
-              style: TextStyle(color: Colors.white54, fontSize: 9.sp),
-            ),
-            SizedBox(height: 2.w),
-            Text(
+            CMText.text('Volume').setSpSize(9).setColor(Colors.white54),
+            2.vGap,
+            CMText.text(
               TextFmt.compact(item?.contribution.toInt() ?? 0),
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            ).setSpSize(14).setWeight(.w700),
           ],
         ),
-        SizedBox(width: 16.w),
+        16.hGap,
       ],
     );
   }
@@ -304,11 +242,7 @@ class _MarketBoardPageState extends State<MarketBoardPage>
       itemBuilder: (context, index) {
         final info = _tradeInfos[index];
         return Container(
-          margin: EdgeInsets.only(
-            bottom: 10.w,
-            left: 16.w,
-            right: 16.w,
-          ),
+          margin: EdgeInsets.only(bottom: 10.w, left: 16.w, right: 16.w),
           padding: EdgeInsets.all(12.w),
           width: 343.w,
           height: 132.w,
@@ -323,23 +257,15 @@ class _MarketBoardPageState extends State<MarketBoardPage>
               Row(
                 children: [
                   AppImage.avatar(info.seller.avatar, size: 28.w),
-                  SizedBox(width: 8.w),
-                  Text(
-                    info.seller.nickname,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  8.hGap,
+                  CMText.text(info.seller.nickname).setSpSize(12).setWeight(.w600),
                   const Spacer(),
-                  Text(
+                  CMText.text(
                     TimeFmt.recentAgo(info.tradeTime.toInt()),
-                    style: TextStyle(color: Colors.white54, fontSize: 10.sp),
-                  ),
+                  ).setSpSize(10).setColor(Colors.white54),
                 ],
               ),
-              SizedBox(height: 10.w),
+              10.vGap,
               Expanded(
                 child: Container(
                   padding: EdgeInsets.all(8.w),
@@ -353,36 +279,28 @@ class _MarketBoardPageState extends State<MarketBoardPage>
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        width: 54.w,
-                        height: 54.w,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12.w),
-                          color: const Color(0xFF10061A),
-                        ),
-                        alignment: Alignment.center,
-                        child: AppImage.image(
-                          info.itemInfo.url,
-                          width: 48.w,
-                          height: 48.w,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
+                      CmWidget(
+                            child: AppImage.image(
+                              info.itemInfo.url,
+                              width: 48.w,
+                              height: 48.w,
+                              fit: BoxFit.contain,
+                            ),
+                          )
+                          .setSize(width: 54.w, height: 54.w)
+                          .setBackground(const Color(0xFF10061A))
+                          .setRadius(12.w)
+                          .setAlignment(Alignment.center),
+                      12.hGap,
                       Expanded(
                         child: Text.rich(
                           TextSpan(
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 13.sp,
-                            ),
+                            style: TextStyle(color: AppColors.white, fontSize: 13.sp),
                             children: [
                               TextSpan(text: 'Sold ${info.itemInfo.name} for '),
                               TextSpan(
                                 text: '${info.price} Coins',
-                                style: const TextStyle(
-                                  color: Color(0xFFFDF652),
-                                ),
+                                style: const TextStyle(color: Color(0xFFFDF652)),
                               ),
                             ],
                           ),
@@ -411,10 +329,7 @@ class _MarketBoardPageState extends State<MarketBoardPage>
         ),
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.w)),
       ),
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.paddingOf(context).bottom,
-        top: 8.w,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom, top: 8.w),
       child: _rankRow(
         _rankRsp!.isOnRank ? '${_rankRsp!.rank}' : '-',
         _rankRsp?.currentItem,

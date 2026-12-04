@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,8 +6,11 @@ import 'package:get/get.dart';
 import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 麦上剩余时长不足弹窗。对齐 Cosmic Lounge 设计稿：
 /// 背景 [AppAssets.roomOnMicDialogBg]，顶部 [AppAssets.roomOnMicClock] 压在卡片上沿。
@@ -61,30 +65,22 @@ class RoomMicRemainDialog extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        'Mic Time Running Low',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.black,
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.w800,
-                          height: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Send gifts in this room to extend your mic time.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.gray6E6E6E,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          height: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
+                      CMText.text('Mic Time Running Low')
+                          .setSpSize(20)
+                          .setWeight(.w800)
+                          .setColor(AppColors.black)
+                          .setHeight(1)
+                          .setTextAlign(.center),
+                      10.vGap,
+                      CMText.text('Send gifts in this room to extend your mic time.')
+                          .setSpSize(15)
+                          .setWeight(.w400)
+                          .setColor(AppColors.gray6E6E6E)
+                          .setHeight(1)
+                          .setTextAlign(.center),
+                      14.vGap,
                       _coinRateChip(),
-                      const SizedBox(height: 14),
+                      14.vGap,
                       Text.rich(
                         TextSpan(
                           style: TextStyle(
@@ -108,7 +104,7 @@ class RoomMicRemainDialog extends StatelessWidget {
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      SizedBox(height: 16.w),
+                      16.vGap,
                       _sendButton(),
                     ],
                   ),
@@ -127,10 +123,11 @@ class RoomMicRemainDialog extends StatelessWidget {
             Positioned(
               right: 0,
               top: 60.w,
-              child: IconButton(
-                onPressed: () => AppJumper.back(result: false),
-                iconSize: 24.w,
-                icon: Icon(Icons.close_rounded, color: AppColors.rgba(134, 128, 146, 0.5)),
+              child: CmButton(
+                Icon(Icons.close_rounded, size: 24.w, color: AppColors.rgba(134, 128, 146, 0.5)),
+                width: 48,
+                height: 48,
+                onTap: () => AppJumper.back(result: false),
               ),
             ),
           ],
@@ -140,59 +137,38 @@ class RoomMicRemainDialog extends StatelessWidget {
   }
 
   Widget _coinRateChip() {
-    return Container(
-      height: 48.w,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.rgba(245, 245, 245, 1),
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Chimo.image(AppAssets.coin, width: 18, height: 18),
-          SizedBox(width: 6),
-          Text(
-            '60 Coins = 1 minute',
-            style: TextStyle(
-              color: AppColors.rgba(253, 113, 0, 1),
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-            ),
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Chimo.image(AppAssets.coin, width: 18, height: 18),
+              6.hGap,
+              CMText.text('60 Coins = 1 minute')
+                  .setSpSize(16)
+                  .setWeight(.w700)
+                  .setColor(AppColors.rgba(253, 113, 0, 1))
+                  .setHeight(1.2),
+            ],
           ),
-        ],
-      ),
-    );
+        )
+        .setSize(width: double.infinity, height: 48.w)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 16, vertical: 8))
+        .setBackground(AppColors.rgba(245, 245, 245, 1))
+        .setRadius(12.r);
   }
 
   Widget _sendButton() {
-    return InkWell(
-      onTap: () => AppJumper.back(result: true),
-      borderRadius: BorderRadius.circular(12.r),
-      child: Container(
-        height: 48.w,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24.r),
-          gradient: LinearGradient(
-            colors: [AppColors.green00F875, AppColors.green00FEA8],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
-        ),
-        child: Center(
-          child: Text(
-            'Send Gift',
-            style: TextStyle(
-              color: AppColors.black1F2518,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
+    return CmButton(
+      CMText.text('Send Gift').setSpSize(16).setWeight(.w700).setColor(AppColors.black1F2518),
+      width: double.infinity,
+      height: 48,
+      gradient: LinearGradient(
+        colors: [AppColors.green00F875, AppColors.green00FEA8],
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
       ),
+      borderRadius: BorderRadius.circular(24.r),
+      onTap: () => AppJumper.back(result: true),
     );
   }
 }

@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
-import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../logic/mic_logic.dart';
 import '../../../model/mic_seat.dart';
@@ -25,13 +25,13 @@ class CpMicIntroduce extends StatelessWidget {
   /// index → [left, top]，嘉宾位 1–6。
   /// 左右对称：1↔6、2↔5、3↔4，left_right = width - left_left - avatar。
   Map<int, List<double>> get _offsets => {
-        0: [57.w, 0], // 1
-        1: [0, 91.w], // 2
-        2: [57.w, _h - 73.w], // 3
-        3: [_w - 57.w - _avatar, _h - 73.w], // 4 = mirror 3
-        4: [_w - _avatar, 91.w], // 5 = mirror 2
-        5: [_w - 57.w - _avatar, 0], // 6 = mirror 1
-      };
+    0: [57.w, 0], // 1
+    1: [0, 91.w], // 2
+    2: [57.w, _h - 73.w], // 3
+    3: [_w - 57.w - _avatar, _h - 73.w], // 4 = mirror 3
+    4: [_w - _avatar, 91.w], // 5 = mirror 2
+    5: [_w - 57.w - _avatar, 0], // 6 = mirror 1
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -83,11 +83,7 @@ class CpMicIntroduce extends StatelessWidget {
       return SizedBox(
         width: _w,
         height: _h,
-        child: Stack(
-          alignment: Alignment.center,
-          clipBehavior: Clip.none,
-          children: children,
-        ),
+        child: Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: children),
       );
     });
   }
@@ -109,14 +105,7 @@ class CpMicIntroduce extends StatelessWidget {
           decoration: BoxDecoration(
             image: Chimo.decorationImage(AppAssets.cpMicHeart1, fit: BoxFit.cover),
           ),
-          child: Text(
-            '$value',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          child: CMText.text('$value').setSpSize(13).setWeight(.w600),
         ),
       );
     }
@@ -130,10 +119,7 @@ class CpMicIntroduce extends StatelessWidget {
         decoration: BoxDecoration(
           image: Chimo.decorationImage(AppAssets.cpMicHeart2, fit: BoxFit.cover),
         ),
-        child: Text(
-          '$value',
-          style: TextStyle(color: AppColors.white, fontSize: 10.sp),
-        ),
+        child: CMText.text('$value').setSpSize(10),
       ),
     );
   }

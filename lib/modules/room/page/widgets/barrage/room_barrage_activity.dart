@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 class RoomBarrageActivityBody extends StatelessWidget {
   const RoomBarrageActivityBody({super.key, required this.host});
@@ -37,12 +39,11 @@ class RoomBarrageActivityBody extends StatelessWidget {
               ),
               child: Chimo.image(message.cover, width: 50, fit: BoxFit.fitWidth),
             ),
-            const SizedBox(width: 10),
-            const Flexible(
-              child: Text(
+            10.hGap,
+            Flexible(
+              child: CMText.text(
                 "Don't miss out on this great event. Come join me now!",
-                style: TextStyle(color: AppColors.white, fontSize: 12),
-              ),
+              ).setSpSize(12),
             ),
           ],
         ),

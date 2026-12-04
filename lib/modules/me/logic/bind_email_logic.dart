@@ -14,11 +14,9 @@ import '../../../common/utils/event_constant.dart';
 class EmailLoginResult {
   const EmailLoginResult._({this.message, required this.goHome});
 
-  const EmailLoginResult.failure(String message)
-    : this._(message: message, goHome: false);
+  const EmailLoginResult.failure(String message) : this._(message: message, goHome: false);
 
-  const EmailLoginResult.success(bool goHome)
-    : this._(goHome: goHome, message: null);
+  const EmailLoginResult.success(bool goHome) : this._(goHome: goHome, message: null);
 
   final String? message;
   final bool goHome;
@@ -45,8 +43,7 @@ class BindEmailLogic extends GetxController {
     return SessionInfo.currentUser?.email.trim() ?? '';
   }
 
-  static String _normalized(String raw) =>
-      raw.replaceAll(RegExp(r'\s+'), '').trim();
+  static String _normalized(String raw) => raw.replaceAll(RegExp(r'\s+'), '').trim();
 
   @override
   void onInit() {
@@ -69,10 +66,7 @@ class BindEmailLogic extends GetxController {
     if (!canSubmit) return;
     sending.value = true;
     try {
-      final bound = await AppJumper.toEmailCode(
-        email: email.value,
-        forLogin: forLogin,
-      );
+      final bound = await AppJumper.toEmailCode(email: email.value, forLogin: forLogin);
       if (bound != true || forLogin) return;
       AppJumper.back(result: true);
     } catch (error) {
@@ -85,11 +79,7 @@ class BindEmailLogic extends GetxController {
 
 /// 验证码页：输入、发送、倒计时、登录、绑定。
 class EmailCodeLogic extends GetxController {
-  EmailCodeLogic({
-    required this.email,
-    required this.forLogin,
-    this.sendOnOpen = false,
-  });
+  EmailCodeLogic({required this.email, required this.forLogin, this.sendOnOpen = false});
 
   static const int codeLength = 6;
   static const int resendSeconds = 60;
@@ -106,8 +96,7 @@ class EmailCodeLogic extends GetxController {
 
   Timer? _resendTimer;
 
-  bool get canVerify =>
-      code.value.trim().length == codeLength && !verifying.value;
+  bool get canVerify => code.value.trim().length == codeLength && !verifying.value;
 
   bool get canResend => resendLeft.value <= 0 && !resending.value;
 
@@ -186,15 +175,15 @@ class EmailCodeLogic extends GetxController {
       try {
         final rsp = await ChimoApis.auth.emailAuth(email: email, code: code);
         if (rsp.ok) {
+          // 登录成功后保持 loading，直到登录流程收尾并跳走，避免这段时间重复提交。
           eventCenter.emit(Event(EventConstant.loginGetAuthRsp, data: rsp.data));
-        } else {
-          AppToast.info(rsp.message);
+          return;
         }
+        AppToast.info(rsp.message);
       } catch (error) {
         AppToast.info('Verification failed: $error');
-      } finally {
-        idle();
       }
+      idle();
       return;
     }
 
@@ -216,10 +205,7 @@ class EmailCodeLogic extends GetxController {
       final res = await ChimoApis.auth.sendEmailCode(email: email);
       if (!res.ok) {
         idleResend();
-        return EmailAuthTips.friendly(
-          res.message,
-          fallback: 'Failed to send code',
-        );
+        return EmailAuthTips.friendly(res.message, fallback: 'Failed to send code');
       }
       return null;
     } catch (error) {

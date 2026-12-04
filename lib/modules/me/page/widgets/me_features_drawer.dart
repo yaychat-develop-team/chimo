@@ -3,8 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../model/me_menu_data.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 个人中心 More Features 左侧抽屉。
 class MeFeaturesDrawer extends StatelessWidget {
@@ -42,10 +45,7 @@ class MeFeaturesDrawer extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.centerLeft,
-            child: Container(
-              width: width,
-              height: double.infinity,
-              color: AppColors.black111DE5,
+            child: CmWidget(
               child: SafeArea(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -61,7 +61,7 @@ class MeFeaturesDrawer extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
+            ).setSize(width: width, height: double.infinity).setBackground(AppColors.black111DE5),
           ),
         ],
       ),
@@ -74,59 +74,37 @@ class MeFeaturesDrawer extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              'More Features',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w800,
-                height: 1.2,
-              ),
-            ),
+            child: CMText.text('More Features').setSpSize(20).setWeight(.w800).setHeight(1.2),
           ),
-          GestureDetector(
-            onTap: Get.back,
-            behavior: HitTestBehavior.opaque,
-            child: SizedBox(
-              width: 36.w,
-              height: 36.w,
-              child: Icon(Icons.close, color: AppColors.white, size: 22.w),
-            ),
-          ),
+          CmWidget(
+            child: Icon(Icons.close, color: AppColors.white, size: 22.w),
+          ).setSize(width: 36.w, height: 36.w).setOnTap(Get.back),
         ],
       ),
     );
   }
 
   Widget _row(QuickAccessItem item) {
-    return GestureDetector(
-      onTap: () => onItemTap(item),
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.w),
-        child: Row(
-          children: [
-            item.id == 'reveal_card'
-                ? Icon(Icons.lock_outline_rounded, color: AppColors.white, size: 22.w)
-                : Chimo.image(item.iconAsset, width: 22.w, height: 22.w, fit: BoxFit.contain),
-            SizedBox(width: 14.w),
-            Expanded(
-              child: Text(
-                item.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.w500,
-                  height: 1.2,
-                ),
+    return CmWidget(
+          child: Row(
+            children: [
+              item.id == 'reveal_card'
+                  ? Icon(Icons.lock_outline_rounded, color: AppColors.white, size: 22.w)
+                  : Chimo.image(item.iconAsset, width: 22.w, height: 22.w, fit: BoxFit.contain),
+              14.hGap,
+              Expanded(
+                child: CMText.text(item.label)
+                    .setSpSize(15)
+                    .setWeight(.w500)
+                    .setHeight(1.2)
+                    .setMaxLines(1)
+                    .setOverflow(.ellipsis),
               ),
-            ),
-            Icon(Icons.chevron_right_rounded, color: AppColors.white60, size: 22.w),
-          ],
-        ),
-      ),
-    );
+              Icon(Icons.chevron_right_rounded, color: AppColors.white60, size: 22.w),
+            ],
+          ),
+        )
+        .setPadding(EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.w))
+        .setOnTap(() => onItemTap(item));
   }
 }

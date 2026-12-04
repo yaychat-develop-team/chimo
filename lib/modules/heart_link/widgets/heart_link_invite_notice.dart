@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -10,10 +12,12 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/models/server_client/rtc.pbenum.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_global_notice.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Heart Link 全局邀请 / 上线浮层。对齐 oumi `HeartLinkInvite*Dialog` + `ht_info_bg`。
 abstract final class HeartLinkInviteNotice {
@@ -118,32 +122,21 @@ class HeartLinkInviteActionBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = height ?? 44.w;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(3.w),
-        decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: AppColors.white.withValues(alpha: 0.2),
-        ),
-        child: Container(
-          width: width,
-          height: h,
-          alignment: Alignment.center,
-          decoration: const ShapeDecoration(color: AppColors.white, shape: StadiumBorder()),
-          child: ShaderMask(
-            shaderCallback: (rect) => HeartLinkInviteNotice.inviteBtnGradient.createShader(rect),
-            child: Text(
-              label,
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: fontSize.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+    return CmButton(
+      Container(
+        width: width,
+        height: h,
+        alignment: Alignment.center,
+        decoration: const ShapeDecoration(color: AppColors.white, shape: StadiumBorder()),
+        child: ShaderMask(
+          shaderCallback: (rect) => HeartLinkInviteNotice.inviteBtnGradient.createShader(rect),
+          child: CMText.text(label).setSpSize(fontSize).setWeight(.w600),
         ),
       ),
+      padding: EdgeInsets.all(3.w),
+      background: AppColors.white.withValues(alpha: 0.2),
+      borderRadius: BorderRadius.circular(100),
+      onTap: onTap,
     );
   }
 }
@@ -202,8 +195,11 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
                     fallbackAsset: AppAssets.avatarPlace,
                   ),
                 ),
-                SizedBox(height: 2.w),
-                Text(leftName, maxLines: 1, overflow: TextOverflow.ellipsis, style: nameStyle),
+                2.vGap,
+                CMText.text(
+                  leftName,
+                  style: nameStyle,
+                ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
               ],
             ),
           ),
@@ -228,31 +224,22 @@ class HeartLinkInviteMatchPair extends StatelessWidget {
                     fallbackAsset: AppAssets.htSecretAvatar,
                   ),
                 ),
-                SizedBox(height: 2.w),
-                Text(rightName, maxLines: 1, overflow: TextOverflow.ellipsis, style: nameStyle),
+                2.vGap,
+                CMText.text(
+                  rightName,
+                  style: nameStyle,
+                ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
               ],
             ),
           ),
         ),
         Positioned(
           top: numTop,
-          child: Text(
+          child: CMText.text(
             '${info.matchValue}%',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: small ? 13.sp : 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          ).setColor(AppColors.white).setSpSize(small ? 13 : 16).setWeight(FontWeight.w700),
         ),
-        if (!small)
-          Positioned(
-            top: 51.w,
-            child: Text(
-              'Matching Value',
-              style: TextStyle(color: AppColors.white, fontSize: 9.sp),
-            ),
-          ),
+        if (!small) Positioned(top: 51.w, child: CMText.text('Matching Value').setSpSize(9)),
       ],
     );
   }
@@ -322,11 +309,8 @@ class _UserInviteCardState extends State<_UserInviteCard> {
       padding: EdgeInsets.only(top: 16.w, left: 16.w, right: 16.w, bottom: 8.w),
       child: Column(
         children: [
-          Text(
-            'Match Found!',
-            style: TextStyle(color: AppColors.white, fontSize: 16.sp, fontWeight: FontWeight.w700),
-          ),
-          SizedBox(height: 11.w),
+          CMText.text('Match Found!').setSpSize(16).setWeight(.w700),
+          11.vGap,
           HeartLinkInviteMatchPair(info: widget.info),
           const Spacer(),
           HeartLinkInviteActionBtn(
@@ -337,15 +321,10 @@ class _UserInviteCardState extends State<_UserInviteCard> {
               HeartLinkInviteNotice.joinRoom(widget.info);
             },
           ),
-          SizedBox(height: 6.w),
-          Text(
+          6.vGap,
+          CMText.text(
             'Joining in $_seconds seconds...',
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.8),
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          ).setSpSize(11).setWeight(.w500).setColor(AppColors.white.withValues(alpha: 0.8)),
         ],
       ),
     );
@@ -383,33 +362,23 @@ class _GsInviteCard extends StatelessWidget {
                     circle: true,
                     fallbackAsset: AppAssets.avatarPlace,
                   ),
-                  SizedBox(width: 12.w),
+                  12.hGap,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        CMText.text(
                           name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 12.w),
+                        ).setSpSize(16).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                        12.vGap,
                         Row(
                           children: [
                             Chimo.image(AppAssets.htHouseIcon, width: 12.w, height: 12.w),
-                            SizedBox(width: 6.w),
+                            6.hGap,
                             Flexible(
-                              child: Text(
+                              child: CMText.text(
                                 room,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-                              ),
+                              ).setSpSize(11).setMaxLines(1).setOverflow(.ellipsis),
                             ),
                           ],
                         ),
@@ -418,7 +387,7 @@ class _GsInviteCard extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 8.w),
+              8.vGap,
               Container(
                 height: 62.w,
                 alignment: Alignment.center,
@@ -429,42 +398,22 @@ class _GsInviteCard extends StatelessWidget {
                     fit: BoxFit.fill,
                   ),
                 ),
-                child: Text(
+                child: CMText.text(
                   'The host invites you to join the Heartlink Room. Join now to interact with the audience!',
-                  style: TextStyle(
-                    color: AppColors.black1C1C1E,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                    height: 1.25,
-                  ),
-                ),
+                ).setSpSize(12).setWeight(.w500).setColor(AppColors.black1C1C1E).setHeight(1.25),
               ),
               const Spacer(),
               Row(
                 children: [
-                  GestureDetector(
-                    onTap: () async {
-                      await _result(0);
-                      AppGlobalNotice.dismiss();
-                    },
-                    child: Container(
-                      width: 139.w,
-                      height: 44.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(30.w),
-                        border: Border.all(color: AppColors.white, width: 1.w),
-                      ),
-                      child: Text(
-                        'Later',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ),
+                  CmWidget(child: CMText.text('Later').setSpSize(16).setWeight(.w800))
+                      .setSize(width: 139.w, height: 44.w)
+                      .setAlignment(Alignment.center)
+                      .setRadius(30.w)
+                      .setBorder(Border.all(color: AppColors.white, width: 1.w))
+                      .setOnTap(() async {
+                        await _result(0);
+                        AppGlobalNotice.dismiss();
+                      }),
                   const Spacer(),
                   HeartLinkInviteActionBtn(
                     label: 'Start Now',
@@ -482,10 +431,9 @@ class _GsInviteCard extends StatelessWidget {
         Positioned(
           top: 16.w,
           right: 16.w,
-          child: GestureDetector(
-            onTap: AppGlobalNotice.dismiss,
+          child: CmWidget(
             child: Icon(Icons.close, size: 14.w, color: AppColors.white.withValues(alpha: 0.5)),
-          ),
+          ).setOnTap(AppGlobalNotice.dismiss),
         ),
       ],
     );
@@ -513,25 +461,12 @@ class _OnlineCard extends StatelessWidget {
                 circle: true,
                 fallbackAsset: AppAssets.avatarPlace,
               ),
-              SizedBox(height: 4.w),
-              Text(
-                name,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              SizedBox(height: 4.w),
-              Text(
+              4.vGap,
+              CMText.text(name).setSpSize(16).setWeight(.w600),
+              4.vGap,
+              CMText.text(
                 'Good news! $name is online, ready to chat with you!',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              ).setSpSize(12).setWeight(.w500).setTextAlign(.center),
               const Spacer(),
               HeartLinkInviteActionBtn(
                 label: 'Start Chat',
@@ -552,10 +487,9 @@ class _OnlineCard extends StatelessWidget {
         Positioned(
           top: 16.w,
           right: 16.w,
-          child: GestureDetector(
-            onTap: AppGlobalNotice.dismiss,
+          child: CmWidget(
             child: Icon(Icons.close, size: 14.w, color: AppColors.white.withValues(alpha: 0.5)),
-          ),
+          ).setOnTap(AppGlobalNotice.dismiss),
         ),
       ],
     );

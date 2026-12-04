@@ -6,6 +6,8 @@ import '../../../app/session_info.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/honor.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -17,6 +19,7 @@ import 'widgets/honor_profile_card.dart';
 import 'widgets/honor_received_grid.dart';
 import 'widgets/honor_tabs.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的荣誉。UI 对齐设计稿；接口对齐 joyride `/user/honor*`。
 class MyHonorPage extends StatefulWidget {
@@ -107,10 +110,9 @@ class _MyHonorPageState extends State<MyHonorPage> {
         }
         if (logic.error.value.isNotEmpty && logic.activeList.isEmpty && logic.targetList.isEmpty) {
           return Center(
-            child: GestureDetector(
-              onTap: logic.load,
-              child: Text(logic.error.value, style: const TextStyle(color: AppColors.white60)),
-            ),
+            child: CmWidget(
+              child: CMText.text(logic.error.value).setColor(AppColors.white60),
+            ).setOnTap(logic.load),
           );
         }
 
@@ -125,22 +127,13 @@ class _MyHonorPageState extends State<MyHonorPage> {
                 onManageTap: _onManage,
               ),
             ),
-            const SizedBox(height: 8),
+            8.vGap,
             if (logic.isMe)
               HonorTabs(index: _tabIndex, onSelected: _onTabSelected)
             else
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 4, bottom: 4),
-                child: Center(
-                  child: Text(
-                    'Received',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
+                child: Center(child: CMText.text('Received').setSpSize(15).setWeight(.w600)),
               ),
             Expanded(
               child: logic.isMe
@@ -191,19 +184,18 @@ class _ReceivedBody extends StatelessWidget {
                     ),
                   ),
                   if (showAttainableHint) ...[
-                    const SizedBox(height: 8),
-                    const Padding(
+                    8.vGap,
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 40),
-                      child: Text(
-                        'Explore Attainable to discover tasks and earn your first Honor!',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.white60,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          height: 1.4,
-                        ),
-                      ),
+                      child:
+                          CMText.text(
+                                'Explore Attainable to discover tasks and earn your first Honor!',
+                              )
+                              .setSpSize(13)
+                              .setWeight(.w400)
+                              .setColor(AppColors.white60)
+                              .setHeight(1.4)
+                              .setTextAlign(.center),
                     ),
                   ],
                 ],

@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,11 +8,15 @@ import '../../../../../app/chimo_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/auction.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_button.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
 import '../../../../../common/widgets/app_blur_backdrop.dart';
 import '../../../model/mic_seat.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 出价面板。UI 对齐 Cosmic Lounge Raise Bid；逻辑对齐 joyride `AuctionBidPage`。
 class AuctionBidSheet extends StatefulWidget {
@@ -117,13 +120,13 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _header(),
-                  SizedBox(height: 16.w),
+                  16.vGap,
                   _artistCard(_info!),
-                  SizedBox(height: 16.w),
+                  16.vGap,
                   _balanceRow(_info!),
-                  SizedBox(height: 12.w),
+                  12.vGap,
                   _increments(_info!),
-                  SizedBox(height: 24.w),
+                  24.vGap,
                   _confirmBtn(),
                 ],
               ),
@@ -138,27 +141,15 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
         alignment: Alignment.center,
         fit: StackFit.expand,
         children: [
-          Text(
+          CMText.text(
             'Raise Bid',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-            ),
-            textAlign: TextAlign.center,
-          ),
+          ).setSpSize(17).setWeight(.w700).setHeight(1.2).setTextAlign(.center),
           Positioned(
             right: 0,
             top: 0,
-            child: GestureDetector(
-              onTap: AppJumper.back,
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: EdgeInsets.all(4.w),
-                child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
-              ),
-            ),
+            child: CmWidget(
+              child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
+            ).setPadding(EdgeInsets.all(4.w)).setOnTap(AppJumper.back),
           ),
         ],
       ),
@@ -169,115 +160,86 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
     final artist = widget.artist;
     final name = (artist?.name.trim().isNotEmpty == true) ? artist!.name : info.artist.nickname;
     final avatar = (artist?.avatar.trim().isNotEmpty == true) ? artist!.avatar : info.artist.avatar;
-    return Container(
-      padding: EdgeInsets.fromLTRB(12.w, 14.w, 12.w, 14.w),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Row(
-        children: [
-          ClipOval(
-            child: avatar.trim().isEmpty
-                ? Container(
-                    width: 48.w,
-                    height: 48.w,
-                    color: AppColors.white.withValues(alpha: 0.12),
-                  )
-                : Chimo.image(avatar, width: 48.w, height: 48.w, fit: BoxFit.cover),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
-                SizedBox(height: 6.w),
-                Row(
+    return CmWidget(
+          child: Row(
+            children: [
+              ClipOval(
+                child: avatar.trim().isEmpty
+                    ? CmWidget()
+                          .setSize(width: 48.w, height: 48.w)
+                          .setBackground(AppColors.white.withValues(alpha: 0.12))
+                    : Chimo.image(avatar, width: 48.w, height: 48.w, fit: BoxFit.cover),
+              ),
+              10.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Current Value: ',
-                      style: TextStyle(
-                        color: AppColors.white.withValues(alpha: 0.5),
-                        fontSize: 12.sp,
-                        height: 1.2,
-                      ),
-                    ),
-                    Chimo.image(AppAssets.auctionCoin, width: 14.w, height: 14.w),
-                    SizedBox(width: 2.w),
-                    Text(
-                      TextFmt.toCommaValue(info.currentValue.toInt()),
-                      style: TextStyle(color: AppColors.yellowFDE42B, fontSize: 12.sp, height: 1.2),
+                    CMText.text(name)
+                        .setSpSize(14)
+                        .setWeight(.w600)
+                        .setHeight(1.2)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                    6.vGap,
+                    Row(
+                      children: [
+                        CMText.text('Current Value: ')
+                            .setSpSize(12)
+                            .setColor(AppColors.white.withValues(alpha: 0.5))
+                            .setHeight(1.2),
+                        Chimo.image(AppAssets.auctionCoin, width: 14.w, height: 14.w),
+                        2.hGap,
+                        CMText.text(
+                          TextFmt.toCommaValue(info.currentValue.toInt()),
+                        ).setSpSize(12).setColor(AppColors.yellowFDE42B).setHeight(1.2),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          SizedBox(width: 12.w),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Chimo.image(AppAssets.auctionCoin, width: 14.w, height: 14.w),
-                  SizedBox(width: 2.w),
-                  Text(
-                    TextFmt.toCommaValue(info.lastBid.toInt()),
-                    style: TextStyle(
-                      color: AppColors.yellowFDE42B,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      height: 1.2,
-                    ),
-                  ),
-                ],
               ),
-              SizedBox(height: 6.w),
-              Text(
-                'Your Bid',
-                style: TextStyle(
-                  color: AppColors.white.withValues(alpha: 0.45),
-                  fontSize: 12.sp,
-                  height: 1.2,
-                ),
+              12.hGap,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Chimo.image(AppAssets.auctionCoin, width: 14.w, height: 14.w),
+                      2.hGap,
+                      CMText.text(TextFmt.toCommaValue(info.lastBid.toInt()))
+                          .setSpSize(12)
+                          .setWeight(.w600)
+                          .setColor(AppColors.yellowFDE42B)
+                          .setHeight(1.2),
+                    ],
+                  ),
+                  6.vGap,
+                  CMText.text(
+                    'Your Bid',
+                  ).setSpSize(12).setColor(AppColors.white.withValues(alpha: 0.45)).setHeight(1.2),
+                ],
               ),
             ],
           ),
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.fromLTRB(12.w, 14.w, 12.w, 14.w))
+        .setBackground(AppColors.white.withValues(alpha: 0.06))
+        .setRadius(16.r);
   }
 
   Widget _balanceRow(AuctionBidInfo info) {
     final raise = TextFmt.toCommaValue(_raiseTo);
     return Row(
       children: [
-        Text(
+        CMText.text(
           'Balance: ',
-          style: TextStyle(
-            color: AppColors.white.withValues(alpha: 0.5),
-            fontSize: 12.sp,
-            height: 1.2,
-          ),
-        ),
+        ).setSpSize(12).setColor(AppColors.white.withValues(alpha: 0.5)).setHeight(1.2),
         Chimo.image(AppAssets.auctionCoin, width: 14.w, height: 14.w),
-        SizedBox(width: 2.w),
-        Text(
+        2.hGap,
+        CMText.text(
           TextFmt.toCommaValue(info.balance.toInt()),
-          style: TextStyle(color: AppColors.yellowFDE42B, fontSize: 12.sp, height: 1.2),
-        ),
+        ).setSpSize(12).setColor(AppColors.yellowFDE42B).setHeight(1.2),
         const Spacer(),
         Flexible(
           child: Text.rich(
@@ -307,7 +269,7 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
   Widget _increments(AuctionBidInfo info) {
     final list = info.increaseBid;
     if (list.isEmpty) {
-      return Text('No bid steps', style: TextStyle(color: AppColors.white.withValues(alpha: 0.5)));
+      return CMText.text('No bid steps').setColor(AppColors.white.withValues(alpha: 0.5));
     }
     return GridView.builder(
       shrinkWrap: true,
@@ -323,61 +285,39 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
       itemBuilder: (context, index) {
         final selected = index == _select;
         final amount = list[index].toInt();
-        return GestureDetector(
-          onTap: () => setState(() => _select = index),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
+        return CmWidget(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CMText.text(
+                    '${_hasLastBid ? '+' : ''}${TextFmt.toCommaValue(amount)}',
+                  ).setSpSize(18).setWeight(.w700).setHeight(1.1),
+                  2.vGap,
+                  CMText.text('Coins')
+                      .setSpSize(12)
+                      .setWeight(.w500)
+                      .setColor(AppColors.white.withValues(alpha: 0.5))
+                      .setHeight(1.2),
+                ],
+              ),
+            )
+            .setAlignment(Alignment.center)
+            .setBackground(AppColors.white.withValues(alpha: 0.08))
+            .setRadius(12.r)
+            .setBorder(
+              Border.all(
                 color: selected ? AppColors.green00F875 : AppColors.white.withValues(alpha: 0.08),
                 width: 1,
               ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${_hasLastBid ? '+' : ''}${TextFmt.toCommaValue(amount)}',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
-                    height: 1.1,
-                  ),
-                ),
-                SizedBox(height: 2.w),
-                Text(
-                  'Coins',
-                  style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.5),
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                    height: 1.2,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+            )
+            .setOnTap(() => setState(() => _select = index));
       },
     );
   }
 
   Widget _confirmBtn() {
-    return GestureDetector(
-      onTap: _bidding ? null : _bid,
-      child: Opacity(
-        opacity: _bidding ? 0.55 : 1,
-        child: Container(
-          height: 48.w,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(24.r),
-          ),
-          child: _bidding
+    return CmButton(
+          _bidding
               ? SizedBox(
                   width: 20.w,
                   height: 20.w,
@@ -386,17 +326,14 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
                     color: AppColors.black1C1C1E,
                   ),
                 )
-              : Text(
+              : CMText.text(
                   'Raise Bid',
-                  style: TextStyle(
-                    color: AppColors.black1C1C1E,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w800,
-                    height: 1,
-                  ),
-                ),
-        ),
-      ),
-    );
+                ).setSpSize(16).setWeight(.w800).setColor(AppColors.black1C1C1E).setHeight(1),
+        )
+        .setHeight(48)
+        .setGradient(AppColors.primaryGradient)
+        .setRadius(24.r)
+        .setOpacity(_bidding ? 0.55 : 1)
+        .setOnTap(_bidding ? null : _bid);
   }
 }

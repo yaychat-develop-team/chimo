@@ -4,10 +4,13 @@ import 'package:get/get.dart';
 
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_button.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/theme/app_dialog.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../logic/cp_logic.dart';
 import 'cp_relation_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 底部操作条。对齐 joyride `CPActionBottom`（含管理员 Start/Next/End/授关系）。
 class CpActionBottom extends StatelessWidget {
@@ -54,7 +57,7 @@ class CpActionBottom extends StatelessWidget {
 
       final children = <Widget>[];
       for (var i = 0; i < actions.length; i++) {
-        if (i > 0) children.add(SizedBox(width: 16.w));
+        if (i > 0) children.add(16.hGap);
         children.add(actions[i]);
       }
       return Row(mainAxisSize: MainAxisSize.min, children: children);
@@ -79,31 +82,18 @@ class CpActionBottom extends StatelessWidget {
   }
 
   Widget _pill({required String label, required bool filled, required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 80.w,
-        height: 28.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          gradient: filled ? AppColors.cpGradient : null,
-          color: filled ? null : AppColors.black.withValues(alpha: 0.24),
-          borderRadius: BorderRadius.circular(14.r),
-          border: filled ? null : Border.all(color: AppColors.white50, width: 1),
-        ),
-        child: Text(
-          label,
-          maxLines: 2,
-          textAlign: TextAlign.center,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: AppColors.white,
-            fontSize: 11.sp,
-            fontWeight: filled ? FontWeight.w600 : FontWeight.w400,
-            height: 1,
-          ),
-        ),
-      ),
-    );
+    final button = CmButton(
+      CMText.text(label)
+          .setSpSize(11)
+          .setWeight(filled ? FontWeight.w600 : FontWeight.w400)
+          .setHeight(1)
+          .setMaxLines(2)
+          .setTextAlign(.center)
+          .setOverflow(.ellipsis),
+    ).setSize(width: 80, height: 28).setRadius(14.r).setOnTap(onTap);
+    if (filled) return button.setGradient(AppColors.cpGradient);
+    return button
+        .setBackground(AppColors.black.withValues(alpha: 0.24))
+        .setBorder(Border.all(color: AppColors.white50, width: 1));
   }
 }

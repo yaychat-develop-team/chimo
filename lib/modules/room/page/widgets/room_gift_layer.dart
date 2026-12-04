@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../logic/room_effect_logic.dart';
 import '../../model/room_fx.dart';
 import '../../model/room_gift_display.dart';
 import 'room_gift_item_display.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 左侧礼物条。没有 PAG 地址时播，同一时刻一条。
 class RoomGiftBanner extends StatefulWidget {
@@ -16,8 +18,7 @@ class RoomGiftBanner extends StatefulWidget {
   State<RoomGiftBanner> createState() => _RoomGiftBannerState();
 }
 
-class _RoomGiftBannerState extends State<RoomGiftBanner>
-    with SingleTickerProviderStateMixin {
+class _RoomGiftBannerState extends State<RoomGiftBanner> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _slide;
   Worker? _worker;
@@ -27,10 +28,7 @@ class _RoomGiftBannerState extends State<RoomGiftBanner>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2200),
-    );
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200));
     _slide = TweenSequence<double>([
       TweenSequenceItem(tween: Tween(begin: -1.2, end: 0), weight: 4),
       TweenSequenceItem(tween: ConstantTween(0), weight: 14),
@@ -79,8 +77,7 @@ class _RoomGiftBannerState extends State<RoomGiftBanner>
 
   void _finish() {
     _playing = null;
-    if (Get.isRegistered<RoomEffectLogic>())
-      Get.find<RoomEffectLogic>().finishBanner();
+    if (Get.isRegistered<RoomEffectLogic>()) Get.find<RoomEffectLogic>().finishBanner();
   }
 
   @override
@@ -94,62 +91,33 @@ class _RoomGiftBannerState extends State<RoomGiftBanner>
         child: AnimatedBuilder(
           animation: _slide,
           builder: (context, child) {
-            return FractionalTranslation(
-              translation: Offset(_slide.value, 0),
-              child: child,
-            );
+            return FractionalTranslation(translation: Offset(_slide.value, 0), child: child);
           },
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 48, 0),
-            child: _card(gift),
-          ),
+          child: Padding(padding: const EdgeInsets.fromLTRB(16, 8, 48, 0), child: _card(gift)),
         ),
       ),
     );
   }
 
   Widget _card(RoomGiftFx gift) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.roomBubble,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 4,
-        children: [
-          if (gift.fromName.isNotEmpty)
-            Text(
-              gift.fromName,
-              style: const TextStyle(color: AppColors.white, fontSize: 12),
-            ),
-          const Text(
-            'sent to',
-            style: TextStyle(color: AppColors.white, fontSize: 12),
+    return CmWidget(
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 4,
+            children: [
+              if (gift.fromName.isNotEmpty) CMText.text(gift.fromName).setSpSize(12),
+              CMText.text('sent to').setSpSize(12),
+              CMText.text(gift.toName).setSpSize(12).setColor(AppColors.yellowFFD400),
+              CMText.text(gift.giftName).setSpSize(12).setColor(AppColors.white70),
+              if (gift.icon.isNotEmpty)
+                Chimo.image(gift.icon, width: 42, height: 42, fit: BoxFit.contain),
+              if (gift.count > 0) CMText.text('x${gift.count}').setSpSize(12).setFontStyle(.italic),
+            ],
           ),
-          Text(
-            gift.toName,
-            style: const TextStyle(color: AppColors.yellowFFD400, fontSize: 12),
-          ),
-          Text(
-            gift.giftName,
-            style: const TextStyle(color: AppColors.white70, fontSize: 12),
-          ),
-          if (gift.icon.isNotEmpty)
-            Chimo.image(gift.icon, width: 42, height: 42, fit: BoxFit.contain),
-          if (gift.count > 0)
-            Text(
-              'x${gift.count}',
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 12,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-        ],
-      ),
-    );
+        )
+        .setPadding(const EdgeInsets.symmetric(horizontal: 10, vertical: 6))
+        .setBackground(AppColors.roomBubble)
+        .setRadius(12);
   }
 }
 

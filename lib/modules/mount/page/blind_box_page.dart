@@ -8,6 +8,8 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/constants/app_links.dart';
 import '../../../common/models/server_client/car.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/blind_box_logic.dart';
@@ -65,10 +67,7 @@ class _BlindBoxPageState extends State<BlindBoxPage> {
                 ),
                 color: Color(0x26FFFFFF),
               ),
-              child: const Text(
-                'Rules',
-                style: TextStyle(color: AppColors.white, fontSize: 12, fontWeight: FontWeight.w500),
-              ),
+              child: CMText.text('Rules').setSpSize(12).setWeight(.w500),
             ),
           ),
         ),
@@ -153,11 +152,7 @@ class _BlindBoxPageState extends State<BlindBoxPage> {
       left: left ? 0 : null,
       right: left ? null : 0,
       top: MediaQuery.sizeOf(context).height / 2 - 30,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: SizedBox(width: 121, height: 99),
-      ),
+      child: CmWidget().setSize(width: 121, height: 99).setOnTap(onTap),
     );
   }
 }
@@ -313,8 +308,7 @@ class _TierPageState extends State<_TierPage> {
                 ),
               ),
             ),
-          if (logic.opening.value && st == 0)
-            const AppLoading(),
+          if (logic.opening.value && st == 0) const AppLoading(),
         ],
       );
     });
@@ -334,15 +328,7 @@ class _CouponDot extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 5.w),
       alignment: Alignment.center,
       decoration: const BoxDecoration(color: Color(0xFFFF3B30), shape: BoxShape.circle),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: AppColors.white,
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-          height: 1,
-        ),
-      ),
+      child: CMText.text(text).setSpSize(10).setWeight(.w700).setHeight(1),
     );
   }
 }

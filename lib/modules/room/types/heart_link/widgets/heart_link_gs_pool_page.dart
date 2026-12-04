@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fixnum/fixnum.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/chimo_api.dart';
@@ -8,10 +9,12 @@ import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/extensions/wire_view.dart';
 import '../../../../../common/models/server_client/user.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/gender_age_chip.dart';
 import '../../../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Host 嘉宾池编辑面板（嵌在 Host Control 底部弹层内）。对齐设计图 Expand My Guest Pool。
 class HeartLinkGsPoolPanel extends StatefulWidget {
@@ -150,30 +153,28 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const SizedBox(height: 12),
+        12.vGap,
         Row(
           children: [
-            IconButton(
-              onPressed: widget.onBack,
-              icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.white, size: 18),
+            CmButton(
+              const Icon(Icons.arrow_back_ios_new, color: AppColors.white, size: 18),
+              width: 48,
+              height: 48,
+              onTap: widget.onBack,
             ),
-            const Expanded(
-              child: Text(
+            Expanded(
+              child: CMText.text(
                 'Expand My Guest Pool',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w700),
-              ),
+              ).setSpSize(16).setWeight(.w700).setTextAlign(.center),
             ),
-            const SizedBox(width: 48),
+            48.hGap,
           ],
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(24, 4, 24, 12),
-          child: Text(
+          child: CMText.text(
             "Add familiar hosts to your pool, and we'll prioritize notifying you when they're online.",
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 12, height: 1.35),
-          ),
+          ).setSpSize(12).setColor(AppColors.gray9A9A9A).setHeight(1.35).setTextAlign(.center),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -203,19 +204,17 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
             onChanged: _onSearchChanged,
           ),
         ),
-        const SizedBox(height: 8),
+        8.vGap,
         Expanded(
           child: _loading || _searching
               ? const AppLoading()
               : _showList.isEmpty
-                  ? const Center(
-                      child: Text('No guests', style: TextStyle(color: AppColors.gray9A9A9A)),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-                      itemCount: _showList.length,
-                      itemBuilder: (_, i) => _row(_showList[i]),
-                    ),
+              ? Center(child: CMText.text('No guests').setColor(AppColors.gray9A9A9A))
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                  itemCount: _showList.length,
+                  itemBuilder: (_, i) => _row(_showList[i]),
+                ),
         ),
         SafeArea(
           top: false,
@@ -232,14 +231,9 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
                     borderRadius: BorderRadius.circular(24),
                     gradient: AppColors.primaryGradient,
                   ),
-                  child: Text(
+                  child: CMText.text(
                     _saving ? 'Saving...' : 'Save',
-                    style: const TextStyle(
-                      color: AppColors.black1F2518,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  ).setSpSize(15).setWeight(.w700).setColor(AppColors.black1F2518),
                 ),
               ),
             ),
@@ -287,7 +281,7 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
               circle: true,
               fallbackAsset: AppAssets.avatarPlace,
             ),
-            const SizedBox(width: 10),
+            10.hGap,
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -296,28 +290,18 @@ class _HeartLinkGsPoolPanelState extends State<HeartLinkGsPoolPanel> {
                   Row(
                     children: [
                       Flexible(
-                        child: Text(
+                        child: CMText.text(
                           user.nickname.trim().isEmpty ? 'Guest' : user.nickname,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                       ),
                       if (user.genderKnown) ...[
-                        const SizedBox(width: 4),
+                        4.hGap,
                         GenderAgeChip(isMale: user.male, age: user.age),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'ID: ${user.id}',
-                    style: const TextStyle(color: AppColors.gray9A9A9A, fontSize: 11),
-                  ),
+                  4.vGap,
+                  CMText.text('ID: ${user.id}').setSpSize(11).setColor(AppColors.gray9A9A9A),
                 ],
               ),
             ),

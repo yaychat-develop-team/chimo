@@ -10,7 +10,9 @@ import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_audio_playback.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_log.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -24,6 +26,7 @@ import '../../../common/utils/zodiac.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 编辑资料页（forya MineDataEditPage）。进入后自行拉资料，不接收外部 seed。
 class EditProfilePage extends StatefulWidget {
@@ -122,21 +125,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
                 child: Row(
                   children: [
-                    TextButton(
-                      onPressed: AppJumper.back,
-                      child: const Text('Cancel', style: AppText.field),
+                    CmButton(
+                      CMText.text('Cancel', style: CMText.field),
+                      padding: const EdgeInsets.all(12),
+                      onTap: AppJumper.back,
                     ),
                     const Spacer(),
-                    TextButton(
-                      onPressed: () => AppJumper.back(result: temp),
-                      child: const Text(
+                    CmButton(
+                      CMText.text(
                         'Done',
-                        style: TextStyle(
-                          color: AppColors.green1BBA77,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      ).setSpSize(16).setWeight(.w600).setColor(AppColors.green1BBA77),
+                      padding: const EdgeInsets.all(12),
+                      onTap: () => AppJumper.back(result: temp),
                     ),
                   ],
                 ),
@@ -214,7 +214,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         underReview: profile.avatarAudit.trim().isNotEmpty,
                         onTap: () => _openAvatar(),
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _PhotoCard(
                         paths: logic.photoPaths.toList(),
                         underReview: logic.photoUnderReview,
@@ -229,7 +229,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           );
                         },
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _PromptCard(
                         title: 'My Signature',
                         hint: signature.isEmpty
@@ -238,19 +238,19 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         hintAsValue: signature.isNotEmpty,
                         onTap: () => _run(context, logic.openSignature),
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _VoiceNoteCard(
                         seconds: logic.voiceSeconds.value,
                         source: logic.voiceUrl.value,
                         onTap: () => _run(context, logic.openVoiceNote),
                         onDelete: () => _run(context, logic.deleteVoiceNote),
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _TagsCard(
                         tags: logic.tags.toList(),
                         onTap: () => _run(context, logic.openTags),
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _BasicInfoCard(
                         nickname: logic.nickname.value,
                         gender: logic.genderLabel,
@@ -269,12 +269,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 if (logic.fromOnboarding)
                   Padding(
                     padding: EdgeInsets.fromLTRB(16, 8, 16, 12 + bottom),
-                    child: Chimo.s.gradientButton(
-                      label: 'Save',
-                      onTap: () => _save(context),
+                    child: CmButton(
+                      CMText.text(
+                        'Save',
+                      ).setSize(14).setWeight(.w600).setColor(AppColors.black1C1C1E),
                       height: 48,
-                      borderRadius: 24,
-                      loading: logic.saving.value,
+                      width: double.infinity,
+                      gradient: AppColors.primaryGradient,
+                      borderRadius: BorderRadius.circular(24),
+                      enabled: !logic.saving.value,
+                      onTap: () => _save(context),
                     ),
                   ),
               ],
@@ -309,33 +313,25 @@ class _EditProfileAppBar extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'Edit Profile',
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    '$completionPercent%',
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      height: 1.1,
-                    ),
-                  ),
-                ),
+                CMText.text('Edit Profile').setStyle(CMText.buttonTitle),
+                8.hGap,
+                CmWidget(
+                      child: CMText.text(
+                        '$completionPercent%',
+                      ).setSpSize(12).setWeight(.w700).setColor(Colors.black).setHeight(1.1),
+                    )
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 8, vertical: 3))
+                    .setBackground(Colors.white)
+                    .setRadius(20),
               ],
             ),
             if (onSkip != null)
               Align(
                 alignment: Alignment.centerRight,
-                child: Chimo.s.skipButton(onPressed: onSkip),
+                child: CmButton(
+                  CMText.text('Skip').setSize(14).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+                  onTap: onSkip,
+                ),
               ),
           ],
         ),
@@ -362,19 +358,11 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Padding(
-      padding: padding ?? const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      child: child,
-    );
-
-    return Material(
-      color: AppColors.black1C1C1E,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
-      child: onTap == null
-          ? content
-          : InkWell(onTap: onTap, borderRadius: BorderRadius.circular(16), child: content),
-    );
+    return CmWidget(child: child)
+        .setPadding(padding ?? const EdgeInsets.fromLTRB(14, 14, 14, 14))
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(16)
+        .setOnTap(onTap);
   }
 }
 
@@ -417,21 +405,17 @@ class _AvatarCard extends StatelessWidget {
                       fadeIn: Duration.zero,
                     ),
                     if (underReview)
-                      const Align(
+                      Align(
                         alignment: Alignment.bottomCenter,
                         child: ColoredBox(
                           color: AppColors.black60,
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 4),
-                            child: Text(
-                              'Under review',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: AppColors.yellowFDF652,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
+                            child: CMText.text('Under review')
+                                .setSpSize(10)
+                                .setWeight(.w400)
+                                .setColor(AppColors.yellowFDF652)
+                                .setTextAlign(.center),
                           ),
                         ),
                       ),
@@ -439,17 +423,10 @@ class _AvatarCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
-            const Expanded(child: Text('My Profile Picture', style: AppText.label)),
-            const Text(
-              'Edit',
-              style: TextStyle(
-                color: AppColors.gray8A8A8A,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(width: 6),
+            12.hGap,
+            Expanded(child: CMText.text('My Profile Picture', style: CMText.label)),
+            CMText.text('Edit').setSpSize(14).setWeight(.w400).setColor(AppColors.gray8A8A8A),
+            6.hGap,
             const _Chevron(),
           ],
         ),
@@ -484,26 +461,18 @@ class _PhotoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('My Photos ($count/${EditProfileLogic.maxPhotos})', style: AppText.label),
-          const SizedBox(height: 12),
+          CMText.text('My Photos ($count/${EditProfileLogic.maxPhotos})', style: CMText.label),
+          12.vGap,
           Wrap(
             spacing: 10,
             runSpacing: 10,
             children: [
               if (canAdd)
-                Material(
-                  color: AppColors.black2A2A2A,
-                  borderRadius: BorderRadius.circular(12),
-                  child: InkWell(
-                    onTap: onAdd,
-                    borderRadius: BorderRadius.circular(12),
-                    child: const SizedBox(
-                      width: 98,
-                      height: 98,
-                      child: Icon(Icons.add_rounded, color: Colors.white, size: 28),
-                    ),
-                  ),
-                ),
+                CmWidget(child: const Icon(Icons.add_rounded, color: Colors.white, size: 28))
+                    .setSize(width: 98, height: 98)
+                    .setBackground(AppColors.black2A2A2A)
+                    .setRadius(12)
+                    .setOnTap(onAdd),
               ...paths.indexed.map((entry) {
                 final (index, path) = entry;
                 return _PhotoThumb(
@@ -540,8 +509,7 @@ class _PhotoThumb extends StatelessWidget {
     // （`/upload/xxx.jpg`）。三种都由 AppImage 分辨，CDN 域名已在 main() 注入。
     return Stack(
       children: [
-        GestureDetector(
-          onTap: onTap,
+        CmWidget(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Chimo.image(
@@ -549,18 +517,15 @@ class _PhotoThumb extends StatelessWidget {
               width: 98,
               height: 98,
               fit: BoxFit.cover,
-              error: Container(
-                width: 98,
-                height: 98,
-                color: AppColors.black2A2A2A,
-                alignment: Alignment.center,
-                child: const Icon(Icons.broken_image_outlined, color: Colors.white54),
-              ),
+              error: CmWidget(child: const Icon(Icons.broken_image_outlined, color: Colors.white54))
+                  .setSize(width: 98, height: 98)
+                  .setBackground(AppColors.black2A2A2A)
+                  .setAlignment(Alignment.center),
             ),
           ),
-        ),
+        ).setOnTap(onTap),
         if (underReview)
-          const Positioned(
+          Positioned(
             left: 4,
             right: 4,
             bottom: 4,
@@ -571,15 +536,11 @@ class _PhotoThumb extends StatelessWidget {
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 2),
-                child: Text(
-                  'Under review',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.yellowFDF652,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
+                child: CMText.text('Under review')
+                    .setSpSize(10)
+                    .setWeight(.w400)
+                    .setColor(AppColors.yellowFDF652)
+                    .setTextAlign(.center),
               ),
             ),
           ),
@@ -625,22 +586,18 @@ class _PromptCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: AppText.label)),
+              Expanded(child: CMText.text(title, style: CMText.label)),
               const _Chevron(),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            hint,
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: hintAsValue ? AppColors.grayB0B0B0 : AppColors.gray8A8A8A,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              height: 20 / 13,
-            ),
-          ),
+          12.vGap,
+          CMText.text(hint)
+              .setSpSize(13)
+              .setWeight(.w400)
+              .setColor(hintAsValue ? AppColors.grayB0B0B0 : AppColors.gray8A8A8A)
+              .setHeight(20 / 13)
+              .setMaxLines(4)
+              .setOverflow(.ellipsis),
         ],
       ),
     );
@@ -778,94 +735,72 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            child: const Row(
+          CmWidget(
+            child: Row(
               children: [
-                Expanded(child: Text('Voice Note', style: AppText.label)),
+                Expanded(child: CMText.text('Voice Note', style: CMText.label)),
                 _Chevron(),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
+          ).setOnTap(widget.onTap),
+          12.vGap,
           if (!hasVoice)
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: widget.onTap,
-              child: const Text(
+            CmWidget(
+              child: CMText.text(
                 'Speak up — your voice is your vibe!',
-                style: TextStyle(
-                  color: AppColors.gray8A8A8A,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  height: 20 / 13,
-                ),
-              ),
-            )
+              ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray8A8A8A).setHeight(20 / 13),
+            ).setOnTap(widget.onTap)
           else
             Row(
               children: [
-                GestureDetector(
-                  onTap: () => _togglePlay(),
-                  behavior: HitTestBehavior.opaque,
-                  child: Container(
-                    width: 140,
-                    height: 32,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.yellow1FFDF652,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      children: [
-                        Chimo.image(
-                          _playing ? AppAssets.voicePauseIcon : AppAssets.voicePlayIcon,
-                          width: 18,
-                          height: 18,
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: SizedBox(
-                            height: 14,
-                            child: _playing
-                                ? Chimo.image(
-                                    AppAssets.voiceWaveAnim,
-                                    fit: BoxFit.contain,
-                                    alignment: Alignment.centerLeft,
-                                  )
-                                : Chimo.image(
-                                    AppAssets.voiceWaveLine,
-                                    height: 10,
-                                    fit: BoxFit.contain,
-                                    color: Colors.white70,
-                                  ),
+                CmWidget(
+                      child: Row(
+                        children: [
+                          Chimo.image(
+                            _playing ? AppAssets.voicePauseIcon : AppAssets.voicePlayIcon,
+                            width: 18,
+                            height: 18,
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '$displaySeconds"',
-                          style: const TextStyle(
-                            color: Colors.white54,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                          6.hGap,
+                          Expanded(
+                            child: SizedBox(
+                              height: 14,
+                              child: _playing
+                                  ? Chimo.image(
+                                      AppAssets.voiceWaveAnim,
+                                      fit: BoxFit.contain,
+                                      alignment: Alignment.centerLeft,
+                                    )
+                                  : Chimo.image(
+                                      AppAssets.voiceWaveLine,
+                                      height: 10,
+                                      fit: BoxFit.contain,
+                                      color: Colors.white70,
+                                    ),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                          6.hGap,
+                          CMText.text(
+                            '$displaySeconds"',
+                          ).setSpSize(13).setWeight(.w600).setColor(Colors.white54),
+                        ],
+                      ),
+                    )
+                    .setSize(width: 140, height: 32)
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 10))
+                    .setAlignment(Alignment.center)
+                    .setBackground(AppColors.yellow1FFDF652)
+                    .setRadius(16)
+                    .setOnTap(() => _togglePlay()),
                 const Spacer(),
-                GestureDetector(
-                  onTap: () => _onDelete(),
+                CmWidget(
                   child: Chimo.image(
                     AppAssets.voiceDeleteIcon,
                     width: 28,
                     height: 28,
                     fit: BoxFit.contain,
                   ),
-                ),
+                ).setOnTap(() => _onDelete()),
               ],
             ),
         ],
@@ -887,23 +822,17 @@ class _TagsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Expanded(child: Text('My Tags', style: AppText.label)),
+              Expanded(child: CMText.text('My Tags', style: CMText.label)),
               _Chevron(),
             ],
           ),
-          const SizedBox(height: 12),
+          12.vGap,
           if (tags.isEmpty)
-            const Text(
+            CMText.text(
               'Pick tags to find like-minded friends!',
-              style: TextStyle(
-                color: AppColors.gray8A8A8A,
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                height: 20 / 13,
-              ),
-            )
+            ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray8A8A8A).setHeight(20 / 13)
           else
             Wrap(
               spacing: 8,
@@ -916,15 +845,7 @@ class _TagsCard extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    child: Text(
-                      tag,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        height: 1.2,
-                      ),
-                    ),
+                    child: CMText.text(tag).setSpSize(12).setWeight(.w500).setHeight(1.2),
                   ),
                 );
               }).toList(),
@@ -973,8 +894,8 @@ class _BasicInfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('My Basic Info', style: AppText.label),
-          const SizedBox(height: 12),
+          CMText.text('My Basic Info', style: CMText.label),
+          12.vGap,
           _InfoRow(label: 'NickName', value: nickname, onTap: onNicknameTap),
           _InfoRow(label: 'Gender', value: gender, onTap: onGenderTap),
           _InfoRow(label: 'Birthday', value: _birthdayDisplay, onTap: onBirthdayTap),
@@ -1007,39 +928,23 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        InkWell(
-          onTap: onTap ?? () {},
-          child: SizedBox(
-            height: 52,
-            child: Row(
-              children: [
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    value,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.right,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                const _Chevron(),
-              ],
-            ),
+        CmWidget(
+          child: Row(
+            children: [
+              CMText.text(label).setSpSize(14).setWeight(.w400),
+              Expanded(
+                child: CMText.text(value)
+                    .setSpSize(14)
+                    .setWeight(.w400)
+                    .setMaxLines(1)
+                    .setTextAlign(.right)
+                    .setOverflow(.ellipsis),
+              ),
+              6.hGap,
+              const _Chevron(),
+            ],
           ),
-        ),
+        ).setSize(height: 52).setOnTap(onTap ?? () {}),
         if (showDivider) const Divider(height: 1, thickness: 1, color: AppColors.black2A2A2A),
       ],
     );
@@ -1082,32 +987,22 @@ class _GenderPickerSheetState extends State<_GenderPickerSheet> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                const Text(
-                  'Gender',
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
-                ),
+                CMText.text('Gender').setSpSize(16).setWeight(.w600),
                 Align(
                   alignment: Alignment.centerRight,
-                  child: GestureDetector(
-                    onTap: () => AppJumper.back(result: _selected),
-                    behavior: HitTestBehavior.opaque,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                      child: Text(
-                        'Save',
-                        style: TextStyle(
-                          color: AppColors.green00F875,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
+                  child:
+                      CmWidget(
+                            child: CMText.text(
+                              'Save',
+                            ).setSpSize(14).setWeight(.w600).setColor(AppColors.green00F875),
+                          )
+                          .setPadding(const EdgeInsets.all(4))
+                          .setOnTap(() => AppJumper.back(result: _selected)),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 28),
+          28.vGap,
           Row(
             children: [
               Expanded(
@@ -1118,7 +1013,7 @@ class _GenderPickerSheetState extends State<_GenderPickerSheet> {
                   onTap: () => setState(() => _selected = 'Male'),
                 ),
               ),
-              const SizedBox(width: 15),
+              15.hGap,
               Expanded(
                 child: _GenderOption(
                   label: 'Female',
@@ -1150,31 +1045,22 @@ class _GenderOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.green2E2E16 : AppColors.black2A2A2A,
-      borderRadius: BorderRadius.circular(27),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(27),
-        child: Container(
-          height: 54,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(27),
-            border: Border.all(
-              color: selected ? AppColors.green00F875 : Colors.transparent,
-              width: 1.5,
-            ),
-          ),
+    return CmWidget(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Chimo.image(iconAsset, width: 16, height: 16),
-              const SizedBox(width: 8),
-              Text(label, style: AppText.field),
+              8.hGap,
+              CMText.text(label, style: CMText.field),
             ],
           ),
-        ),
-      ),
-    );
+        )
+        .setSize(height: 54)
+        .setBackground(selected ? AppColors.green2E2E16 : AppColors.black2A2A2A)
+        .setRadius(27)
+        .setBorder(
+          Border.all(color: selected ? AppColors.green00F875 : Colors.transparent, width: 1.5),
+        )
+        .setOnTap(onTap);
   }
 }

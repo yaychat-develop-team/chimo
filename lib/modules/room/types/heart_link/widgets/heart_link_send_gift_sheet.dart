@@ -5,11 +5,14 @@ import '../../../../../app/app_jumper.dart';
 import '../../../../../app/chimo_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../model/mic_seat.dart';
 import '../logic/heart_link_logic.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Heart Link 牵手送礼确认。对齐 oumi `HtSendGiftDialog`。
 abstract final class HeartLinkSendGiftSheet {
@@ -21,10 +24,7 @@ abstract final class HeartLinkSendGiftSheet {
       AppToast.info('Gift not ready');
       return;
     }
-    await Get.dialog(
-      _GiftDialog(gs: gs, ht: ht),
-      barrierDismissible: false,
-    );
+    await Get.dialog(_GiftDialog(gs: gs, ht: ht), barrierDismissible: false);
   }
 }
 
@@ -42,9 +42,7 @@ class _GiftDialogState extends State<_GiftDialog> {
   var _sending = false;
 
   /// 对齐 oumi `JR.color.brandGradient`。
-  static const _brand = LinearGradient(
-    colors: [Color(0xFF4843FE), Color(0xFFFF4BA7)],
-  );
+  static const _brand = LinearGradient(colors: [Color(0xFF4843FE), Color(0xFFFF4BA7)]);
 
   Future<void> _send() async {
     if (_sending) return;
@@ -87,7 +85,7 @@ class _GiftDialogState extends State<_GiftDialog> {
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (rect) => _brand.createShader(rect),
-      child: Text(text, style: style.copyWith(color: AppColors.white)),
+      child: CMText.text(text, style: style.copyWith(color: AppColors.white)),
     );
   }
 
@@ -116,16 +114,11 @@ class _GiftDialogState extends State<_GiftDialog> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(height: 4),
-                const Text(
+                4.vGap,
+                CMText.text(
                   'Send Your Heartie Token',
-                  style: TextStyle(
-                    color: AppColors.black1F2518,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 6),
+                ).setSpSize(16).setWeight(.w900).setColor(AppColors.black1F2518),
+                6.vGap,
                 Text.rich(
                   TextSpan(
                     style: const TextStyle(
@@ -136,7 +129,8 @@ class _GiftDialogState extends State<_GiftDialog> {
                     ),
                     children: [
                       const TextSpan(
-                        text: 'Send the Heartie Token to\n unlock a special connection and\n form your Heartie relation with\n ',
+                        text:
+                            'Send the Heartie Token to\n unlock a special connection and\n form your Heartie relation with\n ',
                       ),
                       WidgetSpan(
                         alignment: PlaceholderAlignment.baseline,
@@ -151,7 +145,7 @@ class _GiftDialogState extends State<_GiftDialog> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 6),
+                6.vGap,
                 Chimo.image(
                   info.itemIcon,
                   width: 120,
@@ -159,28 +153,23 @@ class _GiftDialogState extends State<_GiftDialog> {
                   fit: BoxFit.contain,
                   fallbackAsset: AppAssets.avatarPlace,
                 ),
-                const SizedBox(height: 2),
+                2.vGap,
                 _gradientText(
                   info.itemName,
                   const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                 ),
-                const SizedBox(height: 2),
+                2.vGap,
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Chimo.image(AppAssets.coin, width: 16, height: 16),
-                    const SizedBox(width: 4),
-                    Text(
+                    4.hGap,
+                    CMText.text(
                       '${info.itemPrice} Coins',
-                      style: const TextStyle(
-                        color: AppColors.gray9A9A9A,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    ).setSpSize(10).setWeight(.w500).setColor(AppColors.gray9A9A9A),
                   ],
                 ),
-                const SizedBox(height: 16),
+                16.vGap,
                 GestureDetector(
                   onTap: _sending ? null : _send,
                   child: Opacity(
@@ -193,25 +182,19 @@ class _GiftDialogState extends State<_GiftDialog> {
                         borderRadius: BorderRadius.circular(22),
                         gradient: AppColors.primaryGradient,
                       ),
-                      child: Text(
+                      child: CMText.text(
                         _sending ? 'Sending...' : 'Send now',
-                        style: const TextStyle(
-                          color: AppColors.black1F2518,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      ).setSpSize(15).setWeight(.w700).setColor(AppColors.black1F2518),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
-          GestureDetector(
-            onTap: () => Get.back(),
+          24.vGap,
+          CmWidget(
             child: Chimo.image(AppAssets.auctionCircleClose, width: 24, height: 24),
-          ),
+          ).setOnTap(() => Get.back()),
         ],
       ),
     );

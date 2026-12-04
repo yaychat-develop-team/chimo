@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -6,10 +7,13 @@ import '../../../../app/chimo_api.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../service/room_service.dart';
 import '../../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间背景选择。对齐 joyride `ChooseBackgroundPage`。
 Future<void> showRoomBackgroundSheet() {
@@ -96,16 +100,9 @@ class _RoomBackgroundSheetState extends State<_RoomBackgroundSheet> {
         height: 522.w,
         child: Column(
           children: [
-            SizedBox(height: 20.w),
-            Text(
-              'Background',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 24.w),
+            20.vGap,
+            CMText.text('Background').setSpSize(16).setWeight(.w600),
+            24.vGap,
             Expanded(
               child: _loading
                   ? const AppLoading()
@@ -121,27 +118,21 @@ class _RoomBackgroundSheetState extends State<_RoomBackgroundSheet> {
                       itemBuilder: (context, index) {
                         final item = _items[index];
                         final selected = _selected?.url == item.url;
-                        return GestureDetector(
-                          onTap: () => setState(() => _selected = item),
+                        return CmWidget(
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8.r),
                               border: Border.all(
-                                color: selected
-                                    ? const Color(0xFFFFD400)
-                                    : Colors.transparent,
+                                color: selected ? const Color(0xFFFFD400) : Colors.transparent,
                                 width: 3,
                               ),
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5.r),
-                              child: AppImage.image(
-                                item.url,
-                                fit: BoxFit.cover,
-                              ),
+                              child: AppImage.image(item.url, fit: BoxFit.cover),
                             ),
                           ),
-                        );
+                        ).setOnTap(() => setState(() => _selected = item));
                       },
                     ),
             ),
@@ -150,19 +141,13 @@ class _RoomBackgroundSheetState extends State<_RoomBackgroundSheet> {
               child: SizedBox(
                 width: double.infinity,
                 height: 48.w,
-                child: FilledButton(
-                  onPressed: _save,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.green29EEAA,
-                    foregroundColor: AppColors.black111111,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24.r),
-                    ),
-                  ),
-                  child: Text(
+                child: CmButton(
+                  CMText.text(
                     'Save',
-                    style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
-                  ),
+                  ).setSpSize(16).setWeight(.w600).setColor(AppColors.black111111),
+                  background: AppColors.green29EEAA,
+                  borderRadius: BorderRadius.circular(24.r),
+                  onTap: _save,
                 ),
               ),
             ),

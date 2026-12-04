@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../model/room_message.dart';
 import 'room_barrage_host.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 对齐 yaychat `_buildJoinStyle`：整卡可点（头像 / 昵称同开资料卡）。
 class RoomBarrageJoinBody extends StatelessWidget {
@@ -30,7 +32,7 @@ class RoomBarrageJoinBody extends StatelessWidget {
           child: Row(
             children: [
               host.face(message.avatar, 36),
-              const SizedBox(width: 6),
+              6.hGap,
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -54,16 +56,9 @@ class RoomBarrageJoinBody extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const Text(
+                    CMText.text(
                       "Who's gonna greet first~",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    ).setSpSize(12).setWeight(.w500).setMaxLines(1).setOverflow(.ellipsis),
                   ],
                 ),
               ),

@@ -1,9 +1,11 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../app/app_jumper.dart';
 
@@ -71,16 +73,10 @@ class _BodyMetricPageState extends State<BodyMetricPage> {
     return AppScaffold(
       appBar: AppNavBar(
         title: widget.title,
-        trailing: TextButton(
-          onPressed: _onConfirm,
-          child: const Text(
-            'Confirm',
-            style: TextStyle(
-              color: AppColors.green1BBA77,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+        trailing: CmButton(
+          CMText.text('Confirm').setSpSize(16).setWeight(.w600).setColor(AppColors.green1BBA77),
+          padding: const EdgeInsets.all(12),
+          onTap: _onConfirm,
         ),
       ),
       body: Column(
@@ -88,51 +84,53 @@ class _BodyMetricPageState extends State<BodyMetricPage> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Container(
-              height: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                color: AppColors.black2A2A2A,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      focusNode: _focusNode,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      onChanged: (_) {
-                        if (_error != null) setState(() => _error = null);
-                      },
-                      style: AppText.field,
-                      cursorColor: AppColors.green1BBA77,
-                      decoration: AppInputDecoration(
-                        isCollapsed: true,
-                        hintText: widget.hint,
-                        hintStyle: const TextStyle(color: AppColors.gray8A8A8A, fontSize: 16),
+            child:
+                CmWidget(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _controller,
+                              focusNode: _focusNode,
+                              keyboardType: TextInputType.number,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(3),
+                              ],
+                              onChanged: (_) {
+                                if (_error != null) setState(() => _error = null);
+                              },
+                              style: CMText.field,
+                              cursorColor: AppColors.green1BBA77,
+                              decoration: AppInputDecoration(
+                                isCollapsed: true,
+                                hintText: widget.hint,
+                                hintStyle: const TextStyle(
+                                  color: AppColors.gray8A8A8A,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ),
+                          ),
+                          CMText.text(widget.unit, style: CMText.field),
+                        ],
                       ),
-                    ),
-                  ),
-                  Text(widget.unit, style: AppText.field),
-                ],
-              ),
-            ),
+                    )
+                    .setSize(height: 52)
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                    .setBackground(AppColors.black2A2A2A)
+                    .setRadius(16),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: Text(
-              _error ?? 'Please fill in the numbers between ${widget.min} and ${widget.max}',
-              style: TextStyle(
-                color: _error != null ? AppColors.redE44E50 : Colors.white,
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
+            child:
+                CMText.text(
+                      _error ??
+                          'Please fill in the numbers between ${widget.min} and ${widget.max}',
+                    )
+                    .setSpSize(13)
+                    .setWeight(.w400)
+                    .setColor(_error != null ? AppColors.redE44E50 : Colors.white),
           ),
         ],
       ),

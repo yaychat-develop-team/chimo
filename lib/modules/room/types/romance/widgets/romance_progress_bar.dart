@@ -8,6 +8,8 @@ import '../../../../../app/network/services/romance_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/couple.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/widgets/app_image.dart';
 
 /// 私聊白底区顶部 21 日进度卡。对齐 joyride `chat_page._romanceInfoWidget` + 设计稿。
@@ -43,7 +45,10 @@ class RomanceProgressBar extends StatelessWidget {
         height: 93.w,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceChatBg)!, fit: BoxFit.fill),
+            image: DecorationImage(
+              image: AppImage.providerOf(AppAssets.romanceChatBg)!,
+              fit: BoxFit.fill,
+            ),
           ),
           child: Stack(
             alignment: Alignment.topCenter,
@@ -53,12 +58,7 @@ class RomanceProgressBar extends StatelessWidget {
                 top: 38.w,
                 left: 10.w,
                 right: 10.w,
-                child: Container(
-                  height: 44.w,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFECFA),
-                    borderRadius: BorderRadius.circular(14.w),
-                  ),
+                child: CmWidget(
                   child: Column(
                     children: [
                       Padding(
@@ -70,14 +70,9 @@ class RomanceProgressBar extends StatelessWidget {
                           padding: EdgeInsets.only(left: 12.w),
                           child: Align(
                             alignment: Alignment.centerLeft,
-                            child: Text(
+                            child: CMText.text(
                               'Current Rewards Pending',
-                              style: TextStyle(
-                                color: AppColors.gray333333,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
+                            ).setSpSize(10).setWeight(.w400).setColor(AppColors.gray333333),
                           ),
                         )
                       else
@@ -111,20 +106,15 @@ class RomanceProgressBar extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              Text(
+                              CMText.text(
                                 '${info.currentIntimacy}/${info.totalIntimacy}',
-                                style: TextStyle(
-                                  color: const Color(0xFFAF6297),
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                              ).setSpSize(10).setWeight(.w500).setColor(const Color(0xFFAF6297)),
                             ],
                           ),
                         ),
                     ],
                   ),
-                ),
+                ).setSize(height: 44.w).setBackground(const Color(0xFFFFECFA)).setRadius(14.w),
               ),
               Positioned(
                 top: 18.w,
@@ -173,25 +163,23 @@ class _RomanceProgressTrack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 8.w,
-      padding: EdgeInsets.all(1.w),
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: const Color(0xFFFEBAD6),
-        borderRadius: BorderRadius.circular(8.w),
-      ),
-      child: FractionallySizedBox(
-        widthFactor: math.min(progress, 1.0),
-        heightFactor: 1,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.w),
-            gradient: const LinearGradient(colors: [Color(0xFFFD5CD6), Color(0xFFFB1ED7)]),
+    return CmWidget(
+          child: FractionallySizedBox(
+            widthFactor: math.min(progress, 1.0),
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.w),
+                gradient: const LinearGradient(colors: [Color(0xFFFD5CD6), Color(0xFFFB1ED7)]),
+              ),
+            ),
           ),
-        ),
-      ),
-    );
+        )
+        .setSize(height: 8.w)
+        .setPadding(EdgeInsets.all(1.w))
+        .setAlignment(Alignment.centerLeft)
+        .setBackground(const Color(0xFFFEBAD6))
+        .setRadius(8.w);
   }
 }
 
@@ -233,12 +221,12 @@ class _ClaimTipState extends State<_ClaimTip> with SingleTickerProviderStateMixi
         alignment: Alignment.center,
         padding: EdgeInsets.only(bottom: 2.w),
         decoration: BoxDecoration(
-          image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceClaimTips)!, fit: BoxFit.fill),
+          image: DecorationImage(
+            image: AppImage.providerOf(AppAssets.romanceClaimTips)!,
+            fit: BoxFit.fill,
+          ),
         ),
-        child: Text(
-          'Claim',
-          style: TextStyle(color: AppColors.white, fontSize: 9.sp, fontWeight: FontWeight.w500),
-        ),
+        child: CMText.text('Claim').setSpSize(9).setWeight(.w500),
       ),
     );
   }

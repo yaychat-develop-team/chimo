@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ import 'package:get/get.dart';
 import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
@@ -21,6 +24,7 @@ import '../logic/heart_link_logic.dart';
 import 'heart_link_host_control_sheet.dart';
 import 'heart_link_send_gift_sheet.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Heart Link 三麦区。主持人视角对齐设计图 + joyride `HtRoomMain`。
 class HeartLinkMicArea extends StatelessWidget {
@@ -47,7 +51,7 @@ class HeartLinkMicArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!Get.isRegistered<HeartLinkLogic>() || !Get.isRegistered<MicLogic>()) {
-      return const SizedBox(height: 280);
+      return 280.vGap;
     }
     final ht = Get.find<HeartLinkLogic>();
     final mic = Get.find<MicLogic>();
@@ -61,8 +65,7 @@ class HeartLinkMicArea extends StatelessWidget {
       ht.showOutlookerDot.value;
       ht.needShowTipsFlag.value;
       // Gift Stats：对齐 joyride `channel.giftValueCountSwitch` + `MicContributionLabel`。
-      final showGiftStats =
-          RoomService.findOrNull()?.giftValueCountSwitch.value ?? false;
+      final showGiftStats = RoomService.findOrNull()?.giftValueCountSwitch.value ?? false;
       final seats = mic.seats.toList();
       final host = seats.isNotEmpty ? seats[0] : const MicSeat(index: 0);
       final gs = seats.length > 1 ? seats[1] : const MicSeat(index: 1);
@@ -84,7 +87,7 @@ class HeartLinkMicArea extends StatelessWidget {
                     if (ht.noticeInfo.value != null) _NoticeBar(ht: ht),
                   ],
                 ),
-                SizedBox(height: 4.w),
+                4.vGap,
                 SizedBox(
                   height: 132.w,
                   child: Stack(
@@ -93,7 +96,7 @@ class HeartLinkMicArea extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(width: 5.w),
+                          5.hGap,
                           _SeatBlock(
                             seat: host,
                             role: _SeatRole.host,
@@ -105,7 +108,7 @@ class HeartLinkMicArea extends StatelessWidget {
                             onTap: () => _onTap(host, ht),
                             onGift: null,
                           ),
-                          SizedBox(width: 10.w),
+                          10.hGap,
                           Padding(
                             padding: EdgeInsets.only(top: 12.w),
                             child: _SeatBlock(
@@ -121,7 +124,7 @@ class HeartLinkMicArea extends StatelessWidget {
                               onGift: () => HeartLinkSendGiftSheet.show(gs),
                             ),
                           ),
-                          SizedBox(width: 20.w),
+                          20.hGap,
                           Padding(
                             padding: EdgeInsets.only(top: 12.w),
                             child: _SeatBlock(
@@ -151,21 +154,21 @@ class HeartLinkMicArea extends StatelessWidget {
                                     HeartLinkSendGiftSheet.show(gs);
                                   },
                                 )
-                              : SizedBox(height: 24.w),
+                              : 24.vGap,
                         ),
                       ),
                     ],
                   ),
                 ),
-                if (ht.showHeartfeltWords) ...[SizedBox(height: 10.w), _HeartfeltCard(ht: ht)],
+                if (ht.showHeartfeltWords) ...[10.vGap, _HeartfeltCard(ht: ht)],
                 if (ht.isHost || ht.isGuest) ...[
-                  SizedBox(height: 8.w),
+                  8.vGap,
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: _AudienceBar(ht: ht),
                   ),
                 ],
-                SizedBox(height: 8.w),
+                8.vGap,
               ],
             ),
             if (ht.isHost)
@@ -249,8 +252,7 @@ class _SecretBannerState extends State<_SecretBanner> with SingleTickerProviderS
   Widget build(BuildContext context) {
     final w = 343.w;
     final h = 80.w;
-    return GestureDetector(
-      onTap: _onTap,
+    return CmWidget(
       child: AnimatedBuilder(
         animation: _clip,
         builder: (context, _) {
@@ -277,21 +279,16 @@ class _SecretBannerState extends State<_SecretBanner> with SingleTickerProviderS
                 ),
                 Padding(
                   padding: EdgeInsets.only(left: 20.w),
-                  child: const Text(
+                  child: CMText.text(
                     'Unlock More Mysterious Info...',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w700),
                 ),
               ],
             ),
           );
         },
       ),
-    );
+    ).setOnTap(_onTap);
   }
 }
 
@@ -365,7 +362,7 @@ class _NoticeBarState extends State<_NoticeBar> with SingleTickerProviderStateMi
             mainAxisSize: MainAxisSize.min,
             children: [
               Chimo.image(AppAssets.htNoticeIcon, width: 22.w, height: 22.w),
-              SizedBox(width: 4.w),
+              4.hGap,
               Flexible(
                 child: Text.rich(
                   TextSpan(
@@ -492,19 +489,11 @@ class _SeatBlock extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: const ShapeDecoration(
                   shape: StadiumBorder(),
-                  gradient: LinearGradient(
-                    colors: [Color(0xFFFC5CC6), Color(0xFFFC475F)],
-                  ),
+                  gradient: LinearGradient(colors: [Color(0xFFFC5CC6), Color(0xFFFC475F)]),
                 ),
-                child: Text(
+                child: CMText.text(
                   TextFmt.roomCount(seat.contribution),
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w400,
-                    height: 1,
-                  ),
-                ),
+                ).setSpSize(10).setWeight(.w400).setHeight(1),
               ),
             ),
           // 对齐 joyride Boss `counterTime` 头顶条；仅此处订阅 mic.clock。
@@ -513,17 +502,13 @@ class _SeatBlock extends StatelessWidget {
             top: _host ? 58.w : 82.w,
             left: 0,
             right: 0,
-            child: Text(
-              seat.occupied ? seat.name : emptyLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: seat.occupied ? AppColors.white : AppColors.white.withValues(alpha: 0.8),
-                fontSize: 10.sp,
-                fontWeight: seat.occupied ? FontWeight.w500 : FontWeight.w400,
-              ),
-            ),
+            child: CMText.text(seat.occupied ? seat.name : emptyLabel)
+                .setSpSize(10)
+                .setWeight(seat.occupied ? FontWeight.w500 : FontWeight.w400)
+                .setColor(seat.occupied ? AppColors.white : AppColors.white.withValues(alpha: 0.8))
+                .setMaxLines(1)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
           ),
         ],
       ),
@@ -536,32 +521,21 @@ class _SeatBlock extends StatelessWidget {
       top: 4.w,
       child: Obx(() {
         if (Get.isRegistered<MicLogic>()) Get.find<MicLogic>().clock.value;
-        final remain =
-            seat.counterAt - DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        final remain = seat.counterAt - DateTime.now().millisecondsSinceEpoch ~/ 1000;
         if (remain <= 0) return const SizedBox.shrink();
-        return Container(
-          padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.w),
-          decoration: BoxDecoration(
-            color: AppColors.black.withValues(alpha: 0.36),
-            borderRadius: BorderRadius.circular(99),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Chimo.image(AppAssets.htClock, width: 11.w, height: 11.w),
-              SizedBox(width: 3.w),
-              Text(
-                TimeFmt.duration(remain),
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w400,
-                  height: 1,
-                ),
+        return CmWidget(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Chimo.image(AppAssets.htClock, width: 11.w, height: 11.w),
+                  3.hGap,
+                  CMText.text(TimeFmt.duration(remain)).setSpSize(10).setWeight(.w400).setHeight(1),
+                ],
               ),
-            ],
-          ),
-        );
+            )
+            .setPadding(EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.w))
+            .setBackground(AppColors.black.withValues(alpha: 0.36))
+            .setRadius(99);
       }),
     );
   }
@@ -585,12 +559,7 @@ class _SeatBlock extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         // 说话麦效：订 speakingUids；佩戴光环优先，否则默认波纹。
-        RoomSeatSpeakingFx(
-          uid: seat.uid,
-          micOpen: seat.micOpen,
-          size: size,
-          micEffect: micEffect,
-        ),
+        RoomSeatSpeakingFx(uid: seat.uid, micOpen: seat.micOpen, size: size, micEffect: micEffect),
         Container(
           width: size,
           height: size,
@@ -651,22 +620,17 @@ class _HeartLinkBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox(
-        width: 72.w,
-        height: 24.w,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Chimo.image(AppAssets.htBtnBg, width: 72.w, height: 24.w, fit: BoxFit.fill),
-            const Text(
-              'HeartLink',
-              style: TextStyle(color: AppColors.white, fontSize: 11, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
+    return CmButton(
+      Stack(
+        alignment: Alignment.center,
+        children: [
+          Chimo.image(AppAssets.htBtnBg, width: 72.w, height: 24.w, fit: BoxFit.fill),
+          CMText.text('HeartLink').setSpSize(11).setWeight(.w500),
+        ],
       ),
+      width: 72,
+      height: 24,
+      onTap: onTap,
     );
   }
 }
@@ -678,34 +642,23 @@ class _HeartieRoomBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 84.w,
-        height: 36.w,
-        padding: EdgeInsets.fromLTRB(10.w, 3.w, 3.w, 3.w),
+    return CmButton(
+      Container(
+        alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: AppColors.black.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.horizontal(right: Radius.circular(16.w)),
+          borderRadius: BorderRadius.circular(16.w),
+          gradient: AppColors.cpGradient,
         ),
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.w),
-            gradient: AppColors.cpGradient,
-          ),
-          child: Text(
-            'Heartie\nroom',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
-              height: 1,
-            ),
-          ),
-        ),
+        child: CMText.text(
+          'Heartie\nroom',
+        ).setSpSize(11).setWeight(.w500).setHeight(1).setTextAlign(.center),
       ),
+      width: 84,
+      height: 36,
+      padding: EdgeInsets.fromLTRB(10.w, 3.w, 3.w, 3.w),
+      background: AppColors.black.withValues(alpha: 0.5),
+      borderRadius: BorderRadius.horizontal(right: Radius.circular(16.w)),
+      onTap: onTap,
     );
   }
 }
@@ -719,26 +672,18 @@ class _HeartfeltCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final words = ht.heartfelt.value;
     if (words == null || words.answer.length < 2) {
-      return GestureDetector(
-        onTap: ht.refreshHeartfeltWords,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: const Text(
-            'Tap to load Heartfelt Words',
-            style: TextStyle(color: AppColors.white60, fontSize: 12),
-          ),
-        ),
-      );
+      return CmWidget(
+        child: CMText.text('Tap to load Heartfelt Words').setSpSize(12).setColor(AppColors.white60),
+      ).setPadding(EdgeInsets.symmetric(horizontal: 16.w)).setOnTap(ht.refreshHeartfeltWords);
     }
     if (ht.wordsFold.value) {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Align(
           alignment: Alignment.centerRight,
-          child: GestureDetector(
-            onTap: () => ht.wordsFold.value = false,
+          child: CmWidget(
             child: Chimo.image(AppAssets.htTopicExpand, width: 118.w, height: 24.w),
-          ),
+          ).setOnTap(() => ht.wordsFold.value = false),
         ),
       );
     }
@@ -754,60 +699,47 @@ class _HeartfeltCard extends StatelessWidget {
             children: [
               Chimo.image(AppAssets.htTopicCorner, width: 113.w, height: 20.w),
               const Spacer(),
-              GestureDetector(
-                onTap: () => ht.wordsFold.value = true,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(9.w, 6.w, 9.w, 0),
-                  child: Chimo.image(AppAssets.htFoldIcon, width: 14.w, height: 12.w),
-                ),
-              ),
+              CmWidget(
+                    child: Chimo.image(AppAssets.htFoldIcon, width: 14.w, height: 12.w),
+                  )
+                  .setPadding(EdgeInsets.fromLTRB(9.w, 6.w, 9.w, 0))
+                  .setOnTap(() => ht.wordsFold.value = true),
             ],
           ),
-          SizedBox(height: 10.w),
-          GestureDetector(
-            onTap: ht.refreshHeartfeltWords,
+          10.vGap,
+          CmWidget(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(width: 16.w),
+                16.hGap,
                 Padding(
                   padding: EdgeInsets.only(top: 4.w),
                   child: Chimo.image(AppAssets.htRefresh, width: 12.w, height: 12.w),
                 ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    words.question,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                SizedBox(width: 16.w),
+                8.hGap,
+                Expanded(child: CMText.text(words.question).setSpSize(13).setWeight(.w500)),
+                16.hGap,
               ],
             ),
-          ),
-          SizedBox(height: 8.w),
+          ).setOnTap(ht.refreshHeartfeltWords),
+          8.vGap,
           Row(
             children: [
               const Spacer(),
               _answer(words.answer.first, () => ht.chooseAnswer(words.answer.first, words.id)),
-              SizedBox(width: 20.w),
+              20.hGap,
               _answer(words.answer.last, () => ht.chooseAnswer(words.answer.last, words.id)),
               const Spacer(),
             ],
           ),
-          SizedBox(height: 10.w),
+          10.vGap,
         ],
       ),
     );
   }
 
   Widget _answer(String text, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
+    return CmWidget(
       child: SizedBox(
         width: 120.w,
         height: 28.w,
@@ -815,20 +747,11 @@ class _HeartfeltCard extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Chimo.image(AppAssets.htTopicBtnBg, width: 120.w, height: 28.w, fit: BoxFit.fill),
-            Text(
-              text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            CMText.text(text).setSpSize(12).setWeight(.w500).setMaxLines(1).setOverflow(.ellipsis),
           ],
         ),
       ),
-    );
+    ).setOnTap(onTap);
   }
 }
 
@@ -840,91 +763,83 @@ class _AudienceBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final users = ht.outlookerUsers;
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.only(left: 12, right: 4),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFD1D2FF).withValues(alpha: 0.2)),
-        color: const Color(0xFF0B0A41).withValues(alpha: 0.5),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: users.isEmpty
-                ? const SizedBox.shrink()
-                : ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: users.length.clamp(0, 12),
-                    separatorBuilder: (context, index) => SizedBox(width: 12),
-                    itemBuilder: (context, index) {
-                      final u = users[index];
-                      return GestureDetector(
-                        onTap: () => AppJumper.showUserProfileSheet(
-                          uid: '${u.id.toInt()}',
-                          name: u.nickname,
-                          avatar: u.avatar,
-                        ),
-                        child: Center(
-                          child: Chimo.image(
-                            u.avatar,
-                            width: 28,
-                            height: 28,
-                            circle: true,
-                            fit: BoxFit.cover,
-                            fallbackAsset: AppAssets.avatarPlace,
+    return CmWidget(
+          child: Row(
+            children: [
+              Expanded(
+                child: users.isEmpty
+                    ? const SizedBox.shrink()
+                    : ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: users.length.clamp(0, 12),
+                        separatorBuilder: (context, index) => 12.hGap,
+                        itemBuilder: (context, index) {
+                          final u = users[index];
+                          return CmWidget(
+                            child: Center(
+                              child: Chimo.image(
+                                u.avatar,
+                                width: 28,
+                                height: 28,
+                                circle: true,
+                                fit: BoxFit.cover,
+                                fallbackAsset: AppAssets.avatarPlace,
+                              ),
+                            ),
+                          ).setOnTap(
+                            () => AppJumper.showUserProfileSheet(
+                              uid: '${u.id.toInt()}',
+                              name: u.nickname,
+                              avatar: u.avatar,
+                            ),
+                          );
+                        },
+                      ),
+              ),
+              12.hGap,
+              CmWidget(
+                child: Stack(
+                  children: [
+                    CmWidget(
+                          child:
+                              CMText.text(ht.isHost ? 'Host\nControl' : '${users.length}\nviewers')
+                                  .setSpSize(10)
+                                  .setWeight(.w500)
+                                  .setColor(ht.isHost ? AppColors.white : AppColors.gray9A9A9A)
+                                  .setHeight(1.1)
+                                  .setTextAlign(.center),
+                        )
+                        .setSize(width: 50, height: 36)
+                        .setAlignment(Alignment.center)
+                        .setBackground(AppColors.white.withValues(alpha: 0.12))
+                        .setRadius(10),
+                    if (ht.isHost && ht.showOutlookerDot.value)
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: const BoxDecoration(
+                            color: AppColors.redFD4B4B,
+                            shape: BoxShape.circle,
                           ),
                         ),
-                      );
-                    },
-                  ),
-          ),
-          const SizedBox(width: 12),
-          GestureDetector(
-            onTap: () {
-              if (!ht.isHost) return;
-              ht.clearOutlookerDot();
-              HeartLinkHostControlSheet.show();
-            },
-            child: Stack(
-              children: [
-                Container(
-                  width: 50,
-                  height: 36,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: AppColors.white.withValues(alpha: 0.12),
-                  ),
-                  child: Text(
-                    ht.isHost ? 'Host\nControl' : '${users.length}\nviewers',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: ht.isHost ? AppColors.white : AppColors.gray9A9A9A,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
-                      height: 1.1,
-                    ),
-                  ),
-                ),
-                if (ht.isHost && ht.showOutlookerDot.value)
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(
-                        color: AppColors.redFD4B4B,
-                        shape: BoxShape.circle,
                       ),
-                    ),
-                  ),
-              ],
-            ),
+                  ],
+                ),
+              ).setOnTap(() {
+                if (!ht.isHost) return;
+                ht.clearOutlookerDot();
+                HeartLinkHostControlSheet.show();
+              }),
+            ],
           ),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 44)
+        .setPadding(const EdgeInsets.only(left: 12, right: 4))
+        .setBackground(const Color(0xFF0B0A41).withValues(alpha: 0.5))
+        .setRadius(12)
+        .setBorder(Border.all(color: const Color(0xFFD1D2FF).withValues(alpha: 0.2)));
   }
 }

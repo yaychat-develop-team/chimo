@@ -1,4 +1,6 @@
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -8,11 +10,13 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/honor.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/zodiac.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/honor_display.dart';
 import '../logic/my_honor_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 勋章管理：勾选最多 [MyHonorLogic.maxWearCount] 个佩戴，Save 提交。
 class ManageHonorsPage extends StatefulWidget {
@@ -101,25 +105,16 @@ class _ManageHonorsPageState extends State<ManageHonorsPage> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: _PreviewCard(profile: logic.profile.value, honors: _previewHonors),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(16, 20, 16, 10),
-              child: Text(
-                'My Honors',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                ),
-              ),
+              child: CMText.text('My Honors').setSpSize(16).setWeight(.w700).setHeight(1.2),
             ),
             Expanded(
               child: items.isEmpty
-                  ? const Center(
-                      child: Text(
+                  ? Center(
+                      child: CMText.text(
                         'No Honors Yet',
-                        style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 15),
-                      ),
+                      ).setSpSize(15).setColor(AppColors.gray9A9A9A),
                     )
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -148,46 +143,29 @@ class _ManageHonorsPageState extends State<ManageHonorsPage> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: Obx(() {
                   final busy = logic.wearing.value;
-                  return SizedBox(
-                    height: 52,
+                  return CmButton(
+                    busy
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.black,
+                            ),
+                          )
+                        : CMText.text(
+                            'Save',
+                          ).setSpSize(17).setWeight(.w700).setColor(AppColors.black),
                     width: double.infinity,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
-                        gradient: busy
-                            ? null
-                            : const LinearGradient(
-                                colors: [AppColors.green00F875, AppColors.green00FEA8],
-                              ),
-                        color: busy ? AppColors.green00FEA8.withValues(alpha: 0.4) : null,
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: busy ? null : _save,
-                          borderRadius: BorderRadius.circular(28),
-                          child: Center(
-                            child: busy
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: AppColors.black,
-                                    ),
-                                  )
-                                : const Text(
-                                    'Save',
-                                    style: TextStyle(
-                                      color: AppColors.black,
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
+                    height: 52,
+                    background: busy ? AppColors.green00FEA8.withValues(alpha: 0.4) : null,
+                    gradient: busy
+                        ? null
+                        : const LinearGradient(
+                            colors: [AppColors.green00F875, AppColors.green00FEA8],
                           ),
-                        ),
-                      ),
-                    ),
+                    borderRadius: BorderRadius.circular(28),
+                    onTap: busy ? null : _save,
                   );
                 }),
               ),
@@ -259,39 +237,27 @@ class _PreviewCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              10.hGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        height: 1.2,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: id.isEmpty ? null : () => _copyId(context, id),
-                      behavior: HitTestBehavior.opaque,
+                    CMText.text(name)
+                        .setSpSize(17)
+                        .setWeight(.w700)
+                        .setHeight(1.2)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                    4.vGap,
+                    CmWidget(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
+                          CMText.text(
                             'ID:$id',
-                            style: const TextStyle(
-                              color: AppColors.gray9A9A9A,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                          ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A),
                           if (id.isNotEmpty) ...[
-                            const SizedBox(width: 4),
+                            4.hGap,
                             Chimo.image(
                               AppAssets.mineCopy,
                               width: 10,
@@ -301,8 +267,8 @@ class _PreviewCard extends StatelessWidget {
                           ],
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 8),
+                    ).setOnTap(id.isEmpty ? null : () => _copyId(context, id)),
+                    8.vGap,
                     Wrap(
                       spacing: 4,
                       runSpacing: 4,
@@ -310,15 +276,9 @@ class _PreviewCard extends StatelessWidget {
                       children: [
                         if (zodiacLabel.isNotEmpty)
                           _Chip(
-                            child: Text(
+                            child: CMText.text(
                               zodiacLabel,
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w500,
-                                height: 1,
-                              ),
-                            ),
+                            ).setSpSize(10).setWeight(.w500).setHeight(1),
                           ),
                         if (showGender)
                           _Chip(
@@ -337,16 +297,8 @@ class _PreviewCard extends StatelessWidget {
                                   width: 16,
                                   height: 16,
                                 ),
-                                const SizedBox(width: 2),
-                                Text(
-                                  '$age',
-                                  style: const TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    height: 1,
-                                  ),
-                                ),
+                                2.hGap,
+                                CMText.text('$age').setSpSize(11).setWeight(.w600).setHeight(1),
                               ],
                             ),
                           ),
@@ -361,15 +313,9 @@ class _PreviewCard extends StatelessWidget {
                         else if (vipLevel > 0)
                           _Chip(
                             background: const Color(0xFF5B3CC4),
-                            child: Text(
+                            child: CMText.text(
                               'Lv.$vipLevel',
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                                height: 1,
-                              ),
-                            ),
+                            ).setSpSize(10).setWeight(.w600).setHeight(1),
                           ),
                         ...honors.map(
                           (honor) => Chimo.image(
@@ -385,35 +331,20 @@ class _PreviewCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppColors.white12,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text(
-                  'Preview',
-                  style: TextStyle(
-                    color: AppColors.gray9A9A9A,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
+              CmWidget(
+                    child: CMText.text(
+                      'Preview',
+                    ).setSpSize(11).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+                  )
+                  .setPadding(const EdgeInsets.symmetric(horizontal: 8, vertical: 3))
+                  .setBackground(AppColors.white12)
+                  .setRadius(8),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
+          12.vGap,
+          CMText.text(
             bio,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppColors.white,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              height: 1.35,
-            ),
-          ),
+          ).setSpSize(13).setWeight(.w400).setHeight(1.35).setMaxLines(3).setOverflow(.ellipsis),
         ],
       ),
     );
@@ -436,13 +367,12 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnconstrainedBox(
-      child: Container(
-        height: height,
-        padding: padding,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(20)),
-        child: child,
-      ),
+      child: CmWidget(child: child)
+          .setSize(height: height)
+          .setPadding(padding)
+          .setAlignment(Alignment.center)
+          .setBackground(background)
+          .setRadius(20),
     );
   }
 }
@@ -457,70 +387,62 @@ class _ManageTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = item.image.trim().isNotEmpty ? item.image : item.icon;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        decoration: BoxDecoration(
-          color: selected ? AppColors.green00FEA8.withValues(alpha: 0.14) : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          children: [
-            Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                clipBehavior: Clip.none,
-                children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 160),
-                        alignment: Alignment.center,
-                        child: Chimo.image(
-                          image,
-                          width: 84,
-                          height: 84,
-                          fit: BoxFit.contain,
-                          fadeIn: Duration.zero,
+    return CmWidget(
+          child: Column(
+            children: [
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
+                  clipBehavior: Clip.none,
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 160),
+                          alignment: Alignment.center,
+                          child: Chimo.image(
+                            image,
+                            width: 84,
+                            height: 84,
+                            fit: BoxFit.contain,
+                            fadeIn: Duration.zero,
+                          ),
                         ),
-                      ),
 
-                      Text(
-                        item.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (selected)
-                    Positioned(
-                      top: 4,
-                      right: 4,
-                      child: Container(
-                        width: 18,
-                        height: 18,
-                        decoration: const BoxDecoration(
-                          color: AppColors.green00FEA8,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.check, size: 12, color: AppColors.black),
-                      ),
+                        CMText.text(item.name)
+                            .setSpSize(12)
+                            .setWeight(.w600)
+                            .setHeight(1.2)
+                            .setMaxLines(1)
+                            .setTextAlign(.center)
+                            .setOverflow(.ellipsis),
+                      ],
                     ),
-                ],
+                    if (selected)
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: Container(
+                          width: 18,
+                          height: 18,
+                          decoration: const BoxDecoration(
+                            color: AppColors.green00FEA8,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.check, size: 12, color: AppColors.black),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
+            ],
+          ),
+        )
+        .setBackground(
+          selected ? AppColors.green00FEA8.withValues(alpha: 0.14) : Colors.transparent,
+        )
+        .setRadius(14)
+        .setOnTap(onTap);
   }
 }

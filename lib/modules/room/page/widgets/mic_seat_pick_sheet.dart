@@ -5,9 +5,13 @@ import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/widgets/app_blur_backdrop.dart';
 import '../../logic/room_rank_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
+import '../../../../common/theme/cm_button.dart';
 
 /// 抱上麦选空位。对齐 joyride `MicSelectPage` 非拍卖态（麦位网格选位）。
 Future<int?> showMicSeatPickSheet({
@@ -66,82 +70,50 @@ class _MicSeatPickSheetState extends State<_MicSeatPickSheet> {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Text(
-                      'Assign Mic',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 17.sp,
-                        fontWeight: FontWeight.w700,
-                        height: 1.2,
-                      ),
-                    ),
+                    CMText.text('Assign Mic').setSpSize(17).setWeight(.w700).setHeight(1.2),
                     Positioned(
                       right: 0,
-                      child: GestureDetector(
-                        onTap: AppJumper.back,
-                        behavior: HitTestBehavior.opaque,
-                        child: Padding(
-                          padding: EdgeInsets.all(4.w),
-                          child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
+                      child: CmWidget(
+                        child: Icon(Icons.close, size: 22.w, color: AppColors.white70),
+                      ).setPadding(EdgeInsets.all(4.w)).setOnTap(AppJumper.back),
+                    ),
+                  ],
+                ),
+              ),
+              16.vGap,
+              CmWidget(
+                    child: Row(
+                      children: [
+                        _Avatar(url: avatar, male: male),
+                        12.hGap,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CMText.text(name.isEmpty ? 'User' : name)
+                                  .setSpSize(15)
+                                  .setWeight(.w600)
+                                  .setHeight(1.2)
+                                  .setMaxLines(1)
+                                  .setOverflow(.ellipsis),
+                              4.vGap,
+                              CMText.text('ID: $uid')
+                                  .setSpSize(12)
+                                  .setWeight(.w500)
+                                  .setColor(AppColors.gray9A9A9A)
+                                  .setHeight(1.2),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 16.w),
-              Container(
-                padding: EdgeInsets.all(12.w),
-                decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: Row(
-                  children: [
-                    _Avatar(url: avatar, male: male),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name.isEmpty ? 'User' : name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w600,
-                              height: 1.2,
-                            ),
-                          ),
-                          SizedBox(height: 4.w),
-                          Text(
-                            'ID: $uid',
-                            style: TextStyle(
-                              color: AppColors.gray9A9A9A,
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w500,
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 16.w),
-              Text(
-                'Select empty seat',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
-                ),
-              ),
-              SizedBox(height: 12.w),
+                  )
+                  .setPadding(EdgeInsets.all(12.w))
+                  .setBackground(AppColors.white.withValues(alpha: 0.06))
+                  .setRadius(16.r),
+              16.vGap,
+              CMText.text('Select empty seat').setSpSize(14).setWeight(.w600).setHeight(1.2),
+              12.vGap,
               Flexible(
                 child: GridView.builder(
                   shrinkWrap: true,
@@ -156,9 +128,7 @@ class _MicSeatPickSheetState extends State<_MicSeatPickSheet> {
                   itemBuilder: (context, index) {
                     final pos = widget.empties[index];
                     final selected = pos == _selected;
-                    return GestureDetector(
-                      onTap: () => setState(() => _selected = pos),
-                      behavior: HitTestBehavior.opaque,
+                    return CmWidget(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -188,47 +158,34 @@ class _MicSeatPickSheetState extends State<_MicSeatPickSheet> {
                                   )
                                 : Chimo.image(AppAssets.roomSeatEmpty),
                           ),
-                          SizedBox(height: 6.w),
-                          Text(
-                            pos == 0 ? 'Host' : 'Mic $pos',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: selected
-                                  ? AppColors.green29EEAA
-                                  : AppColors.white.withValues(alpha: 0.7),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w600,
-                              height: 1.1,
-                            ),
-                          ),
+                          6.vGap,
+                          CMText.text(pos == 0 ? 'Host' : 'Mic $pos')
+                              .setSpSize(12)
+                              .setWeight(.w600)
+                              .setColor(
+                                selected
+                                    ? AppColors.green29EEAA
+                                    : AppColors.white.withValues(alpha: 0.7),
+                              )
+                              .setHeight(1.1)
+                              .setMaxLines(1)
+                              .setOverflow(.ellipsis),
                         ],
                       ),
-                    );
+                    ).setOnTap(() => setState(() => _selected = pos));
                   },
                 ),
               ),
-              SizedBox(height: 20.w),
-              GestureDetector(
-                onTap: () => AppJumper.back(result: _selected),
-                child: Container(
-                  height: 48.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(24.r),
-                  ),
-                  child: Text(
-                    'Confirm',
-                    style: TextStyle(
-                      color: AppColors.black1C1C1E,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                    ),
-                  ),
-                ),
-              ),
+              20.vGap,
+              CmButton(
+                    CMText.text(
+                      'Confirm',
+                    ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1C1C1E).setHeight(1),
+                  )
+                  .setHeight(48)
+                  .setGradient(AppColors.primaryGradient)
+                  .setBorderRadius(BorderRadius.circular(24.r))
+                  .setOnTap(() => AppJumper.back(result: _selected)),
             ],
           ),
         ),

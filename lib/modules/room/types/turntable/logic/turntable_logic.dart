@@ -7,10 +7,12 @@ import '../../../../../app/chimo_api.dart';
 import '../../../../../app/session_info.dart';
 import '../../../../../common/models/server_client/room_turntable.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/theme/app_dialog.dart';
 import '../../../../../common/utils/app_log.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 转盘状态。对齐 joyride `TurntableStatus`。
 enum TurntableStatus {
@@ -166,25 +168,13 @@ class TurntableLogic extends GetxController {
       contentWidget: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          CMText.text(
             item.title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.gray333333,
-              fontSize: 18,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
+          ).setSpSize(18).setWeight(.w900).setColor(AppColors.gray333333).setTextAlign(.center),
+          6.vGap,
+          CMText.text(
             item.desc,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.gray6E6E6E,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          ).setSpSize(14).setWeight(.w500).setColor(AppColors.gray6E6E6E).setTextAlign(.center),
         ],
       ),
       confirmLabel: 'Got it!',

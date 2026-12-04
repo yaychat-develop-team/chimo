@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 装扮星级：`4-Star` + [AppAssets.dressStar] × level（星星部分重叠，对齐设计图）。
 class DressStars extends StatelessWidget {
@@ -34,16 +36,10 @@ class DressStars extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          CMText.text(
             '$n-Star',
-            style: TextStyle(
-              color: AppColors.yellowFCDA42,
-              fontSize: fs,
-              fontWeight: FontWeight.w600,
-              height: 1,
-            ),
-          ),
-          SizedBox(width: dense ? 2.w : 3.w),
+          ).setSpSize(fs).setWeight(.w600).setColor(AppColors.yellowFCDA42).setHeight(1),
+          (dense ? 2.w : 3.w).hGap,
           SizedBox(
             width: starsWidth,
             height: ss,

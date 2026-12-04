@@ -1,12 +1,15 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_input.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../app/app_jumper.dart';
 import '../logic/edit_profile_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 编辑个性签名页。
 class UserSignaturePage extends StatefulWidget {
@@ -62,16 +65,10 @@ class _UserSignaturePageState extends State<UserSignaturePage> {
     return AppScaffold(
       appBar: AppNavBar(
         title: 'Personal Signature',
-        trailing: TextButton(
-          onPressed: _saving ? null : () => _onConfirm(),
-          child: const Text(
-            'Confirm',
-            style: TextStyle(
-              color: AppColors.green1BBA77,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+        trailing: CmButton(
+          CMText.text('Confirm').setSpSize(16).setWeight(.w600).setColor(AppColors.green1BBA77),
+          padding: const EdgeInsets.all(12),
+          onTap: _saving ? null : () => _onConfirm(),
         ),
       ),
       body: Padding(
@@ -112,27 +109,17 @@ class _UserSignaturePageState extends State<UserSignaturePage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              8.vGap,
               Row(
                 children: [
-                  const Expanded(
-                    child: Text(
+                  Expanded(
+                    child: CMText.text(
                       'It will be displayed after review.',
-                      style: TextStyle(
-                        color: AppColors.gray6E6E6E,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
+                    ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray6E6E6E),
                   ),
-                  Text(
+                  CMText.text(
                     '${_controller.text.characters.length}/${UserSignaturePage.maxLength}',
-                    style: const TextStyle(
-                      color: AppColors.gray6E6E6E,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray6E6E6E),
                 ],
               ),
             ],

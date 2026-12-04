@@ -9,6 +9,8 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/merch/gacha.pb.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/theme/app_dialog.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
@@ -16,6 +18,7 @@ import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../widgets/count_input_widget.dart';
 import '../widgets/mine_goods_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 物品回收。对齐 joyride `GoodsRecyclePage`。
 class GoodsRecyclePage extends StatefulWidget {
@@ -98,11 +101,7 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
       backdrop: Chimo.image(AppAssets.marketGoodsBg, fit: BoxFit.fitWidth),
       appBar: const AppNavBar(
         title: 'Recycle',
-        titleStyle: TextStyle(
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -112,14 +111,9 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    SizedBox(
-                      height:
-                          MediaQuery.paddingOf(context).top +
-                          kToolbarHeight +
-                          24.w,
-                    ),
+                    SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight + 24.w),
                     _shards,
-                    SizedBox(height: 24.w),
+                    24.vGap,
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -137,7 +131,7 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
               ),
             ),
             _tips,
-            SizedBox(height: 10.w),
+            10.vGap,
             GestureDetector(
               onTap: _requestRecycle,
               child: Container(
@@ -150,14 +144,7 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
                     fit: BoxFit.fill,
                   ),
                 ),
-                child: Text(
-                  'Recycle',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                child: CMText.text('Recycle').setSpSize(16).setWeight(.w700),
               ),
             ),
             SizedBox(height: MediaQuery.paddingOf(context).bottom),
@@ -167,77 +154,40 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
     );
   }
 
-  Widget get _shards => Container(
-    height: 32.w,
-    padding: EdgeInsets.only(left: 36.w, right: 43.w),
-    decoration: BoxDecoration(
-      color: Colors.white10,
-      borderRadius: BorderRadius.circular(18.w),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Chimo.image(AppAssets.marketRecycleIcon, width: 18, height: 18),
-        SizedBox(width: 4.w),
-        Text(
-          'Shards',
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.8),
-            fontSize: 14.sp,
-          ),
-        ),
-        SizedBox(width: 4.w),
-        Text(
-          '$_balance',
-          style: TextStyle(
-            color: const Color(0xFFFDF652),
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    ),
-  );
+  Widget get _shards =>
+      CmWidget(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Chimo.image(AppAssets.marketRecycleIcon, width: 18, height: 18),
+                4.hGap,
+                CMText.text('Shards').setSpSize(14).setColor(Colors.white.withValues(alpha: 0.8)),
+                4.hGap,
+                CMText.text(
+                  '$_balance',
+                ).setSpSize(14).setWeight(.w600).setColor(const Color(0xFFFDF652)),
+              ],
+            ),
+          )
+          .setSize(height: 32.w)
+          .setPadding(EdgeInsets.only(left: 36.w, right: 43.w))
+          .setBackground(Colors.white10)
+          .setRadius(18.w);
 
   Widget get _tips => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text(
-        'You will receive: ',
-        style: TextStyle(
-          color: AppColors.white,
-          fontSize: 13.sp,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      SizedBox(width: 5.w),
+      CMText.text('You will receive: ').setSpSize(13).setWeight(.w500),
+      5.hGap,
       Chimo.image(AppAssets.marketRecycleIcon, width: 20, height: 20),
-      SizedBox(width: 4.w),
-      Text(
-        '$_preBalance',
-        style: TextStyle(
-          color: const Color(0xFFFDF652),
-          fontSize: 13.sp,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      4.hGap,
+      CMText.text('$_preBalance').setSpSize(13).setWeight(.w600).setColor(const Color(0xFFFDF652)),
     ],
   );
 
   Widget _item(int index) {
     if (index >= _itemInfos.length) {
-      return GestureDetector(
-        onTap: () async {
-          final result = await MineGoodsSheet.show<ItemInfo>(
-            sell: false,
-            selectedInfos: _itemInfos,
-          );
-          if (result != null) {
-            _itemInfos.add(result.deepCopy());
-            await _requestPreBalance();
-            setState(() {});
-          }
-        },
+      return CmWidget(
         child: Column(
           children: [
             AppImage.image(
@@ -246,14 +196,18 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
               height: 108.w,
               fit: BoxFit.fill,
             ),
-            SizedBox(height: 8.w),
-            Text(
-              'Add',
-              style: TextStyle(color: Colors.white54, fontSize: 12.sp),
-            ),
+            8.vGap,
+            CMText.text('Add').setSpSize(12).setColor(Colors.white54),
           ],
         ),
-      );
+      ).setOnTap(() async {
+        final result = await MineGoodsSheet.show<ItemInfo>(sell: false, selectedInfos: _itemInfos);
+        if (result != null) {
+          _itemInfos.add(result.deepCopy());
+          await _requestPreBalance();
+          setState(() {});
+        }
+      });
     }
     final itemInfo = _itemInfos[index];
     return Column(
@@ -263,9 +217,7 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
           height: 108.w,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AppImage.providerOf(AppAssets.marketRecycleItemBg)!,
-            ),
+            image: DecorationImage(image: AppImage.providerOf(AppAssets.marketRecycleItemBg)!),
           ),
           child: AppImage.image(itemInfo.url, width: 80.w, height: 80.w),
         ),

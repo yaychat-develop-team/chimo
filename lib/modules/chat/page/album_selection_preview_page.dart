@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 
@@ -9,6 +10,8 @@ import '../../../common/utils/text_fmt.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import '../../../common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 相册所选照片的全屏滑动预览。
 class AlbumSelectionPreviewPage extends StatefulWidget {
@@ -51,9 +54,7 @@ class _AlbumSelectionPreviewPageState extends State<AlbumSelectionPreviewPage> {
         fit: StackFit.expand,
         children: [
           if (total == 0)
-            const Center(
-              child: Text('No photos selected', style: TextStyle(color: Colors.white70)),
-            )
+            Center(child: CMText.text('No photos selected').setColor(Colors.white70))
           else
             PageView.builder(
               controller: _page,
@@ -73,22 +74,18 @@ class _AlbumSelectionPreviewPageState extends State<AlbumSelectionPreviewPage> {
               height: 48,
               child: Row(
                 children: [
-                  IconButton(
-                    onPressed: AppJumper.back,
-                    icon: const Icon(Icons.close_rounded, color: Colors.white, size: 26),
+                  CmButton(
+                    const Icon(Icons.close_rounded, color: Colors.white, size: 26),
+                    width: 48,
+                    height: 48,
+                    onTap: AppJumper.back,
                   ),
                   Expanded(
-                    child: Text(
+                    child: CMText.text(
                       total == 0 ? '' : '${_index + 1}/$total',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    ).setSpSize(17).setWeight(.w600).setTextAlign(.center),
                   ),
-                  const SizedBox(width: 48),
+                  48.hGap,
                 ],
               ),
             ),
@@ -190,22 +187,14 @@ class _InfoBarState extends State<_InfoBar> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (data.title.isNotEmpty)
-                  Text(
+                  CMText.text(
                     data.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  ).setSpSize(15).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                 if (data.meta.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  Text(
+                  6.vGap,
+                  CMText.text(
                     data.meta,
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 13),
-                  ),
+                  ).setSpSize(13).setColor(Colors.white.withValues(alpha: 0.78)),
                 ],
               ],
             );

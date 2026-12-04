@@ -1,6 +1,8 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 
 /// 简介展开/折叠芯片；已加入样式为深绿底 + 亮绿字。
 class GroupDescToggleChip extends StatelessWidget {
@@ -23,34 +25,21 @@ class GroupDescToggleChip extends StatelessWidget {
     final bg = joinedStyle ? _joinedBg : Colors.white.withValues(alpha: 0.12);
     final fg = joinedStyle ? _joinedFg : AppColors.white;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 5, 8, 5),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              // forya 始终将该芯片标为 "See More"（上 = 折叠，下 = 展开）。
-              'See More',
-              style: TextStyle(
-                color: fg,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Icon(
-              expanded ? Icons.arrow_drop_up : Icons.arrow_drop_down,
-              color: fg,
-              size: 20,
-            ),
-          ],
-        ),
-      ),
-    );
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CMText.text(
+                // forya 始终将该芯片标为 "See More"（上 = 折叠，下 = 展开）。
+                'See More',
+              ).setSpSize(12).setWeight(.w600).setColor(fg),
+              Icon(expanded ? Icons.arrow_drop_up : Icons.arrow_drop_down, color: fg, size: 20),
+            ],
+          ),
+        )
+        .setPadding(const EdgeInsets.fromLTRB(12, 5, 8, 5))
+        .setBackground(bg)
+        .setRadius(20)
+        .setOnTap(onTap);
   }
 }

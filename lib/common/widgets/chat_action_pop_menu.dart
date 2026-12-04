@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 对齐原版消息长按菜单：Copy / replay / Recall / Delete。
 enum ChatMessageAction { copy, replay, recall, delete }
@@ -132,16 +134,8 @@ class _ActionBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(_iconOf(action), color: Colors.white, size: 20),
-                  const SizedBox(height: 4),
-                  Text(
-                    _labelOf(action),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                      height: 1.1,
-                    ),
-                  ),
+                  4.vGap,
+                  CMText.text(_labelOf(action)).setSpSize(11).setWeight(.w400).setHeight(1.1),
                 ],
               ),
             ),

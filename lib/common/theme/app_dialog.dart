@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 
 import '../../app/app_jumper.dart';
 import 'app_colors.dart';
+import 'cm_button.dart';
+import 'cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 按钮排布，对齐 joyride `showColumnDialog` 的 `btnStyle`。
 enum DialogLoyoutStyle {
@@ -123,31 +126,23 @@ class AppDialog extends StatelessWidget {
                 child: SizedBox(height: imageHeight, child: image),
               ),
             if (hasTitle)
-              Text(
-                titleText,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: titleColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                ),
-              ),
-            if (hasTitle && hasContent) const SizedBox(height: 14),
+              CMText.text(titleText)
+                  .setSpSize(18)
+                  .setWeight(.w700)
+                  .setColor(titleColor)
+                  .setHeight(1.2)
+                  .setTextAlign(.center),
+            if (hasTitle && hasContent) 14.vGap,
             if (hasContent)
-              Text(
-                contentText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.gray6E6E6E,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  height: 1.4,
-                ),
-              ),
+              CMText.text(contentText)
+                  .setSpSize(14)
+                  .setWeight(.w400)
+                  .setColor(AppColors.gray6E6E6E)
+                  .setHeight(1.4)
+                  .setTextAlign(.center),
             if (contentWidget != null)
               Padding(padding: const EdgeInsets.only(top: 14), child: contentWidget),
-            const SizedBox(height: 22),
+            22.vGap,
             if (buttons == DialogLoyoutStyle.confirmOnly)
               _GradientButton(
                 label: confirmLabel,
@@ -160,13 +155,13 @@ class AppDialog extends StatelessWidget {
               Row(
                 children: [
                   Expanded(child: _cancelButton()),
-                  const SizedBox(width: 12),
+                  12.hGap,
                   Expanded(child: _confirmButton()),
                 ],
               ),
             if (buttons == DialogLoyoutStyle.vertical) ...[
               _confirmButton(),
-              const SizedBox(height: 12),
+              12.vGap,
               _cancelButton(),
             ],
           ],
@@ -208,22 +203,13 @@ class _GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
+    return CmButton(
+      CMText.text(label).setSpSize(15).setWeight(.w600).setColor(AppColors.black1F2518),
+      width: double.infinity,
+      height: 44,
+      gradient: AppColors.primaryGradient,
       borderRadius: BorderRadius.circular(22),
-      child: Container(
-        height: 44,
-        width: double.infinity,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: AppColors.primaryGradient,
-        ),
-        child: Text(
-          label,
-          style: TextStyle(color: AppColors.black1F2518, fontSize: 15, fontWeight: FontWeight.w600),
-        ),
-      ),
+      onTap: onTap,
     );
   }
 }
@@ -243,19 +229,13 @@ class _DialogButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
+    return CmButton(
+      CMText.text(label).setSpSize(15).setWeight(.w600).setColor(foreground),
+      width: double.infinity,
+      height: 44,
+      background: background,
       borderRadius: BorderRadius.circular(22),
-      child: Container(
-        height: 44,
-        width: double.infinity,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), color: background),
-        child: Text(
-          label,
-          style: TextStyle(color: foreground, fontSize: 15, fontWeight: FontWeight.w600),
-        ),
-      ),
+      onTap: onTap,
     );
   }
 }

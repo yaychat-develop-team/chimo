@@ -1,3 +1,4 @@
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,8 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/auction.pb.dart';
 import '../../../common/models/server_client/base.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/text_fmt.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
@@ -55,21 +58,11 @@ class _EchoHallPageState extends State<EchoHallPage> {
       appBar: AppNavBar(
         title: 'EchoHall',
         trailing: logic.isMine
-            ? GestureDetector(
-                onTap: AppJumper.toMyAgent,
-                behavior: HitTestBehavior.opaque,
-                child: Padding(
-                  padding: EdgeInsets.only(right: 16.w),
-                  child: Text(
-                    'My Agent',
-                    style: TextStyle(
-                      color: AppColors.white70,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              )
+            ? CmWidget(
+                child: CMText.text(
+                  'My Agent',
+                ).setSpSize(14).setWeight(.w500).setColor(AppColors.white70),
+              ).setPadding(EdgeInsets.only(right: 16.w)).setOnTap(AppJumper.toMyAgent)
             : null,
       ),
       body: Obx(() {
@@ -85,9 +78,9 @@ class _EchoHallPageState extends State<EchoHallPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _HeaderCard(logic: logic),
-                  Chimo.gap(height: 20),
+                  20.vGap,
                   _SectionTitle(logic: logic),
-                  Chimo.gap(height: 12),
+                  12.vGap,
                 ],
               ),
             ),
@@ -132,14 +125,14 @@ class _HeaderCard extends StatelessWidget {
                       Row(
                         children: [
                           _Avatar(url: user?.avatar, size: 54.w, borderColor: AppColors.white50),
-                          SizedBox(width: 10.w),
+                          10.hGap,
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 _NameWithGender(user: user, fontSize: 16),
-                                SizedBox(height: 4.w),
+                                4.vGap,
                                 _CoinValueRow(
                                   label: 'Talent Value:',
                                   value: TextFmt.toCommaValue(signed?.value),
@@ -156,19 +149,15 @@ class _HeaderCard extends StatelessWidget {
                           children: [
                             if (hasAgent) ...[
                               Chimo.image(AppAssets.auctionClock, width: 12, height: 12),
-                              SizedBox(width: 4.w),
+                              4.hGap,
                             ],
                             Expanded(
-                              child: Text(
-                                expireText,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppColors.white70,
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
+                              child: CMText.text(expireText)
+                                  .setSpSize(12)
+                                  .setWeight(.w400)
+                                  .setColor(AppColors.white70)
+                                  .setMaxLines(1)
+                                  .setOverflow(.ellipsis),
                             ),
                           ],
                         ),
@@ -176,7 +165,7 @@ class _HeaderCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 10.w),
+                10.hGap,
                 _HolderBlock(hasAgent: hasAgent, agent: hasAgent ? signed?.agent : null),
               ],
             ),
@@ -219,28 +208,19 @@ class _HolderBlock extends StatelessWidget {
                     end: Alignment.bottomCenter,
                   ),
                 ),
-                child: Text(
+                child: CMText.text(
                   'My Holder',
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                ).setSpSize(10).setWeight(.w500).setColor(AppColors.black),
               ),
             ],
           ),
-          SizedBox(height: 2.w),
-          Text(
-            hasAgent ? (agent?.nickname ?? '') : 'No Holder Yet',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: hasAgent ? AppColors.white : AppColors.white50,
-              fontSize: hasAgent ? 12.sp : 10.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
+          2.vGap,
+          CMText.text(hasAgent ? (agent?.nickname ?? '') : 'No Holder Yet')
+              .setColor(hasAgent ? AppColors.white : AppColors.white50)
+              .setSpSize(hasAgent ? 12 : 10)
+              .setWeight(FontWeight.w400)
+              .setMaxLines(1)
+              .setOverflow(TextOverflow.ellipsis),
         ],
       ),
     );
@@ -257,40 +237,20 @@ class _SectionTitle extends StatelessWidget {
     final prefix = logic.isMine ? 'My' : 'His';
     return Row(
       children: [
-        Text(
-          '$prefix Talent',
-          style: TextStyle(color: AppColors.white, fontSize: 16.sp, fontWeight: FontWeight.w700),
-        ),
-        SizedBox(width: 6.w),
-        Text(
+        CMText.text('$prefix Talent').setSpSize(16).setWeight(.w700),
+        6.hGap,
+        CMText.text(
           '· ${logic.artists.length}',
-          style: TextStyle(
-            color: AppColors.gray9A9A9A,
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        ).setSpSize(16).setWeight(.w500).setColor(AppColors.gray9A9A9A),
         const Spacer(),
         if (!logic.isMine) ...[
-          Text(
-            'Team Value:',
-            style: TextStyle(
-              color: AppColors.gray9A9A9A,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          SizedBox(width: 2.w),
+          CMText.text('Team Value:').setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A),
+          2.hGap,
           Chimo.image(AppAssets.auctionCoin, width: 12, height: 12),
-          SizedBox(width: 2.w),
-          Text(
+          2.hGap,
+          CMText.text(
             TextFmt.toCommaValue(logic.teamValue),
-            style: TextStyle(
-              color: AppColors.yellowFDE42B,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          ).setSpSize(12).setWeight(.w700).setColor(AppColors.yellowFDE42B),
         ],
       ],
     );
@@ -336,118 +296,84 @@ class _MineTalentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 12.w),
-      decoration: BoxDecoration(
-        color: AppColors.black1C1C1E,
-        borderRadius: BorderRadius.circular(20.w),
-      ),
-      child: Column(
-        children: [
-          Row(
+    return CmWidget(
+          child: Column(
             children: [
-              _Avatar(url: artist.user.avatar, size: 48.w),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      artist.user.nickname,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 2.w),
-                    _CoinValueRow(
-                      label: 'Talent Value:',
-                      value: TextFmt.toCommaValue(artist.value),
-                      labelColor: AppColors.gray9A9A9A,
-                      valueColor: AppColors.white,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 10.w),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
+              Row(
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Chimo.image(AppAssets.auctionCoin, width: 14, height: 14),
-                      SizedBox(width: 2.w),
-                      Text(
-                        TextFmt.toCommaValue(artist.contribution),
-                        style: TextStyle(
-                          color: AppColors.yellowFDE42B,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w700,
+                  _Avatar(url: artist.user.avatar, size: 48.w),
+                  10.hGap,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CMText.text(
+                          artist.user.nickname,
+                        ).setSpSize(16).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
+                        2.vGap,
+                        _CoinValueRow(
+                          label: 'Talent Value:',
+                          value: TextFmt.toCommaValue(artist.value),
+                          labelColor: AppColors.gray9A9A9A,
+                          valueColor: AppColors.white,
                         ),
+                      ],
+                    ),
+                  ),
+                  10.hGap,
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Chimo.image(AppAssets.auctionCoin, width: 14, height: 14),
+                          2.hGap,
+                          CMText.text(
+                            TextFmt.toCommaValue(artist.contribution),
+                          ).setSpSize(16).setWeight(.w700).setColor(AppColors.yellowFDE42B),
+                        ],
                       ),
+                      2.vGap,
+                      CMText.text(
+                        'Contribution',
+                      ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A),
                     ],
                   ),
-                  SizedBox(height: 2.w),
-                  Text(
-                    'Contribution',
-                    style: TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
-                    ),
+                ],
+              ),
+              12.vGap,
+              Container(height: 1, color: AppColors.white.withValues(alpha: 0.12)),
+              const Spacer(),
+              Row(
+                children: [
+                  Chimo.image(AppAssets.auctionClock, width: 12, height: 12),
+                  4.hGap,
+                  Expanded(
+                    child: CMText.text(
+                      'Contract expires in ${artist.expiryDate} days',
+                    ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A),
                   ),
+                  CmWidget(
+                        child: CMText.text(
+                          'Renew',
+                        ).setSpSize(12).setWeight(.w600).setColor(AppColors.black),
+                      )
+                      .setSize(width: 72.w, height: 28.w)
+                      .setAlignment(Alignment.center)
+                      .setBackground(AppColors.green1CFF8A)
+                      .setRadius(14.w)
+                      .setOnTap(onRenew),
                 ],
               ),
             ],
           ),
-          SizedBox(height: 12.w),
-          Container(height: 1, color: AppColors.white.withValues(alpha: 0.12)),
-          const Spacer(),
-          Row(
-            children: [
-              Chimo.image(AppAssets.auctionClock, width: 12, height: 12),
-              SizedBox(width: 4.w),
-              Expanded(
-                child: Text(
-                  'Contract expires in ${artist.expiryDate} days',
-                  style: TextStyle(
-                    color: AppColors.gray9A9A9A,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ),
-              GestureDetector(
-                onTap: onRenew,
-                child: Container(
-                  width: 72.w,
-                  height: 28.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.green1CFF8A,
-                    borderRadius: BorderRadius.circular(14.w),
-                  ),
-                  child: Text(
-                    'Renew',
-                    style: TextStyle(
-                      color: AppColors.black,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 12.w))
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(20.w);
   }
 }
 
@@ -458,51 +384,35 @@ class _OtherTalentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(12.w, 16.w, 12.w, 12.w),
-      decoration: BoxDecoration(
-        color: AppColors.black1C1C1E,
-        borderRadius: BorderRadius.circular(16.w),
-      ),
-      child: Column(
-        children: [
-          _Avatar(url: artist.user.avatar, size: 54.w),
-          SizedBox(height: 10.w),
-          Text(
-            artist.user.nickname,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.white, fontSize: 14.sp, fontWeight: FontWeight.w700),
-          ),
-          const Spacer(),
-          Text(
-            'Talent Value',
-            maxLines: 1,
-            style: TextStyle(
-              color: AppColors.gray9A9A9A,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          SizedBox(height: 2.w),
-          Row(
-            mainAxisSize: MainAxisSize.min,
+    return CmWidget(
+          child: Column(
             children: [
-              Chimo.image(AppAssets.auctionCoin, width: 14, height: 14),
-              SizedBox(width: 2.w),
-              Text(
-                TextFmt.toCommaValue(artist.value),
-                style: TextStyle(
-                  color: AppColors.yellowFDE42B,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
-                ),
+              _Avatar(url: artist.user.avatar, size: 54.w),
+              10.vGap,
+              CMText.text(
+                artist.user.nickname,
+              ).setSpSize(14).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
+              const Spacer(),
+              CMText.text(
+                'Talent Value',
+              ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A).setMaxLines(1),
+              2.vGap,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Chimo.image(AppAssets.auctionCoin, width: 14, height: 14),
+                  2.hGap,
+                  CMText.text(
+                    TextFmt.toCommaValue(artist.value),
+                  ).setSpSize(16).setWeight(.w700).setColor(AppColors.yellowFDE42B),
+                ],
               ),
             ],
           ),
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.fromLTRB(12.w, 16.w, 12.w, 12.w))
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(16.w);
   }
 }
 
@@ -547,21 +457,11 @@ class _NameWithGender extends StatelessWidget {
     return Row(
       children: [
         Flexible(
-          child: Text(
+          child: CMText.text(
             user?.nickname ?? '',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: fontSize.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          ).setSpSize(fontSize).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
         ),
-        if (genderAsset != null) ...[
-          SizedBox(width: 4.w),
-          Chimo.image(genderAsset, width: 12, height: 12),
-        ],
+        if (genderAsset != null) ...[4.hGap, Chimo.image(genderAsset, width: 12, height: 12)],
       ],
     );
   }
@@ -585,20 +485,17 @@ class _CoinValueRow extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          style: TextStyle(color: labelColor, fontSize: 12.sp, fontWeight: FontWeight.w400),
-        ),
-        SizedBox(width: 3.w),
+        CMText.text(label).setSpSize(12).setWeight(.w400).setColor(labelColor),
+        3.hGap,
         Chimo.image(AppAssets.auctionCoin, width: 12, height: 12),
-        SizedBox(width: 2.w),
+        2.hGap,
         Flexible(
-          child: Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: valueColor, fontSize: 12.sp, fontWeight: FontWeight.w700),
-          ),
+          child: CMText.text(value)
+              .setSpSize(12)
+              .setWeight(.w700)
+              .setColor(valueColor)
+              .setMaxLines(1)
+              .setOverflow(.ellipsis),
         ),
       ],
     );

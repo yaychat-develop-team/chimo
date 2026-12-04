@@ -1,11 +1,14 @@
 import 'dart:math' as math;
 
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/widgets/app_image.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 相位机在 `ChatInputBar` 那边（开录 / 停录 / 试听 / 重录 / 确认），面板只按相位画。
 enum ChatVoicePhase { idle, recording, preview }
@@ -84,8 +87,8 @@ class ChatVoicePanel extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(timeLabel, style: style.timeStyle),
-        const SizedBox(height: 16),
+        CMText.text(timeLabel, style: style.timeStyle),
+        16.vGap,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -105,9 +108,9 @@ class ChatVoicePanel extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
-            const SizedBox(width: 24),
+            24.hGap,
             _MainButton(phase: phase, progress: progress, iconFit: style.iconFit, onTap: onMainTap),
-            const SizedBox(width: 24),
+            24.hGap,
             SizedBox(
               width: 44,
               height: 44,
@@ -125,8 +128,8 @@ class ChatVoicePanel extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
-        Text(switch (phase) {
+        14.vGap,
+        CMText.text(switch (phase) {
           ChatVoicePhase.idle => 'Click to record',
           ChatVoicePhase.recording => 'Recording',
           ChatVoicePhase.preview => 'Click to play',
@@ -260,14 +263,13 @@ class _SideButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.grayF0F0F0,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(width: 44, height: 44, child: Center(child: child)),
-      ),
+    return CmButton(
+      child,
+      width: 44,
+      height: 44,
+      background: AppColors.grayF0F0F0,
+      borderRadius: BorderRadius.circular(22),
+      onTap: onTap,
     );
   }
 }

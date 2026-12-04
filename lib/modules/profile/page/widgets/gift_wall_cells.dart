@@ -6,8 +6,12 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/gift_wall.pb.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_button.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../app/storage/app_storage.dart';
 import '../../../../common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 enum GiftWallCellMode { wall, showcase, vault }
 
@@ -35,7 +39,8 @@ class GiftWallGiftCell extends StatelessWidget {
     final level = item.level.clamp(1, 3);
     final bg = showGray ? AppAssets.giftWallItemBgGray : AppAssets.giftWallItemBg(level);
     final now = DateTime.now().millisecondsSinceEpoch;
-    final limitSend = item.isTimeLimited &&
+    final limitSend =
+        item.isTimeLimited &&
         (now > item.limitTimeEnd.toInt() || now < item.limitTimeStart.toInt());
     final compactTop = mode != GiftWallCellMode.wall || (mine && showGray);
     final topMargin = compactTop ? 28.w : 23.w;
@@ -53,10 +58,26 @@ class GiftWallGiftCell extends StatelessWidget {
             child: showGray
                 ? ColorFiltered(
                     colorFilter: const ColorFilter.matrix(<double>[
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0, 0, 0, 1, 0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
                     ]),
                     child: Chimo.image(item.icon, width: 64.w, height: 64.w, fit: BoxFit.contain),
                   )
@@ -87,30 +108,25 @@ class GiftWallGiftCell extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  item.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.white, fontSize: 9.sp, fontWeight: FontWeight.w400),
-                ),
+                CMText.text(item.name)
+                    .setSpSize(9)
+                    .setWeight(.w400)
+                    .setMaxLines(1)
+                    .setTextAlign(.center)
+                    .setOverflow(.ellipsis),
                 if (lighten && mode == GiftWallCellMode.wall)
                   Padding(
                     padding: EdgeInsets.only(top: 1.w, bottom: 2.w),
-                    child: Text(
+                    child: CMText.text(
                       '×${item.receiveCount}',
-                      style: TextStyle(color: AppColors.white50, fontSize: 10.sp),
-                    ),
+                    ).setSpSize(10).setColor(AppColors.white50),
                   ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Chimo.image(AppAssets.coin, width: 10.w, height: 10.w),
-                    SizedBox(width: 3.w),
-                    Text(
-                      '${item.price}',
-                      style: TextStyle(color: AppColors.yellowFFC83D, fontSize: 10.sp),
-                    ),
+                    3.hGap,
+                    CMText.text('${item.price}').setSpSize(10).setColor(AppColors.yellowFFC83D),
                   ],
                 ),
                 if (!mine &&
@@ -120,26 +136,12 @@ class GiftWallGiftCell extends StatelessWidget {
                     onSend != null)
                   Padding(
                     padding: EdgeInsets.only(top: 2.w),
-                    child: GestureDetector(
-                      onTap: onSend,
-                      child: Container(
-                        width: 78.w,
-                        height: 16.w,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(9.w),
-                          border: Border.all(color: AppColors.white, width: 0.6.w),
-                        ),
-                        child: Text(
-                          'Send Gift',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 9.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ),
+                    child: CmWidget(child: CMText.text('Send Gift').setSpSize(9).setWeight(.w500))
+                        .setSize(width: 78.w, height: 16.w)
+                        .setAlignment(Alignment.center)
+                        .setRadius(9.w)
+                        .setBorder(Border.all(color: AppColors.white, width: 0.6.w))
+                        .setOnTap(onSend),
                   ),
               ],
             ),
@@ -152,28 +154,24 @@ class GiftWallGiftCell extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 3.w),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(3.w),
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFF8E15), Color(0xFFFF201D)],
-                  ),
+                  gradient: const LinearGradient(colors: [Color(0xFFFF8E15), Color(0xFFFF201D)]),
                 ),
-                child: Text(
-                  'Limited',
-                  style: TextStyle(color: AppColors.white, fontSize: 9.sp, fontWeight: FontWeight.w500),
-                ),
+                child: CMText.text('Limited').setSpSize(9).setWeight(.w500),
               ),
             ),
           if (mode != GiftWallCellMode.wall && onToggle != null)
             Positioned(
               top: 7.w,
               right: 0,
-              child: GestureDetector(
-                onTap: onToggle,
+              child: CmWidget(
                 child: Chimo.image(
-                  mode == GiftWallCellMode.showcase ? AppAssets.giftWallReduce : AppAssets.giftWallAdd,
+                  mode == GiftWallCellMode.showcase
+                      ? AppAssets.giftWallReduce
+                      : AppAssets.giftWallAdd,
                   width: 20.w,
                   height: 20.w,
                 ),
-              ),
+              ).setOnTap(onToggle),
             ),
         ],
       ),
@@ -192,84 +190,66 @@ class GiftWallCardCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final unlock = item.canActive;
     final level = item.level.clamp(1, 3);
-    return GestureDetector(
-      onTap: onTap,
+    return CmWidget(
       child: SizedBox(
         width: 166.w,
         height: 312.w,
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Container(
-              width: 158.w,
-              height: 278.w,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: AppColors.purple14102B,
-                borderRadius: BorderRadius.circular(12.w),
-              ),
-              child: Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  Opacity(
-                    opacity: unlock ? 1 : 0.3,
-                    child: Chimo.image(
-                      item.icon,
-                      width: 158.w,
-                      height: 220.w,
-                      fit: BoxFit.cover,
-                      fallbackAsset: AppAssets.avatarPlace,
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 212.w),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Chimo.image(
-                          AppAssets.giftWallCardLevelTag(level),
-                          width: 73.w,
-                          height: 14.w,
+            CmWidget(
+                  child: Stack(
+                    alignment: Alignment.topCenter,
+                    children: [
+                      Opacity(
+                        opacity: unlock ? 1 : 0.3,
+                        child: Chimo.image(
+                          item.icon,
+                          width: 158.w,
+                          height: 220.w,
+                          fit: BoxFit.cover,
+                          fallbackAsset: AppAssets.avatarPlace,
                         ),
-                        SizedBox(height: 2.w),
-                        Text(
-                          item.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 1.w),
-                        Row(
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: 212.w),
+                        child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              '${item.gainedNum}/${item.totalCollectionNum}',
-                              style: TextStyle(color: AppColors.white, fontSize: 11.sp),
+                            Chimo.image(
+                              AppAssets.giftWallCardLevelTag(level),
+                              width: 73.w,
+                              height: 14.w,
                             ),
-                            if (unlock)
-                              Padding(
-                                padding: EdgeInsets.only(left: 2.w),
-                                child: Text(
-                                  'Ready',
-                                  style: TextStyle(
-                                    color: AppColors.white50,
-                                    fontSize: 9.sp,
-                                    fontWeight: FontWeight.w500,
+                            2.vGap,
+                            CMText.text(
+                              item.name,
+                            ).setSpSize(13).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                            1.vGap,
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                CMText.text(
+                                  '${item.gainedNum}/${item.totalCollectionNum}',
+                                ).setSpSize(11),
+                                if (unlock)
+                                  Padding(
+                                    padding: EdgeInsets.only(left: 2.w),
+                                    child: CMText.text(
+                                      'Ready',
+                                    ).setSpSize(9).setWeight(.w500).setColor(AppColors.white50),
                                   ),
-                                ),
-                              ),
+                              ],
+                            ),
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
+                )
+                .setSize(width: 158.w, height: 278.w)
+                .setBackground(AppColors.purple14102B)
+                .setRadius(12.w),
             Chimo.image(
               AppAssets.giftWallCardItemBg,
               width: 166.w,
@@ -279,7 +259,7 @@ class GiftWallCardCell extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).setOnTap(onTap);
   }
 }
 
@@ -301,14 +281,10 @@ class GiftWallCardFrame extends StatelessWidget {
         alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
-          Container(
-            width: 296.w * scale,
-            height: 442.w * scale,
-            decoration: BoxDecoration(
-              color: AppColors.purple14102B,
-              borderRadius: BorderRadius.circular(12.w),
-            ),
-          ),
+          CmWidget()
+              .setSize(width: 296.w * scale, height: 442.w * scale)
+              .setBackground(AppColors.purple14102B)
+              .setRadius(12.w),
           Chimo.image(url, width: 296.w * scale, height: 412.w * scale, fit: BoxFit.cover),
           Chimo.image(
             AppAssets.giftWallCardDetailBorder,
@@ -344,92 +320,47 @@ Future<void> showGiftWallCardUnlockDialog(
         alignment: Alignment.center,
         children: [
           Chimo.image(AppAssets.giftWallCardSuccessBg, width: 375.w, height: 500.w),
-          Positioned(
-            top: 66.w,
-            right: 60.w,
-            child: Chimo.image(AppAssets.giftWallCardSuccessTips),
-          ),
+          Positioned(top: 66.w, right: 60.w, child: Chimo.image(AppAssets.giftWallCardSuccessTips)),
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: 16.w),
-              Text(
-                'Congratulations!',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.w800,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-              SizedBox(height: 4.w),
-              Text(
+              16.vGap,
+              CMText.text('Congratulations!').setSpSize(24).setWeight(.w800).setFontStyle(.italic),
+              4.vGap,
+              CMText.text(
                 'You unlocked ${info.name}',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w800,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
+              ).setSpSize(18).setWeight(.w800).setFontStyle(.italic),
               GiftWallCardFrame(url: info.icon, width: 220.w),
-              SizedBox(height: 10.w),
+              10.vGap,
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 45.w),
-                child: Text(
+                child: CMText.text(
                   'Activate ${info.name} to show it on your profile',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.white, fontSize: 13.sp),
-                ),
+                ).setSpSize(13).setTextAlign(.center),
               ),
-              SizedBox(height: 24.w),
+              24.vGap,
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  GestureDetector(
-                    onTap: Get.back,
-                    child: Container(
-                      width: 148.w,
-                      height: 48.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.white, width: 1.w),
-                        borderRadius: BorderRadius.circular(24.w),
-                      ),
-                      child: Text(
-                        'Later',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 16.w),
-                  GestureDetector(
-                    onTap: () async {
-                      Get.back();
-                      await onActive();
-                    },
-                    child: Container(
-                      width: 148.w,
-                      height: 48.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24.w),
-                        gradient: AppColors.primaryGradient,
-                      ),
-                      child: Text(
-                        'Activate',
-                        style: TextStyle(
-                          color: AppColors.black1F2518,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
+                  CmWidget(child: CMText.text('Later').setSpSize(16).setWeight(.w600))
+                      .setSize(width: 148.w, height: 48.w)
+                      .setAlignment(Alignment.center)
+                      .setBorder(Border.all(color: AppColors.white, width: 1.w))
+                      .setRadius(24.w)
+                      .setOnTap(Get.back),
+                  16.hGap,
+                  CmButton(
+                        CMText.text(
+                          'Activate',
+                        ).setSpSize(16).setWeight(.w600).setColor(AppColors.black1F2518),
+                      )
+                      .setSize(width: 148, height: 48)
+                      .setGradient(AppColors.primaryGradient)
+                      .setRadius(24.w)
+                      .setOnTap(() async {
+                        Get.back();
+                        await onActive();
+                      }),
                 ],
               ),
             ],

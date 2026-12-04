@@ -6,6 +6,9 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/gift_wall.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -15,6 +18,7 @@ import 'gift_wall_edit_page.dart';
 import 'widgets/gift_wall_cells.dart';
 import 'package:chimo/common/widgets/app_image.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 礼物墙详情。对齐 joyride `GiftWallPage`：等级头图 + Gift Wall / Cards 双 Tab。
 class GiftWallPage extends StatefulWidget {
@@ -78,16 +82,12 @@ class _GiftWallPageState extends State<GiftWallPage> {
           child: logic.loading.value && !loaded
               ? const AppLoading()
               : logic.error.value.isNotEmpty && !loaded
-                  ? Center(
-                      child: GestureDetector(
-                        onTap: logic.load,
-                        child: Text(
-                          logic.error.value,
-                          style: const TextStyle(color: AppColors.white60),
-                        ),
-                      ),
-                    )
-                  : _body(),
+              ? Center(
+                  child: CmWidget(
+                    child: CMText.text(logic.error.value).setColor(AppColors.white60),
+                  ).setOnTap(logic.load),
+                )
+              : _body(),
         ),
       );
     });
@@ -122,28 +122,21 @@ class _GiftWallPageState extends State<GiftWallPage> {
             ),
             child: Column(
               children: [
-                SizedBox(height: 23.w),
+                23.vGap,
                 _tabs(),
                 if (logic.tabIndex.value == 0)
                   Padding(
                     padding: EdgeInsets.fromLTRB(40.w, 8.w, 40.w, 0),
-                    child: Text(
-                      'Send gifts to light up the wall and climb levels together',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: const Color(0xFFD5C0FF).withValues(alpha: 0.5),
-                        fontSize: 11.sp,
-                      ),
-                    ),
+                    child: CMText.text('Send gifts to light up the wall and climb levels together')
+                        .setSpSize(11)
+                        .setColor(const Color(0xFFD5C0FF).withValues(alpha: 0.5))
+                        .setTextAlign(.center),
                   ),
                 Expanded(
                   child: PageView(
                     controller: _tabPages,
                     onPageChanged: (i) => logic.tabIndex.value = i,
-                    children: [
-                      _giftGrid(gifts),
-                      _cardGrid(cards),
-                    ],
+                    children: [_giftGrid(gifts), _cardGrid(cards)],
                   ),
                 ),
                 if (logic.isMe && logic.tabIndex.value == 0) _editBar(),
@@ -162,7 +155,9 @@ class _GiftWallPageState extends State<GiftWallPage> {
       height: 40.w,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AppImage.providerOf(gifts ? AppAssets.giftWallTabGifts : AppAssets.giftWallTabCards)!,
+          image: AppImage.providerOf(
+            gifts ? AppAssets.giftWallTabGifts : AppAssets.giftWallTabCards,
+          )!,
           fit: BoxFit.fill,
         ),
       ),
@@ -172,14 +167,14 @@ class _GiftWallPageState extends State<GiftWallPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: () => _onTab(0),
-              child: SizedBox(height: 40.w),
+              child: 40.vGap,
             ),
           ),
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: () => _onTab(1),
-              child: SizedBox(height: 40.w),
+              child: 40.vGap,
             ),
           ),
         ],
@@ -189,7 +184,9 @@ class _GiftWallPageState extends State<GiftWallPage> {
 
   Widget _giftGrid(List<GiftItem> gifts) {
     if (gifts.isEmpty) {
-      return Center(child: Chimo.image(AppAssets.giftWallEmpty, width: 160.w, height: 160.w));
+      return Center(
+        child: Chimo.image(AppAssets.giftWallEmpty, width: 160.w, height: 160.w),
+      );
     }
     return GridView.builder(
       padding: EdgeInsets.fromLTRB(10.w, 2.w, 10.w, 20.w),
@@ -207,10 +204,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
           item: item,
           mode: GiftWallCellMode.wall,
           mine: logic.isMe,
-          onSend: () => logic.sendGift(
-            giftPrice: item.price.toInt(),
-            giftId: item.id.toInt(),
-          ),
+          onSend: () => logic.sendGift(giftPrice: item.price.toInt(), giftId: item.id.toInt()),
         );
       },
     );
@@ -252,28 +246,17 @@ class _GiftWallPageState extends State<GiftWallPage> {
       top: false,
       child: Padding(
         padding: EdgeInsets.fromLTRB(16.w, 10.w, 16.w, 10.w),
-        child: GestureDetector(
-          onTap: () async {
-            await Get.to(() => const GiftWallEditPage());
-            await logic.load();
-          },
-          child: Container(
-            height: 48.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24.w),
-              gradient: AppColors.primaryGradient,
+        child:
+            CmButton(
+              CMText.text(
+                'Edit Showcase',
+              ).setSpSize(15).setWeight(.w700).setColor(AppColors.black1F2518),
+            ).setHeight(48).setGradient(AppColors.primaryGradient).setRadius(24.w).setOnTap(
+              () async {
+                await Get.to(() => const GiftWallEditPage());
+                await logic.load();
+              },
             ),
-            child: Text(
-              'Edit Showcase',
-              style: TextStyle(
-                color: AppColors.black1F2518,
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -288,9 +271,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
     final remain = item.upgradeLevelExp.toInt();
     final progress = total <= 0 ? 0.0 : ((total - remain).toDouble() / total).clamp(0.0, 1.0);
 
-    return Container(
-      color: AppColors.purple14102B,
-      alignment: Alignment.topCenter,
+    return CmWidget(
       child: Container(
         width: 375.w,
         height: 300.w,
@@ -319,7 +300,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
                     fallbackAsset: AppAssets.avatarPlace,
                   ),
                 ),
-                SizedBox(width: 10.w),
+                10.hGap,
                 Flexible(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,65 +319,43 @@ class _GiftWallPageState extends State<GiftWallPage> {
                                   height: 12.w,
                                   fit: BoxFit.fill,
                                 ),
-                                Text(
+                                CMText.text(
                                   'Lv.$level',
-                                  style: TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.w800,
-                                    fontStyle: FontStyle.italic,
-                                  ),
-                                ),
+                                ).setSpSize(11).setWeight(.w800).setFontStyle(.italic),
                               ],
                             ),
                           ),
-                          SizedBox(width: 3.w),
+                          3.hGap,
                           Flexible(
-                            child: Text(
+                            child: CMText.text(
                               name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: AppColors.white,
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                            ).setSpSize(12).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
                           ),
                         ],
                       ),
                       ShaderMask(
                         shaderCallback: (rect) => _diamond.createShader(rect),
-                        child: Text(
-                          item.levelName,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
+                        child: CMText.text(item.levelName).setSpSize(16).setWeight(.w900),
                       ),
                     ],
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 18.w),
+            18.vGap,
             if (item.status == 2)
-              Text('Level locked', style: TextStyle(color: AppColors.white50, fontSize: 10.sp)),
+              CMText.text('Level locked').setSpSize(10).setColor(AppColors.white50),
             if (item.status == 0)
-              Text(
+              CMText.text(
                 '$remain XP to unlock this level',
-                style: TextStyle(color: AppColors.white50, fontSize: 10.sp),
-              ),
+              ).setSpSize(10).setColor(AppColors.white50),
             if (item.status == 1 && max)
-              Text('Max level reached', style: TextStyle(color: AppColors.white50, fontSize: 10.sp)),
+              CMText.text('Max level reached').setSpSize(10).setColor(AppColors.white50),
             if (item.status == 1 && !max) ...[
-              Text(
+              CMText.text(
                 '$remain experience points to the next level',
-                style: TextStyle(color: AppColors.white50, fontSize: 10.sp),
-              ),
-              SizedBox(height: 6.w),
+              ).setSpSize(10).setColor(AppColors.white50),
+              6.vGap,
               ClipRRect(
                 borderRadius: BorderRadius.circular(2.w),
                 child: SizedBox(
@@ -406,15 +365,13 @@ class _GiftWallPageState extends State<GiftWallPage> {
                       const ColoredBox(color: AppColors.white20, child: SizedBox.expand()),
                       FractionallySizedBox(
                         widthFactor: progress,
-                        child: const DecoratedBox(
-                          decoration: BoxDecoration(gradient: _diamond),
-                        ),
+                        child: const DecoratedBox(decoration: BoxDecoration(gradient: _diamond)),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: 6.w),
+              6.vGap,
               Row(
                 children: [
                   _count(item.receiveGift.toInt(), item.totalGift.toInt(), 'Gifts'),
@@ -425,7 +382,7 @@ class _GiftWallPageState extends State<GiftWallPage> {
           ],
         ),
       ),
-    );
+    ).setBackground(AppColors.purple14102B).setAlignment(Alignment.topCenter);
   }
 
   Widget _count(int min, int max, String title) {
@@ -434,12 +391,9 @@ class _GiftWallPageState extends State<GiftWallPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            '$min/$max',
-            style: TextStyle(color: AppColors.white, fontSize: 13.sp, fontWeight: FontWeight.w700),
-          ),
-          SizedBox(width: 3.w),
-          Text(title, style: TextStyle(color: AppColors.white50, fontSize: 10.sp)),
+          CMText.text('$min/$max').setSpSize(13).setWeight(.w700),
+          3.hGap,
+          CMText.text(title).setSpSize(10).setColor(AppColors.white50),
         ],
       ),
     );

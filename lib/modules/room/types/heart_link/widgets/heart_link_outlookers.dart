@@ -5,8 +5,11 @@ import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../logic/heart_link_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Host Outlookers：进房用户气泡浮层。对齐产品脑图「Outlookers」+ joyride `HtRoomUserList`。
 abstract final class HeartLinkOutlookers {
@@ -39,37 +42,16 @@ class _OutlookersBody extends StatelessWidget {
         final users = ht.outlookerUsers;
         return Column(
           children: [
-            const SizedBox(height: 10),
-            Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.white20,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const Padding(
+            10.vGap,
+            CmWidget().setSize(width: 36, height: 4).setBackground(AppColors.white20).setRadius(2),
+            Padding(
               padding: EdgeInsets.fromLTRB(16, 14, 16, 8),
-              child: Row(
-                children: [
-                  Text(
-                    'Outlookers',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
+              child: Row(children: [CMText.text('Outlookers').setSpSize(16).setWeight(.w700)]),
             ),
             Expanded(
               child: users.isEmpty
-                  ? const Center(
-                      child: Text(
-                        'No guests yet',
-                        style: TextStyle(color: AppColors.white50, fontSize: 13),
-                      ),
+                  ? Center(
+                      child: CMText.text('No guests yet').setSpSize(13).setColor(AppColors.white50),
                     )
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -107,11 +89,7 @@ class _OutlookersBody extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({
-    required this.user,
-    required this.number,
-    required this.onTap,
-  });
+  const _Bubble({required this.user, required this.number, required this.onTap});
 
   final SimpleChannelUser user;
   final int number;
@@ -153,27 +131,18 @@ class _Bubble extends StatelessWidget {
                     borderRadius: BorderRadius.circular(9),
                   ),
                   alignment: Alignment.center,
-                  child: Text(
-                    '$number',
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                    ),
-                  ),
+                  child: CMText.text('$number').setSpSize(10).setWeight(.w700).setHeight(1),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            user.nickname,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.white70, fontSize: 11),
-          ),
+          6.vGap,
+          CMText.text(user.nickname)
+              .setSpSize(11)
+              .setColor(AppColors.white70)
+              .setMaxLines(1)
+              .setTextAlign(.center)
+              .setOverflow(.ellipsis),
         ],
       ),
     );

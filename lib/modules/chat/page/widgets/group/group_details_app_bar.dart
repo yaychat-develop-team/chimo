@@ -1,12 +1,15 @@
 import 'package:chimo/common/widgets/app_scaffold.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/models/server_client/group/group.pb.dart';
 import '../../../../../common/widgets/group_level_badge.dart';
 import 'group_desc_toggle_chip.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群聊导航栏：返回 / 群名 / 等级 / 简介芯片 / 更多。
 ///
@@ -37,26 +40,21 @@ class GroupDetailsAppBar extends StatelessWidget {
           const AppBackButton(),
           if (!descExpanded) ...[
             Flexible(
-              child: Text(
+              child: CMText.text(
                 group.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              ).setSpSize(17).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
             ),
-            const SizedBox(width: 6),
+            6.hGap,
             GroupLevelBadge(level: group.level),
-            const SizedBox(width: 8),
+            8.hGap,
             GroupDescToggleChip(expanded: false, joinedStyle: isJoined, onTap: onToggleDesc),
           ],
           const Spacer(),
-          IconButton(
-            onPressed: onMoreTap,
-            icon: Chimo.image(AppAssets.msgMore, width: 22, height: 22, color: AppColors.white),
+          CmButton(
+            Chimo.image(AppAssets.msgMore, width: 22, height: 22, color: AppColors.white),
+            width: 48,
+            height: 48,
+            onTap: onMoreTap,
           ),
         ],
       ),

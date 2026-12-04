@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../model/chat_line.dart';
 
 /// 「某条消息被撤回了」那一行居中灰字（私聊 `ChatLineKind.tip` 那条内联的
@@ -13,12 +14,7 @@ import '../../model/chat_line.dart';
 /// 字重两边仍然不同（私聊 w400 / 群聊 w500），和 `ChatBubbleStyle` 一样按
 /// 原样保留 —— 统一等于静默视觉回归。其余（颜色、字号、行高、内边距）本来就一致。
 class ChatRecallTip extends StatelessWidget {
-  const ChatRecallTip({
-    super.key,
-    required this.isSelf,
-    required this.style,
-    this.text = '',
-  });
+  const ChatRecallTip({super.key, required this.isSelf, required this.style, this.text = ''});
 
   /// 撤回的是不是自己发的 —— [text] 为空时用它挑文案。
   final bool isSelf;
@@ -57,7 +53,7 @@ class ChatRecallTip extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
-        child: Text(displayText, textAlign: TextAlign.center, style: style),
+        child: CMText.text(displayText, style: style).setTextAlign(TextAlign.center),
       ),
     );
   }

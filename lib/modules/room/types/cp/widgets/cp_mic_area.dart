@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/time_fmt.dart';
 import '../../../../../common/widgets/app_image.dart';
@@ -53,10 +54,7 @@ class CpMicArea extends StatelessWidget {
                 ),
               ),
               const CpStageHeader(),
-              Positioned(
-                top: stage == CPStage.hand ? 49.w : 68.w,
-                child: _stageBody(stage),
-              ),
+              Positioned(top: stage == CPStage.hand ? 49.w : 68.w, child: _stageBody(stage)),
               if (anim.isNotEmpty)
                 Positioned(
                   top: 38.w,
@@ -67,15 +65,8 @@ class CpMicArea extends StatelessWidget {
                     onAnimationEnd: logic.clearStageAnim,
                   ),
                 ),
-              const Positioned(
-                bottom: 0,
-                child: CpActionBottom(),
-              ),
-              const Positioned(
-                right: 0,
-                bottom: 0,
-                child: _RoomCountDown(),
-              ),
+              const Positioned(bottom: 0, child: CpActionBottom()),
+              const Positioned(right: 0, bottom: 0, child: _RoomCountDown()),
             ],
           ),
         ),
@@ -158,10 +149,7 @@ class _RoomCountDownState extends State<_RoomCountDown> {
               borderRadius: BorderRadius.horizontal(left: Radius.circular(10.r)),
               border: Border.all(color: AppColors.white.withValues(alpha: 0.3)),
             ),
-            child: Text(
-              TimeFmt.duration(left),
-              style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-            ),
+            child: CMText.text(TimeFmt.duration(left)).setSpSize(11),
           ),
           Chimo.image(AppAssets.cpCountDown, width: 28, height: 28),
         ],
@@ -169,4 +157,3 @@ class _RoomCountDownState extends State<_RoomCountDown> {
     });
   }
 }
-

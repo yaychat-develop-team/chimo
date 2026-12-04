@@ -9,7 +9,9 @@ import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/rtc.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_input.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/type_util.dart';
 import '../../../common/widgets/app_empty_holder.dart';
@@ -17,6 +19,7 @@ import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/user_search_logic.dart';
 import '../model/search_user.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 首页搜索。UI 对齐设计稿 + joyride `HomeSearchPage`。
 class HomeSearchPage extends GetView<UserSearchLogic> {
@@ -90,7 +93,7 @@ class HomeSearchPage extends GetView<UserSearchLogic> {
                     ),
                   ),
                 if (room != null) ...[
-                  if (result != null) SliverToBoxAdapter(child: SizedBox(height: 8.w)),
+                  if (result != null) SliverToBoxAdapter(child: 8.vGap),
                   SliverToBoxAdapter(
                     child: _RoomResult(room: room, onJoin: () => controller.openRoom(room)),
                   ),
@@ -133,79 +136,70 @@ class _SearchTopBar extends StatelessWidget {
               },
             ),
             Expanded(
-              child: Container(
-                height: 44,
-                margin: EdgeInsets.only(right: 16.w),
-                padding: const EdgeInsets.only(left: 12),
-                decoration: BoxDecoration(
-                  color: AppColors.white10,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Row(
-                  children: [
-                    Chimo.image(
-                      AppAssets.msgSearch,
-                      width: 14,
-                      height: 14,
-                      color: AppColors.white,
-                      fit: BoxFit.contain,
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: TextField(
-                        controller: controller.input,
-                        focusNode: controller.focusNode,
-                        keyboardType: TextInputType.number,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        cursorColor: AppColors.green1CFF8A,
-                        cursorWidth: 1.5,
-                        textInputAction: TextInputAction.search,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(64),
-                        ],
-                        onSubmitted: controller.submit,
-                        decoration: const AppInputDecoration(
-                          isDense: true,
-                          hintText: 'Enter User ID or Room ID...',
-                          hintStyle: TextStyle(
-                            color: AppColors.white36,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 4),
-                      child: GestureDetector(
-                        onTap: () => controller.submit(controller.input.text),
-                        child: Container(
-                          width: 72,
-                          height: 34,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AppColors.green1CFF8A,
-                            borderRadius: BorderRadius.circular(17),
-                          ),
-                          child: const Text(
-                            'Search',
-                            style: TextStyle(
-                              color: Color(0xFF111111),
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
+              child:
+                  CmWidget(
+                        child: Row(
+                          children: [
+                            Chimo.image(
+                              AppAssets.msgSearch,
+                              width: 14,
+                              height: 14,
+                              color: AppColors.white,
+                              fit: BoxFit.contain,
                             ),
-                          ),
+                            8.hGap,
+                            Expanded(
+                              child: TextField(
+                                controller: controller.input,
+                                focusNode: controller.focusNode,
+                                keyboardType: TextInputType.number,
+                                style: const TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                cursorColor: AppColors.green1CFF8A,
+                                cursorWidth: 1.5,
+                                textInputAction: TextInputAction.search,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  LengthLimitingTextInputFormatter(64),
+                                ],
+                                onSubmitted: controller.submit,
+                                decoration: const AppInputDecoration(
+                                  isDense: true,
+                                  hintText: 'Enter User ID or Room ID...',
+                                  hintStyle: TextStyle(
+                                    color: AppColors.white36,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4),
+                              child:
+                                  CmWidget(
+                                        child: CMText.text('Search')
+                                            .setSpSize(13)
+                                            .setWeight(.w600)
+                                            .setColor(Color(0xFF111111)),
+                                      )
+                                      .setSize(width: 72, height: 34)
+                                      .setAlignment(Alignment.center)
+                                      .setBackground(AppColors.green1CFF8A)
+                                      .setRadius(17)
+                                      .setOnTap(() => controller.submit(controller.input.text)),
+                            ),
+                          ],
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                      )
+                      .setSize(height: 44)
+                      .setMargin(EdgeInsets.only(right: 16.w))
+                      .setPadding(const EdgeInsets.only(left: 12))
+                      .setBackground(AppColors.white10)
+                      .setRadius(22),
             ),
           ],
         ),
@@ -242,66 +236,34 @@ class _HistorySection extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Text(
-                'History',
-                style: TextStyle(
-                  color: AppColors.white60,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
+              CMText.text('History').setSpSize(14).setWeight(.w400).setColor(AppColors.white60),
               const Spacer(),
               if (editing) ...[
-                GestureDetector(
-                  onTap: onClearAll,
-                  behavior: HitTestBehavior.opaque,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                    child: Text(
-                      'Clear All',
-                      style: TextStyle(color: AppColors.white60, fontSize: 14),
-                    ),
-                  ),
-                ),
-                Container(
-                  width: 1,
-                  height: 10,
-                  margin: const EdgeInsets.symmetric(horizontal: 12),
-                  color: AppColors.gray333333,
-                ),
-                GestureDetector(
-                  onTap: onExitEdit,
-                  behavior: HitTestBehavior.opaque,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                    child: Text(
-                      'Done',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ),
+                CmWidget(
+                  child: CMText.text('Clear All').setSpSize(14).setColor(AppColors.white60),
+                ).setPadding(EdgeInsets.symmetric(vertical: 4, horizontal: 2)).setOnTap(onClearAll),
+                CmWidget()
+                    .setSize(width: 1, height: 10)
+                    .setMargin(const EdgeInsets.symmetric(horizontal: 12))
+                    .setBackground(AppColors.gray333333),
+                CmWidget(
+                  child: CMText.text('Done').setSpSize(14).setWeight(.w500),
+                ).setPadding(EdgeInsets.symmetric(vertical: 4, horizontal: 2)).setOnTap(onExitEdit),
               ] else
-                GestureDetector(
-                  onTap: history.isEmpty ? null : onEnterEdit,
-                  behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Chimo.image(
-                      AppAssets.msgDelete,
-                      width: 16,
-                      height: 16,
-                      color: history.isEmpty ? AppColors.gray6E6E6E : AppColors.white,
-                    ),
-                  ),
-                ),
+                CmWidget(
+                      child: Chimo.image(
+                        AppAssets.msgDelete,
+                        width: 16,
+                        height: 16,
+                        color: history.isEmpty ? AppColors.gray6E6E6E : AppColors.white,
+                      ),
+                    )
+                    .setPadding(const EdgeInsets.all(4))
+                    .setOnTap(history.isEmpty ? null : onEnterEdit),
             ],
           ),
           if (history.isNotEmpty) ...[
-            SizedBox(height: 10.w),
+            10.vGap,
             Wrap(
               spacing: 10,
               runSpacing: 10,
@@ -337,33 +299,24 @@ class _HistoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: editing ? onDelete : onTap,
-      child: Container(
-        padding: EdgeInsets.only(left: 16, right: editing ? 10 : 16, top: 6, bottom: 6),
-        decoration: BoxDecoration(
-          color: AppColors.white12,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: AppColors.white.withValues(alpha: 0.8),
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            if (editing) ...[
-              const SizedBox(width: 8),
-              Icon(Icons.close_rounded, size: 12, color: AppColors.white.withValues(alpha: 0.6)),
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CMText.text(
+                label,
+              ).setSpSize(14).setWeight(.w400).setColor(AppColors.white.withValues(alpha: 0.8)),
+              if (editing) ...[
+                8.hGap,
+                Icon(Icons.close_rounded, size: 12, color: AppColors.white.withValues(alpha: 0.6)),
+              ],
             ],
-          ],
-        ),
-      ),
-    );
+          ),
+        )
+        .setPadding(EdgeInsets.only(left: 16, right: editing ? 10 : 16, top: 6, bottom: 6))
+        .setBackground(AppColors.white12)
+        .setRadius(18)
+        .setOnTap(editing ? onDelete : onTap);
   }
 }
 
@@ -385,11 +338,8 @@ class _UsersResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Users',
-          style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w600),
-        ),
-        SizedBox(height: 12.w),
+        CMText.text('Users').setSpSize(14).setWeight(.w600),
+        12.vGap,
         _UserCard(user: user, onFollow: onFollow, onChat: onChat, onProfile: onProfile),
       ],
     );
@@ -411,62 +361,43 @@ class _UserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.w),
-      decoration: BoxDecoration(
-        color: const Color(0xFF16161D),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: onProfile,
-            behavior: HitTestBehavior.opaque,
-            child: _AvatarWithGender(user: user),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: GestureDetector(
-              onTap: onProfile,
-              behavior: HitTestBehavior.opaque,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    user.nickname,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+    return CmWidget(
+          child: Row(
+            children: [
+              CmWidget(child: _AvatarWithGender(user: user)).setOnTap(onProfile),
+              12.hGap,
+              Expanded(
+                child: CmWidget(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CMText.text(
+                        user.nickname,
+                      ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                      4.vGap,
+                      CMText.text('ID: ${user.userId}')
+                          .setSpSize(12)
+                          .setWeight(.w400)
+                          .setColor(AppColors.white60)
+                          .setMaxLines(1)
+                          .setOverflow(.ellipsis),
+                    ],
                   ),
-                  SizedBox(height: 4.w),
-                  Text(
-                    'ID: ${user.userId}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white60,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
+                ).setOnTap(onProfile),
               ),
-            ),
+              if (user.relation != SearchRelation.self) ...[
+                8.hGap,
+                if (user.relation == SearchRelation.notFollowing)
+                  _ActionPill(label: 'Follow', filled: true, onTap: onFollow)
+                else
+                  _ActionPill(label: 'Chat', filled: false, onTap: onChat),
+              ],
+            ],
           ),
-          if (user.relation != SearchRelation.self) ...[
-            SizedBox(width: 8.w),
-            if (user.relation == SearchRelation.notFollowing)
-              _ActionPill(label: 'Follow', filled: true, onTap: onFollow)
-            else
-              _ActionPill(label: 'Chat', filled: false, onTap: onChat),
-          ],
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.w))
+        .setBackground(const Color(0xFF16161D))
+        .setRadius(12);
   }
 }
 
@@ -530,11 +461,8 @@ class _RoomResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Room',
-          style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w600),
-        ),
-        SizedBox(height: 8.w),
+        CMText.text('Room').setSpSize(14).setWeight(.w600),
+        8.vGap,
         _RoomCard(room: room, onTap: onJoin),
       ],
     );
@@ -569,134 +497,106 @@ class _RoomCard extends StatelessWidget {
     final users = room.userList;
     final online = room.currentUserCount;
 
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        margin: const EdgeInsets.only(top: 8),
-        padding: const EdgeInsets.only(left: 8, top: 8, bottom: 8, right: 8),
-        decoration: BoxDecoration(
-          color: AppColors.white12,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Chimo.image(
-                    room.icon,
-                    fallbackAsset: AppAssets.avatarPlace,
-                    width: 72.w,
-                    height: 72.w,
-                    fit: BoxFit.cover,
-                    fadeIn: Duration.zero,
-                  ),
-                ),
-                Container(
-                  width: 72.w,
-                  height: 16,
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0),
-                        Colors.black.withValues(alpha: 0.5),
-                      ],
-                    ),
-                  ),
-                  padding: const EdgeInsets.only(left: 6),
-                  alignment: Alignment.centerLeft,
-                  child: Chimo.image(AppAssets.roomFloatWave, width: 10, color: AppColors.white),
-                ),
-              ],
-            ),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return CmWidget(
+          child: Row(
+            children: [
+              Stack(
+                alignment: Alignment.bottomCenter,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      if (label.isNotEmpty) ...[
-                        SizedBox(width: 8.w),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                          decoration: ShapeDecoration(
-                            shape: const StadiumBorder(),
-                            gradient: LinearGradient(colors: _labelColors),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (room.roomLabelIcon.isNotEmpty) ...[
-                                Chimo.image(room.roomLabelIcon, width: 12, height: 12),
-                                const SizedBox(width: 2),
-                              ],
-                              Text(
-                                label,
-                                style: const TextStyle(
-                                  color: AppColors.white,
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Chimo.image(
+                      room.icon,
+                      fallbackAsset: AppAssets.avatarPlace,
+                      width: 72.w,
+                      height: 72.w,
+                      fit: BoxFit.cover,
+                      fadeIn: Duration.zero,
+                    ),
                   ),
-                  if (theme.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      theme,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.white60,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
+                  Container(
+                    width: 72.w,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black.withValues(alpha: 0),
+                          Colors.black.withValues(alpha: 0.5),
+                        ],
                       ),
                     ),
-                  ],
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(child: _RoomUserAvatars(users: users)),
-                      Text(
-                        '$online people are online',
-                        style: const TextStyle(
-                          color: AppColors.white60,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
+                    padding: const EdgeInsets.only(left: 6),
+                    alignment: Alignment.centerLeft,
+                    child: Chimo.image(AppAssets.roomFloatWave, width: 10, color: AppColors.white),
                   ),
                 ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
+              12.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CMText.text(
+                            title,
+                          ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                        ),
+                        if (label.isNotEmpty) ...[
+                          8.hGap,
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                            decoration: ShapeDecoration(
+                              shape: const StadiumBorder(),
+                              gradient: LinearGradient(colors: _labelColors),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (room.roomLabelIcon.isNotEmpty) ...[
+                                  Chimo.image(room.roomLabelIcon, width: 12, height: 12),
+                                  2.hGap,
+                                ],
+                                CMText.text(label).setSpSize(8).setWeight(.w400),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (theme.isNotEmpty) ...[
+                      2.vGap,
+                      CMText.text(theme)
+                          .setSpSize(12)
+                          .setWeight(.w400)
+                          .setColor(AppColors.white60)
+                          .setMaxLines(1)
+                          .setOverflow(.ellipsis),
+                    ],
+                    12.vGap,
+                    Row(
+                      children: [
+                        Expanded(child: _RoomUserAvatars(users: users)),
+                        CMText.text(
+                          '$online people are online',
+                        ).setSpSize(10).setWeight(.w400).setColor(AppColors.white60),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        )
+        .setMargin(const EdgeInsets.only(top: 8))
+        .setPadding(const EdgeInsets.only(left: 8, top: 8, bottom: 8, right: 8))
+        .setBackground(AppColors.white12)
+        .setRadius(12)
+        .setOnTap(onTap);
   }
 }
 
@@ -727,10 +627,9 @@ class _RoomUserAvatars extends StatelessWidget {
                         color: Color(0xFF3A3A44),
                         shape: BoxShape.circle,
                       ),
-                      child: const Text(
+                      child: CMText.text(
                         '...',
-                        style: TextStyle(color: AppColors.white70, fontSize: 9, height: 1),
-                      ),
+                      ).setSpSize(9).setColor(AppColors.white70).setHeight(1),
                     )
                   : Container(
                       decoration: BoxDecoration(
@@ -762,25 +661,16 @@ class _ActionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 66,
-        height: 32,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled ? AppColors.green1CFF8A : AppColors.green1A3A28,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: filled ? const Color(0xFF111111) : AppColors.green1CFF8A,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(label)
+              .setSpSize(12)
+              .setWeight(.w600)
+              .setColor(filled ? const Color(0xFF111111) : AppColors.green1CFF8A),
+        )
+        .setSize(width: 66, height: 32)
+        .setAlignment(Alignment.center)
+        .setBackground(filled ? AppColors.green1CFF8A : AppColors.green1A3A28)
+        .setRadius(16)
+        .setOnTap(onTap);
   }
 }

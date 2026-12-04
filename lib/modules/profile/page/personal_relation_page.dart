@@ -8,9 +8,11 @@ import '../../../app/app_jumper.dart';
 import '../../../app/chimo_api.dart';
 import '../../../app/session_info.dart';
 import '../../../common/constants/app_assets.dart';
-import '../../../common/extensions/relation_style.dart';
+import '../../../common/extensions/cm_relation.dart';
 import '../../../common/models/server_client/user_realtion.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/theme/app_dialog.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
@@ -18,6 +20,7 @@ import '../../../common/utils/text_fmt.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 关系详情页。对齐 joyride 现行 `PersonalRelationPageV2`（勿用已废弃的 V1）。
 class PersonalRelationPage extends StatefulWidget {
@@ -128,19 +131,12 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                       alignment: Alignment.centerLeft,
                       child: Padding(
                         padding: EdgeInsets.only(left: 16.w, bottom: 12.w),
-                        child: Text(
-                          'My hearties',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                        child: CMText.text('My hearties').setSpSize(16).setWeight(.w700),
                       ),
                     ),
                     _relationGrid(_hearties, mineExtra: false),
                   ],
-                  SizedBox(height: 40.w),
+                  40.vGap,
                 ],
               ),
             ),
@@ -154,7 +150,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.only(bottom: 17.w),
       itemCount: max(_beloved.length, 1),
-      separatorBuilder: (_, _) => SizedBox(height: 4.w),
+      separatorBuilder: (_, _) => 4.vGap,
       itemBuilder: (context, index) {
         if (_beloved.isEmpty) return _belovedItem(null);
         return _belovedItem(_beloved[index]);
@@ -182,12 +178,15 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
           width: 375.w,
           height: 221.w,
           decoration: BoxDecoration(
-            image: DecorationImage(image: AppImage.providerOf(AppAssets.relationBelovedBg)!, fit: BoxFit.fill),
+            image: DecorationImage(
+              image: AppImage.providerOf(AppAssets.relationBelovedBg)!,
+              fit: BoxFit.fill,
+            ),
           ),
           alignment: Alignment.topCenter,
           child: Column(
             children: [
-              SizedBox(height: 53.w),
+              53.vGap,
               SizedBox(
                 height: 20.w,
                 child: relation == null
@@ -195,14 +194,9 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                     : Row(
                         children: [
                           const Spacer(),
-                          Text(
+                          CMText.text(
                             'LV.${relation.level} ${relation.name}',
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSpSize(12).setWeight(.w600),
                           Expanded(
                             child: _isMine
                                 ? Align(
@@ -245,11 +239,9 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
               else if (_isMine)
                 Padding(
                   padding: EdgeInsets.only(left: 64.w, right: 64.w, bottom: 25.w),
-                  child: Text(
+                  child: CMText.text(
                     'Find your Beloved to unlock intimacy and your couple home',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, fontSize: 11.sp),
-                  ),
+                  ).setSpSize(11).setColor(Colors.white70).setTextAlign(.center),
                 ),
             ],
           ),
@@ -263,7 +255,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Chimo.image(AppAssets.relationLinkStart, width: 64, height: 19),
-                  SizedBox(width: 55.w),
+                  55.hGap,
                   Chimo.image(AppAssets.relationLinkEnd, width: 64, height: 19),
                 ],
               ),
@@ -271,9 +263,9 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _belovedUser(avatar: fromAvatar, name: fromName, faded: false),
-                  SizedBox(width: 12.w),
+                  12.hGap,
                   _belovedNest(relation),
-                  SizedBox(width: 12.w),
+                  12.hGap,
                   _belovedUser(
                     avatar: toAvatar,
                     name: toName,
@@ -314,16 +306,12 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
             padding: EdgeInsets.only(top: 4.w),
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: 58.w),
-              child: Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: faded ? Colors.white54 : AppColors.white,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              child: CMText.text(name)
+                  .setSpSize(12)
+                  .setWeight(.w500)
+                  .setColor(faded ? Colors.white54 : AppColors.white)
+                  .setMaxLines(1)
+                  .setOverflow(.ellipsis),
             ),
           ),
         ],
@@ -343,22 +331,20 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
           top: -2.w,
           bottom: -2.w,
           child: relation != null && relation.hasLoveHouse()
-              ? GestureDetector(
-                  onTap: () {
-                    final link = relation.jumpLink.trim();
-                    if (link.isNotEmpty) AppJumper.toWeb(url: link);
-                  },
+              ? CmWidget(
                   child: AppImage.image(
                     relation.loveHouse.icon,
                     width: 132.w,
                     height: 132.w,
                     fit: BoxFit.contain,
                   ),
-                )
+                ).setOnTap(() {
+                  final link = relation.jumpLink.trim();
+                  if (link.isNotEmpty) AppJumper.toWeb(url: link);
+                })
               : Chimo.image(AppAssets.relationWoodNest, width: 132, height: 132),
         ),
-        if (relation == null)
-          Chimo.image(AppAssets.lockIcon, width: 36, height: 36),
+        if (relation == null) Chimo.image(AppAssets.lockIcon, width: 36, height: 36),
       ],
     );
   }
@@ -387,65 +373,46 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
       children: [
         Column(
           children: [
-            SizedBox(height: 36.w),
+            36.vGap,
             Container(
               width: 109.w,
               height: 136.w,
               decoration: BoxDecoration(
-                image: DecorationImage(image: AppImage.providerOf(relation.bigBgAsset)!, fit: BoxFit.fill),
+                image: DecorationImage(
+                  image: AppImage.providerOf(relation.bigBgAsset)!,
+                  fit: BoxFit.fill,
+                ),
               ),
               child: Column(
                 children: [
-                  SizedBox(height: 44.w),
-                  Text(
+                  44.vGap,
+                  CMText.text(
                     _clip(relation.toUser.nickname, 10),
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w700).setMaxLines(1),
                   if (!relation.isHearties) ...[
-                    SizedBox(height: 4.w),
+                    4.vGap,
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 1.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.w),
                         gradient: LinearGradient(colors: relation.gradientColors),
                       ),
-                      child: Text(
-                        'Lv.${relation.level}',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      child: CMText.text('Lv.${relation.level}').setSpSize(12).setWeight(.w700),
                     ),
-                    SizedBox(height: 6.w),
+                    6.vGap,
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Points ',
-                          style: TextStyle(color: Colors.white70, fontSize: 12.sp),
-                        ),
-                        Text(
+                        CMText.text('Points ').setSpSize(12).setColor(Colors.white70),
+                        CMText.text(
                           TextFmt.compact(relation.heartValue.toInt()).toUpperCase(),
-                          style: TextStyle(
-                            color: relation.textColor,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(12).setWeight(.w600).setColor(relation.textColor),
                       ],
                     ),
-                    SizedBox(height: 3.w),
-                    Text(
+                    3.vGap,
+                    CMText.text(
                       '${relation.daysTogether} Days',
-                      style: TextStyle(color: Colors.white70, fontSize: 11.sp),
-                    ),
+                    ).setSpSize(11).setColor(Colors.white70),
                   ],
                 ],
               ),
@@ -457,11 +424,7 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
               ),
           ],
         ),
-        GestureDetector(
-          onTap: () {
-            final link = relation.jumpLink.trim();
-            if (link.isNotEmpty) AppJumper.toWeb(url: link);
-          },
+        CmWidget(
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -469,7 +432,10 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
               Chimo.image(relation.iconAsset, height: 78, fit: BoxFit.fitHeight),
             ],
           ),
-        ),
+        ).setOnTap(() {
+          final link = relation.jumpLink.trim();
+          if (link.isNotEmpty) AppJumper.toWeb(url: link);
+        }),
       ],
     );
   }
@@ -481,38 +447,28 @@ class _PersonalRelationPageState extends State<PersonalRelationPage> {
     final bg = big ? Colors.white10 : Colors.black54;
     var textColor = big ? Colors.white : const Color(0xFF00FEA8);
     if (hidden) textColor = big ? Colors.white38 : Colors.white;
-    return GestureDetector(
-      onTap: () => _toggleHidden(relation),
-      child: Container(
-        width: w,
-        height: h,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(h / 2),
-          color: bg,
-          border: Border.all(color: Colors.white54, width: 0.5),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Chimo.image(
-              hidden ? AppAssets.relationHidden : AppAssets.relationVisible,
-              width: 14,
-              color: textColor,
-            ),
-            SizedBox(width: 2.w),
-            Text(
-              hidden ? 'Hidden' : 'Visible',
-              style: TextStyle(
+    return CmWidget(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Chimo.image(
+                hidden ? AppAssets.relationHidden : AppAssets.relationVisible,
+                width: 14,
                 color: textColor,
-                fontSize: 10.sp,
-                fontWeight: FontWeight.w500,
               ),
-            ),
-          ],
-        ),
-      ),
-    );
+              2.hGap,
+              CMText.text(
+                hidden ? 'Hidden' : 'Visible',
+              ).setSpSize(10).setWeight(.w500).setColor(textColor),
+            ],
+          ),
+        )
+        .setSize(width: w, height: h)
+        .setAlignment(Alignment.center)
+        .setBackground(bg)
+        .setRadius(h / 2)
+        .setBorder(Border.all(color: Colors.white54, width: 0.5))
+        .setOnTap(() => _toggleHidden(relation));
   }
 
   String _clip(String text, int max) {

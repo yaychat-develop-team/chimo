@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../logic/mic_logic.dart';
 
@@ -92,22 +93,12 @@ class _RoomOpenMicTipState extends State<RoomOpenMicTip> {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Chimo.image(
-                AppAssets.roomMicOnTipsIcon,
-                width: 112,
-                height: 34,
-                fit: BoxFit.cover,
-              ),
+              Chimo.image(AppAssets.roomMicOnTipsIcon, width: 112, height: 34, fit: BoxFit.cover),
               Padding(
                 padding: EdgeInsets.only(bottom: 3.w),
-                child: const Text(
+                child: CMText.text(
                   'Toggle the mic.',
-                  style: TextStyle(
-                    color: AppColors.black1F2518,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                ).setSpSize(12).setWeight(.w500).setColor(AppColors.black1F2518),
               ),
             ],
           ),

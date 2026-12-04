@@ -10,12 +10,15 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/zodiac.dart';
 import '../../../common/widgets/gender_age_chip.dart';
 import '../widgets/reveal_card_cd_player.dart';
 import 'video_preview_page.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Reveal Card 详情 / 预览。对齐 Cosmic 设计图 + oumi `SecretCardPage` 分区。
 class RevealCardPreviewPage extends StatelessWidget {
@@ -83,41 +86,39 @@ class RevealCardPreviewPage extends StatelessWidget {
         padding: EdgeInsets.only(bottom: 32 + MediaQuery.paddingOf(context).bottom),
         children: [
           _buildHero(),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: AppColors.rgba(17, 17, 29, 1),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (data.hasVideo() && data.video.url.isNotEmpty) ...[
-                  _sectionTitle('Her video'),
-                  _videoCard(),
-                ],
-                if (_detailPhotoUrl.isNotEmpty) ...[_sectionTitle('Her photo'), _photoCard()],
-                if (data.hasAudio() && data.audio.url.isNotEmpty) ...[
-                  _sectionTitle('Her voice'),
-                  RevealCardCdPlayer(
-                    url: data.audio.url,
-                    seconds: data.audio.duration,
-                    avatar: _user.avatar,
-                  ),
-                ],
-                _sectionTitle('About her'),
-                _aboutTags(),
-                if (data.interest.isNotEmpty) ...[
-                  _sectionTitle('Hobbies and Interests'),
-                  _hobbyTags(),
-                ],
-                if (data.telegram.trim().isNotEmpty) ...[
-                  _sectionTitle('Telegram'),
-                  _telegramChip(),
-                ],
-              ],
-            ),
-          ),
+          CmWidget(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (data.hasVideo() && data.video.url.isNotEmpty) ...[
+                      _sectionTitle('Her video'),
+                      _videoCard(),
+                    ],
+                    if (_detailPhotoUrl.isNotEmpty) ...[_sectionTitle('Her photo'), _photoCard()],
+                    if (data.hasAudio() && data.audio.url.isNotEmpty) ...[
+                      _sectionTitle('Her voice'),
+                      RevealCardCdPlayer(
+                        url: data.audio.url,
+                        seconds: data.audio.duration,
+                        avatar: _user.avatar,
+                      ),
+                    ],
+                    _sectionTitle('About her'),
+                    _aboutTags(),
+                    if (data.interest.isNotEmpty) ...[
+                      _sectionTitle('Hobbies and Interests'),
+                      _hobbyTags(),
+                    ],
+                    if (data.telegram.trim().isNotEmpty) ...[
+                      _sectionTitle('Telegram'),
+                      _telegramChip(),
+                    ],
+                  ],
+                ),
+              )
+              .setPadding(EdgeInsets.symmetric(horizontal: 16))
+              .setBackground(AppColors.rgba(17, 17, 29, 1))
+              .setRadius(16),
         ],
       ),
     );
@@ -153,32 +154,19 @@ class RevealCardPreviewPage extends StatelessWidget {
                 Row(
                   children: [
                     Flexible(
-                      child: Text(
+                      child: CMText.text(
                         name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      ).setSpSize(24).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
                     ),
-                    if (age > 0) ...[
-                      const SizedBox(width: 6),
-                      GenderAgeChip(isMale: _user.male, age: age),
-                    ],
+                    if (age > 0) ...[6.hGap, GenderAgeChip(isMale: _user.male, age: age)],
                   ],
                 ),
                 if (_bio.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  Text(_bio, style: const TextStyle(color: AppColors.white70, fontSize: 13)),
+                  6.vGap,
+                  CMText.text(_bio).setSpSize(13).setColor(AppColors.white70),
                 ],
-                if (data.telegram.trim().isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _telegramChip(compact: true),
-                ],
-                const SizedBox(height: 14),
+                if (data.telegram.trim().isNotEmpty) ...[10.vGap, _telegramChip(compact: true)],
+                14.vGap,
                 _miniThumbs(),
               ],
             ),
@@ -199,11 +187,8 @@ class RevealCardPreviewPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.play_arrow_rounded, size: 10, color: AppColors.white),
-              const SizedBox(width: 2),
-              Text(
-                _fmt(data.video.duration),
-                style: const TextStyle(color: AppColors.white, fontSize: 10),
-              ),
+              2.hGap,
+              CMText.text(_fmt(data.video.duration)).setSpSize(10),
             ],
           ),
         ),
@@ -218,7 +203,7 @@ class RevealCardPreviewPage extends StatelessWidget {
     if (items.isEmpty) return const SizedBox.shrink();
     final children = <Widget>[];
     for (var i = 0; i < items.length; i++) {
-      if (i > 0) children.add(const SizedBox(width: 8));
+      if (i > 0) children.add(8.hGap);
       children.add(items[i]);
     }
     return Row(children: children);
@@ -241,22 +226,18 @@ class RevealCardPreviewPage extends StatelessWidget {
       ),
     );
     if (onTap == null) return child;
-    return GestureDetector(onTap: onTap, child: child);
+    return CmWidget(child: child).setOnTap(onTap);
   }
 
   Widget _sectionTitle(String title) {
     return Container(
       padding: EdgeInsets.only(top: 28.w, bottom: 16.w),
-      child: Text(
-        title,
-        style: const TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w700),
-      ),
+      child: CMText.text(title).setSpSize(16).setWeight(.w700),
     );
   }
 
   Widget _videoCard() {
-    return GestureDetector(
-      onTap: () => Get.to(() => VideoPreviewPage(url: data.video.url)),
+    return CmWidget(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: AspectRatio(
@@ -278,7 +259,7 @@ class RevealCardPreviewPage extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).setOnTap(() => Get.to(() => VideoPreviewPage(url: data.video.url)));
   }
 
   Widget _photoCard() {
@@ -308,7 +289,7 @@ class RevealCardPreviewPage extends StatelessWidget {
       tags.add(_aboutChip('${_user.weight} lb', AppAssets.tagWeight, const Color(0x33E8FFE9)));
     }
     if (tags.isEmpty) {
-      return Text('-', style: TextStyle(color: AppColors.white50, fontSize: 13));
+      return CMText.text('-').setSpSize(13).setColor(AppColors.white50);
     }
     return Wrap(spacing: 10, runSpacing: 8, children: tags);
   }
@@ -321,8 +302,8 @@ class RevealCardPreviewPage extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Chimo.image(icon, width: 16, height: 16),
-          const SizedBox(width: 6),
-          Text(text, style: const TextStyle(color: AppColors.white, fontSize: 13)),
+          6.hGap,
+          CMText.text(text).setSpSize(13),
         ],
       ),
     );
@@ -337,7 +318,7 @@ class RevealCardPreviewPage extends StatelessWidget {
             (item) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: const ShapeDecoration(shape: StadiumBorder(), color: AppColors.white12),
-              child: Text(item, style: const TextStyle(color: AppColors.white, fontSize: 12)),
+              child: CMText.text(item).setSpSize(12),
             ),
           )
           .toList(),
@@ -361,31 +342,21 @@ class RevealCardPreviewPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Chimo.image(AppAssets.telegramIcon, height: 28, fit: BoxFit.fitHeight),
-              const SizedBox(width: 6),
-              if (!compact)
-                const Text('Telegram: ', style: TextStyle(color: AppColors.white70, fontSize: 12)),
-              Text(
-                text,
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () async {
-                  await Clipboard.setData(ClipboardData(text: text));
-                  AppToast.success('Copied');
-                },
+              6.hGap,
+              if (!compact) CMText.text('Telegram: ').setSpSize(12).setColor(AppColors.white70),
+              CMText.text(text).setSpSize(12).setWeight(.w700).setFontStyle(.italic),
+              8.hGap,
+              CmWidget(
                 child: Chimo.image(
                   AppAssets.mineCopy,
                   width: 12,
                   height: 12,
                   color: AppColors.white70,
                 ),
-              ),
+              ).setOnTap(() async {
+                await Clipboard.setData(ClipboardData(text: text));
+                AppToast.success('Copied');
+              }),
             ],
           ),
         ),

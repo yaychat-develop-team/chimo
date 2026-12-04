@@ -1,4 +1,7 @@
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/honor.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/app_toast.dart';
 import '../logic/honor_display.dart';
 import '../logic/my_honor_logic.dart';
@@ -129,18 +133,20 @@ class _HonorDetailPageState extends State<HonorDetailPage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: const Icon(Icons.close, color: AppColors.white),
+        leading: CmButton(
+          const Icon(Icons.close, color: AppColors.white),
+          width: 48,
+          height: 48,
+          onTap: () => Navigator.of(context).maybePop(),
         ),
         actions: [
           if (showManage)
-            TextButton(
-              onPressed: widget.onManageTap,
-              child: const Text(
+            CmButton(
+              CMText.text(
                 'Manage Honors',
-                style: TextStyle(color: AppColors.white, fontSize: 15, fontWeight: FontWeight.w500),
-              ),
+              ).setSpSize(15).setWeight(.w500).setColor(AppColors.green1BBA77),
+              padding: const EdgeInsets.all(12),
+              onTap: widget.onManageTap,
             ),
         ],
       ),
@@ -192,14 +198,14 @@ class _HonorDetailPageState extends State<HonorDetailPage> {
                         },
                       ),
                     ),
-                    Chimo.gap(height: 40.w),
+                    40.vGap,
                   ],
                 ),
               ),
               Expanded(
                 child: Column(
                   children: [
-                    Chimo.gap(height: 20.w),
+                    20.vGap,
                     Obx(() {
                       // wearing：佩戴态可能原地改 item.wear，不单靠列表 length。
                       widget.logic.wearing.value;
@@ -224,7 +230,7 @@ class _HonorDetailPageState extends State<HonorDetailPage> {
                         }),
                       )
                     else
-                      Chimo.gap(height: 52),
+                      52.vGap,
                   ],
                 ),
               ),
@@ -277,62 +283,39 @@ class _InfoBlock extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(
         children: [
-          Text(
+          CMText.text(
             item.name,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.white,
-              fontSize: 26,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-            ),
-          ),
-          Chimo.gap(height: 12),
+          ).setSpSize(26).setWeight(.w700).setHeight(1.2).setTextAlign(.center),
+          12.vGap,
           UnconstrainedBox(
-            child: Container(
-              height: 22.w,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: AppColors.green00FEA8.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(12),
-                // gradient: LinearGradient(
-                //   colors: [AppColors.rgba(0, 254, 168, 1), AppColors.rgba(0, 248, 117, 1)],
-                // ),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                HonorDisplay.durationBadge(item),
-                style: TextStyle(
-                  color: AppColors.rgba(19, 255, 143, 1),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                ),
-              ),
-            ),
+            child:
+                CmWidget(
+                      child: CMText.text(HonorDisplay.durationBadge(item))
+                          .setSpSize(12)
+                          .setWeight(.w700)
+                          .setColor(AppColors.rgba(19, 255, 143, 1))
+                          .setHeight(1.2),
+                    )
+                    .setSize(height: 22.w)
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 12))
+                    .setAlignment(Alignment.center)
+                    .setBackground(AppColors.green00FEA8.withValues(alpha: 0.3))
+                    .setRadius(12),
           ),
-          Chimo.gap(height: 14),
-          Text(
-            item.content,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.gray9A9A9A,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              height: 1.4,
-            ),
-          ),
-          Chimo.gap(height: 10),
-          Text(
-            HonorDisplay.obtainedLabel(item),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.gray6E6E6E,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              height: 1.3,
-            ),
-          ),
+          14.vGap,
+          CMText.text(item.content)
+              .setSpSize(14)
+              .setWeight(.w400)
+              .setColor(AppColors.gray9A9A9A)
+              .setHeight(1.4)
+              .setTextAlign(.center),
+          10.vGap,
+          CMText.text(HonorDisplay.obtainedLabel(item))
+              .setSpSize(13)
+              .setWeight(.w400)
+              .setColor(AppColors.gray6E6E6E)
+              .setHeight(1.3)
+              .setTextAlign(.center),
         ],
       ),
     );
@@ -359,65 +342,38 @@ class _EquipButton extends StatelessWidget {
       return SizedBox(
         width: double.infinity,
         height: 52,
-        child: OutlinedButton(
-          onPressed: enabled ? onTap : null,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.green00FEA8,
-            disabledForegroundColor: AppColors.green00FEA8.withValues(alpha: 0.4),
-            side: BorderSide(
-              color: enabled
-                  ? AppColors.green00FEA8
-                  : AppColors.green00FEA8.withValues(alpha: 0.35),
-              width: 1.5,
-            ),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-          ),
-          child: busy
+        child: CmButton(
+          busy
               ? const SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.green00FEA8),
                 )
-              : Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              : CMText.text(label).setSpSize(17).setWeight(.w700).setColor(AppColors.green00FEA8),
+          border: Border.all(color: AppColors.green00FEA8, width: 1.5),
+          borderRadius: BorderRadius.circular(28),
+          enabled: enabled,
+          onTap: onTap,
         ),
       );
     }
 
-    return SizedBox(
+    return CmButton(
+      busy
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.black),
+            )
+          : CMText.text(label).setSpSize(17).setWeight(.w700).setColor(AppColors.black),
       width: double.infinity,
       height: 52,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
-          gradient: enabled
-              ? const LinearGradient(colors: [AppColors.green00F875, AppColors.green00FEA8])
-              : null,
-          color: enabled ? null : AppColors.green00FEA8.withValues(alpha: 0.35),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: enabled ? onTap : null,
-            borderRadius: BorderRadius.circular(28),
-            child: Center(
-              child: busy
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.black),
-                    )
-                  : Text(
-                      label,
-                      style: const TextStyle(
-                        color: AppColors.black,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-            ),
-          ),
-        ),
-      ),
+      background: enabled ? null : AppColors.green00FEA8.withValues(alpha: 0.35),
+      gradient: enabled
+          ? const LinearGradient(colors: [AppColors.green00F875, AppColors.green00FEA8])
+          : null,
+      borderRadius: BorderRadius.circular(28),
+      onTap: enabled ? onTap : null,
     );
   }
 }

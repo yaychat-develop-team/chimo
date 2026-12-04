@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -6,9 +7,11 @@ import '../../../../../app/chimo_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/mass.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/widgets/app_global_notice.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// GS 侧派单房邀请浮层。对齐 joyride `InviteRoomNotice`。
 abstract final class RomanceInviteRoomNotice {
@@ -46,44 +49,33 @@ class _InviteCard extends StatelessWidget {
       width: 343.w,
       height: 149.w,
       decoration: BoxDecoration(
-        image: DecorationImage(image: AppImage.providerOf(AppAssets.romanceNoticeBg)!, fit: BoxFit.fill),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.romanceNoticeBg)!,
+          fit: BoxFit.fill,
+        ),
       ),
       child: Column(
         children: [
           SizedBox(
             height: 24.w,
             child: Center(
-              child: Text(
+              child: CMText.text(
                 'Assignment Room',
-                style: TextStyle(
-                  color: AppColors.pinkFF5BA8,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
+              ).setSpSize(12).setWeight(.w800).setColor(AppColors.pinkFF5BA8).setFontStyle(.italic),
             ),
           ),
-          SizedBox(height: 10.w),
-          Text(
-            'New users are in the room!',
-            style: TextStyle(color: AppColors.white, fontSize: 16.sp, fontWeight: FontWeight.w700),
-          ),
-          SizedBox(height: 3.w),
-          Text(
+          10.vGap,
+          CMText.text('New users are in the room!').setSpSize(16).setWeight(.w700),
+          3.vGap,
+          CMText.text(
             'Come say hi and show your vibe.',
-            style: TextStyle(
-              color: AppColors.white70,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          SizedBox(height: 16.w),
+          ).setSpSize(12).setWeight(.w400).setColor(AppColors.white70),
+          16.vGap,
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _ActionBtn(label: 'Reject', filled: false, onTap: () => _handle(0)),
-              SizedBox(width: 16.w),
+              16.hGap,
               _ActionBtn(label: 'Join Now', filled: true, onTap: () => _handle(1)),
             ],
           ),
@@ -102,26 +94,16 @@ class _ActionBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(
+        label,
+      ).setSpSize(16).setWeight(.w600).setColor(filled ? AppColors.pinkFF5BA8 : AppColors.white),
+      width: 139,
+      height: 36,
+      background: filled ? AppColors.white : AppColors.white10,
+      borderRadius: BorderRadius.circular(18.w),
+      border: filled ? null : Border.all(color: AppColors.white),
       onTap: onTap,
-      child: Container(
-        width: 139.w,
-        height: 36.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled ? AppColors.white : AppColors.white10,
-          borderRadius: BorderRadius.circular(18.w),
-          border: filled ? null : Border.all(color: AppColors.white),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: filled ? AppColors.pinkFF5BA8 : AppColors.white,
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
     );
   }
 }

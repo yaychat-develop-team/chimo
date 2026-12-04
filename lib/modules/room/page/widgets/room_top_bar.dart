@@ -4,9 +4,12 @@ import 'package:get/get.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/utils/text_fmt.dart';
 import '../../service/room_service.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间顶栏。名称条、热度、缩小，以及下方公告 / 更多房间，都是同一套半透明胶囊。
 ///
@@ -61,15 +64,15 @@ class RoomTopBar extends StatelessWidget {
                 Expanded(
                   child: _roomChip(title: title, cover: cover, saved: saved),
                 ),
-                const SizedBox(width: 8),
+                8.hGap,
                 _faces(avatars),
-                const SizedBox(width: 6),
+                6.hGap,
                 _hot(hot),
-                const SizedBox(width: 6),
+                6.hGap,
                 _scale(),
               ],
             ),
-            const SizedBox(height: 10),
+            10.vGap,
             Row(
               children: [
                 _pill(
@@ -78,11 +81,8 @@ class RoomTopBar extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Chimo.image(AppAssets.roomBulletin, width: 14, height: 14),
-                      SizedBox(width: 4),
-                      Text(
-                        'Bulletin',
-                        style: TextStyle(color: AppColors.white, fontSize: 11.sp),
-                      ),
+                      4.hGap,
+                      CMText.text('Bulletin').setSpSize(11),
                     ],
                   ),
                 ),
@@ -93,15 +93,8 @@ class RoomTopBar extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        'More Rooms',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SizedBox(width: 6),
+                      CMText.text('More Rooms').setSpSize(11).setWeight(.w400),
+                      6.hGap,
                       Chimo.image(AppAssets.roomArrowRight, width: 6, height: 12),
                     ],
                   ),
@@ -119,57 +112,46 @@ class RoomTopBar extends StatelessWidget {
       builder: (context, constraints) {
         // padding10 + cover36 + gap8；未收藏再加 gap8 + Save≈72。
         final reserved = 54.0 + (saved ? 0 : 80);
-        final titleMax =
-            (constraints.maxWidth - reserved).clamp(0.0, constraints.maxWidth);
+        final titleMax = (constraints.maxWidth - reserved).clamp(0.0, constraints.maxWidth);
         return Align(
           alignment: Alignment.centerLeft,
-          child: Container(
-            height: 42.w,
-            padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _cover(cover),
-                const SizedBox(width: 8),
-                if (titleMax > 0)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: titleMax),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+          child:
+              CmWidget(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
-                            height: 1.1,
+                        _cover(cover),
+                        8.hGap,
+                        if (titleMax > 0)
+                          ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: titleMax),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CMText.text(title)
+                                    .setSpSize(13)
+                                    .setWeight(.w700)
+                                    .setHeight(1.1)
+                                    .setMaxLines(1)
+                                    .setOverflow(.ellipsis),
+                                CMText.text('ID: $roomId')
+                                    .setSpSize(11)
+                                    .setColor(AppColors.white60)
+                                    .setHeight(1.15)
+                                    .setMaxLines(1)
+                                    .setOverflow(.ellipsis),
+                              ],
+                            ),
                           ),
-                        ),
-                        Text(
-                          'ID: $roomId',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white60,
-                            fontSize: 11,
-                            height: 1.15,
-                          ),
-                        ),
+                        if (!saved) ...[8.hGap, _save()],
                       ],
                     ),
-                  ),
-                if (!saved) ...[const SizedBox(width: 8), _save()],
-              ],
-            ),
-          ),
+                  )
+                  .setSize(height: 42.w)
+                  .setPadding(const EdgeInsets.fromLTRB(4, 4, 6, 4))
+                  .setBackground(Colors.black.withValues(alpha: 0.3))
+                  .setRadius(22),
         );
       },
     );
@@ -185,22 +167,15 @@ class RoomTopBar extends StatelessWidget {
   }
 
   Widget _save() {
-    return GestureDetector(
-      onTap: onSave,
-      child: Container(
-        height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green29EEAA,
-          borderRadius: BorderRadius.circular(15),
-        ),
-        child: const Text(
-          'Save',
-          style: TextStyle(color: AppColors.black1F2518, fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text('Save').setSpSize(13).setWeight(.w700).setColor(AppColors.black1F2518),
+        )
+        .setSize(height: 30)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 14))
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.green29EEAA)
+        .setRadius(15)
+        .setOnTap(onSave);
   }
 
   Widget _faces(List<String> avatars) {
@@ -288,15 +263,8 @@ class RoomTopBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Chimo.image(AppAssets.roomFire, width: 14, height: 14),
-          const SizedBox(width: 4),
-          Text(
-            TextFmt.roomCount(hot),
-            style: const TextStyle(
-              color: AppColors.white,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          4.hGap,
+          CMText.text(TextFmt.roomCount(hot)).setSpSize(13).setWeight(.w600),
         ],
       ),
     );
@@ -320,26 +288,20 @@ class RoomTopBar extends StatelessWidget {
   }
 
   Widget _pill({VoidCallback? onTap, required Widget child}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: _chip.w,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.black30,
-          borderRadius: BorderRadius.circular(_chip / 2),
-        ),
-        child: child,
-      ),
-    );
+    return CmWidget(child: child)
+        .setSize(height: _chip.w)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 8))
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.black30)
+        .setRadius(_chip / 2)
+        .setOnTap(onTap);
   }
 
   /// Bulletin 与 More Rooms 之间的额外胶囊，前面各带 8 间距。
   List<Widget> _spacedExtraPills() {
     final widgets = <Widget>[];
     for (final pill in extraPills) {
-      widgets.add(const SizedBox(width: 8));
+      widgets.add(8.hGap);
       widgets.add(pill);
     }
     return widgets;

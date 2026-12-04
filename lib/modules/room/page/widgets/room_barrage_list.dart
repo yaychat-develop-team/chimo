@@ -4,9 +4,12 @@ import 'package:get/get.dart';
 import '../../../../app/app_jumper.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../logic/barrage_logic.dart';
 import 'room_message_item.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 公屏。不在底部时累计未读，点「新消息」回到最新一条。
 class RoomBarrageList extends StatefulWidget {
@@ -128,41 +131,33 @@ class _RoomBarrageListState extends State<RoomBarrageList> {
           Positioned(
             left: 12,
             bottom: 4,
-            child: GestureDetector(
-              onTap: _jumpLatest,
-              child: Container(
-                height: 26,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '$_unread New Messages',
-                      style: const TextStyle(
-                        color: AppColors.green00D68F,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+            child:
+                CmWidget(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CMText.text(
+                            '$_unread New Messages',
+                          ).setSpSize(12).setWeight(.w600).setColor(AppColors.green00D68F),
+                          4.hGap,
+                          Transform.rotate(
+                            angle: 1.5707963,
+                            child: Chimo.image(
+                              AppAssets.roomArrowRight,
+                              width: 8,
+                              height: 12,
+                              color: AppColors.green00D68F,
+                              colorBlendMode: BlendMode.srcIn,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    Transform.rotate(
-                      angle: 1.5707963,
-                      child: Chimo.image(
-                        AppAssets.roomArrowRight,
-                        width: 8,
-                        height: 12,
-                        color: AppColors.green00D68F,
-                        colorBlendMode: BlendMode.srcIn,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                    )
+                    .setSize(height: 26)
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 12))
+                    .setBackground(AppColors.white)
+                    .setRadius(13)
+                    .setOnTap(_jumpLatest),
           ),
       ],
     );

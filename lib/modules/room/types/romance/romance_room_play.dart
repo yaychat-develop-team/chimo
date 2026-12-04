@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import '../../../../app/chimo_api.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../logic/mic_logic.dart';
 import '../../play/room_play.dart';
@@ -90,35 +92,25 @@ class RomanceInviteHostSlot extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.only(top: 8.w, bottom: 4.w),
         child: Center(
-          child: GestureDetector(
-            onTap: () => _invite(room),
-            child: Container(
-              padding: EdgeInsets.all(4.w),
-              decoration: BoxDecoration(
-                color: AppColors.white10,
-                borderRadius: BorderRadius.circular(18.w),
-              ),
-              child: Container(
-                width: 136.w,
-                height: 32.w,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.w),
-                  gradient: const LinearGradient(
-                    colors: [AppColors.pinkFC5CC6, AppColors.pinkFC475F],
-                  ),
-                ),
-                child: Text(
-                  'Invite the Host',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          child:
+              CmWidget(
+                    child: Container(
+                      width: 136.w,
+                      height: 32.w,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16.w),
+                        gradient: const LinearGradient(
+                          colors: [AppColors.pinkFC5CC6, AppColors.pinkFC475F],
+                        ),
+                      ),
+                      child: CMText.text('Invite the Host').setSpSize(13).setWeight(.w600),
+                    ),
+                  )
+                  .setPadding(EdgeInsets.all(4.w))
+                  .setBackground(AppColors.white10)
+                  .setRadius(18.w)
+                  .setOnTap(() => _invite(room)),
         ),
       );
     });

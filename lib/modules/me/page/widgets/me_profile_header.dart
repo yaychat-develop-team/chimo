@@ -1,14 +1,18 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import '../../../../common/extensions/wire_view.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../../../common/utils/app_toast.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 上方头像；下方一行：左侧名称 + ID，右侧 My Profile。
 class MeProfileHeader extends StatelessWidget {
@@ -46,12 +50,10 @@ class MeProfileHeader extends StatelessWidget {
                     if (profile.avatarAudit.trim().isNotEmpty)
                       ColoredBox(
                         color: Colors.black.withValues(alpha: 0.5),
-                        child: const Center(
-                          child: Text(
+                        child: Center(
+                          child: CMText.text(
                             'Under review',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white, fontSize: 12, height: 1.1),
-                          ),
+                          ).setSpSize(12).setHeight(1.1).setTextAlign(.center),
                         ),
                       ),
                   ],
@@ -59,7 +61,7 @@ class MeProfileHeader extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          12.vGap,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -67,69 +69,45 @@ class MeProfileHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      profile.nickname.isEmpty ? 'User' : profile.nickname,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.w800,
-                        height: 1.1,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: () => _copyId(context),
-                      behavior: HitTestBehavior.opaque,
+                    CMText.text(profile.nickname.isEmpty ? 'User' : profile.nickname)
+                        .setSpSize(20)
+                        .setWeight(.w800)
+                        .setHeight(1.1)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                    4.vGap,
+                    CmWidget(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            'ID:${profile.uid}',
-                            style: const TextStyle(
-                              color: AppColors.gray9A9A9A,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              height: 1.2,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
+                          CMText.text('ID:${profile.uid}')
+                              .setSpSize(12)
+                              .setWeight(.w500)
+                              .setColor(AppColors.gray9A9A9A)
+                              .setHeight(1.2),
+                          4.hGap,
                           Chimo.image(AppAssets.mineCopy, width: 12, height: 12),
                         ],
                       ),
-                    ),
+                    ).setOnTap(() => _copyId(context)),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Material(
-                color: AppColors.black2A2A2A,
-                borderRadius: BorderRadius.circular(12),
-                child: InkWell(
-                  onTap: onProfileTap ?? onAvatarTap,
-                  borderRadius: BorderRadius.circular(12),
-                  child: const SizedBox(
-                    width: 84,
-                    height: 24,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'My Profile',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            height: 1,
-                          ),
-                        ),
-                        SizedBox(width: 2),
-                        Icon(Icons.chevron_right_rounded, size: 14, color: AppColors.white),
-                      ],
-                    ),
-                  ),
+              8.hGap,
+              CmButton(
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CMText.text('My Profile').setSpSize(11).setWeight(.w600).setHeight(1),
+                    2.hGap,
+                    Icon(Icons.chevron_right_rounded, size: 14, color: AppColors.white),
+                  ],
                 ),
+                width: 84,
+                height: 24,
+                background: AppColors.black2A2A2A,
+                borderRadius: BorderRadius.circular(12),
+                onTap: onProfileTap ?? onAvatarTap,
               ),
             ],
           ),

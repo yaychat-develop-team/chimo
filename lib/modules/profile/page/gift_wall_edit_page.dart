@@ -6,6 +6,8 @@ import '../../../app/chimo_api.dart';
 import '../../../common/models/server_client/gift_wall.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'widgets/gift_wall_cells.dart';
@@ -79,30 +81,32 @@ class _GiftWallEditPageState extends State<GiftWallEditPage> with SingleTickerPr
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
-                  child: Container(
-                    height: 36.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.white.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(18.w),
-                    ),
-                    child: TabBar(
-                      controller: _tabs,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      dividerColor: AppColors.transparent,
-                      indicator: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18.w),
-                        gradient: AppColors.primaryGradient,
-                      ),
-                      labelColor: AppColors.black1F2518,
-                      unselectedLabelColor: AppColors.white50,
-                      labelStyle: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
-                      unselectedLabelStyle: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
-                      tabs: const [
-                        Tab(text: 'Showcase'),
-                        Tab(text: 'Vault'),
-                      ],
-                    ),
-                  ),
+                  child:
+                      CmWidget(
+                            child: TabBar(
+                              controller: _tabs,
+                              indicatorSize: TabBarIndicatorSize.tab,
+                              dividerColor: AppColors.transparent,
+                              indicator: BoxDecoration(
+                                borderRadius: BorderRadius.circular(18.w),
+                                gradient: AppColors.primaryGradient,
+                              ),
+                              labelColor: AppColors.black1F2518,
+                              unselectedLabelColor: AppColors.white50,
+                              labelStyle: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
+                              unselectedLabelStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              tabs: const [
+                                Tab(text: 'Showcase'),
+                                Tab(text: 'Vault'),
+                              ],
+                            ),
+                          )
+                          .setSize(height: 36.w)
+                          .setBackground(AppColors.white.withValues(alpha: 0.06))
+                          .setRadius(18.w),
                 ),
                 Expanded(
                   child: TabBarView(
@@ -132,9 +136,7 @@ class _GiftWallEditPageState extends State<GiftWallEditPage> with SingleTickerPr
     required void Function(int id) onToggle,
   }) {
     if (items.isEmpty) {
-      return const Center(
-        child: Text('No gifts', style: TextStyle(color: AppColors.white60)),
-      );
+      return Center(child: CMText.text('No gifts').setColor(AppColors.white60));
     }
     return GridView.builder(
       padding: EdgeInsets.fromLTRB(10.w, 20.w, 10.w, 20.w),

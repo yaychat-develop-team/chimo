@@ -4,9 +4,12 @@ import 'package:get/get.dart';
 
 import '../../../common/models/server_client/common/car.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_image.dart';
 import '../logic/mine_cars_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 座驾续期弹层。对齐 joyride `CarportBottomSheetWidget`。
 class CarRenewSheet extends StatelessWidget {
@@ -35,18 +38,10 @@ class CarRenewSheet extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Center(
-                  child: Text(
-                    'Battery Life',
-                    style: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                SizedBox(height: 20.w),
-                const Text(
-                  'Extend the validity of your mount.',
-                  style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w400),
-                ),
-                SizedBox(height: 10.w),
+                Center(child: CMText.text('Battery Life').setSpSize(16).setWeight(.w600)),
+                20.vGap,
+                CMText.text('Extend the validity of your mount.').setSpSize(14).setWeight(.w400),
+                10.vGap,
                 Row(
                   children: [
                     ClipRRect(
@@ -61,36 +56,25 @@ class CarRenewSheet extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(width: 15.w),
+                    15.hGap,
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            meta.name,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
+                          CMText.text(meta.name).setSpSize(16).setWeight(.w600),
+                          6.vGap,
                           if (expireText.isNotEmpty)
-                            Text(
+                            CMText.text(
                               'Valid until: $expireText',
-                              style: const TextStyle(color: AppColors.white70, fontSize: 12),
-                            ),
+                            ).setSpSize(12).setColor(AppColors.white70),
                         ],
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 20.w),
-                const Text(
-                  'Battery life days',
-                  style: TextStyle(color: AppColors.white, fontSize: 14),
-                ),
-                SizedBox(height: 10.w),
+                20.vGap,
+                CMText.text('Battery life days').setSpSize(14),
+                10.vGap,
                 Obx(() {
                   final selectedId = logic.selectedPlan.value?.id;
                   return Wrap(
@@ -113,20 +97,13 @@ class CarRenewSheet extends StatelessWidget {
                                   ? Border.all(color: AppColors.green1CFF8A)
                                   : null,
                             ),
-                            child: Text(
-                              '${plan.days} days',
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                            child: CMText.text('${plan.days} days').setSpSize(16).setWeight(.w600),
                           ),
                         ),
                     ],
                   );
                 }),
-                SizedBox(height: 24.w),
+                24.vGap,
               ],
             ),
           ),
@@ -152,56 +129,40 @@ class CarRenewSheet extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          '$price Coins',
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
+                        CMText.text('$price Coins').setSpSize(16).setWeight(.w600),
+                        2.vGap,
+                        CMText.text(
                           'Battery life $days days',
-                          style: const TextStyle(color: AppColors.white70, fontSize: 12),
-                        ),
+                        ).setSpSize(12).setColor(AppColors.white70),
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    onTap: plan == null || logic.acting.value
-                        ? null
-                        : () async {
-                            final ok = await logic.renew(car);
-                            if (ok && context.mounted) Get.back();
-                          },
-                    child: Container(
-                      width: 136.w,
-                      height: 42.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AppColors.green1CFF8A,
-                        borderRadius: BorderRadius.circular(21.w),
+                  CmWidget(
+                        child: logic.acting.value
+                            ? SizedBox(
+                                width: 18.w,
+                                height: 18.w,
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.black,
+                                ),
+                              )
+                            : CMText.text(
+                                'Renew',
+                              ).setSpSize(15).setWeight(.w700).setColor(AppColors.black),
+                      )
+                      .setSize(width: 136.w, height: 42.w)
+                      .setAlignment(Alignment.center)
+                      .setBackground(AppColors.green1CFF8A)
+                      .setRadius(21.w)
+                      .setOnTap(
+                        plan == null || logic.acting.value
+                            ? null
+                            : () async {
+                                final ok = await logic.renew(car);
+                                if (ok && context.mounted) Get.back();
+                              },
                       ),
-                      child: logic.acting.value
-                          ? SizedBox(
-                              width: 18.w,
-                              height: 18.w,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.black,
-                              ),
-                            )
-                          : const Text(
-                              'Renew',
-                              style: TextStyle(
-                                color: AppColors.black,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                    ),
-                  ),
                 ],
               ),
             );

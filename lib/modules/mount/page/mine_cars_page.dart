@@ -1,3 +1,5 @@
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,6 +8,7 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/common/car.pb.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/time_fmt.dart';
@@ -16,6 +19,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../logic/mine_cars_logic.dart';
 import '../widgets/car_renew_sheet.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的车库 / Mount。对齐 joyride `MineCarsPage`。
 class MineCarsPage extends StatefulWidget {
@@ -56,19 +60,13 @@ class _MineCarsPageState extends State<MineCarsPage> {
           fontSize: 17,
           fontWeight: FontWeight.w700,
         ),
-        trailing: TextButton(
-          onPressed: () async {
+        trailing: CmButton(
+          CMText.text('Knapsack').setSpSize(14).setWeight(.w600).setColor(AppColors.green1CFF8A),
+          padding: const EdgeInsets.all(12),
+          onTap: () async {
             await AppJumper.toMountKnapsack();
             await logic.load();
           },
-          child: const Text(
-            'Knapsack',
-            style: TextStyle(
-              color: AppColors.green1CFF8A,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
         ),
       ),
       body: Column(
@@ -98,7 +96,7 @@ class _MineCarsPageState extends State<MineCarsPage> {
       slivers: [
         SliverList.separated(
           itemCount: logic.cars.length,
-          separatorBuilder: (_, _) => SizedBox(height: 16.w),
+          separatorBuilder: (_, _) => 16.vGap,
           itemBuilder: (context, index) => _CarTile(
             car: logic.cars[index],
             onDrive: () => logic.drive(logic.cars[index]),
@@ -133,26 +131,20 @@ class _MineCarsPageState extends State<MineCarsPage> {
                 padding: EdgeInsets.only(bottom: 8.w),
                 child: Align(
                   alignment: Alignment.centerRight,
-                  child: Text(
+                  child: CMText.text(
                     '${logic.couponCount.value} free car lucky draw!',
-                    style: const TextStyle(
-                      color: Color(0xFFFFE43A),
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  ).setSpSize(10).setWeight(.w500).setColor(Color(0xFFFFE43A)),
                 ),
               );
             }),
-            GestureDetector(
-              onTap: () async {
-                // 对齐 joyride：`BlindBoxMainPage.show(refer: "garage")`，返回后刷新车库与券。
-                await AppJumper.toMountBlindBox(refer: 'garage');
-                if (!mounted) return;
-                await logic.load();
-              },
+            CmWidget(
               child: Chimo.image(AppAssets.mountBanner, width: 343.w, fit: BoxFit.fitWidth),
-            ),
+            ).setOnTap(() async {
+              // 对齐 joyride：`BlindBoxMainPage.show(refer: "garage")`，返回后刷新车库与券。
+              await AppJumper.toMountBlindBox(refer: 'garage');
+              if (!mounted) return;
+              await logic.load();
+            }),
           ],
         ),
       ),
@@ -184,7 +176,10 @@ class _CarTile extends StatelessWidget {
       height: 136.w,
       padding: EdgeInsets.only(left: 16.w, top: 30.w, right: 16.w),
       decoration: BoxDecoration(
-        image: DecorationImage(image: AppImage.providerOf(AppAssets.mountCardBg)!, fit: BoxFit.fill),
+        image: DecorationImage(
+          image: AppImage.providerOf(AppAssets.mountCardBg)!,
+          fit: BoxFit.fill,
+        ),
       ),
       child: Row(
         children: [
@@ -200,7 +195,7 @@ class _CarTile extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 10.w),
+          10.hGap,
           Expanded(
             child: SizedBox(
               height: 88.w,
@@ -210,29 +205,22 @@ class _CarTile extends StatelessWidget {
                   Row(
                     children: [
                       Flexible(
-                        child: Text(
+                        child: CMText.text(
                           meta.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(16).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                       ),
-                      SizedBox(width: 4.w),
+                      4.hGap,
                       _CarLevelBadge(level: meta.level),
                     ],
                   ),
-                  SizedBox(height: 4.w),
+                  4.vGap,
                   if (expireText.isNotEmpty)
-                    Text(
-                      expireText,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: AppColors.white70, fontSize: 12.sp, height: 1.2),
-                    ),
+                    CMText.text(expireText)
+                        .setSpSize(12)
+                        .setColor(AppColors.white70)
+                        .setHeight(1.2)
+                        .setMaxLines(2)
+                        .setOverflow(.ellipsis),
                   const Spacer(),
                   Stack(
                     alignment: Alignment.centerLeft,
@@ -252,14 +240,9 @@ class _CarTile extends StatelessWidget {
                                 fit: BoxFit.fill,
                               ),
                             ),
-                            child: Text(
+                            child: CMText.text(
                               driveLabel,
-                              style: const TextStyle(
-                                color: Color(0xFFFCBE00),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            ).setSpSize(12).setWeight(.w500).setColor(Color(0xFFFCBE00)),
                           ),
                         ),
                       ),
@@ -279,14 +262,9 @@ class _CarTile extends StatelessWidget {
                                 fit: BoxFit.fill,
                               ),
                             ),
-                            child: const Text(
+                            child: CMText.text(
                               'Battery',
-                              style: TextStyle(
-                                color: Color(0xFF111111),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            ).setSpSize(12).setWeight(.w500).setColor(Color(0xFF111111)),
                           ),
                         ),
                       ),

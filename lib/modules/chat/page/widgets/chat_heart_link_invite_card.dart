@@ -3,18 +3,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/im/im_custom_payload.dart';
-import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../heart_link/widgets/heart_link_invite_notice.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Heart Link IM 邀请气泡。对齐 oumi `CustomHtInviteItem` / `CustomHtInviteGsItem`。
 class ChatHeartLinkInviteCard extends StatelessWidget {
-  const ChatHeartLinkInviteCard({
-    super.key,
-    required this.payload,
-    required this.isSelf,
-  });
+  const ChatHeartLinkInviteCard({super.key, required this.payload, required this.isSelf});
 
   final ImHeartLinkInvitePayload payload;
   final bool isSelf;
@@ -41,18 +38,12 @@ class ChatHeartLinkInviteCard extends StatelessWidget {
       padding: EdgeInsets.only(top: 12.w, left: 16.w, right: 16.w, bottom: 14.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        image: DecorationImage(
-          image: AppImage.providerOf(AppAssets.htInfoBg)!,
-          fit: BoxFit.fill,
-        ),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.htInfoBg)!, fit: BoxFit.fill),
       ),
       child: Column(
         children: [
-          Text(
-            'Match Found!',
-            style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
-          ),
-          SizedBox(height: 12.w),
+          CMText.text('Match Found!').setSpSize(12).setWeight(.w600),
+          12.vGap,
           HeartLinkInviteMatchPair(info: payload.info, small: true),
           const Spacer(),
           HeartLinkInviteActionBtn(
@@ -74,18 +65,13 @@ class ChatHeartLinkInviteCard extends StatelessWidget {
       padding: EdgeInsets.only(top: 20.w, left: 10.w, right: 10.w, bottom: 12.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        image: DecorationImage(
-          image: AppImage.providerOf(AppAssets.htInfoBg)!,
-          fit: BoxFit.fill,
-        ),
+        image: DecorationImage(image: AppImage.providerOf(AppAssets.htInfoBg)!, fit: BoxFit.fill),
       ),
       child: Column(
         children: [
-          Text(
+          CMText.text(
             'The host invites you to join the Heartlink Room. Join now to interact with the audience!',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
-          ),
+          ).setSpSize(12).setWeight(.w600).setTextAlign(.center),
           const Spacer(),
           HeartLinkInviteActionBtn(
             label: 'Chat Now',

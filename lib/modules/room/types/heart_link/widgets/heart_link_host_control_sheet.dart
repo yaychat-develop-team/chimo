@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,8 @@ import '../../../../../common/extensions/wire_view.dart';
 import '../../../../../common/models/server_client/heart_link.pb.dart';
 import '../../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/gender_age_chip.dart';
@@ -16,6 +19,7 @@ import '../logic/heart_link_logic.dart';
 import 'heart_link_gs_pool_page.dart';
 import 'package:chimo/common/widgets/app_image.dart';
 import '../../../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Host Control
 abstract final class HeartLinkHostControlSheet {
@@ -142,18 +146,14 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              CMText.text(
                 'Mic Reminder',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.black, fontSize: 18, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 12),
-              const Text(
+              ).setSpSize(18).setWeight(.w700).setColor(AppColors.black).setTextAlign(.center),
+              12.vGap,
+              CMText.text(
                 'Are you sure you want to bring this user on mic?',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.gray6E6E6E, fontSize: 14, height: 1.4),
-              ),
-              const SizedBox(height: 22),
+              ).setSpSize(14).setColor(AppColors.gray6E6E6E).setHeight(1.4).setTextAlign(.center),
+              22.vGap,
               Row(
                 children: [
                   Expanded(
@@ -165,7 +165,7 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
                       onTap: () => Get.back(result: false),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  12.hGap,
                   Expanded(
                     child: _Btn(
                       label: 'Confirm',
@@ -208,7 +208,7 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
           ? HeartLinkGsPoolPanel(onBack: () => setState(() => _showPool = false))
           : Column(
               children: [
-                const SizedBox(height: 12),
+                12.vGap,
                 if (widget.privateRoom) _privateHeader() else _tabsHeader(),
                 Expanded(
                   child: _loading
@@ -248,7 +248,7 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
     // 对齐 oumi `HtManageUserWidget`：JRTabBar + home_page_tab_indicator。
     return Row(
       children: [
-        const SizedBox(width: 34),
+        34.hGap,
         Expanded(
           child: SizedBox(
             height: 44,
@@ -278,13 +278,9 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
             ),
           ),
         ),
-        GestureDetector(
-          onTap: _refresh,
-          child: Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Chimo.image(AppAssets.htRefresh, width: 18, height: 18),
-          ),
-        ),
+        CmWidget(
+          child: Chimo.image(AppAssets.htRefresh, width: 18, height: 18),
+        ).setPadding(const EdgeInsets.only(right: 16)).setOnTap(_refresh),
       ],
     );
   }
@@ -294,18 +290,16 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
       padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
       child: Row(
         children: [
-          IconButton(
-            onPressed: () => Get.back(),
-            icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.white, size: 18),
+          CmButton(
+            const Icon(Icons.arrow_back_ios_new, color: AppColors.white, size: 18),
+            width: 48,
+            height: 48,
+            onTap: () => Get.back(),
           ),
-          const Expanded(
-            child: Text(
-              'Heartie Room',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w700),
-            ),
+          Expanded(
+            child: CMText.text('Heartie Room').setSpSize(16).setWeight(.w700).setTextAlign(.center),
           ),
-          const SizedBox(width: 48),
+          48.hGap,
         ],
       ),
     );
@@ -350,12 +344,10 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        const Text(
+        CMText.text(
           'Pick two users to join and Heartie Relation',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 12, height: 1.35),
-        ),
-        const SizedBox(height: 12),
+        ).setSpSize(12).setColor(AppColors.gray9A9A9A).setHeight(1.35).setTextAlign(.center),
+        12.vGap,
         for (final u in users) _selectRow(u),
       ],
     );
@@ -403,7 +395,7 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
               circle: true,
               fallbackAsset: AppAssets.avatarPlace,
             ),
-            const SizedBox(width: 10),
+            10.hGap,
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -412,28 +404,18 @@ class _HostControlBodyState extends State<_HostControlBody> with SingleTickerPro
                   Row(
                     children: [
                       Flexible(
-                        child: Text(
+                        child: CMText.text(
                           name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                       ),
                       if (user != null && user.genderKnown) ...[
-                        const SizedBox(width: 4),
+                        4.hGap,
                         GenderAgeChip(isMale: user.male, age: user.age),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'ID: $uid',
-                    style: const TextStyle(color: AppColors.gray9A9A9A, fontSize: 11),
-                  ),
+                  4.vGap,
+                  CMText.text('ID: $uid').setSpSize(11).setColor(AppColors.gray9A9A9A),
                 ],
               ),
             ),
@@ -486,13 +468,10 @@ class _GuestsPage extends StatelessWidget {
             child: _ExpandPoolBtn(onTap: onExpand),
           ),
         ),
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
-            child: Text(
-              'Current On Mic',
-              style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w600),
-            ),
+            child: CMText.text('Current On Mic').setSpSize(14).setWeight(.w600),
           ),
         ),
         SliverToBoxAdapter(
@@ -540,7 +519,7 @@ class _GuestsPage extends StatelessWidget {
             );
           }, childCount: list.length),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        SliverToBoxAdapter(child: 24.vGap),
       ],
     );
   }
@@ -567,13 +546,10 @@ class _AudiencePage extends StatelessWidget {
     final offMic = d?.roomUser ?? const <HeartiesInfo>[];
     return CustomScrollView(
       slivers: [
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
-            child: Text(
-              'Current On Mic',
-              style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w600),
-            ),
+            child: CMText.text('Current On Mic').setSpSize(14).setWeight(.w600),
           ),
         ),
         SliverToBoxAdapter(
@@ -597,16 +573,13 @@ class _AudiencePage extends StatelessWidget {
             ),
           ),
         ),
-        const SliverToBoxAdapter(
-          child: ColoredBox(color: AppColors.black0F0F0F, child: SizedBox(height: 10)),
+        SliverToBoxAdapter(
+          child: ColoredBox(color: AppColors.black0F0F0F, child: 10.vGap),
         ),
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
-            child: Text(
-              'Off Mic',
-              style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w600),
-            ),
+            child: CMText.text('Off Mic').setSpSize(14).setWeight(.w600),
           ),
         ),
         SliverList(
@@ -624,7 +597,7 @@ class _AudiencePage extends StatelessWidget {
             );
           }, childCount: offMic.length),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        SliverToBoxAdapter(child: 24.vGap),
       ],
     );
   }
@@ -637,27 +610,19 @@ class _ExpandPoolBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 42.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.white.withValues(alpha: 0.04),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.add, size: 24, color: AppColors.white, fontWeight: .bold),
-            // SizedBox(width: 4),
-            Text(
-              'Expand my guest pool',
-              style: TextStyle(color: AppColors.white, fontSize: 14, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
+    return CmButton(
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.add, size: 24, color: AppColors.white, fontWeight: .bold),
+          // 4.hGap,
+          CMText.text('Expand my guest pool').setSpSize(14).setWeight(.w500),
+        ],
       ),
+      height: 42,
+      background: AppColors.white.withValues(alpha: 0.04),
+      borderRadius: BorderRadius.circular(12),
+      onTap: onTap,
     );
   }
 }
@@ -695,10 +660,10 @@ class _EmptyOnMic extends StatelessWidget {
       height: 78,
       child: Row(
         children: [
-          const SizedBox(width: 12),
+          12.hGap,
           Chimo.image(AppAssets.roomSeatEmpty, width: 48, height: 48, color: Colors.white),
-          const SizedBox(width: 10),
-          const Text('No Guests', style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 14)),
+          10.hGap,
+          CMText.text('No Guests').setSpSize(14).setColor(AppColors.gray9A9A9A),
         ],
       ),
     );
@@ -713,39 +678,27 @@ class _GuestSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 42,
-      width: 304,
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: AppColors.rgba(236, 237, 255, 0.04),
-        borderRadius: BorderRadius.circular(21),
-      ),
-      child: Row(children: [_item('In-Room Guests', 0), _item('Off-Room Guests', 1)]),
-    );
+    return CmWidget(child: Row(children: [_item('In-Room Guests', 0), _item('Off-Room Guests', 1)]))
+        .setSize(width: 304, height: 42)
+        .setPadding(const EdgeInsets.all(3))
+        .setBackground(AppColors.rgba(236, 237, 255, 0.04))
+        .setRadius(21);
   }
 
   Widget _item(String label, int i) {
     final active = index == i;
     return Expanded(
-      child: GestureDetector(
-        onTap: () => onChanged(i),
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? AppColors.rgba(255, 255, 255, 0.16) : AppColors.transparent,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: active ? AppColors.white : AppColors.gray9A9A9A,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
+      child:
+          CmWidget(
+                child: CMText.text(label)
+                    .setSpSize(12)
+                    .setWeight(.w600)
+                    .setColor(active ? AppColors.white : AppColors.gray9A9A9A),
+              )
+              .setAlignment(Alignment.center)
+              .setBackground(active ? AppColors.rgba(255, 255, 255, 0.16) : AppColors.transparent)
+              .setRadius(18)
+              .setOnTap(() => onChanged(i)),
     );
   }
 }
@@ -810,7 +763,7 @@ class _UserItem extends StatelessWidget {
                 circle: true,
                 fallbackAsset: AppAssets.avatarPlace,
               ),
-              const SizedBox(width: 10),
+              10.hGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -818,43 +771,34 @@ class _UserItem extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: Text(
+                          child: CMText.text(
                             name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                         ),
                         if (user != null && user.genderKnown) ...[
-                          const SizedBox(width: 4),
+                          4.hGap,
                           GenderAgeChip(isMale: user.male, age: user.age),
                         ],
                         if (user != null && (user.vipSmallIcon ?? '').isNotEmpty) ...[
-                          const SizedBox(width: 4),
+                          4.hGap,
                           Chimo.image(user.vipSmallIcon!, width: 18, height: 18),
                         ],
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _statusLine(uid, invited),
-                      style: TextStyle(
-                        color: status == _UserStatus.offRoom && (user?.online ?? false)
-                            ? AppColors.green00F875
-                            : AppColors.gray9A9A9A,
-                        fontSize: 12,
-                      ),
-                    ),
+                    4.vGap,
+                    CMText.text(_statusLine(uid, invited))
+                        .setSpSize(12)
+                        .setColor(
+                          status == _UserStatus.offRoom && (user?.online ?? false)
+                              ? AppColors.green00F875
+                              : AppColors.gray9A9A9A,
+                        ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          10.vGap,
           Container(
             height: 1,
             decoration: BoxDecoration(
@@ -867,7 +811,7 @@ class _UserItem extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 6),
+          6.vGap,
           _actions(uid, invited),
         ],
       ),
@@ -914,7 +858,7 @@ class _UserItem extends StatelessWidget {
                 onTap: () => onKick(uid),
               ),
             ),
-            const SizedBox(width: 10),
+            10.hGap,
             Expanded(
               child: _Btn(
                 label: 'Turn off mic',
@@ -938,7 +882,7 @@ class _UserItem extends StatelessWidget {
                 onTap: () => onKick(uid),
               ),
             ),
-            const SizedBox(width: 10),
+            10.hGap,
             Expanded(
               child: _Btn(
                 label: 'Bring to Mic',
@@ -1006,23 +950,15 @@ class _Btn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(label).setSpSize(11).setWeight(.w600).setColor(textColor),
+      width: width,
+      height: height,
+      background: fill,
+      gradient: gradient,
+      borderRadius: BorderRadius.circular(height.w / 2),
+      border: border == null ? null : Border.all(color: border!),
       onTap: onTap,
-      child: Container(
-        height: height,
-        width: width,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: gradient == null ? fill : null,
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(height / 2),
-          border: border == null ? null : Border.all(color: border!),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(color: textColor, fontSize: 11, fontWeight: FontWeight.w600),
-        ),
-      ),
     );
   }
 }

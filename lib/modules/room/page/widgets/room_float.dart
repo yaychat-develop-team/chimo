@@ -11,6 +11,7 @@ import '../../../../common/widgets/app_image.dart';
 import '../../logic/mic_logic.dart';
 import '../../service/room_service.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 最小化后的浮窗。对齐 Oumi：可拖动的房间封面，底部音浪，右上角关闭。
 class RoomFloat extends StatefulWidget {
@@ -177,11 +178,9 @@ class _RoomFloatState extends State<RoomFloat> with TickerProviderStateMixin {
               Positioned(
                 right: 0,
                 top: 0,
-                child: GestureDetector(
-                  onTap: () => _close(service),
-                  behavior: HitTestBehavior.opaque,
+                child: CmWidget(
                   child: Chimo.image(AppAssets.roomFloatClose, width: 18, height: 18),
-                ),
+                ).setOnTap(() => _close(service)),
               ),
             ],
           ),

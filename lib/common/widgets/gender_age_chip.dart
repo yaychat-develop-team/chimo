@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants/app_assets.dart';
 import '../theme/app_colors.dart';
+import 'package:chimo/common/theme/cm_text.dart';
 
 /// 性别 + 年龄小胶囊。男蓝女粉。
 class GenderAgeChip extends StatelessWidget {
@@ -32,10 +33,7 @@ class GenderAgeChip extends StatelessWidget {
               height: 16.w,
             ),
             // const SizedBox(width: 3),
-            Text(
-              '$age',
-              style: TextStyle(color: Colors.white, fontSize: 11.sp, fontWeight: FontWeight.w700),
-            ),
+            CMText.text('$age').setSpSize(11).setWeight(.w700),
           ],
         ),
       ),

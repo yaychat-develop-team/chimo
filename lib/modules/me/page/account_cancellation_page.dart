@@ -1,4 +1,3 @@
-import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -6,9 +5,12 @@ import '../../../app/app_jumper.dart';
 import '../../../app/chimo_api.dart';
 import '../../../common/constants/app_links.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 注销账号协议页（对齐 forya AccountCancellationPage）。
 class AccountCancellationPage extends StatefulWidget {
@@ -82,15 +84,15 @@ class _AccountCancellationPageState extends State<AccountCancellationPage> {
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               itemCount: _sections.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 22),
+              separatorBuilder: (_, _) => 22.vGap,
               itemBuilder: (context, index) {
                 final section = _sections[index];
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(section.question, style: AppText.title.copyWith(height: 1.35)),
-                    const SizedBox(height: 8),
-                    Text(section.answer, style: AppText.body.copyWith(height: 1.45)),
+                    CMText.text(section.question, style: CMText.darkTitle.copyWith(height: 1.35)),
+                    8.vGap,
+                    CMText.text(section.answer, style: CMText.body.copyWith(height: 1.45)),
                   ],
                 );
               },
@@ -103,24 +105,27 @@ class _AccountCancellationPageState extends State<AccountCancellationPage> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    InkWell(
-                      onTap: () => setState(() => _agreed = !_agreed),
+                    CmWidget(
                       child: Icon(
                         _agreed ? Icons.check_circle : Icons.radio_button_unchecked,
                         size: 18,
                         color: _agreed ? AppColors.green00F875 : AppColors.gray9A9A9A,
                       ),
-                    ),
+                    ).setOnTap(() => setState(() => _agreed = !_agreed)),
                     Expanded(child: _InstructionsLink(onOpen: _openInstructions)),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Chimo.s.primaryButton(
-                  label: 'Apply for account cancellation',
-                  onTap: _submit,
+                16.vGap,
+                CmButton(
+                  CMText.text(
+                    'Apply for account cancellation',
+                  ).setSpSize(17).setWeight(.w700).setColor(Colors.black),
+                  height: 54,
+                  width: double.infinity,
+                  background: _agreed ? AppColors.green00D68F : AppColors.grayE8E8E8,
+                  borderRadius: BorderRadius.circular(27),
                   enabled: _agreed && !_submitting,
-                  loading: _submitting,
-                  color: _agreed ? AppColors.green00D68F : AppColors.grayE8E8E8,
+                  onTap: _submit,
                 ),
               ],
             ),

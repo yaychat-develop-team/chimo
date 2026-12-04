@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../logic/chat_voice_playback.dart';
 
 /// 以私聊实现为基准，两边的差异只剩一个参数：[locked] —— 群聊未加入时点了
@@ -117,26 +118,16 @@ class _ChatVoiceBubbleState extends State<ChatVoiceBubble> with SingleTickerProv
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             if (expired)
-              const Expanded(
-                child: Text(
+              Expanded(
+                child: CMText.text(
                   'Voice expired',
-                  style: TextStyle(
-                    color: AppColors.gray6E6E6E,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                ).setSpSize(12).setWeight(.w600).setColor(AppColors.gray6E6E6E),
               )
             else ...[
               _VoiceBarsIcon(playing: playing, animation: _waveController),
-              Text(
+              CMText.text(
                 '${displaySeconds > 0 ? displaySeconds : widget.seconds}s',
-                style: const TextStyle(
-                  color: AppColors.black111111,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              ).setSpSize(13).setWeight(.w500).setColor(AppColors.black111111),
             ],
           ],
         ),

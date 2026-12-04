@@ -11,6 +11,7 @@ import '../modules/auth/page/login_page.dart';
 import '../modules/auth/page/profile_setup_page.dart';
 import '../modules/root/page/root_tab_page.dart';
 import 'main_init.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Chimo 根组件：[GetMaterialApp] 一层。
 ///
@@ -63,7 +64,7 @@ class _ChimoAppState extends State<ChimoApp> {
           ),
           const Spacer(),
           Chimo.image(AppAssets.splashSlogan, height: 15, fit: BoxFit.contain),
-          SizedBox(height: 54 + bottom),
+          (54 + bottom).vGap,
         ],
       );
     }

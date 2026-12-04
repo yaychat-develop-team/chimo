@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,12 +10,15 @@ import '../../../../common/extensions/wire_view.dart';
 import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../../chat/logic/chats_list_logic.dart';
 import '../../../chat/model/conversation_model.dart';
 import '../../service/room_service.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 
 /// 分享房间。UI 对齐 Cosmic Lounge；能力对齐 joyride `RoomSharePage`。
 Future<void> showRoomShareSheet() {
@@ -196,16 +200,15 @@ class _RoomShareSheetState extends State<_RoomShareSheet> {
                 final list = tab == _ShareTab.recent ? _recent.toList() : _friends.toList();
                 if (list.isEmpty) {
                   return Center(
-                    child: Text(
+                    child: CMText.text(
                       tab == _ShareTab.recent ? 'No recent chats' : 'No friends yet',
-                      style: TextStyle(color: AppColors.gray9A9A9A, fontSize: 14.sp),
-                    ),
+                    ).setSpSize(14).setColor(AppColors.gray9A9A9A),
                   );
                 }
                 return ListView.separated(
                   padding: EdgeInsets.fromLTRB(16.w, 8.w, 16.w, 16.w + bottom),
                   itemCount: list.length,
-                  separatorBuilder: (_, _) => SizedBox(height: 10.w),
+                  separatorBuilder: (_, _) => 10.vGap,
                   itemBuilder: (context, index) {
                     final item = list[index];
                     return _ShareRow(
@@ -232,22 +235,14 @@ class _RoomShareSheetState extends State<_RoomShareSheet> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Text(
-              'Share Room',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 17.sp,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
+            CMText.text('Share Room').setSpSize(17).setWeight(.w700).setHeight(1.2),
             Align(
               alignment: Alignment.centerRight,
-              child: IconButton(
-                onPressed: AppJumper.back,
-                padding: EdgeInsets.all(8.w),
-                constraints: BoxConstraints(minWidth: 36.w, minHeight: 36.w),
-                icon: Icon(Icons.close, color: AppColors.gray8A8A8A, size: 22.w),
+              child: CmButton(
+                Icon(Icons.close, color: AppColors.gray8A8A8A, size: 22.w),
+                width: 36,
+                height: 36,
+                onTap: AppJumper.back,
               ),
             ),
           ],
@@ -273,7 +268,7 @@ class _RoomShareSheetState extends State<_RoomShareSheet> {
                 ),
               ),
             ),
-            SizedBox(width: 28.w),
+            28.hGap,
             Flexible(
               child: Center(
                 child: _TabChip(
@@ -299,36 +294,23 @@ class _TabChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: EdgeInsets.only(top: 8.w, bottom: 10.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: selected ? AppColors.white : AppColors.gray9A9A9A,
-                fontSize: 15.sp,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                height: 1.2,
-              ),
-            ),
-            SizedBox(height: 8.w),
-            Container(
-              width: 28.w,
-              height: 3.w,
-              decoration: BoxDecoration(
-                color: selected ? AppColors.green29EEAA : Colors.transparent,
-                borderRadius: BorderRadius.circular(2.r),
-              ),
-            ),
-          ],
-        ),
+    return CmWidget(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CMText.text(label)
+              .setSpSize(15)
+              .setWeight(selected ? FontWeight.w700 : FontWeight.w500)
+              .setColor(selected ? AppColors.white : AppColors.gray9A9A9A)
+              .setHeight(1.2),
+          8.vGap,
+          CmWidget()
+              .setSize(width: 28.w, height: 3.w)
+              .setBackground(selected ? AppColors.green29EEAA : Colors.transparent)
+              .setRadius(2.r),
+        ],
       ),
-    );
+    ).setPadding(EdgeInsets.only(top: 8.w, bottom: 10.w)).setOnTap(onTap);
   }
 }
 
@@ -347,49 +329,36 @@ class _ShareRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Row(
-        children: [
-          _AvatarWithGender(url: target.avatar, isMale: target.isMale),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  target.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
+    return CmWidget(
+          child: Row(
+            children: [
+              _AvatarWithGender(url: target.avatar, isMale: target.isMale),
+              12.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text(target.name)
+                        .setSpSize(15)
+                        .setWeight(.w600)
+                        .setHeight(1.2)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                    4.vGap,
+                    CMText.text(
+                      'ID: ${target.uid}',
+                    ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A).setHeight(1.2),
+                  ],
                 ),
-                SizedBox(height: 4.w),
-                Text(
-                  'ID: ${target.uid}',
-                  style: TextStyle(
-                    color: AppColors.gray9A9A9A,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w400,
-                    height: 1.2,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              8.hGap,
+              _ShareButton(shared: shared, busy: busy, onTap: onShare),
+            ],
           ),
-          SizedBox(width: 8.w),
-          _ShareButton(shared: shared, busy: busy, onTap: onShare),
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w))
+        .setBackground(AppColors.white.withValues(alpha: 0.06))
+        .setRadius(16.r);
   }
 }
 
@@ -455,15 +424,11 @@ class _ShareButton extends StatelessWidget {
           color: done ? AppColors.white.withValues(alpha: 0.08) : AppColors.green29EEAA,
           borderRadius: BorderRadius.circular(16.r),
         ),
-        child: Text(
-          shared ? 'Shared' : (busy ? '…' : 'Share'),
-          style: TextStyle(
-            color: done ? AppColors.gray9A9A9A : AppColors.black1C1C1E,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w700,
-            height: 1,
-          ),
-        ),
+        child: CMText.text(shared ? 'Shared' : (busy ? '…' : 'Share'))
+            .setSpSize(13)
+            .setWeight(.w700)
+            .setColor(done ? AppColors.gray9A9A9A : AppColors.black1C1C1E)
+            .setHeight(1),
       ),
     );
   }

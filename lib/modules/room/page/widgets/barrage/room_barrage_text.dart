@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/theme/app_emoji.dart';
 import '../../../model/room_message.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// 普通文本 / 富文本公屏（含引用）。
 class RoomBarrageTextBody extends StatelessWidget {
@@ -24,19 +27,17 @@ class RoomBarrageTextBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding: const EdgeInsets.only(left: 5),
-            decoration: BoxDecoration(
-              border: Border(left: BorderSide(color: color, width: 2)),
-            ),
-            child: Text(
-              message.quote,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w400),
-            ),
-          ),
-          const SizedBox(height: 5),
+          CmWidget(
+                child: CMText.text(message.quote)
+                    .setSpSize(11)
+                    .setWeight(.w400)
+                    .setColor(color)
+                    .setMaxLines(1)
+                    .setOverflow(.ellipsis),
+              )
+              .setPadding(const EdgeInsets.only(left: 5))
+              .setBorder(Border(left: BorderSide(color: color, width: 2))),
+          5.vGap,
           body,
         ],
       ),
@@ -80,10 +81,7 @@ class RoomBarrageTextBody extends StatelessWidget {
         child: ShaderMask(
           blendMode: BlendMode.srcIn,
           shaderCallback: (bounds) => AppColors.primaryGradient.createShader(bounds),
-          child: Text(
-            piece.text,
-            style: TextStyle(fontSize: size, color: AppColors.white),
-          ),
+          child: CMText.text(piece.text).setSpSize(size),
         ),
       );
     }
@@ -105,11 +103,9 @@ class RoomBarrageTextBody extends StatelessWidget {
     if (_pieceTappable(piece)) {
       return WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: GestureDetector(
-          onTap: () => host.openPiece(piece),
-          behavior: HitTestBehavior.opaque,
-          child: Text(piece.text, style: style),
-        ),
+        child: CmWidget(
+          child: CMText.text(piece.text, style: style),
+        ).setOnTap(() => host.openPiece(piece)),
       );
     }
     return AppEmoji.toSpan(piece.text, style: style);

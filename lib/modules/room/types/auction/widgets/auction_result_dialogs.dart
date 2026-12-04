@@ -7,8 +7,11 @@ import 'package:get/get.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/auction.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 拍卖成交 / 流拍弹窗。对齐 joyride Success/Fail Dialog + 流程图匹配/流拍动效。
 abstract final class AuctionResultDialogs {
@@ -140,16 +143,12 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 16.w),
-                        Text(
-                          '$artistName is now worth ${widget.result.currentValue} coins!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppColors.black2A2A2A.withValues(alpha: 0.65),
-                            fontSize: 12.sp,
-                          ),
-                        ),
-                        SizedBox(height: 10.w),
+                        16.vGap,
+                        CMText.text('$artistName is now worth ${widget.result.currentValue} coins!')
+                            .setSpSize(12)
+                            .setColor(AppColors.black2A2A2A.withValues(alpha: 0.65))
+                            .setTextAlign(.center),
+                        10.vGap,
                         SizedBox(
                           width: 232.w,
                           height: 90.w,
@@ -177,33 +176,21 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
                                             width: 16.w,
                                             height: 16.w,
                                           ),
-                                          SizedBox(width: 2.w),
-                                          Text(
-                                            '${widget.result.originalValue}',
-                                            style: TextStyle(
-                                              fontSize: 18.sp,
-                                              fontWeight: FontWeight.w600,
-                                              foreground: Paint()
-                                                ..shader = const LinearGradient(
-                                                  colors: [
-                                                    Color(0xFFFC5CC6),
-                                                    Color(0xFFFC475F),
-                                                  ],
-                                                ).createShader(
-                                                  const Rect.fromLTWH(0, 0, 80, 24),
-                                                ),
-                                            ),
-                                          ),
+                                          2.hGap,
+                                          CMText.text('${widget.result.originalValue}')
+                                              .setSpSize(18)
+                                              .setWeight(FontWeight.w600)
+                                              .setForeground(
+                                                Paint()
+                                                  ..shader = const LinearGradient(
+                                                    colors: [Color(0xFFFC5CC6), Color(0xFFFC475F)],
+                                                  ).createShader(const Rect.fromLTWH(0, 0, 80, 24)),
+                                              ),
                                         ],
                                       ),
-                                      Text(
-                                        'Opening',
-                                        style: TextStyle(
-                                          color: AppColors.black2A2A2A
-                                              .withValues(alpha: 0.45),
-                                          fontSize: 10.sp,
-                                        ),
-                                      ),
+                                      CMText.text('Opening')
+                                          .setSpSize(10)
+                                          .setColor(AppColors.black2A2A2A.withValues(alpha: 0.45)),
                                     ],
                                   ),
                                 ),
@@ -224,25 +211,16 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
                                             width: 16.w,
                                             height: 16.w,
                                           ),
-                                          SizedBox(width: 2.w),
-                                          Text(
-                                            '${widget.result.currentValue}',
-                                            style: TextStyle(
-                                              color: AppColors.black1C1C1E,
-                                              fontSize: 24.sp,
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                          ),
+                                          2.hGap,
+                                          CMText.text('${widget.result.currentValue}')
+                                              .setSpSize(24)
+                                              .setWeight(.w800)
+                                              .setColor(AppColors.black1C1C1E),
                                         ],
                                       ),
-                                      Text(
-                                        'Final',
-                                        style: TextStyle(
-                                          color: AppColors.black2A2A2A
-                                              .withValues(alpha: 0.45),
-                                          fontSize: 10.sp,
-                                        ),
-                                      ),
+                                      CMText.text('Final')
+                                          .setSpSize(10)
+                                          .setColor(AppColors.black2A2A2A.withValues(alpha: 0.45)),
                                     ],
                                   ),
                                 ),
@@ -250,55 +228,30 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
                             ],
                           ),
                         ),
-                        SizedBox(height: 14.w),
-                        Text(
-                          'Auto close in ${_remain}s',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppColors.black2A2A2A.withValues(alpha: 0.4),
-                            fontSize: 10.sp,
-                          ),
-                        ),
+                        14.vGap,
+                        CMText.text('Auto close in ${_remain}s')
+                            .setSpSize(10)
+                            .setColor(AppColors.black2A2A2A.withValues(alpha: 0.4))
+                            .setTextAlign(.center),
                       ],
                     ),
                   ),
-                  SizedBox(height: 16.w),
-                  GestureDetector(
-                    onTap: _close,
-                    child: Chimo.image(
-                      AppAssets.auctionCircleClose,
-                      width: 28.w,
-                      height: 28.w,
-                    ),
-                  ),
+                  16.vGap,
+                  CmWidget(
+                    child: Chimo.image(AppAssets.auctionCircleClose, width: 28.w, height: 28.w),
+                  ).setOnTap(_close),
                 ],
               ),
             ),
-            Positioned(
-              top: 145.w,
-              left: 106.w,
-              child: _avatar(widget.result.agent.avatar),
-            ),
-            Positioned(
-              top: 145.w,
-              right: 106.w,
-              child: _avatar(widget.result.artist.avatar),
-            ),
+            Positioned(top: 145.w, left: 106.w, child: _avatar(widget.result.agent.avatar)),
+            Positioned(top: 145.w, right: 106.w, child: _avatar(widget.result.artist.avatar)),
             Positioned(
               top: 171.w,
-              child: Chimo.image(
-                AppAssets.auctionSuccessHeart,
-                width: 36.w,
-                height: 36.w,
-              ),
+              child: Chimo.image(AppAssets.auctionSuccessHeart, width: 36.w, height: 36.w),
             ),
             Positioned(
               top: 236.w,
-              child: Chimo.image(
-                AppAssets.auctionSuccessShadow,
-                width: 112.w,
-                height: 7.w,
-              ),
+              child: Chimo.image(AppAssets.auctionSuccessShadow, width: 112.w, height: 7.w),
             ),
           ],
         ),
@@ -314,9 +267,7 @@ class _AuctionSuccessDialogState extends State<_AuctionSuccessDialog> {
         shape: BoxShape.circle,
         border: Border.all(color: AppColors.white, width: 2.w),
       ),
-      child: ClipOval(
-        child: AppImage.avatar(url, size: 84.w),
-      ),
+      child: ClipOval(child: AppImage.avatar(url, size: 84.w)),
     );
   }
 }
@@ -335,7 +286,7 @@ class _AuctionFailDialog extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: 35.w),
+                35.vGap,
                 Container(
                   width: 280.w,
                   padding: EdgeInsets.fromLTRB(20.w, 70.w, 20.w, 43.w),
@@ -351,44 +302,27 @@ class _AuctionFailDialog extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        'Auction Failed',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.black1C1C1E,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(height: 6.w),
-                      Text(
-                        'No winning bid this round. Back to preparation.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.black2A2A2A.withValues(alpha: 0.65),
-                          fontSize: 13.sp,
-                          height: 1.35,
-                        ),
-                      ),
+                      CMText.text('Auction Failed')
+                          .setSpSize(16)
+                          .setWeight(.w600)
+                          .setColor(AppColors.black1C1C1E)
+                          .setTextAlign(.center),
+                      6.vGap,
+                      CMText.text('No winning bid this round. Back to preparation.')
+                          .setSpSize(13)
+                          .setColor(AppColors.black2A2A2A.withValues(alpha: 0.65))
+                          .setHeight(1.35)
+                          .setTextAlign(.center),
                     ],
                   ),
                 ),
-                SizedBox(height: 20.w),
-                GestureDetector(
-                  onTap: () => Get.back<void>(),
-                  child: Chimo.image(
-                    AppAssets.auctionCircleClose,
-                    width: 28.w,
-                    height: 28.w,
-                  ),
-                ),
+                20.vGap,
+                CmWidget(
+                  child: Chimo.image(AppAssets.auctionCircleClose, width: 28.w, height: 28.w),
+                ).setOnTap(() => Get.back<void>()),
               ],
             ),
-            Chimo.image(
-              AppAssets.auctionBidFailBg,
-              width: 118.w,
-              height: 92.w,
-            ),
+            Chimo.image(AppAssets.auctionBidFailBg, width: 118.w, height: 92.w),
           ],
         ),
       ),

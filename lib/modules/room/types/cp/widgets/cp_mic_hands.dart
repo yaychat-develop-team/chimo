@@ -9,12 +9,14 @@ import '../../../../../app/app_gift.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/app_image.dart';
 import '../../../logic/mic_logic.dart';
 import '../../../model/mic_seat.dart';
 import '../logic/cp_logic.dart';
 import 'cp_mic_seat.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 牵手阶段：双人位 + Bless + 进度条。对齐 joyride `CPMicHands`。
 class CpMicHands extends StatelessWidget {
@@ -61,26 +63,16 @@ class CpMicHands extends StatelessWidget {
                         shape: StadiumBorder(),
                         color: Color(0xFFFF5780),
                       ),
-                      child: Text(
-                        'Bless them',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      child: CMText.text('Bless them').setSpSize(12).setWeight(.w600),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 3.w),
+          3.vGap,
           if (hands.progressItems.isNotEmpty) _ProgressBar(hands: hands),
-          if (hands.progressDesc.isNotEmpty) ...[
-            SizedBox(height: 3.w),
-            _ProgressDesc(text: hands.progressDesc),
-          ],
+          if (hands.progressDesc.isNotEmpty) ...[3.vGap, _ProgressDesc(text: hands.progressDesc)],
         ],
       );
     });
@@ -137,10 +129,7 @@ class _HandsTitle extends StatelessWidget {
                 shape: StadiumBorder(),
                 gradient: LinearGradient(colors: [Color(0xFFEE99D4), Color(0xFFEB5577)]),
               ),
-              child: Text(
-                title,
-                style: TextStyle(color: AppColors.white, fontSize: 14.sp),
-              ),
+              child: CMText.text(title).setSpSize(14),
             ),
           ],
         ],
@@ -338,10 +327,7 @@ class _ProgressDesc extends StatelessWidget {
             padding: EdgeInsets.only(left: 8.w, right: 12.w),
             alignment: Alignment.center,
             decoration: const ShapeDecoration(color: Color(0xFFEB5577), shape: StadiumBorder()),
-            child: Text(
-              text,
-              style: TextStyle(fontSize: 11.sp, color: AppColors.white),
-            ),
+            child: CMText.text(text).setSpSize(11),
           ),
           Chimo.image(AppAssets.cpProgressEnd, width: 24, height: 26),
         ],

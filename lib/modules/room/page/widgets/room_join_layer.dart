@@ -12,6 +12,8 @@ import '../../../../common/utils/event_center.dart';
 import '../../../../common/utils/event_constant.dart';
 import '../../../../common/widgets/app_image.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 座驾入场横条。对齐 joyride `JoinAnimationDisplay` + `UserJoinAnimationWidget`。
 ///
@@ -39,10 +41,8 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    )..addStatusListener((status) {
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2500))
+      ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _onComplete();
       });
     _slide = TweenSequence<double>([
@@ -51,9 +51,7 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
       TweenSequenceItem(tween: Tween(begin: 1, end: 2), weight: 2.5),
     ]).animate(_controller);
 
-    _addSub = eventCenter
-        .subscribe(EventConstant.addJoinRoomAnimationConfig)
-        .listen((event) {
+    _addSub = eventCenter.subscribe(EventConstant.addJoinRoomAnimationConfig).listen((event) {
       final data = event.data;
       if (data is RoomUserJoin) _addItem(data);
     });
@@ -117,11 +115,7 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return Positioned(
-          left: width * (1 - _slide.value),
-          top: 73.w,
-          child: child!,
-        );
+        return Positioned(left: width * (1 - _slide.value), top: 73.w, child: child!);
       },
       child: IgnorePointer(child: _banner(user, width)),
     );
@@ -134,32 +128,25 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
       padding: EdgeInsets.only(left: 22.w, right: 16.w),
       // 对齐 joyride：只铺 join_bg 图，不要额外底色（图本身带透明渐变）。
       decoration: BoxDecoration(
-        image: Chimo.decorationImage(
-          AppAssets.roomJoinBg(_carLevel(user)),
-          fit: BoxFit.cover,
-        ),
+        image: Chimo.decorationImage(AppAssets.roomJoinBg(_carLevel(user)), fit: BoxFit.cover),
       ),
       child: Row(
         children: [
           AppImage.avatar(user.avatar, size: 36.w),
-          SizedBox(width: 8.w),
+          8.hGap,
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  user.nickname,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFFFDF652),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w400,
-                    height: 1,
-                  ),
-                ),
-                SizedBox(height: 1.w),
+                CMText.text(user.nickname)
+                    .setSpSize(13)
+                    .setWeight(.w400)
+                    .setColor(Color(0xFFFDF652))
+                    .setHeight(1)
+                    .setMaxLines(1)
+                    .setOverflow(.ellipsis),
+                1.vGap,
                 Text.rich(
                   TextSpan(
                     style: const TextStyle(
@@ -182,13 +169,9 @@ class _RoomJoinLayerState extends State<RoomJoinLayer>
               ],
             ),
           ),
-          SizedBox(width: 4.w),
+          4.hGap,
           if (_carImage(user).isNotEmpty)
-            Chimo.image(
-              _carImage(user),
-              width: 88.w,
-              fit: BoxFit.fitWidth,
-            ),
+            Chimo.image(_carImage(user), width: 88.w, fit: BoxFit.fitWidth),
         ],
       ),
     );

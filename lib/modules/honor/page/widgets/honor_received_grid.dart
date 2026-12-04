@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../common/models/server_client/honor.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import '../../../../common/widgets/app_pull_refresh.dart';
 import '../../logic/honor_display.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Received：三列徽章网格
 class HonorReceivedGrid extends StatelessWidget {
@@ -90,9 +93,7 @@ class ReceivedHonorItem extends StatelessWidget {
       child: Material(type: MaterialType.transparency, child: icon),
     );
 
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: SizedBox.expand(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -117,49 +118,34 @@ class ReceivedHonorItem extends StatelessWidget {
                             bottomRight: Radius.circular(8),
                           ),
                         ),
-                        child: const Text(
+                        child: CMText.text(
                           'Equipped',
-                          style: TextStyle(
-                            color: AppColors.black,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w700,
-                            height: 1.15,
-                          ),
-                        ),
+                        ).setSpSize(9).setWeight(.w700).setColor(AppColors.black).setHeight(1.15),
                       ),
                     ),
                 ],
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              item.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              HonorDisplay.receivedStatus(item),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.gray9A9A9A,
-                fontSize: 10,
-                fontWeight: FontWeight.w400,
-                height: 1.2,
-              ),
-            ),
+            6.vGap,
+            CMText.text(item.name)
+                .setSpSize(12)
+                .setWeight(.w600)
+                .setHeight(1.2)
+                .setMaxLines(1)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
+            2.vGap,
+            CMText.text(HonorDisplay.receivedStatus(item))
+                .setSpSize(10)
+                .setWeight(.w400)
+                .setColor(AppColors.gray9A9A9A)
+                .setHeight(1.2)
+                .setMaxLines(1)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
           ],
         ),
       ),
-    );
+    ).setOnTap(onTap);
   }
 }

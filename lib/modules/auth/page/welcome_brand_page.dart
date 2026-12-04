@@ -5,9 +5,13 @@ import 'package:get/get.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../logic/welcome_brand_logic.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 品牌欢迎页 → 点击任意位置进入行业选择（同页形变动画，对齐 forya）。
 class WelcomeBrandPage extends StatefulWidget {
@@ -111,18 +115,11 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
                       opacity: sloganOpacity,
                       child: Transform.translate(
                         offset: Offset(0, -12 * t),
-                        child: const Text(
+                        child: CMText.text(
                           'Unvoiced workplace secrets. A\n'
                           'shared experience connects us\n'
                           'instantly!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            height: 1.45,
-                          ),
-                        ),
+                        ).setSpSize(16).setWeight(.w400).setHeight(1.45).setTextAlign(.center),
                       ),
                     ),
                   ),
@@ -142,20 +139,13 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.symmetric(horizontal: 30),
-                            child: Text(
+                            child: CMText.text(
                               'Select your Industry/Area of Interest',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                height: 1.5,
-                              ),
-                            ),
+                            ).setSpSize(16).setWeight(.w600).setHeight(1.5).setTextAlign(.center),
                           ),
-                          const SizedBox(height: 28),
+                          28.vGap,
                           Expanded(
                             child: Obx(() {
                               final loading = logic.loadingTypes.value;
@@ -173,7 +163,7 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
                                     : const NeverScrollableScrollPhysics(),
                                 padding: const EdgeInsets.fromLTRB(30, 0, 30, 12),
                                 itemCount: industries.length,
-                                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                                separatorBuilder: (_, _) => 10.vGap,
                                 itemBuilder: (context, index) {
                                   final industry = industries[index];
                                   return _IndustryTile(
@@ -190,11 +180,10 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
                             child: Obx(() {
                               final loading = logic.loadingTypes.value;
                               final canNext = _expanded && !loading;
-                              return Chimo.s.gradientButton(
-                                label: 'Next Step',
-                                onTap: canNext ? logic.next : null,
-                                enabled: canNext,
-                              );
+                              return CmButton(CMText.button('Next Step'))
+                                  .setWidth(double.infinity)
+                                  .setEnabled(canNext)
+                                  .setOnTap(canNext ? logic.next : null);
                             }),
                           ),
                         ],
@@ -207,7 +196,7 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
               Positioned(
                 top: top + 8,
                 right: 18,
-                child: Chimo.s.skipButton(onPressed: logic.skip),
+                child: CmButton(CMText.button('Skip'), onTap: logic.skip),
               ),
             ],
           );
@@ -226,45 +215,29 @@ class _IndustryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.black2A2A2A,
-      borderRadius: BorderRadius.circular(27),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(27),
-        child: SizedBox(
-          height: 54,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
+    return CmWidget(
+          child: Row(
+            children: [
+              Expanded(child: CMText.text(label).setSpSize(16).setWeight(.w400)),
+              Container(
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: selected ? AppColors.primaryGradient : null,
+                  border: selected ? null : Border.all(color: AppColors.gray5A5A5E, width: 1.5),
                 ),
-                Container(
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: selected ? AppColors.primaryGradient : null,
-                    border: selected ? null : Border.all(color: AppColors.gray5A5A5E, width: 1.5),
-                  ),
-                  child: selected
-                      ? const Icon(Icons.check, size: 14, color: AppColors.black1C1C1E)
-                      : null,
-                ),
-              ],
-            ),
+                child: selected
+                    ? const Icon(Icons.check, size: 14, color: AppColors.black1C1C1E)
+                    : null,
+              ),
+            ],
           ),
-        ),
-      ),
-    );
+        )
+        .setSize(height: 54)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+        .setBackground(AppColors.black2A2A2A)
+        .setRadius(27)
+        .setOnTap(onTap);
   }
 }

@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -93,13 +94,11 @@ class _MyPicturePageState extends State<MyPicturePage> {
           appBar: AppNavBar(
             title: 'My Picture',
             onBack: () => _pop(_changed ? _avatarUrl : null),
-            trailing: IconButton(
-              onPressed: _uploading ? null : _showMoreSheet,
-              icon: Icon(
-                Icons.more_horiz,
-                color: _uploading ? Colors.white38 : Colors.white,
-                size: 26,
-              ),
+            trailing: CmButton(
+              Icon(Icons.more_horiz, color: _uploading ? Colors.white38 : Colors.white, size: 26),
+              width: 48,
+              height: 48,
+              onTap: _uploading ? null : _showMoreSheet,
             ),
           ),
           backgroundColor: Colors.black,
@@ -111,11 +110,7 @@ class _MyPicturePageState extends State<MyPicturePage> {
                 fit: StackFit.expand,
                 children: [
                   _buildImage(width),
-                  if (_uploading)
-                    const ColoredBox(
-                      color: AppColors.black40,
-                      child: AppLoading(),
-                    ),
+                  if (_uploading) const ColoredBox(color: AppColors.black40, child: AppLoading()),
                 ],
               ),
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/models/server_client/group/group.pb.dart';
 import 'package:chimo/common/utils/chimo.dart';
 
@@ -51,18 +52,13 @@ class MyGroupCard extends StatelessWidget {
                 ),
                 alignment: Alignment.bottomCenter,
                 padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
-                child: Text(
-                  group.name,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    height: 18 / 12,
-                  ),
-                ),
+                child: CMText.text(group.name)
+                    .setSpSize(12)
+                    .setWeight(.w600)
+                    .setHeight(18 / 12)
+                    .setMaxLines(1)
+                    .setTextAlign(.center)
+                    .setOverflow(.ellipsis),
               ),
             ),
             // 圆形头像（叠在卡片顶部）

@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/constants/app_links.dart';
 import '../../../common/models/server_client/knight.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
@@ -14,6 +17,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../logic/peerage_logic.dart';
 import '../widgets/peerage_detail_dialog.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 爵位特权页。对齐 joyride `MineKnightPage`。
 class PeeragePage extends StatefulWidget {
@@ -52,9 +56,11 @@ class _PeeragePageState extends State<PeeragePage> {
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
-        trailing: IconButton(
-          onPressed: () => AppJumper.toWeb(url: AppLinks.nobilityHelp, title: 'Peerage'),
-          icon: const Icon(Icons.help_outline, color: AppColors.white, size: 20),
+        trailing: CmButton(
+          const Icon(Icons.help_outline, color: AppColors.white, size: 20),
+          width: 48,
+          height: 48,
+          onTap: () => AppJumper.toWeb(url: AppLinks.nobilityHelp, title: 'Peerage'),
         ),
       ),
       body: Obx(_buildBody),
@@ -121,17 +127,10 @@ class _LevelBody extends StatelessWidget {
               AppImage.image(item.icon, height: 170, width: 170 / 275 * 350, fit: BoxFit.contain),
               Positioned(
                 top: 160,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    item.conditionMessage,
-                    style: const TextStyle(color: AppColors.white, fontSize: 11),
-                  ),
-                ),
+                child: CmWidget(child: CMText.text(item.conditionMessage).setSpSize(11))
+                    .setPadding(const EdgeInsets.symmetric(horizontal: 12, vertical: 2))
+                    .setBackground(AppColors.white.withValues(alpha: 0.1))
+                    .setRadius(10),
               ),
             ],
           ),
@@ -146,33 +145,30 @@ class _LevelBody extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Container(
-              margin: const EdgeInsets.all(1),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: const Color(0xFF242424),
-              ),
-              child: Column(
-                children: [
-                  Chimo.image(AppAssets.peerageTitle, width: 224, height: 30),
-                  SizedBox(height: 24.w),
-                  Wrap(
-                    runSpacing: 20.w,
-                    children: [
-                      for (var i = 0; i < item.list.length; i++)
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => PeerageDetailDialog.show(item, i),
-                          child: _PrivilegeCell(item: item.list[i]),
-                        ),
-                    ],
-                  ),
-                  SizedBox(height: 12.w),
-                ],
-              ),
-            ),
+            child:
+                CmWidget(
+                      child: Column(
+                        children: [
+                          Chimo.image(AppAssets.peerageTitle, width: 224, height: 30),
+                          24.vGap,
+                          Wrap(
+                            runSpacing: 20.w,
+                            children: [
+                              for (var i = 0; i < item.list.length; i++)
+                                CmWidget(
+                                  child: _PrivilegeCell(item: item.list[i]),
+                                ).setOnTap(() => PeerageDetailDialog.show(item, i)),
+                            ],
+                          ),
+                          12.vGap,
+                        ],
+                      ),
+                    )
+                    .setMargin(const EdgeInsets.all(1))
+                    .setRadius(12)
+                    .setBackground(const Color(0xFF242424)),
           ),
-          const SizedBox(height: 12),
+          12.vGap,
         ],
       ),
     );
@@ -196,30 +192,25 @@ class _PrivilegeCell extends StatelessWidget {
             opacity: active ? 1 : 0.3,
             child: AppImage.image(item.icon, width: 54.w, height: 54.w),
           ),
-          SizedBox(height: 6.w),
+          6.vGap,
           Opacity(
             opacity: active ? 1 : 0.5,
-            child: Text(
-              item.shortMessage,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Color(0xFFF6CBA8),
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            child: CMText.text(item.shortMessage)
+                .setSpSize(14)
+                .setWeight(.w600)
+                .setColor(Color(0xFFF6CBA8))
+                .setMaxLines(1)
+                .setOverflow(.ellipsis),
           ),
-          const SizedBox(height: 2),
+          2.vGap,
           Opacity(
             opacity: active ? 1 : 0.5,
-            child: Text(
-              item.descMessage,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Color(0xFF898989), fontSize: 12),
-            ),
+            child: CMText.text(item.descMessage)
+                .setSpSize(12)
+                .setColor(Color(0xFF898989))
+                .setMaxLines(2)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
           ),
         ],
       ),
@@ -242,24 +233,20 @@ class _BottomBar extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(height: 6),
+          6.vGap,
           Padding(
             padding: const EdgeInsets.only(left: 16),
-            child: GestureDetector(
-              onTap: logic.openKnapsack,
-              child: const Row(
+            child: CmWidget(
+              child: Row(
                 children: [
-                  Text(
-                    'How to Activate ',
-                    style: TextStyle(color: Color(0xFF898989), fontSize: 12),
-                  ),
-                  Text('Go Activate', style: TextStyle(color: Color(0xFFF6CBA8), fontSize: 12)),
+                  CMText.text('How to Activate ').setSpSize(12).setColor(Color(0xFF898989)),
+                  CMText.text('Go Activate').setSpSize(12).setColor(Color(0xFFF6CBA8)),
                   Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFFF6CBA8), size: 10),
                 ],
               ),
-            ),
+            ).setOnTap(logic.openKnapsack),
           ),
-          const SizedBox(height: 6),
+          6.vGap,
           Container(
             width: double.infinity,
             decoration: const BoxDecoration(
@@ -296,14 +283,13 @@ class _BottomBar extends StatelessWidget {
                       ),
                     );
                   }),
-                  const SizedBox(height: 4),
+                  4.vGap,
                   Obx(
-                    () => Text(
+                    () => CMText.text(
                       logic.bottomDesc.value,
-                      style: const TextStyle(color: Color(0xFF898989), fontSize: 11),
-                    ),
+                    ).setSpSize(11).setColor(Color(0xFF898989)),
                   ),
-                  const SizedBox(height: 10),
+                  10.vGap,
                   GestureDetector(
                     onTap: logic.onBottomTap,
                     child: Container(
@@ -316,18 +302,13 @@ class _BottomBar extends StatelessWidget {
                         ),
                       ),
                       child: Obx(
-                        () => Text(
+                        () => CMText.text(
                           logic.bottomBtnTitle.value,
-                          style: const TextStyle(
-                            color: Color(0xFF3E2C1E),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(15).setWeight(.w600).setColor(Color(0xFF3E2C1E)),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  10.vGap,
                 ],
               ),
             ),

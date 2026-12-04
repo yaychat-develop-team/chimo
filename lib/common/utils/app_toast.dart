@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../theme/app_colors.dart';
-import '../theme/app_text.dart';
+import '../theme/cm_text.dart';
 import 'app_log.dart';
 
 /// [info] 中性提示，[success] 成功，[error] 失败。
@@ -84,7 +84,7 @@ class _ToastBody extends StatelessWidget {
             color: AppColors.blackE62A2A2A,
             borderRadius: BorderRadius.circular(24),
           ),
-          child: Text(message, textAlign: TextAlign.center, style: AppText.label),
+          child: CMText.text(message, style: CMText.label).setTextAlign(TextAlign.center),
         ),
       ),
     ),

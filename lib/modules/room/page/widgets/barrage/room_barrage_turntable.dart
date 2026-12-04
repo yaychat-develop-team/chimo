@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import 'room_barrage_host.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// Lucky Spin 公屏卡片。对齐 joyride `ROOM_TURNTABLE_CHAT`。
 class RoomBarrageTurntableBody extends StatelessWidget {
@@ -16,97 +19,78 @@ class RoomBarrageTurntableBody extends StatelessWidget {
     final body = message.turntable;
     if (body == null) return const SizedBox.shrink();
     final title = body.title;
-    return Container(
-      width: 260.w,
-      padding: EdgeInsets.only(left: 10.w, top: 10.w, bottom: 10.w, right: 10.w),
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0x5CEF72E6)),
-        color: const Color(0x33B818AC),
-        borderRadius: BorderRadius.circular(12.w),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
+    return CmWidget(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              host.avatar(onTap: host.openSender),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  host.avatar(onTap: host.openSender),
+                  8.hGap,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Flexible(
-                          child: Text(
-                            message.sender,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                        Row(
+                          children: [
+                            Flexible(
+                              child: CMText.text(message.sender)
+                                  .setSpSize(11)
+                                  .setWeight(.w500)
+                                  .setMaxLines(1)
+                                  .setOverflow(.ellipsis),
+                            ),
+                            2.hGap,
+                            CmWidget(
+                                  child: CMText.text(
+                                    'Lucky Spin',
+                                  ).setSpSize(9).setWeight(.w400).setColor(const Color(0xFFEF72E6)),
+                                )
+                                .setPadding(EdgeInsets.symmetric(horizontal: 4.w))
+                                .setBackground(const Color(0x33F926FD))
+                                .setRadius(3.w)
+                                .setBorder(Border.all(width: 0.5, color: const Color(0x4DEF72E6))),
+                          ],
+                        ),
+                        1.vGap,
+                        Text.rich(
+                          TextSpan(
                             style: TextStyle(
                               color: AppColors.white,
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 2.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 4.w),
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 0.5, color: const Color(0x4DEF72E6)),
-                            color: const Color(0x33F926FD),
-                            borderRadius: BorderRadius.circular(3.w),
-                          ),
-                          child: Text(
-                            'Lucky Spin',
-                            style: TextStyle(
-                              color: const Color(0xFFEF72E6),
-                              fontSize: 9.sp,
+                              fontSize: 12.sp,
                               fontWeight: FontWeight.w400,
                             ),
+                            children: [
+                              const TextSpan(text: 'Landed on: '),
+                              TextSpan(
+                                text: title,
+                                style: TextStyle(
+                                  color: const Color(0xFFFDD301),
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 1),
-                    Text.rich(
-                      TextSpan(
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        children: [
-                          const TextSpan(text: 'Landed on: '),
-                          TextSpan(
-                            text: title,
-                            style: TextStyle(
-                              color: const Color(0xFFFDD301),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
+              4.vGap,
+              CMText.text(
+                body.desc,
+              ).setSpSize(12).setWeight(.w400).setColor(AppColors.white.withValues(alpha: 0.8)),
             ],
           ),
-          SizedBox(height: 4.w),
-          Text(
-            body.desc,
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.8),
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ],
-      ),
-    );
+        )
+        .setSize(width: 260.w)
+        .setPadding(EdgeInsets.all(10.w))
+        .setBackground(const Color(0x33B818AC))
+        .setRadius(12.w)
+        .setBorder(Border.all(color: const Color(0x5CEF72E6)));
   }
 }

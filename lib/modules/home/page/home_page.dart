@@ -1,4 +1,4 @@
-
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +16,6 @@ import 'widgets/home_search_header.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/section_title_view.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
-import 'package:chimo/common/widgets/app_image.dart';
 
 /// 首页：应用栏、推广横幅、我的群组、热门群组（房间列表见 [RoomListPage]）。
 ///
@@ -27,11 +26,7 @@ class HomePage extends GetView<HomeLogic> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      backdrop: AppImage.image(
-        AppAssets.homeTopBg,
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
-      ),
+      backdrop: Chimo.image(AppAssets.homeTopBg, fit: BoxFit.cover, alignment: Alignment.topCenter),
       appBar: _buildAppBar(),
       body: Obx(_buildGroupSections),
     );
@@ -52,9 +47,7 @@ class HomePage extends GetView<HomeLogic> {
 
   Widget _buildGroupSections() {
     if (controller.initialLoading.value) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.green1BBA77),
-      );
+      return const Center(child: CircularProgressIndicator(color: AppColors.green1BBA77));
     }
     // `.toList` 是必须的：卡片的 itemBuilder 在 `Obx` 的 builder 之外跑，
     // 光把 RxList 传下去登记不到依赖。
@@ -99,18 +92,15 @@ class HomePage extends GetView<HomeLogic> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: groups.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => 10.hGap,
               itemBuilder: (context, index) {
                 final group = groups[index];
-                return MyGroupCard(
-                  group: group,
-                  onTap: () => controller.openGroup(group),
-                );
+                return MyGroupCard(group: group, onTap: () => controller.openGroup(group));
               },
             ),
           ),
         ),
-        SliverToBoxAdapter(child: Chimo.gap(height: 24)),
+        SliverToBoxAdapter(child: 24.vGap),
       ],
     );
   }
@@ -118,12 +108,10 @@ class HomePage extends GetView<HomeLogic> {
   Widget _popularGroups(List<GroupInfo> groups) {
     return SliverMainAxisGroup(
       slivers: [
-        const SliverToBoxAdapter(
-          child: SectionTitleView(title: 'Popular Groups'),
-        ),
+        const SliverToBoxAdapter(child: SectionTitleView(title: 'Popular Groups')),
         SliverList.separated(
           itemCount: groups.length,
-          separatorBuilder: (_, _) => Chimo.gap(height: 12),
+          separatorBuilder: (_, _) => 12.vGap,
           itemBuilder: (context, index) {
             final group = groups[index];
             return PopularGroupCard(

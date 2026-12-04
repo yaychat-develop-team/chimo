@@ -5,11 +5,14 @@ import 'package:get/get.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../logic/profile_setup_logic.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 注册后资料完善：性别 + 生日（Figma 完善资料）。
 ///
@@ -55,23 +58,20 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
                     padding: const EdgeInsets.fromLTRB(16, 12, 8, 0),
                     child: Row(
                       children: [
-                        TextButton(
-                          onPressed: () => AppJumper.back(),
-                          child: const Text(
+                        CmButton(
+                          CMText.text(
                             'Cancel',
-                            style: TextStyle(color: AppColors.gray9A9A9A),
-                          ),
+                          ).setSize(14).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+                          padding: const EdgeInsets.all(12),
+                          onTap: () => AppJumper.back(),
                         ),
                         const Spacer(),
-                        TextButton(
-                          onPressed: () => AppJumper.back(result: temp),
-                          child: const Text(
+                        CmButton(
+                          CMText.text(
                             'Done',
-                            style: TextStyle(
-                              color: AppColors.green00F875,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSize(14).setWeight(.w600).setColor(AppColors.green00F875),
+                          padding: const EdgeInsets.all(12),
+                          onTap: () => AppJumper.back(result: temp),
                         ),
                       ],
                     ),
@@ -113,25 +113,23 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
         appBar: AppNavBar(
           title: "Spice up your profile!",
           onBack: () => Get.back(),
-          trailing: Chimo.s.skipButton(enabled: !logic.saving.value, onPressed: logic.skip),
+          trailing: CmButton(
+            CMText.text('Skip').setSize(14).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+            enabled: !logic.saving.value,
+            onTap: logic.skip,
+          ),
         ),
         body: Padding(
           padding: EdgeInsets.fromLTRB(30, 16, 30, 16 + bottom),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              CMText.text(
                 'Spice up your profile!',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 36),
-              const Text('Gender', style: AppText.label),
-              const SizedBox(height: 12),
+              ).setSize(26).setWeight(.w700).setHeight(1.5).setColor(Colors.white),
+              36.vGap,
+              CMText.text('Gender', style: CMText.label),
+              12.vGap,
               Row(
                 children: [
                   Expanded(
@@ -147,7 +145,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 18),
+                  18.hGap,
                   Expanded(
                     child: AspectRatio(
                       aspectRatio: 1,
@@ -163,45 +161,30 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 36),
-              const Text("When's your birthday?", style: AppText.label),
-              const SizedBox(height: 12),
-              Material(
-                color: AppColors.black2A2A2A,
-                borderRadius: BorderRadius.circular(27),
-                child: InkWell(
-                  onTap: _pickBirthday,
-                  borderRadius: BorderRadius.circular(27),
-                  child: SizedBox(
-                    height: 54,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          logic.birthdayLabel,
-                          style: TextStyle(
-                            color: logic.birthday.value == null
-                                ? AppColors.gray8A8A8A
-                                : Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
+              36.vGap,
+              CMText.text("When's your birthday?", style: CMText.label),
+              12.vGap,
+              CmWidget(
+                    child: CMText.text(logic.birthdayLabel)
+                        .setSize(14)
+                        .setWeight(.w400)
+                        .setColor(
+                          logic.birthday.value == null ? AppColors.gray8A8A8A : Colors.white,
                         ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 60),
-              Center(
-                child: Chimo.s.gradientButton(
-                  label: logic.saving.value ? 'Saving…' : 'Next',
-                  onTap: logic.canNext ? logic.next : null,
-                  enabled: logic.canNext,
-                  width: 134,
-                ),
-              ),
+                  )
+                  .setSize(height: 54)
+                  .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                  .setAlignment(Alignment.centerLeft)
+                  .setBackground(AppColors.black2A2A2A)
+                  .setRadius(27)
+                  .setOnTap(_pickBirthday),
+              60.vGap,
+              CmButton.primary
+                  .setChild(CMText.button(logic.saving.value ? 'Saving…' : 'Next'))
+                  .setWidth(134)
+                  .setEnabled(logic.canNext)
+                  .setOnTap(logic.canNext ? logic.next : null)
+                  .center(),
               const Spacer(),
             ],
           ),
@@ -226,31 +209,22 @@ class _GenderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(
-          children: [
-            Positioned.fill(child: Chimo.image(image, fit: BoxFit.contain)),
-            Positioned(
-              top: 6,
-              left: 0,
-              right: 0,
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: selected ? AppColors.green00F875 : AppColors.grayB0B0B0,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
+    return CmWidget(
+      child: Stack(
+        children: [
+          Positioned.fill(child: Chimo.image(image, fit: BoxFit.contain)),
+          Positioned(
+            top: 6,
+            left: 0,
+            right: 0,
+            child: CMText.text(label)
+                .setSize(14)
+                .setWeight(.w600)
+                .setColor(selected ? AppColors.green00F875 : AppColors.grayB0B0B0)
+                .setTextAlign(.center),
+          ),
+        ],
       ),
-    );
+    ).setOnTap(onTap);
   }
 }

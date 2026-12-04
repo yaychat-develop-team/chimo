@@ -1,3 +1,5 @@
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,6 +11,7 @@ import '../../../common/models/server_client/commodity.pb.dart';
 import '../../../common/models/server_client/user.pb.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
@@ -17,6 +20,7 @@ import '../../chat/model/conversation_model.dart';
 import '../logic/my_frame_logic.dart';
 import '../model/commodity_display.dart';
 import 'dress_stars.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 装扮赠送：选人 → 确认数量。
 Future<void> showDressGiftSheet({required MyFrameLogic logic, required CommodityItem item}) {
@@ -190,36 +194,28 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
         width: double.infinity,
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            8.vGap,
             Center(
-              child: Container(
-                width: 36.w,
-                height: 4.h,
-                decoration: BoxDecoration(
-                  color: AppColors.white20,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+              child: CmWidget()
+                  .setSize(width: 36.w, height: 4.h)
+                  .setBackground(AppColors.white20)
+                  .setRadius(2),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 4.h),
               child: Row(
                 children: [
-                  SizedBox(width: 32.w),
+                  32.hGap,
                   Expanded(
-                    child: Text(
+                    child: CMText.text(
                       'Send Gift',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    ).setSpSize(18).setWeight(.w700).setTextAlign(.center),
                   ),
-                  IconButton(
-                    onPressed: Get.back,
-                    icon: Icon(Icons.close, color: AppColors.white70, size: 22.w),
+                  CmButton(
+                    Icon(Icons.close, color: AppColors.white70, size: 22.w),
+                    width: 48,
+                    height: 48,
+                    onTap: Get.back,
                   ),
                 ],
               ),
@@ -231,30 +227,27 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
                   _tabChip('Recent Chat', _tab == _GiftTab.recent, () {
                     setState(() => _tab = _GiftTab.recent);
                   }),
-                  SizedBox(width: 24.w),
+                  24.hGap,
                   _tabChip('Friends', _tab == _GiftTab.friends, () {
                     setState(() => _tab = _GiftTab.friends);
                   }),
                 ],
               ),
             ),
-            SizedBox(height: 8.h),
+            8.vGap,
             Expanded(
               child: loading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: AppColors.green00FEA8),
-                    )
+                  ? const Center(child: CircularProgressIndicator(color: AppColors.green00FEA8))
                   : list.isEmpty
                   ? Center(
-                      child: Text(
+                      child: CMText.text(
                         _tab == _GiftTab.recent ? 'No recent chats' : 'No friends yet',
-                        style: TextStyle(color: AppColors.white50, fontSize: 14.sp),
-                      ),
+                      ).setSpSize(14).setColor(AppColors.white50),
                     )
                   : ListView.separated(
                       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, bottom + 16.h),
                       itemCount: list.length,
-                      separatorBuilder: (_, _) => SizedBox(height: 10.h),
+                      separatorBuilder: (_, _) => 10.vGap,
                       itemBuilder: (_, i) => _row(list[i]),
                     ),
             ),
@@ -265,97 +258,75 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
   }
 
   Widget _tabChip(String label, bool selected, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Column(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: selected ? AppColors.white : AppColors.white50,
-              fontSize: 15.sp,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-            ),
-          ),
-          SizedBox(height: 6.h),
-          Container(
-            width: 28.w,
-            height: 2.h,
-            color: selected ? AppColors.green00FEA8 : Colors.transparent,
-          ),
+          CMText.text(label)
+              .setSpSize(15)
+              .setWeight(selected ? FontWeight.w600 : FontWeight.w400)
+              .setColor(selected ? AppColors.white : AppColors.white50),
+          6.vGap,
+          CmWidget()
+              .setSize(width: 28.w, height: 2.h)
+              .setBackground(selected ? AppColors.green00FEA8 : Colors.transparent),
         ],
       ),
-    );
+    ).setOnTap(onTap);
   }
 
   Widget _row(_GiftTarget target) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-      decoration: BoxDecoration(color: AppColors.white8, borderRadius: BorderRadius.circular(14.r)),
-      child: Row(
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
+    return CmWidget(
+          child: Row(
             children: [
-              AppImage.avatar(target.avatar, size: 44.w),
-              Positioned(
-                right: -2,
-                bottom: -2,
-                child: Chimo.image(
-                  target.isMale ? AppAssets.genderMan : AppAssets.genderWoman,
-                  width: 14.w,
-                  height: 14.w,
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  AppImage.avatar(target.avatar, size: 44.w),
+                  Positioned(
+                    right: -2,
+                    bottom: -2,
+                    child: Chimo.image(
+                      target.isMale ? AppAssets.genderMan : AppAssets.genderWoman,
+                      width: 14.w,
+                      height: 14.w,
+                    ),
+                  ),
+                ],
+              ),
+              10.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text(
+                      target.name,
+                    ).setSpSize(15).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                    2.vGap,
+                    CMText.text('ID: ${target.uid}').setSpSize(12).setColor(AppColors.white50),
+                  ],
+                ),
+              ),
+              GestureDetector(
+                onTap: () => _onSend(target),
+                child: Container(
+                  height: 32.h,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    gradient: AppColors.primaryGradient,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: CMText.text(
+                    'Send',
+                  ).setSpSize(13).setWeight(.w700).setColor(AppColors.black),
                 ),
               ),
             ],
           ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  target.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  'ID: ${target.uid}',
-                  style: TextStyle(color: AppColors.white50, fontSize: 12.sp),
-                ),
-              ],
-            ),
-          ),
-          GestureDetector(
-            onTap: () => _onSend(target),
-            child: Container(
-              height: 32.h,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              child: Text(
-                'Send',
-                style: TextStyle(
-                  color: AppColors.black,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+        )
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h))
+        .setBackground(AppColors.white8)
+        .setRadius(14.r);
   }
 }
 
@@ -425,96 +396,64 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Center(
-                child: Container(
-                  width: 36.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.white20,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
+                child: CmWidget()
+                    .setSize(width: 36.w, height: 4.h)
+                    .setBackground(AppColors.white20)
+                    .setRadius(2),
               ),
               SizedBox(
                 height: 48.h,
                 child: Row(
                   children: [
-                    SizedBox(width: 40.w),
+                    40.hGap,
                     Expanded(
-                      child: Text(
+                      child: CMText.text(
                         'Confirm Gift',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      ).setSpSize(18).setWeight(.w700).setTextAlign(.center),
                     ),
                     SizedBox(
                       width: 40.w,
-                      child: IconButton(
-                        onPressed: Get.back,
-                        padding: EdgeInsets.zero,
-                        icon: Icon(Icons.close, color: AppColors.white70, size: 22.w),
+                      child: CmButton(
+                        Icon(Icons.close, color: AppColors.white70, size: 22.w),
+                        height: 48,
+                        onTap: Get.back,
                       ),
                     ),
                   ],
                 ),
               ),
-              Container(
-                padding: EdgeInsets.all(12.w),
-                decoration: BoxDecoration(
-                  color: AppColors.white8,
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
+              CmWidget(
                 child: Row(
                   children: [
-                    Container(
-                      width: 72.w,
-                      height: 72.w,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(color: AppColors.green00FEA8, width: 1.5),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Chimo.image(item.url, fit: BoxFit.contain),
-                    ),
-                    SizedBox(width: 12.w),
+                    CmWidget(child: Chimo.image(item.url, fit: BoxFit.contain))
+                        .setSize(width: 72.w, height: 72.w)
+                        .setRadius(12.r)
+                        .setBorder(Border.all(color: AppColors.green00FEA8, width: 1.5)),
+                    12.hGap,
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          CMText.text(
                             item.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          SizedBox(height: 6.h),
+                          ).setSpSize(16).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
+                          6.vGap,
                           Row(
                             children: [
                               DressStars(level: item.level, dense: true),
                               if (duration.isNotEmpty) ...[
-                                Text(
-                                  '  |  ',
-                                  style: TextStyle(color: AppColors.white50, fontSize: 12.sp),
-                                ),
+                                CMText.text('  |  ').setSpSize(12).setColor(AppColors.white50),
                                 Flexible(
-                                  child: Text(
-                                    duration,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: AppColors.white50, fontSize: 12.sp),
-                                  ),
+                                  child: CMText.text(duration)
+                                      .setSpSize(12)
+                                      .setColor(AppColors.white50)
+                                      .setMaxLines(1)
+                                      .setOverflow(.ellipsis),
                                 ),
                               ],
                             ],
                           ),
-                          SizedBox(height: 6.h),
+                          6.vGap,
                           Text.rich(
                             TextSpan(
                               children: [
@@ -544,43 +483,36 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
                     ),
                   ],
                 ),
-              ),
-              SizedBox(height: 18.h),
+              ).setPadding(EdgeInsets.all(12.w)).setBackground(AppColors.white8).setRadius(16.r),
+              18.vGap,
               Row(
                 children: [
-                  Text(
-                    'Available: ${item.num}',
-                    style: TextStyle(color: AppColors.white50, fontSize: 14.sp),
-                  ),
+                  CMText.text('Available: ${item.num}').setSpSize(14).setColor(AppColors.white50),
                   const Spacer(),
-                  _QtyStepper(count: _count, max: _max, onChanged: (v) => setState(() => _count = v)),
+                  _QtyStepper(
+                    count: _count,
+                    max: _max,
+                    onChanged: (v) => setState(() => _count = v),
+                  ),
                 ],
               ),
-              SizedBox(height: 20.h),
+              20.vGap,
               Row(
                 children: [
                   Expanded(
-                    child: GestureDetector(
-                      onTap: Get.back,
-                      child: Container(
-                        height: 48.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColors.white12,
-                          borderRadius: BorderRadius.circular(24.r),
-                        ),
-                        child: Text(
-                          'Cancel',
-                          style: TextStyle(
-                            color: AppColors.white70,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                    child:
+                        CmWidget(
+                              child: CMText.text(
+                                'Cancel',
+                              ).setSpSize(16).setWeight(.w600).setColor(AppColors.white70),
+                            )
+                            .setSize(height: 48.h)
+                            .setAlignment(Alignment.center)
+                            .setBackground(AppColors.white12)
+                            .setRadius(24.r)
+                            .setOnTap(Get.back),
                   ),
-                  SizedBox(width: 12.w),
+                  12.hGap,
                   Expanded(
                     child: Obx(() {
                       final busy = widget.logic.giving.value;
@@ -602,14 +534,9 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
                                     color: AppColors.black,
                                   ),
                                 )
-                              : Text(
+                              : CMText.text(
                                   'Confirm Send',
-                                  style: TextStyle(
-                                    color: AppColors.black,
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                                ).setSpSize(16).setWeight(.w700).setColor(AppColors.black),
                         ),
                       );
                     }),
@@ -640,11 +567,7 @@ class _QtyStepper extends StatelessWidget {
         _circleBtn(Icons.remove, count > 1, () => onChanged(count - 1)),
         SizedBox(
           width: 36.w,
-          child: Text(
-            '$count',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.white, fontSize: 16.sp, fontWeight: FontWeight.w700),
-          ),
+          child: CMText.text('$count').setSpSize(16).setWeight(.w700).setTextAlign(.center),
         ),
         _circleBtn(Icons.add, count < max, () => onChanged(count + 1)),
       ],

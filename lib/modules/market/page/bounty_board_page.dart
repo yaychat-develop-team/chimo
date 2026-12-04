@@ -11,6 +11,9 @@ import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/merch/gacha.pb.dart';
 import '../../../common/state/pager_helper.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_empty_holder.dart';
@@ -20,6 +23,7 @@ import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/gender_age_chip.dart';
 import 'bounty_edit_page.dart';
 import 'mine_bounty_page.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 求购墙。对齐 joyride `BountyBoardPage`。
 class BountyBoardPage extends StatefulWidget {
@@ -64,25 +68,16 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
-        trailing: GestureDetector(
-          onTap: () => Get.to(() => const MineBountyPage()),
-          child: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Text(
-              'My Bounty',
-              style: TextStyle(color: Colors.white54, fontSize: 14.sp),
-            ),
-          ),
-        ),
+        trailing: CmWidget(child: CMText.text('My Bounty').setSpSize(14).setColor(Colors.white54))
+            .setPadding(EdgeInsets.only(right: 16.w))
+            .setOnTap(() => Get.to(() => const MineBountyPage())),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
         children: [
           Column(
             children: [
-              SizedBox(
-                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
-              ),
+              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
               Expanded(child: _list()),
             ],
           ),
@@ -103,14 +98,7 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                     fit: BoxFit.fill,
                   ),
                 ),
-                child: Text(
-                  'Post Bounty',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                child: CMText.text('Post Bounty').setSpSize(16).setWeight(.w700),
               ),
             ),
           ),
@@ -125,19 +113,14 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
       onLoadMore: () => _load(false),
       hasMore: _pager.hasMore,
       loadingMore: _pager.loadingMore,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.paddingOf(context).bottom + 48.w,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 48.w),
       itemCount: _pager.datas.length,
       emptyBuilder: () {
         if (_pager.loading && _pager.datas.isEmpty) {
           return const Center(child: CupertinoActivityIndicator());
         }
         if (_pager.datas.isEmpty) {
-          return const AppEmptyHolder.empty(
-            message: 'No bounty yet',
-            icon: AppAssets.friendsEmpty,
-          );
+          return const AppEmptyHolder.empty(message: 'No bounty yet', icon: AppAssets.friendsEmpty);
         }
         return null;
       },
@@ -145,11 +128,7 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
         final item = _pager.datas[index];
         final isMine = item.userInfo.id.toInt() == SessionInfo.uid;
         return Padding(
-          padding: EdgeInsets.only(
-            left: 16.w,
-            right: 16.w,
-            bottom: 20.w,
-          ),
+          padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -162,21 +141,15 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                         Positioned(
                           bottom: 0,
                           right: 0,
-                          child: Container(
-                            width: 8.w,
-                            height: 8.w,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF00EE75),
-                              border: Border.all(
-                                color: const Color(0xFF0A0A14),
-                              ),
-                              borderRadius: BorderRadius.circular(4.w),
-                            ),
-                          ),
+                          child: CmWidget()
+                              .setSize(width: 8.w, height: 8.w)
+                              .setBackground(const Color(0xFF00EE75))
+                              .setBorder(Border.all(color: const Color(0xFF0A0A14)))
+                              .setRadius(4.w),
                         ),
                     ],
                   ),
-                  SizedBox(width: 12.w),
+                  12.hGap,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,71 +157,39 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                         Row(
                           children: [
                             Flexible(
-                              child: Text(
-                                item.userInfo.nickname,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppColors.white,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                              child: CMText.text(item.userInfo.nickname)
+                                  .setSpSize(14)
+                                  .setWeight(.w500)
+                                  .setMaxLines(1)
+                                  .setOverflow(.ellipsis),
                             ),
                             if (item.userInfo.genderKnown) ...[
-                              SizedBox(width: 4.w),
-                              GenderAgeChip(
-                                isMale: item.userInfo.male,
-                                age: item.userInfo.age,
-                              ),
+                              4.hGap,
+                              GenderAgeChip(isMale: item.userInfo.male, age: item.userInfo.age),
                             ],
                           ],
                         ),
-                        SizedBox(height: 2.w),
-                        Text(
+                        2.vGap,
+                        CMText.text(
                           '${TimeFmt.recentAgo(item.createTime.toInt())} ago',
-                          style: TextStyle(
-                            color: Colors.white54,
-                            fontSize: 10.sp,
-                          ),
-                        ),
+                        ).setSpSize(10).setColor(Colors.white54),
                       ],
                     ),
                   ),
                   if (!isMine && item.userInfo.emUsername.isNotEmpty)
-                    GestureDetector(
-                      onTap: () => AppJumper.toChat(item.userInfo.emUsername),
-                      child: Container(
-                        width: 68.w,
-                        height: 32.w,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16.w),
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
-                          ),
-                        ),
-                        child: Text(
-                          'Chat',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                    CmButton(CMText.text('Chat').setSpSize(12).setWeight(.w600))
+                        .setSize(width: 68, height: 32)
+                        .setRadius(16.w)
+                        .setGradient(
+                          const LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]),
+                        )
+                        .setOnTap(() => AppJumper.toChat(item.userInfo.emUsername)),
                 ],
               ),
-              SizedBox(height: 10.w),
+              10.vGap,
               Container(
                 margin: EdgeInsets.only(left: 50.w),
-                padding: EdgeInsets.only(
-                  left: 14.w,
-                  right: 14.w,
-                  top: 8.w,
-                  bottom: 8.w,
-                ),
+                padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 8.w, bottom: 8.w),
                 decoration: BoxDecoration(
                   color: Colors.white10,
                   borderRadius: BorderRadius.only(
@@ -257,14 +198,7 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                     bottomLeft: Radius.circular(12.w),
                   ),
                 ),
-                child: Text(
-                  item.content,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                child: CMText.text(item.content).setSpSize(13).setWeight(.w500),
               ),
             ],
           ),

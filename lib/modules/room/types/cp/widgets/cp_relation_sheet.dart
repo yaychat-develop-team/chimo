@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:get/get.dart';
 
 import '../../../../../app/chimo_api.dart';
@@ -9,6 +11,7 @@ import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/models/server_client/user_realtion.pb.dart';
 import '../../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/utils/text_fmt.dart';
@@ -175,11 +178,7 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
           child: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                _avatarBlock(avatar1, name1),
-                Chimo.gap(width: 4.w),
-                _avatarBlock(avatar2, name2),
-              ],
+              children: [_avatarBlock(avatar1, name1), 4.hGap, _avatarBlock(avatar2, name2)],
             ),
           ),
         ),
@@ -189,18 +188,14 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
           left: 0,
           right: 0,
           child: Center(
-            child: Text(
-              TextFmt.roomCount(score),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.rgba(178, 86, 50, 1),
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w800,
-                fontStyle: FontStyle.italic,
-                height: 1,
-                shadows: [Shadow(color: Colors.white.withValues(alpha: 0.55), blurRadius: 2)],
-              ),
-            ),
+            child: CMText.text(TextFmt.roomCount(score))
+                .setColor(AppColors.rgba(178, 86, 50, 1))
+                .setSpSize(14)
+                .setWeight(FontWeight.w800)
+                .setFontStyle(FontStyle.italic)
+                .setHeight(1)
+                .setShadows([Shadow(color: Colors.white.withValues(alpha: 0.55), blurRadius: 2)])
+                .setTextAlign(TextAlign.center),
           ),
         ),
       ],
@@ -232,18 +227,13 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
                 borderRadius: BorderRadius.circular(10.r),
                 gradient: const LinearGradient(colors: [Color(0xFFFF7AB8), Color(0xFFFF4D9A)]),
               ),
-              child: Text(
-                nick,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w600,
-                  height: 1.1,
-                ),
-              ),
+              child: CMText.text(nick)
+                  .setSpSize(10)
+                  .setWeight(.w600)
+                  .setHeight(1.1)
+                  .setMaxLines(1)
+                  .setTextAlign(.center)
+                  .setOverflow(.ellipsis),
             ),
           ),
         ],
@@ -263,13 +253,7 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          _title(),
-          SizedBox(height: 16.w),
-          _tags(),
-          SizedBox(height: 18.w),
-          _confirmBtn(),
-        ],
+        children: [_title(), 16.vGap, _tags(), 18.vGap, _confirmBtn()],
       ),
     );
   }
@@ -279,15 +263,9 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Chimo.image(AppAssets.cpWingLeft, width: 20.w, height: 20.w),
-        Text(
+        CMText.text(
           'Assign Relationship',
-          style: TextStyle(
-            color: AppColors.rgba(255, 77, 175, 1),
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            height: 1.2,
-          ),
-        ),
+        ).setSpSize(16).setWeight(.w700).setColor(AppColors.rgba(255, 77, 175, 1)).setHeight(1.2),
         Chimo.image(AppAssets.cpWingRight, width: 20.w, height: 20.w),
       ],
     );
@@ -305,7 +283,11 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
       return SizedBox(
         height: 100.w,
         child: Center(
-          child: TextButton(onPressed: _load, child: const Text('Retry')),
+          child: CmButton(
+            CMText.text('Retry').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+            padding: const EdgeInsets.all(12),
+            onTap: _load,
+          ),
         ),
       );
     }
@@ -340,14 +322,10 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
                           ),
                         ],
                 ),
-                child: Text(
-                  item.name,
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    color: isSelected ? _selectedText : _unselectedText,
-                  ),
-                ),
+                child: CMText.text(item.name)
+                    .setSpSize(13)
+                    .setWeight(.w600)
+                    .setColor(isSelected ? _selectedText : _unselectedText),
               ),
             ),
           );
@@ -357,37 +335,22 @@ class _CpRelationSheetState extends State<CpRelationSheet> {
   }
 
   Widget _confirmBtn() {
-    return GestureDetector(
-      onTap: _submitting ? null : _confirm,
-      child: Opacity(
-        opacity: _submitting ? 0.7 : 1,
-        child: Container(
-          width: double.infinity,
-          height: 48.w,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24.r),
-            gradient: _btnGrad,
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFFFF3D8A).withValues(alpha: 0.35),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: _submitting
+    return CmButton(
+          _submitting
               ? const CupertinoActivityIndicator(color: Colors.white)
-              : Text(
-                  'Confirm & End',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.white,
-                  ),
-                ),
-        ),
-      ),
-    );
+              : CMText.text('Confirm & End').setSpSize(16).setWeight(.w700),
+        )
+        .setSize(width: double.infinity, height: 48)
+        .setRadius(24.r)
+        .setGradient(_btnGrad)
+        .setBoxShadow(
+          BoxShadow(
+            color: const Color(0xFFFF3D8A).withValues(alpha: 0.35),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        )
+        .setOpacity(_submitting ? 0.7 : 1)
+        .setOnTap(_submitting ? null : _confirm);
   }
 }

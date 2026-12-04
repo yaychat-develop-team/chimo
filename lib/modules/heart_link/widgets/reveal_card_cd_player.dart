@@ -7,11 +7,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/app_audio_playback.dart';
 import '../../../common/utils/app_log.dart';
 import '../../../common/utils/app_toast.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 神秘卡 CD 头像。对齐 joyride `AudioCdWidget`。
 ///
@@ -32,8 +35,7 @@ class RevealCardAudioCd extends StatefulWidget {
   State<RevealCardAudioCd> createState() => _RevealCardAudioCdState();
 }
 
-class _RevealCardAudioCdState extends State<RevealCardAudioCd>
-    with SingleTickerProviderStateMixin {
+class _RevealCardAudioCdState extends State<RevealCardAudioCd> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   @override
@@ -73,10 +75,7 @@ class _RevealCardAudioCdState extends State<RevealCardAudioCd>
     final body = Stack(
       children: [
         Padding(
-          padding: EdgeInsets.only(
-            right: 6.w,
-            left: widget.compact ? 6.w : 0,
-          ),
+          padding: EdgeInsets.only(right: 6.w, left: widget.compact ? 6.w : 0),
           child: SizedBox(
             width: disc,
             height: disc,
@@ -104,16 +103,11 @@ class _RevealCardAudioCdState extends State<RevealCardAudioCd>
       ],
     );
     if (!widget.compact) return body;
-    return Container(
-      width: 72.w,
-      height: 72.w,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.white10,
-        borderRadius: BorderRadius.circular(12.w),
-      ),
-      child: body,
-    );
+    return CmWidget(child: body)
+        .setSize(width: 72.w, height: 72.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.white10)
+        .setRadius(12.w);
   }
 }
 
@@ -208,9 +202,7 @@ class _RevealCardCdPlayerState extends State<RevealCardCdPlayer> {
   @override
   Widget build(BuildContext context) {
     final remain = math.max(0, widget.seconds - _elapsed);
-    return GestureDetector(
-      onTap: _toggle,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Padding(
         padding: EdgeInsets.only(bottom: 12.w),
         child: Stack(
@@ -232,23 +224,14 @@ class _RevealCardCdPlayerState extends State<RevealCardCdPlayer> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Chimo.image(
-                    _playing
-                        ? AppAssets.htVoicePlayBlackLong
-                        : AppAssets.htVoicePauseBlackLong,
+                    _playing ? AppAssets.htVoicePlayBlackLong : AppAssets.htVoicePauseBlackLong,
                     width: 50.w,
                     fit: BoxFit.fitWidth,
                   ),
-                  SizedBox(width: 10.w),
+                  10.hGap,
                   ConstrainedBox(
                     constraints: const BoxConstraints(minWidth: 20),
-                    child: Text(
-                      '$remain"',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    child: CMText.text('$remain"').setSpSize(13).setWeight(.w500),
                   ),
                 ],
               ),
@@ -257,6 +240,6 @@ class _RevealCardCdPlayerState extends State<RevealCardCdPlayer> {
           ],
         ),
       ),
-    );
+    ).setOnTap(_toggle);
   }
 }

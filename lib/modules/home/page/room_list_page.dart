@@ -11,12 +11,14 @@ import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/rtc.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../logic/home_logic.dart';
 import 'widgets/home_banner_swiper.dart';
 import 'widgets/room_item_card.dart';
 import 'widgets/home_search_header.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/section_title_view.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房间 Tab：横幅、热门故事、房间列表。
 ///
@@ -52,9 +54,7 @@ class RoomListPage extends GetView<HomeLogic> {
 
   Widget _buildRooms() {
     if (controller.roomsInitialLoading.value && controller.rooms.isEmpty) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.green1BBA77),
-      );
+      return const Center(child: CircularProgressIndicator(color: AppColors.green1BBA77));
     }
     final rooms = controller.rooms.toList();
     final stories = controller.hotStories.toList();
@@ -68,25 +68,17 @@ class RoomListPage extends GetView<HomeLogic> {
       showNoMoreFooter: false,
       slivers: [
         if (stories.isNotEmpty) SliverToBoxAdapter(child: _hotSpots(stories)),
-        const SliverToBoxAdapter(
-          child: SectionTitleView(title: "Today's Top Picks"),
-        ),
+        const SliverToBoxAdapter(child: SectionTitleView(title: "Today's Top Picks")),
         if (loadError != null && rooms.isEmpty)
           AppEmptyHolder.error(message: loadError, onRetry: () => controller.loadRooms()).asSliver
         else if (rooms.isEmpty)
-          const AppEmptyHolder.empty(
-            message: 'No rooms',
-            icon: AppAssets.friendsEmpty,
-          ).asSliver
+          const AppEmptyHolder.empty(message: 'No rooms', icon: AppAssets.friendsEmpty).asSliver
         else
           SliverList.builder(
             itemCount: rooms.length,
             itemBuilder: (context, index) {
               final room = rooms[index];
-              return RoomItemCard(
-                room: room,
-                onTap: () => AppJumper.toRoom(room.rid.toInt()),
-              );
+              return RoomItemCard(room: room, onTap: () => AppJumper.toRoom(room.rid.toInt()));
             },
           ),
       ],
@@ -103,16 +95,12 @@ class RoomListPage extends GetView<HomeLogic> {
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             itemCount: stories.length,
-            separatorBuilder: (context, index) => SizedBox(width: 8.w),
+            separatorBuilder: (context, index) => 8.hGap,
             itemBuilder: (context, index) {
               final info = stories[index];
               return Container(
                 width: 142.w,
-                padding: EdgeInsets.only(
-                  left: 12.w,
-                  top: 10.w,
-                  right: 12.w,
-                ),
+                padding: EdgeInsets.only(left: 12.w, top: 10.w, right: 12.w),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.w),
                   image: Chimo.decorationImage(info.cover, fit: BoxFit.cover),
@@ -120,27 +108,13 @@ class RoomListPage extends GetView<HomeLogic> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    CMText.text(
                       info.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    SizedBox(height: 4.w),
-                    Text(
+                    ).setSpSize(15).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                    4.vGap,
+                    CMText.text(
                       '${info.joinCount} joined',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    ).setSpSize(11).setWeight(.w500).setMaxLines(1).setOverflow(.ellipsis),
                   ],
                 ),
               );

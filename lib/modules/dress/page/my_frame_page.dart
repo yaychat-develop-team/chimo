@@ -1,5 +1,7 @@
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,6 +11,7 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/commodity.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -17,6 +20,7 @@ import '../model/commodity_display.dart';
 import '../widgets/dress_gift_sheet.dart';
 import '../widgets/dress_stars.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的装扮（My Frame）。设计图：frame_bg / frame_selected_bg。
 class MyFramePage extends StatefulWidget {
@@ -90,10 +94,9 @@ class _MyFramePageState extends State<MyFramePage> with SingleTickerProviderStat
         }
         if (logic.error.value.isNotEmpty && logic.tabs.isEmpty) {
           return Center(
-            child: GestureDetector(
-              onTap: () => logic.loadTabs(reset: true),
-              child: Text(logic.error.value, style: const TextStyle(color: AppColors.white60)),
-            ),
+            child: CmWidget(
+              child: CMText.text(logic.error.value).setColor(AppColors.white60),
+            ).setOnTap(() => logic.loadTabs(reset: true)),
           );
         }
         // tabs / TabController 由 ever + setState 同步；这里只读 loading/error，避免整页被列表刷新拖垮。
@@ -120,7 +123,7 @@ class _FrameBody extends StatelessWidget {
       children: [
         if (controller != null) _Tabs(controller: controller!, logic: logic),
         _PreviewBlock(logic: logic),
-        SizedBox(height: 10.w),
+        10.vGap,
         Expanded(
           child: controller == null
               ? const SizedBox.shrink()
@@ -254,91 +257,79 @@ class _StatusBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = item;
     if (selected == null) {
-      return Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-        decoration: BoxDecoration(
-          color: AppColors.white10,
-          borderRadius: BorderRadius.circular(14.r),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              CommodityDisplay.emptyTitle(type),
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w700,
-              ),
+      return CmWidget(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CMText.text(CommodityDisplay.emptyTitle(type)).setSpSize(14).setWeight(.w700),
+                4.vGap,
+                CMText.text(
+                  CommodityDisplay.emptySubtitle(type),
+                ).setSpSize(12).setColor(AppColors.white50),
+              ],
             ),
-            SizedBox(height: 4.h),
-            Text(
-              CommodityDisplay.emptySubtitle(type),
-              style: TextStyle(color: AppColors.white50, fontSize: 12.sp),
-            ),
-          ],
-        ),
-      );
+          )
+          .setSize(width: double.infinity)
+          .setPadding(EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h))
+          .setBackground(AppColors.white10)
+          .setRadius(14.r);
     }
 
     final using = selected.state == CommodityState.USING;
     final primary = CommodityDisplay.primaryBtn(selected);
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(12.w, 10.w, 10.w, 10.w),
-      decoration: BoxDecoration(
-        color: AppColors.white10,
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  using ? 'Equipped: ${selected.name}' : 'Preview: ${selected.name}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
-                ),
-                SizedBox(height: 4.w),
-                Row(
+    return CmWidget(
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.access_time_rounded, size: 13.w, color: AppColors.white50),
-                    SizedBox(width: 3.w),
-                    Flexible(
-                      child: Text(
-                        CommodityDisplay.statusTimeText(selected),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: AppColors.white50, fontSize: 12.sp, height: 1.2),
-                      ),
+                    CMText.text(using ? 'Equipped: ${selected.name}' : 'Preview: ${selected.name}')
+                        .setSpSize(14)
+                        .setWeight(.w700)
+                        .setHeight(1.2)
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                    4.vGap,
+                    Row(
+                      children: [
+                        Icon(Icons.access_time_rounded, size: 13.w, color: AppColors.white50),
+                        3.hGap,
+                        Flexible(
+                          child: CMText.text(CommodityDisplay.statusTimeText(selected))
+                              .setSpSize(12)
+                              .setColor(AppColors.white50)
+                              .setHeight(1.2)
+                              .setMaxLines(1)
+                              .setOverflow(.ellipsis),
+                        ),
+                      ],
                     ),
                   ],
                 ),
+              ),
+              if (selected.canSend) ...[
+                _OutlineBtn(
+                  label: 'Gift',
+                  onTap: () => showDressGiftSheet(logic: logic, item: selected),
+                ),
+                8.hGap,
               ],
-            ),
+              if (primary.isNotEmpty)
+                _ActionBtn(
+                  label: primary,
+                  filled: !using,
+                  loading: acting,
+                  onTap: logic.toggleWear,
+                ),
+            ],
           ),
-          if (selected.canSend) ...[
-            _OutlineBtn(
-              label: 'Gift',
-              onTap: () => showDressGiftSheet(logic: logic, item: selected),
-            ),
-            SizedBox(width: 8.w),
-          ],
-          if (primary.isNotEmpty)
-            _ActionBtn(label: primary, filled: !using, loading: acting, onTap: logic.toggleWear),
-        ],
-      ),
-    );
+        )
+        .setSize(width: double.infinity)
+        .setPadding(EdgeInsets.fromLTRB(12.w, 10.w, 10.w, 10.w))
+        .setBackground(AppColors.white10)
+        .setRadius(14.r);
   }
 }
 
@@ -350,21 +341,13 @@ class _OutlineBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(label).setSpSize(13).setWeight(.w600),
+      height: 32,
+      padding: EdgeInsets.symmetric(horizontal: 14.w),
+      borderRadius: BorderRadius.circular(16.r),
+      border: Border.all(color: AppColors.white50),
       onTap: onTap,
-      child: Container(
-        height: 32.h,
-        padding: EdgeInsets.symmetric(horizontal: 14.w),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.white50),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(color: AppColors.white, fontSize: 13.sp, fontWeight: FontWeight.w600),
-        ),
-      ),
     );
   }
 }
@@ -384,35 +367,25 @@ class _ActionBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: loading ? null : onTap,
-      child: Container(
-        height: 32.h,
-        padding: EdgeInsets.symmetric(horizontal: 14.w),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled ? AppColors.green00FEA8 : AppColors.white12,
-          borderRadius: BorderRadius.circular(16.r),
-          border: filled ? null : Border.all(color: AppColors.white50),
-        ),
-        child: loading
-            ? SizedBox(
-                width: 16.w,
-                height: 16.w,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: filled ? AppColors.black : AppColors.white,
-                ),
-              )
-            : Text(
-                label,
-                style: TextStyle(
-                  color: filled ? AppColors.black : AppColors.white,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
-                ),
+    return CmButton(
+      loading
+          ? SizedBox(
+              width: 16.w,
+              height: 16.w,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: filled ? AppColors.black : AppColors.white,
               ),
-      ),
+            )
+          : CMText.text(
+              label,
+            ).setSpSize(13).setWeight(.w700).setColor(filled ? AppColors.black : AppColors.white),
+      height: 32,
+      padding: EdgeInsets.symmetric(horizontal: 14.w),
+      background: filled ? AppColors.green00FEA8 : AppColors.white12,
+      borderRadius: BorderRadius.circular(16.r),
+      border: filled ? null : Border.all(color: AppColors.white50),
+      onTap: loading ? null : onTap,
     );
   }
 }
@@ -428,19 +401,12 @@ class _BubblePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final textColor = _parseFirstColor(colors) ?? AppColors.white;
     final skin = url.trim();
-    final child = Text(
-      text,
-      style: TextStyle(color: textColor, fontSize: 13.sp, fontWeight: FontWeight.w400),
-    );
+    final child = CMText.text(text).setSpSize(13).setWeight(.w400).setColor(textColor);
     if (skin.isEmpty) {
-      return Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.w),
-        decoration: BoxDecoration(
-          color: AppColors.black30,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: child,
-      );
+      return CmWidget(child: child)
+          .setPadding(EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.w))
+          .setBackground(AppColors.black30)
+          .setRadius(12);
     }
     return Container(
       constraints: const BoxConstraints(minWidth: 59, minHeight: 46),
@@ -527,13 +493,9 @@ class _DressGridState extends State<_DressGrid> with AutomaticKeepAliveClientMix
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
-                  child: GestureDetector(
-                    onTap: () => logic.loadList(tab, reset: true),
-                    child: Text(
-                      err.isEmpty ? 'No data' : err,
-                      style: const TextStyle(color: AppColors.white60),
-                    ),
-                  ),
+                  child: CmWidget(
+                    child: CMText.text(err.isEmpty ? 'No data' : err).setColor(AppColors.white60),
+                  ).setOnTap(() => logic.loadList(tab, reset: true)),
                 ),
               ),
             ];
@@ -608,45 +570,34 @@ class _DressItem extends StatelessWidget {
                 child: Column(
                   children: [
                     _imageBody(),
-                    SizedBox(height: 4.w),
+                    4.vGap,
                     SizedBox(
                       height: 18.w,
-                      child: Text(
-                        item.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w700,
-                          height: 1.1,
-                        ),
-                      ),
+                      child: CMText.text(item.name)
+                          .setSpSize(14)
+                          .setWeight(.w700)
+                          .setHeight(1.1)
+                          .setMaxLines(1)
+                          .setTextAlign(.center)
+                          .setOverflow(.ellipsis),
                     ),
-                    SizedBox(height: 2.w),
+                    2.vGap,
                     DressStars(level: item.level, dense: true),
                     if (dateDesc.isNotEmpty) ...[
-                      SizedBox(height: 4.w),
-                      Container(
-                        height: 18.w,
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.w),
-                        decoration: BoxDecoration(
-                          color: AppColors.black50,
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Text(
-                          dateDesc,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppColors.white70,
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w500,
-                            height: 1.2,
-                          ),
-                        ),
-                      ),
+                      4.vGap,
+                      CmWidget(
+                            child: CMText.text(dateDesc)
+                                .setSpSize(10)
+                                .setWeight(.w500)
+                                .setColor(AppColors.white70)
+                                .setHeight(1.2)
+                                .setMaxLines(1)
+                                .setOverflow(.ellipsis),
+                          )
+                          .setSize(height: 18.w)
+                          .setPadding(EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.w))
+                          .setBackground(AppColors.black50)
+                          .setRadius(10.r),
                     ],
                   ],
                 ),
@@ -656,15 +607,9 @@ class _DressItem extends StatelessWidget {
                 Positioned(
                   left: 8.w,
                   top: 6.w,
-                  child: Text(
+                  child: CMText.text(
                     CommodityDisplay.equippedBadge,
-                    style: TextStyle(
-                      color: AppColors.green00FEA8,
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w600,
-                      height: 1.1,
-                    ),
-                  ),
+                  ).setSpSize(10).setWeight(.w600).setColor(AppColors.green00FEA8).setHeight(1.1),
                 ),
               if (item.num > 1 && !isAura)
                 Positioned(
@@ -676,15 +621,9 @@ class _DressItem extends StatelessWidget {
                       shape: StadiumBorder(),
                       color: AppColors.black60,
                     ),
-                    child: Text(
+                    child: CMText.text(
                       '×${item.num}',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w700,
-                        height: 1.1,
-                      ),
-                    ),
+                    ).setSpSize(10).setWeight(.w700).setHeight(1.1),
                   ),
                 ),
             ],

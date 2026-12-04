@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/gift_wall.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/utils/text_fmt.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -12,14 +14,11 @@ import '../logic/gift_wall_logic.dart';
 import 'widgets/gift_wall_cells.dart';
 import 'package:chimo/common/widgets/app_image.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 卡片详情。对齐 oumi `GWCardInfoPage`。
 class GiftWallCardDetailPage extends StatelessWidget {
-  const GiftWallCardDetailPage({
-    super.key,
-    required this.targetId,
-    required this.cardId,
-  });
+  const GiftWallCardDetailPage({super.key, required this.targetId, required this.cardId});
 
   final int targetId;
   final int cardId;
@@ -33,9 +32,9 @@ class GiftWallCardDetailPage extends StatelessWidget {
       final tips = unlock
           ? 'Gift collection complete! Go to your profile to\n show it off!'
           : item == null
-              ? ''
-              : '${item.gainedNum}/${item.totalCollectionNum} gifts collected—'
-                  '${item.totalCollectionNum.toInt() - item.gainedNum.toInt()} more to unlock\n the Sigil';
+          ? ''
+          : '${item.gainedNum}/${item.totalCollectionNum} gifts collected—'
+                '${item.totalCollectionNum.toInt() - item.gainedNum.toInt()} more to unlock\n the Sigil';
       // 背景放 body 内：AppScaffold.backdrop 只有 top/left/right，
       // 里头再套 SizedBox.expand 会高度无界，整页空白。
       return AppScaffold(
@@ -57,13 +56,11 @@ class GiftWallCardDetailPage extends StatelessWidget {
               const AppLoading()
             else if (item == null)
               Center(
-                child: GestureDetector(
-                  onTap: logic.load,
-                  child: Text(
+                child: CmWidget(
+                  child: CMText.text(
                     logic.error.value.isEmpty ? 'Card not found' : logic.error.value,
-                    style: const TextStyle(color: AppColors.white60),
-                  ),
-                ),
+                  ).setColor(AppColors.white60),
+                ).setOnTap(logic.load),
               )
             else
               Column(
@@ -76,10 +73,7 @@ class GiftWallCardDetailPage extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        '${item.gainedNum}/${item.totalCollectionNum}',
-                        style: TextStyle(color: AppColors.white, fontSize: 13.sp),
-                      ),
+                      CMText.text('${item.gainedNum}/${item.totalCollectionNum}').setSpSize(13),
                       if (unlock)
                         Container(
                           margin: EdgeInsets.only(left: 4.w),
@@ -88,28 +82,15 @@ class GiftWallCardDetailPage extends StatelessWidget {
                             borderRadius: BorderRadius.circular(3.w),
                             gradient: AppColors.primaryGradient,
                           ),
-                          child: Text(
+                          child: CMText.text(
                             'Ready',
-                            style: TextStyle(
-                              color: AppColors.black1F2518,
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                          ).setSpSize(9).setWeight(.w500).setColor(AppColors.black1F2518),
                         ),
                     ],
                   ),
-                  SizedBox(height: 6.w),
-                  Text(
-                    tips,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 24.w),
+                  6.vGap,
+                  CMText.text(tips).setSpSize(12).setWeight(.w500).setTextAlign(.center),
+                  24.vGap,
                   Container(
                     width: double.infinity,
                     height: 30.w,
@@ -214,39 +195,22 @@ class GiftWallCardCheckPage extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'Total Card Value:',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(width: 3.w),
+                  CMText.text('Total Card Value:').setSpSize(12).setWeight(.w500),
+                  3.hGap,
                   Chimo.image(AppAssets.coin, width: 14.w, height: 14.w),
-                  SizedBox(width: 3.w),
-                  Text(
+                  3.hGap,
+                  CMText.text(
                     TextFmt.compact(item.gainExp.toInt()),
-                    style: TextStyle(
-                      color: const Color(0xFFFFE24B),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  ).setSpSize(12).setWeight(.w500).setColor(const Color(0xFFFFE24B)),
                 ],
               ),
             ),
-            SizedBox(height: 28.w),
+            28.vGap,
             GiftWallCardFrame(url: item.icon, width: 296.w),
-            SizedBox(height: 16.w),
-            Text(
+            16.vGap,
+            CMText.text(
               'Gifts Collected: ${item.gainedNum}/${item.totalCollectionNum}',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            ).setSpSize(13).setWeight(.w600),
           ],
         ),
       ),

@@ -7,9 +7,12 @@ import 'package:get/get.dart';
 
 import '../../../app/session_info.dart';
 import '../../../common/constants/app_assets.dart';
+import '../../../common/extensions/cm_mix.dart';
 import '../../../common/models/server_client/commodity.pbenum.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
@@ -48,13 +51,9 @@ class _MarketPageState extends State<MarketPage> {
     return AppScaffold(
       backgroundColor: Colors.black,
       appBar: AppNavBar(
-        trailing: GestureDetector(
-          onTap: logic.openGoodsHistory,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: AppImage.avatar(SessionInfo.currentUser?.avatar, size: 32.w),
-          ),
-        ),
+        trailing: CmWidget(
+          child: AppImage.avatar(SessionInfo.currentUser?.avatar, size: 32.w),
+        ).setPadding(EdgeInsets.symmetric(horizontal: 16.w)).setOnTap(logic.openGoodsHistory),
       ),
       backdrop: Chimo.image(
         AppAssets.marketTopBg,
@@ -63,7 +62,7 @@ class _MarketPageState extends State<MarketPage> {
       ),
       body: Column(
         children: [
-          Chimo.gap(height: 16.w),
+          16.vGap,
           Obx(_saleInfo),
           _entrancesSection(),
           Expanded(child: Obx(_bodyTabView)),
@@ -104,12 +103,12 @@ class _MarketPageState extends State<MarketPage> {
       children: [
         AppImage.avatar(item.user.avatar, size: 26.w).marginOnly(left: 3.w, right: 8.w),
         Expanded(
-          child: Text(
-            item.content,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white70, fontSize: 13.sp, fontWeight: FontWeight.w600),
-          ),
+          child: CMText.text(item.content)
+              .setSpSize(13)
+              .setWeight(.w600)
+              .setColor(Colors.white70)
+              .setMaxLines(1)
+              .setOverflow(.ellipsis),
         ),
         Chimo.image(
           AppAssets.halfRightArrow,
@@ -129,10 +128,7 @@ class _MarketPageState extends State<MarketPage> {
         height: 60.w,
         decoration: BoxDecoration(image: Chimo.decorationImage(icon, fit: BoxFit.scaleDown)!),
         padding: EdgeInsets.only(left: 20.w, right: 84.w, top: 12.w),
-        child: Text(
-          title,
-          style: TextStyle(color: AppColors.white, fontSize: 14.sp, fontWeight: FontWeight.w600),
-        ),
+        child: CMText.text(title).setSpSize(14).setWeight(.w600),
       ),
     );
   }
@@ -149,7 +145,7 @@ class _MarketPageState extends State<MarketPage> {
               _entranceItem(AppAssets.marketBountyIcon, 'Bounty', logic.openBounty),
             ],
           ),
-          SizedBox(height: 10.w),
+          10.vGap,
           Row(
             children: [
               _entranceItem(AppAssets.marketForgeIcon, 'Forge', logic.openForge),
@@ -183,7 +179,7 @@ class _MarketPageState extends State<MarketPage> {
       ),
       child: Column(
         children: [
-          SizedBox(height: 18.w),
+          18.vGap,
           SizedBox(
             height: 24.w,
             child: TabBar(
@@ -200,7 +196,7 @@ class _MarketPageState extends State<MarketPage> {
               tabs: [for (final t in logic.tabs) Tab(text: t.name)],
             ),
           ),
-          SizedBox(height: 18.w),
+          18.vGap,
           Expanded(
             child: TabBarView(
               controller: logic.tabController,

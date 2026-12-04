@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,11 +5,14 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/group/group.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
 import '../logic/popular_tribes_logic.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 注册流程：按所选行业调用 `/chat/group/listByType`（forya），
 /// 未选行业时 typeList 为空表示全部；失败时回退 `/chat/group/list`。
@@ -98,34 +100,31 @@ class _PopularTribesPageState extends State<PopularTribesPage> {
         appBar: AppNavBar(
           title: "Popular Tribes",
           onBack: () => Get.back(),
-          trailing: Chimo.s.skipButton(
+          trailing: CmButton(
+            CMText.text('Skip').setSize(14).setWeight(.w500).setColor(AppColors.gray9A9A9A),
             enabled: !logic.submitting.value,
-            onPressed: () => logic.continueHome(),
+            onTap: () => logic.continueHome(),
           ),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(30, 16, 30, 16),
-              child: Text(
-                'Popular Tribes',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  height: 1.5,
-                ),
-              ),
+              child: CMText.text('Popular Tribes').setSpSize(26).setWeight(.w700).setHeight(1.5),
             ),
             Expanded(child: _list(picked)),
             Padding(
               padding: EdgeInsets.fromLTRB(30, 8, 30, bottom + 16),
-              child: Chimo.s.gradientButton(
-                label: logic.submitting.value ? 'Please wait…' : 'Next Step',
-                onTap: logic.submitting.value
-                    ? null
-                    : () => logic.continueHome(joinSelected: true),
+              child: CmButton(
+                CMText.text(
+                  logic.submitting.value ? 'Please wait…' : 'Next Step',
+                ).setSize(14).setWeight(.w600).setColor(AppColors.black1C1C1E),
+                height: 54,
+                width: double.infinity,
+                gradient: AppColors.primaryGradient,
+                borderRadius: BorderRadius.circular(27),
+                onTap: logic.submitting.value ? null : () => logic.continueHome(joinSelected: true),
               ),
             ),
           ],
@@ -178,10 +177,7 @@ class _TribeCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
                   color: AppColors.black1C1C1E,
-                  image: Chimo.decorationImage(
-                    AppAssets.homeMyGroupBg,
-                    fit: BoxFit.cover,
-                  ),
+                  image: Chimo.decorationImage(AppAssets.homeMyGroupBg, fit: BoxFit.cover),
                 ),
               ),
             ),
@@ -195,16 +191,10 @@ class _TribeCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: selected ? AppColors.primaryGradient : null,
                   color: selected ? null : AppColors.black1C1C1E,
-                  border: selected
-                      ? null
-                      : Border.all(color: AppColors.gray5A5A5E, width: 1.5),
+                  border: selected ? null : Border.all(color: AppColors.gray5A5A5E, width: 1.5),
                 ),
                 child: selected
-                    ? const Icon(
-                        Icons.check,
-                        size: 12,
-                        color: AppColors.black1C1C1E,
-                      )
+                    ? const Icon(Icons.check, size: 12, color: AppColors.black1C1C1E)
                     : null,
               ),
             ),
@@ -234,28 +224,19 @@ class _TribeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    _name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      height: 23 / 14,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
-                      height: 18 / 11,
-                    ),
-                  ),
+                  CMText.text(_name)
+                      .setSpSize(14)
+                      .setWeight(.w700)
+                      .setHeight(23 / 14)
+                      .setMaxLines(1)
+                      .setOverflow(.ellipsis),
+                  4.vGap,
+                  CMText.text(_subtitle)
+                      .setSpSize(11)
+                      .setColor(Colors.white.withValues(alpha: 0.55))
+                      .setHeight(18 / 11)
+                      .setMaxLines(1)
+                      .setOverflow(.ellipsis),
                 ],
               ),
             ),

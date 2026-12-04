@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../../../../../common/widgets/gender_age_chip.dart';
 import '../../../../../modules/heart_link/widgets/heart_link_secret_card_dialog.dart';
 import 'room_barrage_host.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../../common/theme/cm_widget.dart';
 
 /// 公屏 HeartLink 神秘卡。对齐 joyride `RoomHeartMsgItemBuilder`。
 class RoomBarrageHeartBody extends StatelessWidget {
@@ -21,11 +24,7 @@ class RoomBarrageHeartBody extends StatelessWidget {
     if (heart == null) return const SizedBox.shrink();
     final male = heart.gender.trim().toLowerCase() == 'male';
 
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      width: 220,
-      height: 138,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+    return CmWidget(
       child: Stack(
         children: [
           ImageFiltered(
@@ -59,14 +58,7 @@ class RoomBarrageHeartBody extends StatelessWidget {
                       ),
                       gradient: AppColors.roomHeartBadge,
                     ),
-                    child: const Text(
-                      'HeartLink Card',
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    child: CMText.text('HeartLink Card').setSpSize(12).setWeight(.w600),
                   ),
                   const Spacer(),
                   Padding(
@@ -74,25 +66,18 @@ class RoomBarrageHeartBody extends StatelessWidget {
                     child: Row(
                       children: [
                         Flexible(
-                          child: Text(
+                          child: CMText.text(
                             heart.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                          ).setSpSize(14).setWeight(.w700).setMaxLines(1).setOverflow(.ellipsis),
                         ),
                         if (heart.gender.trim().isNotEmpty && heart.age > 0) ...[
-                          const SizedBox(width: 4),
+                          4.hGap,
                           GenderAgeChip(isMale: male, age: heart.age),
                         ],
                       ],
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  4.vGap,
                   Container(
                     height: 18,
                     margin: const EdgeInsets.symmetric(horizontal: 12),
@@ -104,45 +89,25 @@ class RoomBarrageHeartBody extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Chimo.image(AppAssets.telegramIcon, height: 18, fit: BoxFit.fitHeight),
-                        const SizedBox(width: 3),
-                        const Text(
-                          'Telegram:',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const Text(
-                          '****',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
+                        3.hGap,
+                        CMText.text('Telegram:').setSpSize(10).setWeight(.w400),
+                        CMText.text('****').setSpSize(10).setWeight(.w700).setFontStyle(.italic),
+                        10.hGap,
                         Chimo.image(
                           AppAssets.lockIcon,
                           width: 12,
                           fit: BoxFit.fitWidth,
                           color: AppColors.yellowFFE24B,
                         ),
-                        const SizedBox(width: 3),
-                        const Text(
+                        3.hGap,
+                        CMText.text(
                           'Locked',
-                          style: TextStyle(
-                            color: AppColors.yellowFFE24B,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
+                        ).setSpSize(10).setWeight(.w400).setColor(AppColors.yellowFFE24B),
+                        10.hGap,
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  12.vGap,
                   GestureDetector(
                     onTap: () {
                       if (heart.gsUid > 0) {
@@ -160,24 +125,19 @@ class RoomBarrageHeartBody extends StatelessWidget {
                       ),
                       child: ShaderMask(
                         shaderCallback: (rect) => AppColors.primaryGradient.createShader(rect),
-                        child: const Text(
+                        child: CMText.text(
                           'Spark or Skip',
-                          style: TextStyle(
-                            color: AppColors.black1F2518,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        ).setSpSize(13).setWeight(.w600).setColor(AppColors.black1F2518),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  8.vGap,
                 ],
               ),
             ),
           ),
         ],
       ),
-    );
+    ).setSize(width: 220, height: 138).setRadius(8);
   }
 }

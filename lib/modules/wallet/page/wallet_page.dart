@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,12 +6,16 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/extensions/wire_view.dart';
 import '../../../common/models/server_client/cash.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_button.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../app/app_jumper.dart';
 import '../logic/wallet_logic.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的钱包：余额 + 来自 cash 接口的充值套餐。
 class WalletPage extends StatefulWidget {
@@ -66,16 +69,9 @@ class _WalletPageState extends State<WalletPage> {
                           balanceText: logic.balanceText,
                           onDetails: AppJumper.toCoinsDetails,
                         ),
-                        const SizedBox(height: 28),
-                        const Text(
-                          'Recharge',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 14),
+                        28.vGap,
+                        CMText.text('Recharge').setSpSize(18).setWeight(.w700),
+                        14.vGap,
                       ],
                     ),
                   ),
@@ -109,8 +105,14 @@ class _WalletPageState extends State<WalletPage> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Chimo.s.primaryButton(
-                label: selected == null ? 'Top Up' : 'Top Up ${chargePriceLabel(selected)} Now',
+              child: CmButton(
+                CMText.text(
+                  selected == null ? 'Top Up' : 'Top Up ${chargePriceLabel(selected)} Now',
+                ).setSpSize(17).setWeight(.w700).setColor(Colors.black),
+                height: 54,
+                width: double.infinity,
+                background: AppColors.green1BBA77,
+                borderRadius: BorderRadius.circular(27),
                 onTap: () => logic.topUp(),
               ),
             ),
@@ -145,47 +147,26 @@ class _BalanceCard extends StatelessWidget {
       child: Row(
         children: [
           Chimo.image(AppAssets.coin, width: 42, height: 42),
-          const SizedBox(width: 12),
+          12.hGap,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  'My Coins',
-                  style: TextStyle(
-                    color: Colors.black87,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
+                CMText.text('My Coins').setSpSize(18).setWeight(.w700).setColor(Colors.black87),
+                2.vGap,
+                CMText.text(
                   balanceText,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    height: 1.1,
-                  ),
-                ),
+                ).setSpSize(24).setWeight(.w800).setColor(Colors.black).setHeight(1.1),
               ],
             ),
           ),
-          Material(
-            color: Colors.white,
+          CmButton(
+            CMText.text('Details').setSpSize(16).setWeight(.w600).setColor(Colors.black),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            background: Colors.white,
             borderRadius: BorderRadius.circular(18),
-            child: InkWell(
-              onTap: onDetails,
-              borderRadius: BorderRadius.circular(18),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: Text(
-                  'Details',
-                  style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ),
+            onTap: onDetails,
           ),
         ],
       ),
@@ -202,54 +183,33 @@ class _RechargeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.black1C1C1E,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? AppColors.green1BBA77 : Colors.transparent,
-              width: 1.5,
-            ),
-          ),
+    return CmWidget(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: [
                 Chimo.image(AppAssets.coin, width: 28, height: 28),
-                const SizedBox(width: 10),
+                10.hGap,
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${option.coin.toInt()}',
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
+                    CMText.text('${option.coin.toInt()}').setSpSize(18).setWeight(.w700),
+                    2.vGap,
+                    CMText.text(
                       chargePriceLabel(option),
-                      style: const TextStyle(
-                        color: AppColors.gray9A9A9A,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    ).setSpSize(13).setWeight(.w500).setColor(AppColors.gray9A9A9A),
                   ],
                 ),
               ],
             ),
           ),
-        ),
-      ),
-    );
+        )
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(16)
+        .setBorder(
+          Border.all(color: selected ? AppColors.green1BBA77 : Colors.transparent, width: 1.5),
+        )
+        .setOnTap(onTap);
   }
 }

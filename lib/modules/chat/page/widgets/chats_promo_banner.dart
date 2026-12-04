@@ -1,8 +1,11 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 列表上方推广横幅（Figma 39:428 / Group 7463）。
 /// 渐变胶囊 + 手势/Hi 插图 + 文案 + 关闭。
@@ -35,29 +38,21 @@ class ChatsPromoBanner extends StatelessWidget {
                   ),
                   padding: const EdgeInsets.only(left: 82, right: 36),
                   alignment: Alignment.centerLeft,
-                  child: const Column(
+                  child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Your Adventure Awaits',
-                        style: TextStyle(
-                          color: AppColors.black1C1C1E,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          height: 1.2,
-                        ),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        'Complete your info, get more friends!',
-                        style: TextStyle(
-                          color: AppColors.black1C1C1E,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          height: 1.2,
-                        ),
-                      ),
+                      CMText.text('Your Adventure Awaits')
+                          .setSpSize(13)
+                          .setWeight(.w700)
+                          .setColor(AppColors.black1C1C1E)
+                          .setHeight(1.2),
+                      2.vGap,
+                      CMText.text('Complete your info, get more friends!')
+                          .setSpSize(11)
+                          .setWeight(.w500)
+                          .setColor(AppColors.black1C1C1E)
+                          .setHeight(1.2),
                     ],
                   ),
                 ),
@@ -88,21 +83,16 @@ class ChatsPromoBanner extends StatelessWidget {
                 right: 12,
                 top: 0,
                 bottom: 0,
-                child: GestureDetector(
-                  onTap: onClose,
-                  behavior: HitTestBehavior.opaque,
-                  child: SizedBox(
-                    width: 32,
-                    child: Center(
-                      child: Chimo.image(
-                        AppAssets.msgPromoClose,
-                        width: 8,
-                        height: 8,
-                        fit: BoxFit.contain,
-                      ),
+                child: CmWidget(
+                  child: Center(
+                    child: Chimo.image(
+                      AppAssets.msgPromoClose,
+                      width: 8,
+                      height: 8,
+                      fit: BoxFit.contain,
                     ),
                   ),
-                ),
+                ).setSize(width: 32).setOnTap(onClose),
               ),
             ],
           ),

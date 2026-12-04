@@ -15,14 +15,15 @@ import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../widgets/market_goods_tile.dart';
+import '../../../common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的上架列表。对齐 joyride `GoodsHistoryListingPage`。
 class GoodsHistoryListingPage extends StatefulWidget {
   const GoodsHistoryListingPage({super.key});
 
   @override
-  State<GoodsHistoryListingPage> createState() =>
-      _GoodsHistoryListingPageState();
+  State<GoodsHistoryListingPage> createState() => _GoodsHistoryListingPageState();
 }
 
 class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
@@ -58,9 +59,7 @@ class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
       onLoadMore: () => _load(false),
       hasMore: _pager.hasMore,
       loadingMore: _pager.loadingMore,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.paddingOf(context).bottom + 40,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 40),
       itemCount: _pager.datas.length,
       emptyBuilder: () {
         if (_pager.loading && _pager.datas.isEmpty) {
@@ -84,12 +83,7 @@ class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
     final listing = item.status == MerchStatus.ON_SALE;
     return Container(
       margin: EdgeInsets.only(bottom: 12.w, left: 16.w, right: 16.w),
-      padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        bottom: 16.w,
-        top: 18.w,
-      ),
+      padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.w, top: 18.w),
       width: 343.w,
       height: 158.w,
       decoration: BoxDecoration(
@@ -105,14 +99,10 @@ class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
               MarketGoodsTile(
                 itemInfo: item.itemInfo,
                 footer: [
-                  SizedBox(height: 6.w),
-                  Text(
+                  6.vGap,
+                  CMText.text(
                     'Posted: ${TimeFmt.monthDayYearClock(TimeFmt.toMilliseconds(item.postTime.toInt()))}',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 10.sp,
-                    ),
-                  ),
+                  ).setSpSize(10).setColor(Colors.white.withValues(alpha: 0.5)),
                 ],
               ),
               const Spacer(),
@@ -124,80 +114,50 @@ class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
                       Row(
                         children: [
                           Chimo.image(AppAssets.coin, width: 12, height: 12),
-                          SizedBox(width: 3.w),
-                          Text(
+                          3.hGap,
+                          CMText.text(
                             item.price.toString(),
-                            style: TextStyle(
-                              color: const Color(0xFFFDF652),
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          SizedBox(width: 2.w),
-                          Text(
+                          ).setSpSize(14).setWeight(.w500).setColor(const Color(0xFFFDF652)),
+                          2.hGap,
+                          CMText.text(
                             '(Trading Fee: ${item.feeRate}%)',
-                            style: TextStyle(
-                              color: Colors.white54,
-                              fontSize: 10.sp,
-                            ),
-                          ),
+                          ).setSpSize(10).setColor(Colors.white54),
                         ],
                       ),
-                      Text(
+                      CMText.text(
                         'You receive after fee',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 9.sp,
-                        ),
-                      ),
+                      ).setSpSize(9).setColor(Colors.white.withValues(alpha: 0.5)),
                     ],
                   ),
                   const Spacer(),
                   if (!sold)
                     GestureDetector(
-                      onTap:
-                          listing
-                              ? () async {
-                                AppDialog.blockingProgress();
-                                final rsp = await ChimoApis.merch.takeOffMerch(
-                                  item.id.toString(),
-                                );
-                                AppJumper.backIfPossible();
-                                if (rsp.ok) {
-                                  AppToast.info('Taken off');
-                                  item.status = MerchStatus.OFF_SALE;
-                                  setState(() {});
-                                } else {
-                                  AppToast.info(
-                                    rsp.message.trim().isEmpty
-                                        ? 'Failed'
-                                        : rsp.message,
-                                  );
-                                }
+                      onTap: listing
+                          ? () async {
+                              AppDialog.blockingProgress();
+                              final rsp = await ChimoApis.merch.takeOffMerch(item.id.toString());
+                              AppJumper.backIfPossible();
+                              if (rsp.ok) {
+                                AppToast.info('Taken off');
+                                item.status = MerchStatus.OFF_SALE;
+                                setState(() {});
+                              } else {
+                                AppToast.info(rsp.message.trim().isEmpty ? 'Failed' : rsp.message);
                               }
-                              : null,
+                            }
+                          : null,
                       child: Container(
                         width: 78.w,
                         height: 32.w,
                         alignment: Alignment.center,
                         decoration: ShapeDecoration(
                           shape: const StadiumBorder(),
-                          color:
-                              listing
-                                  ? const Color(0xFFFDF652)
-                                  : const Color(0x1FFFFFFF),
+                          color: listing ? const Color(0xFFFDF652) : const Color(0x1FFFFFFF),
                         ),
-                        child: Text(
-                          'Take Off',
-                          style: TextStyle(
-                            color:
-                                listing
-                                    ? const Color(0xFF111111)
-                                    : Colors.white54,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                        child: CMText.text('Take Off')
+                            .setSpSize(12)
+                            .setWeight(.w500)
+                            .setColor(listing ? const Color(0xFF111111) : Colors.white54),
                       ),
                     ),
                 ],
@@ -208,11 +168,7 @@ class _GoodsHistoryListingPageState extends State<GoodsHistoryListingPage>
             Positioned(
               right: 0,
               bottom: 0,
-              child: AppImage.image(
-                AppAssets.marketGoodsSold,
-                width: 70.w,
-                height: 46.w,
-              ),
+              child: AppImage.image(AppAssets.marketGoodsSold, width: 70.w, height: 46.w),
             ),
         ],
       ),

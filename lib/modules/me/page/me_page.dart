@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:get/get.dart';
 
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
@@ -31,7 +34,7 @@ class MePage extends GetView<MeLogic> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Chimo.gap(height: 30),
+                30.vGap,
                 Obx(
                   () => MeProfileHeader(
                     profile: controller.profile.value,
@@ -39,14 +42,14 @@ class MePage extends GetView<MeLogic> {
                     onProfileTap: () => controller.openPersonalProfile(),
                   ),
                 ),
-                Chimo.gap(height: 18),
+                18.vGap,
                 Obx(
                   () => _StatsRow(
                     stats: controller.stats,
                     onStatTap: (item) => controller.openStat(item),
                   ),
                 ),
-                Chimo.gap(height: 16),
+                16.vGap,
                 Obx(
                   () => MeActionCards(
                     coinText: controller.coinText.value,
@@ -57,16 +60,15 @@ class MePage extends GetView<MeLogic> {
                     onPeerageTap: () => controller.onQuickAccess('peerage'),
                   ),
                 ),
-                Chimo.gap(height: 20),
+                20.vGap,
                 _FeaturedGames(
                   items: MeMenuData.featuredGames,
                   onItemTap: (item) => controller.onQuickAccess(item.id),
                 ),
-                Chimo.gap(height: 16),
+                16.vGap,
                 Obx(() {
                   if (controller.inviteUrl.isEmpty) return const SizedBox.shrink();
-                  return GestureDetector(
-                    onTap: () => controller.onQuickAccess('invite'),
+                  return CmWidget(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16),
                       child: Chimo.image(
@@ -75,7 +77,7 @@ class MePage extends GetView<MeLogic> {
                         fit: BoxFit.fitWidth,
                       ),
                     ),
-                  );
+                  ).setOnTap(() => controller.onQuickAccess('invite'));
                 }),
               ],
             ),
@@ -105,20 +107,14 @@ class MePage extends GetView<MeLogic> {
   }
 
   Widget _actionButton(String asset, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: 28.w,
-        height: 28.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.black20,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Chimo.image(asset, width: 14.w, fit: BoxFit.fitWidth),
-      ),
-    );
+    return CmWidget(
+          child: Chimo.image(asset, width: 14.w, fit: BoxFit.fitWidth),
+        )
+        .setSize(width: 28.w, height: 28.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.black20)
+        .setRadius(14)
+        .setOnTap(onTap);
   }
 
   Future<void> _openMenu() {
@@ -158,24 +154,14 @@ class _StatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final badge = item.badge;
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
+      child: CmWidget(
         child: Column(
           children: [
             Stack(
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                Text(
-                  item.value,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    height: 1.1,
-                  ),
-                ),
+                CMText.text(item.value).setSpSize(18).setWeight(.w800).setHeight(1.1),
                 if (badge > 0)
                   Positioned(
                     top: -8,
@@ -188,34 +174,24 @@ class _StatItem extends StatelessWidget {
                         color: AppColors.rgba(253, 75, 75, 1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Text(
+                      child: CMText.text(
                         badge > 99 ? '99+' : '$badge',
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          height: 1,
-                        ),
-                      ),
+                      ).setSpSize(9).setWeight(.w700).setHeight(1),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              item.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.gray9A9A9A,
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                height: 1.1,
-              ),
-            ),
+            4.vGap,
+            CMText.text(item.label)
+                .setSpSize(12)
+                .setWeight(.w400)
+                .setColor(AppColors.gray9A9A9A)
+                .setHeight(1.1)
+                .setMaxLines(1)
+                .setOverflow(.ellipsis),
           ],
         ),
-      ),
+      ).setOnTap(onTap),
     );
   }
 }
@@ -232,16 +208,8 @@ class _FeaturedGames extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Featured Games',
-          style: TextStyle(
-            color: AppColors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            height: 1.2,
-          ),
-        ),
-        const SizedBox(height: 12),
+        CMText.text('Featured Games').setSpSize(16).setWeight(.w800).setHeight(1.2),
+        12.vGap,
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -274,36 +242,27 @@ class _FeaturedGameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Chimo.image(item.iconAsset, fit: BoxFit.cover),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(2.w, 0, 2.w, 6.w),
-                child: Text(
-                  item.label,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white70,
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w500,
-                    height: 1.1,
-                  ),
-                ),
-              ),
+    return CmWidget(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Chimo.image(item.iconAsset, fit: BoxFit.cover),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(2.w, 0, 2.w, 6.w),
+              child: CMText.text(item.label)
+                  .setSpSize(11)
+                  .setWeight(.w500)
+                  .setColor(AppColors.white70)
+                  .setHeight(1.1)
+                  .setMaxLines(1)
+                  .setTextAlign(.center)
+                  .setOverflow(.ellipsis),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
+    ).setRadius(16.r).setOnTap(onTap);
   }
 }

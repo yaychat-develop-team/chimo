@@ -4,6 +4,8 @@ import 'package:chimo/app/session_info.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/utils/event_center.dart';
 import 'package:flutter/gestures.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,9 +18,11 @@ import '../../../common/models/server_client/login.pb.dart';
 import '../../../common/utils/event_constant.dart';
 import '../logic/login_logic.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/widgets/app_webview_page.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/theme/app_bottom_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 登录页：正式环境写死 Apple + Email；测试环境可按 `/auth/login-platforms` 调整入口。
 class LoginPage extends StatefulWidget {
@@ -127,9 +131,9 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 children: [
                   Chimo.image(AppAssets.splashLogo, width: 120, height: 120, fit: BoxFit.contain),
-                  const SizedBox(height: 20),
+                  20.vGap,
                   Chimo.image(AppAssets.splashTitle, height: 36, fit: BoxFit.contain),
-                  const SizedBox(height: 10),
+                  10.vGap,
                   Chimo.image(AppAssets.splashSlogan, height: 16, fit: BoxFit.contain),
                   const Spacer(flex: 3),
                   Obx(
@@ -142,10 +146,10 @@ class _LoginPageState extends State<LoginPage> {
                             onTap: _openAppleLogin,
                             loading: logic.appleSigningIn.value,
                           ),
-                          const SizedBox(height: 16),
+                          16.vGap,
                         ],
                         if (logic.showEmailLogin.value) _EmailLoginButton(onTap: _openEmailLogin),
-                        if (logic.showEmailLogin.value) const SizedBox(height: 18),
+                        if (logic.showEmailLogin.value) 18.vGap,
                         _AgreementRow(
                           agreed: logic.agreed.value,
                           onToggle: logic.toggleAgreed,
@@ -155,19 +159,11 @@ class _LoginPageState extends State<LoginPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  20.vGap,
                   if (AppConfig.isDebug)
-                    GestureDetector(
-                      onTap: AppJumper.toDebug,
-                      child: const Text(
-                        'Debug Page',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                    CmWidget(
+                      child: CMText.text('Debug Page').setSpSize(15).setWeight(.w600),
+                    ).setOnTap(AppJumper.toDebug),
                   if (AppConfig.isDebug) const Spacer(flex: 2) else const Spacer(flex: 3),
                   Obx(() {
                     if (!logic.showPhoneLogin.value) return const SizedBox.shrink();
@@ -175,9 +171,9 @@ class _LoginPageState extends State<LoginPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const _OrContinueDivider(),
-                        const SizedBox(height: 20),
+                        20.vGap,
                         _PhoneLoginButton(onTap: _openPhoneLogin),
-                        const SizedBox(height: 8),
+                        8.vGap,
                       ],
                     );
                   }),
@@ -200,16 +196,8 @@ class _AppleLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(28),
-      child: InkWell(
-        onTap: loading ? null : onTap,
-        borderRadius: BorderRadius.circular(28),
-        child: SizedBox(
-          height: 54,
-          width: double.infinity,
-          child: Row(
+    return CmButton(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (loading)
@@ -220,20 +208,16 @@ class _AppleLoginButton extends StatelessWidget {
                 )
               else
                 Chimo.image(AppAssets.appleIcon, width: 28, height: 28, fit: BoxFit.contain),
-              const SizedBox(width: 12),
-              const Text(
-                'Sign in with Apple',
-                style: TextStyle(
-                  color: AppColors.gray333333,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              12.hGap,
+              CMText.button('Sign in with Apple'),
             ],
           ),
-        ),
-      ),
-    );
+        )
+        .setWidth(double.infinity)
+        .setHeight(54)
+        .setBackground(Colors.white)
+        .setRadius(28)
+        .setOnTap(loading ? null : onTap);
   }
 }
 
@@ -244,29 +228,21 @@ class _EmailLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.black2A2A2A,
-      borderRadius: BorderRadius.circular(28),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(28),
-        child: SizedBox(
-          height: 54,
-          width: double.infinity,
-          child: Row(
+    return CmButton(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Chimo.image(AppAssets.emailIcon, width: 22, height: 22, fit: BoxFit.contain),
-              const SizedBox(width: 10),
-              const Text(
-                'Sign in with Email',
-                style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
-              ),
+              10.hGap,
+              CMText.text('Sign in with Email').setSpSize(16).setWeight(.w600),
             ],
           ),
-        ),
-      ),
-    );
+        )
+        .setWidth(double.infinity)
+        .setHeight(54)
+        .setBackground(AppColors.black2A2A2A)
+        .setRadius(28)
+        .setOnTap(onTap);
   }
 }
 
@@ -277,22 +253,12 @@ class _PhoneLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.gray333333, width: 1),
-          ),
-          child: const Icon(Icons.smartphone_outlined, color: Colors.white, size: 28),
-        ),
-      ),
-    );
+    return CmButton(const Icon(Icons.smartphone_outlined, color: Colors.white, size: 28))
+        .setWidth(64)
+        .setHeight(64)
+        .setRadius(14)
+        .setBorder(Border.all(color: AppColors.gray333333, width: 1))
+        .setOnTap(onTap);
   }
 }
 
@@ -311,16 +277,11 @@ class _OrContinueDivider extends StatelessWidget {
             ),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: CMText.text(
             'Or Continue with',
-            style: TextStyle(
-              color: AppColors.gray6E6E6E,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
+          ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray6E6E6E),
         ),
         Expanded(
           child: Container(
@@ -382,19 +343,14 @@ class _AgreementRowState extends State<_AgreementRow> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
-          onTap: widget.onToggle,
-          behavior: HitTestBehavior.opaque,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 2, right: 8),
-            child: Chimo.image(
-              widget.agreed ? AppAssets.agreeChecked : AppAssets.agreeUnchecked,
-              width: 18,
-              height: 18,
-              fit: BoxFit.contain,
-            ),
+        CmWidget(
+          child: Chimo.image(
+            widget.agreed ? AppAssets.agreeChecked : AppAssets.agreeUnchecked,
+            width: 18,
+            height: 18,
+            fit: BoxFit.contain,
           ),
-        ),
+        ).setPadding(const EdgeInsets.only(top: 2, right: 8)).setOnTap(widget.onToggle),
         Expanded(
           child: Text.rich(
             TextSpan(
@@ -476,11 +432,8 @@ class _WelcomeAgreementSheetState extends State<_WelcomeAgreementSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Welcome to Chimo',
-              style: TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 14),
+            CMText.text('Welcome to Chimo').setSpSize(22).setWeight(.w800).setColor(Colors.black),
+            14.vGap,
             Text.rich(
               TextSpan(
                 style: const TextStyle(
@@ -515,50 +468,20 @@ class _WelcomeAgreementSheetState extends State<_WelcomeAgreementSheet> {
                 ],
               ),
             ),
-            const SizedBox(height: 28),
-            Material(
-              color: AppColors.green1BBA77,
-              borderRadius: BorderRadius.circular(28),
-              child: InkWell(
-                onTap: () => AppJumper.back(result: true),
-                borderRadius: BorderRadius.circular(28),
-                child: const SizedBox(
-                  height: 52,
-                  child: Center(
-                    child: Text(
-                      'Accept and Continue',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Material(
-              color: AppColors.grayE8E8E8,
-              borderRadius: BorderRadius.circular(28),
-              child: InkWell(
-                onTap: () => AppJumper.back(result: false),
-                borderRadius: BorderRadius.circular(28),
-                child: const SizedBox(
-                  height: 52,
-                  child: Center(
-                    child: Text(
-                      'Decline',
-                      style: TextStyle(
-                        color: AppColors.gray6E6E6E,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            28.vGap,
+            CmButton.primary
+                .setChild(CMText.button('Accept and Continue'))
+                .setOnTap(() => AppJumper.back(result: true)),
+            12.vGap,
+            CmButton(
+                  CMText.text(
+                    'Decline',
+                  ).setSpSize(16).setWeight(.w600).setColor(AppColors.gray6E6E6E),
+                )
+                .setHeight(52)
+                .setBackground(AppColors.grayE8E8E8)
+                .setRadius(28)
+                .setOnTap(() => AppJumper.back(result: false)),
           ],
         ),
       ),

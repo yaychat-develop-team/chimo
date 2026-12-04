@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'app_colors.dart';
+import 'cm_text.dart';
 
 /// 底部弹层一项：居中文案，可选警示色。
 class AppSheetAction {
@@ -98,10 +99,7 @@ class _ActionTile extends StatelessWidget {
         height: _ActionSheet._tileHeight,
         width: double.infinity,
         child: Center(
-          child: Text(
-            item.label,
-            style: TextStyle(color: color, fontSize: 17, fontWeight: FontWeight.w500),
-          ),
+          child: CMText.text(item.label).setSpSize(17).setWeight(.w500).setColor(color),
         ),
       ),
     );

@@ -1,7 +1,9 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../common/theme/app_colors.dart';
 import '../../../../common/theme/app_emoji.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 一个都没统一 —— 统一成「看起来对的那个值」是静默视觉回归，review 看不出来
 /// 要统一得先有设计结论，再改这里一个常量。
@@ -114,13 +116,11 @@ class ChatBubble extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 1,
-          height: 12,
-          margin: const EdgeInsets.only(top: 3),
-          color: AppColors.gray9A9A9A,
-        ),
-        const SizedBox(width: 2),
+        CmWidget()
+            .setSize(width: 1, height: 12)
+            .setMargin(const EdgeInsets.only(top: 3))
+            .setBackground(AppColors.gray9A9A9A),
+        2.hGap,
         Flexible(
           child: AppEmojiText(
             quote,
@@ -141,14 +141,10 @@ class ChatBubble extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (quotedId.isNotEmpty && onQuoteTap != null)
-          GestureDetector(
-            onTap: () => onQuoteTap!(quotedId),
-            behavior: HitTestBehavior.opaque,
-            child: quoteRow,
-          )
+          CmWidget(child: quoteRow).setOnTap(() => onQuoteTap!(quotedId))
         else
           quoteRow,
-        const SizedBox(height: 2),
+        2.vGap,
         AppEmojiText(text, style: textStyle),
       ],
     );

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -7,11 +9,13 @@ import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../logic/group_members_logic.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/theme/app_input.dart';
 import '../../../../../common/extensions/wire_view.dart';
 import '../../../../../common/models/server_client/user.pb.dart';
 import '../../../../../common/theme/app_bottom_sheet.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群成员底部弹层，支持昵称搜索（接口驱动）。
 class GroupMembersSheet extends StatefulWidget {
@@ -98,62 +102,55 @@ class _GroupMembersSheetState extends State<GroupMembersSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 18),
-                      const Text(
+                      18.vGap,
+                      CMText.text(
                         'Group Members',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
+                      ).setSpSize(18).setWeight(.w700).setTextAlign(.center),
+                      14.vGap,
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Container(
-                          height: 44,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            color: AppColors.black2A2A2A,
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: Row(
-                            children: [
-                              Chimo.image(
-                                AppAssets.msgSearch,
-                                width: 18,
-                                height: 18,
-                                color: AppColors.gray6E6E6E,
-                                fit: BoxFit.contain,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  onChanged: _onQueryChanged,
-                                  style: const TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w500,
+                        child:
+                            CmWidget(
+                                  child: Row(
+                                    children: [
+                                      Chimo.image(
+                                        AppAssets.msgSearch,
+                                        width: 18,
+                                        height: 18,
+                                        color: AppColors.gray6E6E6E,
+                                        fit: BoxFit.contain,
+                                      ),
+                                      10.hGap,
+                                      Expanded(
+                                        child: TextField(
+                                          controller: _searchController,
+                                          onChanged: _onQueryChanged,
+                                          style: const TextStyle(
+                                            color: AppColors.white,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          cursorColor: AppColors.green1BBA77,
+                                          decoration: const AppInputDecoration(
+                                            isDense: true,
+                                            hintText: 'Enter a nickname to search',
+                                            hintStyle: TextStyle(
+                                              color: AppColors.gray6E6E6E,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  cursorColor: AppColors.green1BBA77,
-                                  decoration: const AppInputDecoration(
-                                    isDense: true,
-                                    hintText: 'Enter a nickname to search',
-                                    hintStyle: TextStyle(
-                                      color: AppColors.gray6E6E6E,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                                )
+                                .setSize(height: 44)
+                                .setPadding(const EdgeInsets.symmetric(horizontal: 14))
+                                .setBackground(AppColors.black2A2A2A)
+                                .setRadius(22),
                       ),
-                      const SizedBox(height: 8),
+                      8.vGap,
                       Expanded(child: _buildBody(bottom)),
                     ],
                   ),
@@ -179,18 +176,23 @@ class _GroupMembersSheetState extends State<GroupMembersSheet> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              CMText.text(
                 _error!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.gray6E6E6E, fontSize: 14),
-              ),
-              const SizedBox(height: 16),
+              ).setSpSize(14).setColor(AppColors.gray6E6E6E).setTextAlign(.center),
+              16.vGap,
               if (_needsLogin)
-                TextButton(onPressed: _goLogin, child: const Text('Log in'))
+                CmButton(
+                  CMText.text(
+                    'Log in',
+                  ).setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+                  padding: const EdgeInsets.all(12),
+                  onTap: _goLogin,
+                )
               else
-                TextButton(
-                  onPressed: () => logic.load(searchKey: _query.trim()),
-                  child: const Text('Retry'),
+                CmButton(
+                  CMText.text('Retry').setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+                  padding: const EdgeInsets.all(12),
+                  onTap: () => logic.load(searchKey: _query.trim()),
                 ),
             ],
           ),
@@ -199,16 +201,15 @@ class _GroupMembersSheetState extends State<GroupMembersSheet> {
     }
     if (_members.isEmpty) {
       return Center(
-        child: Text(
+        child: CMText.text(
           _query.trim().isEmpty ? 'No members' : 'No members found',
-          style: const TextStyle(color: AppColors.gray6E6E6E, fontSize: 14),
-        ),
+        ).setSpSize(14).setColor(AppColors.gray6E6E6E),
       );
     }
     return ListView.separated(
       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottom),
       itemCount: _members.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 18),
+      separatorBuilder: (_, _) => 18.vGap,
       itemBuilder: (context, index) {
         final member = _members[index];
         return _MemberRow(
@@ -228,9 +229,7 @@ class _MemberRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Row(
         children: [
           ClipOval(
@@ -243,21 +242,14 @@ class _MemberRow extends StatelessWidget {
               fadeIn: Duration.zero,
             ),
           ),
-          const SizedBox(width: 12),
+          12.hGap,
           Flexible(
-            child: Text(
+            child: CMText.text(
               member.nickname,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            ).setSpSize(16).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
           ),
           if (member.genderKnown) ...[
-            const SizedBox(width: 8),
+            8.hGap,
             Chimo.image(
               member.male ? AppAssets.genderMan : AppAssets.genderWoman,
               width: 18,
@@ -266,6 +258,6 @@ class _MemberRow extends StatelessWidget {
           ],
         ],
       ),
-    );
+    ).setOnTap(onTap);
   }
 }

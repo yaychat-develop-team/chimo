@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Joy Coins 充值常见问题。
 class CoinsHelpPage extends StatelessWidget {
@@ -30,15 +31,15 @@ class CoinsHelpPage extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         itemCount: _faqs.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 22),
+        separatorBuilder: (_, _) => 22.vGap,
         itemBuilder: (context, index) {
           final faq = _faqs[index];
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(faq.question, style: AppText.title.copyWith(height: 1.35)),
-              const SizedBox(height: 8),
-              Text(faq.answer, style: AppText.body.copyWith(height: 1.45)),
+              CMText.text(faq.question, style: CMText.darkTitle.copyWith(height: 1.35)),
+              8.vGap,
+              CMText.text(faq.answer, style: CMText.body.copyWith(height: 1.45)),
             ],
           );
         },

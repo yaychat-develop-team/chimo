@@ -4,11 +4,14 @@ import 'package:get/get.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/heart_link.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/widgets/voice_note_mark.dart';
 import '../logic/edit_reveal_card_logic.dart';
 import '../../../common/widgets/app_loading.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Reveal Card 编辑页。对齐设计图 + joyride `UploadSecretCardPage`（暗色）。
 class EditRevealCardPage extends StatefulWidget {
@@ -63,14 +66,14 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                         onClear: logic.clearVideo,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    12.vGap,
                     _section(
                       title: 'Photo',
                       subtitle: 'For the best experience, please upload a vertical photo.',
                       child: Row(
                         children: [
                           for (var i = 0; i < 2; i++) ...[
-                            if (i > 0) const SizedBox(width: 12),
+                            if (i > 0) 12.hGap,
                             _mediaSlot(
                               item: logic.photos[i],
                               statusText: logic.photos[i] == null
@@ -84,27 +87,24 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                       ),
                     ),
                     if (logic.hasReviewFailed) ...[
-                      const SizedBox(height: 10),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: AppColors.redFD4B4B.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Text(
-                          '⚠️ Media review failed. Please re-upload!',
-                          style: TextStyle(color: AppColors.redFD4B4B, fontSize: 12),
-                        ),
-                      ),
+                      10.vGap,
+                      CmWidget(
+                            child: CMText.text(
+                              '⚠️ Media review failed. Please re-upload!',
+                            ).setSpSize(12).setColor(AppColors.redFD4B4B),
+                          )
+                          .setSize(width: double.infinity)
+                          .setPadding(const EdgeInsets.symmetric(horizontal: 12, vertical: 10))
+                          .setBackground(AppColors.redFD4B4B.withValues(alpha: 0.15))
+                          .setRadius(10),
                     ],
-                    const SizedBox(height: 12),
+                    12.vGap,
                     _section(
                       title: 'Voice Note',
                       subtitle: 'Speak up — your voice is your vibe!',
                       child: _voiceRow(logic),
                     ),
-                    const SizedBox(height: 12),
+                    12.vGap,
                     _section(
                       title: 'Info',
                       child: Column(
@@ -145,47 +145,26 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: GestureDetector(
-                        onTap: logic.busy.value ? null : logic.preview,
-                        child: Container(
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(color: AppColors.green00F875),
-                          ),
-                          child: const Text(
-                            'Preview',
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
+                      child: CmWidget(child: CMText.text('Preview').setSpSize(16).setWeight(.w600))
+                          .setSize(height: 48)
+                          .setAlignment(Alignment.center)
+                          .setBorder(Border.all(color: AppColors.green00F875))
+                          .setRadius(24)
+                          .setOnTap(logic.busy.value ? null : logic.preview),
                     ),
-                    const SizedBox(width: 12),
+                    12.hGap,
                     Expanded(
-                      child: GestureDetector(
-                        onTap: logic.busy.value ? null : logic.upload,
-                        child: Container(
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AppColors.green00F875,
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: Text(
-                            logic.busy.value ? 'Uploading...' : 'Upload',
-                            style: const TextStyle(
-                              color: AppColors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
+                      child:
+                          CmWidget(
+                                child: CMText.text(
+                                  logic.busy.value ? 'Uploading...' : 'Upload',
+                                ).setSpSize(16).setWeight(.w700).setColor(AppColors.black),
+                              )
+                              .setSize(height: 48)
+                              .setAlignment(Alignment.center)
+                              .setBackground(AppColors.green00F875)
+                              .setRadius(24)
+                              .setOnTap(logic.busy.value ? null : logic.upload),
                     ),
                   ],
                 ),
@@ -198,33 +177,24 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
   }
 
   Widget _section({required String title, String subtitle = '', required Widget child}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.black1C1C1E,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              color: AppColors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
+    return CmWidget(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CMText.text(title).setSpSize(16).setWeight(.w700),
+              if (subtitle.isNotEmpty) ...[
+                6.vGap,
+                CMText.text(subtitle).setSpSize(12).setColor(AppColors.white50),
+              ],
+              12.vGap,
+              child,
+            ],
           ),
-          if (subtitle.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(subtitle, style: const TextStyle(color: AppColors.white50, fontSize: 12)),
-          ],
-          const SizedBox(height: 12),
-          child,
-        ],
-      ),
-    );
+        )
+        .setSize(width: double.infinity)
+        .setPadding(const EdgeInsets.all(16))
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(16);
   }
 
   Widget _mediaSlot({
@@ -266,22 +236,20 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                       if (statusText.isNotEmpty)
                         Align(
                           alignment: Alignment.topCenter,
-                          child: Container(
-                            width: double.infinity,
-                            height: 20,
-                            color: AppColors.black60,
-                            alignment: Alignment.center,
-                            child: Text(
-                              statusText,
-                              style: TextStyle(
-                                color: statusText == 'Review failed'
-                                    ? AppColors.redFD4B4B
-                                    : AppColors.yellowFDE42B,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
+                          child:
+                              CmWidget(
+                                    child: CMText.text(statusText)
+                                        .setSpSize(10)
+                                        .setWeight(.w600)
+                                        .setColor(
+                                          statusText == 'Review failed'
+                                              ? AppColors.redFD4B4B
+                                              : AppColors.yellowFDE42B,
+                                        ),
+                                  )
+                                  .setSize(width: double.infinity, height: 20)
+                                  .setAlignment(Alignment.center)
+                                  .setBackground(AppColors.black60),
                         ),
                       if (showPlay || (item.duration > 0))
                         Align(
@@ -307,10 +275,7 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                                   color: AppColors.white,
                                 ),
                                 if (item.duration > 0)
-                                  Text(
-                                    _fmt(item.duration),
-                                    style: const TextStyle(color: AppColors.white, fontSize: 10),
-                                  ),
+                                  CMText.text(_fmt(item.duration)).setSpSize(10),
                               ],
                             ),
                           ),
@@ -344,9 +309,7 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
   Widget _voiceRow(EditRevealCardLogic logic) {
     final item = logic.audio.value;
     final filled = item != null && item.url.isNotEmpty;
-    return GestureDetector(
-      onTap: logic.recordVoice,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Row(
         children: [
           if (filled) ...[
@@ -358,43 +321,31 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
             ),
             const Spacer(),
           ] else
-            const Expanded(
-              child: Text(
-                'Tap to record',
-                style: TextStyle(color: AppColors.white50, fontSize: 13),
-              ),
-            ),
+            Expanded(child: CMText.text('Tap to record').setSpSize(13).setColor(AppColors.white50)),
           const Icon(Icons.chevron_right, color: AppColors.white50),
         ],
       ),
-    );
+    ).setOnTap(logic.recordVoice);
   }
 
   Widget _infoRow(String title, String value, VoidCallback onTap) {
     final empty = value.trim().isEmpty;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
-            Text(title, style: const TextStyle(color: AppColors.white50, fontSize: 14)),
+            CMText.text(title).setSpSize(14).setColor(AppColors.white50),
             const Spacer(),
-            Text(
+            CMText.text(
               empty ? 'To be filled' : value,
-              style: TextStyle(
-                color: empty ? AppColors.white36 : AppColors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(width: 4),
+            ).setSpSize(14).setWeight(.w500).setColor(empty ? AppColors.white36 : AppColors.white),
+            4.hGap,
             const Icon(Icons.chevron_right, color: AppColors.white50, size: 18),
           ],
         ),
       ),
-    );
+    ).setOnTap(onTap);
   }
 
   Future<void> _pickStatus(EditRevealCardLogic logic) async {
@@ -409,14 +360,11 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Status',
-                style: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 12),
+              CMText.text('Status').setSpSize(16).setWeight(.w700),
+              12.vGap,
               for (final option in EditRevealCardLogic.statusOptions)
                 ListTile(
-                  title: Text(option, style: const TextStyle(color: AppColors.white)),
+                  title: CMText.text(option),
                   trailing: option == logic.emotionalState.value
                       ? const Icon(Icons.check, color: AppColors.green00F875)
                       : null,
@@ -451,15 +399,8 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
+                CMText.text(title).setSpSize(16).setWeight(.w700),
+                12.vGap,
                 TextField(
                   controller: controller,
                   autofocus: true,
@@ -473,26 +414,17 @@ class _EditRevealCardPageState extends State<EditRevealCardPage> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
-                GestureDetector(
-                  onTap: () => Get.back(result: controller.text),
-                  child: Container(
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.green00F875,
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: const Text(
-                      'Confirm',
-                      style: TextStyle(
-                        color: AppColors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
+                16.vGap,
+                CmWidget(
+                      child: CMText.text(
+                        'Confirm',
+                      ).setSpSize(16).setWeight(.w700).setColor(AppColors.black),
+                    )
+                    .setSize(height: 48)
+                    .setAlignment(Alignment.center)
+                    .setBackground(AppColors.green00F875)
+                    .setRadius(24)
+                    .setOnTap(() => Get.back(result: controller.text)),
               ],
             ),
           ),

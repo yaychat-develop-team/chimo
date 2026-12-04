@@ -1,4 +1,4 @@
-
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -187,13 +187,9 @@ class _RoomPageState extends State<RoomPage> {
               },
             )
           else
-            Positioned.fill(
-              child: AppImage.image(resolved, fit: BoxFit.cover),
-            ),
+            Positioned.fill(child: AppImage.image(resolved, fit: BoxFit.cover)),
         // 压暗静态底图；房型 PAG 叠在遮罩之上，避免动画被洗暗。
-        const DecoratedBox(
-          decoration: BoxDecoration(gradient: AppColors.roomBackdropScrim),
-        ),
+        // const DecoratedBox(decoration: BoxDecoration(gradient: AppColors.roomBackdropScrim)),
         ..._playBackdrops(context, service),
       ],
     );
@@ -272,7 +268,7 @@ class _RoomPageState extends State<RoomPage> {
       child: AppScaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor: AppColors.purple14081F,
-        // 对齐 yaychat：飞麦挂房间 Stack，且放在 Obx 外，关 sheet / Obx 刷新都不拆播放层。
+        // 飞麦挂房间 Stack，且放在 Obx 外，关 sheet / Obx 刷新都不拆播放层。
         // clipBehavior: none —— 座驾横条 Transform 滑入时不被裁掉。
         body: Stack(
           fit: StackFit.expand,
@@ -295,11 +291,7 @@ class _RoomPageState extends State<RoomPage> {
               // 订阅玩法列表，进拍卖房后才能挂上 BidBar / mic 区玩法。
               service?.plays.length;
               if (!ready) {
-                return const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.green29EEAA,
-                  ),
-                );
+                return const Center(child: CircularProgressIndicator(color: AppColors.green29EEAA));
               }
               return SafeArea(
                 child: Column(
@@ -309,11 +301,8 @@ class _RoomPageState extends State<RoomPage> {
                       onSave: logic.toggleSave,
                       onBulletin: _bulletin,
                       onMoreRooms: AppJumper.showMoreRoomsDrawer,
-                      onRank: () =>
-                          RoomRankSheet.show(initial: RoomRankTab.givers),
-                      onAudience: () => RoomRankSheet.show(
-                        initial: RoomRankTab.members,
-                      ),
+                      onRank: () => RoomRankSheet.show(initial: RoomRankTab.givers),
+                      onAudience: () => RoomRankSheet.show(initial: RoomRankTab.members),
                       onScale: _minimize,
                       extraPills: _topPills(context, service),
                     ),
@@ -323,23 +312,13 @@ class _RoomPageState extends State<RoomPage> {
                       child: Stack(
                         children: [
                           Positioned.fill(child: RoomBarrageList()),
-                          Positioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            child: RoomEntranceBannerLayer(),
-                          ),
-                          Positioned(
-                            right: 8,
-                            bottom: 8,
-                            child: _GamesButton(),
-                          ),
+                          Positioned(top: 0, left: 0, right: 0, child: RoomEntranceBannerLayer()),
+                          Positioned(right: 8, bottom: 8, child: _GamesButton()),
                         ],
                       ),
                     ),
                     // Bid 在底栏上方 Column 内，不被礼物全屏层盖住。
-                    if (Get.isRegistered<AuctionLogic>())
-                      const AuctionBidBar(),
+                    if (Get.isRegistered<AuctionLogic>()) const AuctionBidBar(),
                     RoomInputBar(
                       controller: _input,
                       onSend: _send,
@@ -358,10 +337,7 @@ class _RoomPageState extends State<RoomPage> {
               final ready = logic.phase.value == RoomPhase.ready;
               service?.plays.length;
               if (!ready) return const SizedBox.shrink();
-              return Stack(
-                fit: StackFit.expand,
-                children: _playOverlays(context, service),
-              );
+              return Stack(fit: StackFit.expand, children: _playOverlays(context, service));
             }),
             // 歌词在上便于拖动；空态 shrink，不挡 PAG。礼物层保持可被 VisibilityDetector 看见。
             const Positioned.fill(child: RoomLyricLayer()),
@@ -383,15 +359,11 @@ class _GamesButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      Chimo.image(AppAssets.roomGames, width: 64, fit: BoxFit.contain),
       onTap: () {
-        AppDialog.show(
-          title: 'Games',
-          content: 'No games in this room.',
-          confirmLabel: 'OK',
-        );
+        AppDialog.show(title: 'Games', content: 'No games in this room.', confirmLabel: 'OK');
       },
-      child: Chimo.image(AppAssets.roomGames, width: 64, fit: BoxFit.contain),
     );
   }
 }

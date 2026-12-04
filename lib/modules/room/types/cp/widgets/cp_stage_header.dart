@@ -4,10 +4,13 @@ import 'package:get/get.dart';
 
 import '../../../../../common/models/server_client/room_cp.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../logic/mic_logic.dart';
 import '../../../model/mic_seat.dart';
 import '../logic/cp_logic.dart';
 import 'cp_mic_seat.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 舞台顶栏：主持麦 + 阶段条 + 右侧嘉宾位。
 /// 布局对齐 joyride `CPStageHeader`（spaceEvenly + 固定宽 chip），避免宽度溢出。
@@ -147,20 +150,13 @@ class _HostSeat extends StatelessWidget {
           showName: true,
         ),
         if (seat.occupied) ...[
-          SizedBox(height: 2.w),
-          Container(
-            height: 14.w,
-            alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: 8.w),
-            decoration: BoxDecoration(
-              color: AppColors.white8,
-              borderRadius: BorderRadius.circular(7.r),
-            ),
-            child: Text(
-              'Host',
-              style: TextStyle(color: AppColors.white, fontSize: 10.sp, height: 1),
-            ),
-          ),
+          2.vGap,
+          CmWidget(child: CMText.text('Host').setSpSize(10).setHeight(1))
+              .setSize(height: 14.w)
+              .setAlignment(Alignment.center)
+              .setPadding(EdgeInsets.symmetric(horizontal: 8.w))
+              .setBackground(AppColors.white8)
+              .setRadius(7.r),
         ],
       ],
     );
@@ -185,17 +181,13 @@ class _StageChip extends StatelessWidget {
         gradient: reached ? (current ? AppColors.cpGradient : AppColors.cpGradient) : null,
         shape: StadiumBorder(side: BorderSide(color: AppColors.white50, width: 0.5)),
       ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 10.sp,
-          height: 1,
-          color: current ? AppColors.white : AppColors.white.withValues(alpha: 0.5),
-        ),
-      ),
+      child: CMText.text(label)
+          .setSpSize(10)
+          .setColor(current ? AppColors.white : AppColors.white.withValues(alpha: 0.5))
+          .setHeight(1)
+          .setMaxLines(1)
+          .setTextAlign(.center)
+          .setOverflow(.ellipsis),
     );
   }
 }

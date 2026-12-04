@@ -1,3 +1,4 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/app_config.dart';
@@ -5,9 +6,12 @@ import '../../../app/chimo_api.dart';
 import '../../../app/network/config/api_store.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/theme/app_input.dart';
 import '../../../app/app_jumper.dart';
 import '../../../common/utils/app_toast.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 调试页：服务端环境 / 开关 / 代理与快捷入口。
 class DebugPage extends StatefulWidget {
@@ -63,11 +67,10 @@ class _DebugPageState extends State<DebugPage> {
       return AppScaffold(
         appBar: AppNavBar(title: 'Debug page'),
         backgroundColor: Colors.white,
-        body: const Center(
-          child: Text(
+        body: Center(
+          child: CMText.text(
             'Not available in production build.',
-            style: TextStyle(color: AppColors.gray8A8A8A, fontSize: 14),
-          ),
+          ).setSpSize(14).setColor(AppColors.gray8A8A8A),
         ),
       );
     }
@@ -83,14 +86,13 @@ class _DebugPageState extends State<DebugPage> {
             actionLabel: _saving ? 'Saving…' : 'Save & restart',
             onAction: _saveAndRestart,
           ),
-          const SizedBox(height: 8),
+          8.vGap,
           if (!AppConfig.isDebug)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text(
+              child: CMText.text(
                 'Official build: environment is locked to Production.',
-                style: TextStyle(color: AppColors.gray8A8A8A, fontSize: 13),
-              ),
+              ).setSpSize(13).setColor(AppColors.gray8A8A8A),
             ),
           _EnvOption(
             selected: _env == ApiEnvironment.production,
@@ -113,7 +115,7 @@ class _DebugPageState extends State<DebugPage> {
             subtitleMuted: true,
             onTap: AppConfig.isDebug ? () => setState(() => _env = ApiEnvironment.local) : null,
           ),
-          const SizedBox(height: 6),
+          6.vGap,
           _ToggleRow(label: 'http2', value: _http2, onChanged: (v) => setState(() => _http2 = v)),
           _ToggleRow(label: 'pb', value: _pb, onChanged: (v) => setState(() => _pb = v)),
           _NavRow(
@@ -186,22 +188,13 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(
-          title,
-          style: const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        CMText.text(title).setSpSize(16).setWeight(.w600).setColor(Colors.black),
         const Spacer(),
-        GestureDetector(
-          onTap: onAction,
-          child: Text(
+        CmWidget(
+          child: CMText.text(
             actionLabel,
-            style: const TextStyle(
-              color: AppColors.green1CFF8A,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+          ).setSpSize(15).setWeight(.w600).setColor(AppColors.green1CFF8A),
+        ).setOnTap(onAction),
       ],
     );
   }
@@ -224,46 +217,31 @@ class _EnvOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: _RadioDot(selected: selected),
+    return CmWidget(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: _RadioDot(selected: selected),
+          ),
+          12.hGap,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CMText.text(title).setSpSize(16).setWeight(.w500).setColor(Colors.black),
+                2.vGap,
+                CMText.text(subtitle)
+                    .setSpSize(13)
+                    .setWeight(.w400)
+                    .setColor(subtitleMuted ? AppColors.grayB0B0B0 : AppColors.gray8A8A8A),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      color: subtitleMuted ? AppColors.grayB0B0B0 : AppColors.gray8A8A8A,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
+    ).setPadding(const EdgeInsets.symmetric(vertical: 10)).setOnTap(onTap);
   }
 }
 
@@ -309,10 +287,7 @@ class _ToggleRow extends StatelessWidget {
       height: 48,
       child: Row(
         children: [
-          Text(
-            label,
-            style: const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.w500),
-          ),
+          CMText.text(label).setSpSize(16).setWeight(.w500).setColor(Colors.black),
           const Spacer(),
           Switch.adaptive(
             value: value,
@@ -336,27 +311,14 @@ class _NavRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: SizedBox(
-        height: 48,
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.grayC8C8C8, size: 22),
-          ],
-        ),
+    return CmWidget(
+      child: Row(
+        children: [
+          Expanded(child: CMText.text(label).setSpSize(16).setWeight(.w500).setColor(Colors.black)),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.grayC8C8C8, size: 22),
+        ],
       ),
-    );
+    ).setSize(height: 48).setOnTap(onTap);
   }
 }
 
@@ -375,43 +337,35 @@ class _InputActionRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 78,
-            child: Text(
-              label,
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            child: CMText.text(label).setSpSize(16).setWeight(.w500).setColor(Colors.black),
           ),
           Expanded(
-            child: Container(
-              height: 40,
-              padding: const EdgeInsets.only(left: 12, right: 4),
-              decoration: BoxDecoration(
-                color: AppColors.grayF0F0F0,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: controller,
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
+            child:
+                CmWidget(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: controller,
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              decoration: const AppInputDecoration(
+                                isDense: true,
+                                contentPadding: EdgeInsets.symmetric(vertical: 10),
+                              ),
+                            ),
+                          ),
+                          action,
+                        ],
                       ),
-                      decoration: const AppInputDecoration(
-                        isDense: true,
-                        contentPadding: EdgeInsets.symmetric(vertical: 10),
-                      ),
-                    ),
-                  ),
-                  action,
-                ],
-              ),
-            ),
+                    )
+                    .setSize(height: 40)
+                    .setPadding(const EdgeInsets.only(left: 12, right: 4))
+                    .setBackground(AppColors.grayF0F0F0)
+                    .setRadius(20),
           ),
         ],
       ),
@@ -427,21 +381,13 @@ class _GreenCapsuleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(label).setSpSize(13).setWeight(.w700),
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      background: AppColors.green1CFF8A,
+      borderRadius: BorderRadius.circular(16),
       onTap: onTap,
-      child: Container(
-        height: 32,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green1CFF8A,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-      ),
     );
   }
 }
@@ -454,21 +400,13 @@ class _GreenCircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(label).setSpSize(13).setWeight(.w700),
+      width: 40,
+      height: 32,
+      background: AppColors.green1CFF8A,
+      borderRadius: BorderRadius.circular(16),
       onTap: onTap,
-      child: Container(
-        width: 40,
-        height: 32,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green1CFF8A,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-      ),
     );
   }
 }

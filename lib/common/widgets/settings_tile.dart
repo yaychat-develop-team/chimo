@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
-import '../theme/app_text.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 设置 / 帮助 / 隐私等带箭头的列表行。
 class SettingsTile extends StatelessWidget {
@@ -27,18 +28,15 @@ class SettingsTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
           children: [
-            Expanded(child: Text(title, style: AppText.field)),
+            Expanded(child: CMText.text(title, style: CMText.field)),
             if (trailing.isNotEmpty) ...[
               Flexible(
-                child: Text(
+                child: CMText.text(
                   trailing,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.right,
-                  style: AppText.body,
-                ),
+                  style: CMText.body,
+                ).setMaxLines(1).setOverflow(TextOverflow.ellipsis).setTextAlign(TextAlign.right),
               ),
-              const SizedBox(width: 4),
+              4.hGap,
             ],
             if (showChevron)
               const Icon(Icons.chevron_right_rounded, color: AppColors.gray9A9A9A, size: 22),

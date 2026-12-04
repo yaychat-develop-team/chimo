@@ -6,6 +6,7 @@ import '../../../logic/mic_logic.dart';
 import '../../../logic/room_logic.dart';
 import '../../../model/mic_seat.dart';
 import '../../../page/widgets/room_mic_grid.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 兜风双麦：左右各一，对齐 m_chatroom `DoufengMicSeatWidget`。
 class JoyRideMicArea extends StatelessWidget {
@@ -18,16 +19,12 @@ class JoyRideMicArea extends StatelessWidget {
       room.toggleMic(position: seat.index);
       return;
     }
-    AppJumper.showUserProfileSheet(
-      uid: '${seat.uid ?? 0}',
-      name: seat.name,
-      avatar: seat.avatar,
-    );
+    AppJumper.showUserProfileSheet(uid: '${seat.uid ?? 0}', name: seat.name, avatar: seat.avatar);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!Get.isRegistered<MicLogic>()) return const SizedBox(height: 140);
+    if (!Get.isRegistered<MicLogic>()) return 140.vGap;
     final logic = Get.find<MicLogic>();
     return Obx(() {
       // 剩余时长由 RoomMicSeat 内层 Obx 订阅 clock。

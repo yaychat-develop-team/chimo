@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 
 import '../../../../app/app_jumper.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间公告。高度随正文收缩，超过设计图卡片高度后只滚动正文。
 class RoomBulletinDialog extends StatelessWidget {
@@ -49,50 +51,33 @@ class RoomBulletinDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              CMText.text(
                 'Room Bulletin',
-                textAlign: TextAlign.center,
                 style: titleStyle.copyWith(fontSize: d(22)),
-              ),
+              ).setTextAlign(TextAlign.center),
               SizedBox(height: d(22)),
               ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: bodyMax),
                 child: SingleChildScrollView(
-                  child: Text(
-                    text,
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                      color: AppColors.gray333333,
-                      fontSize: d(16),
-                      fontWeight: FontWeight.w400,
-                      height: 1.4,
-                    ),
-                  ),
+                  child: CMText.text(text)
+                      .setSpSize(d(16))
+                      .setWeight(.w400)
+                      .setColor(AppColors.gray333333)
+                      .setHeight(1.4)
+                      .setTextAlign(.start),
                 ),
               ),
               SizedBox(height: d(24)),
-              Material(
-                color: AppColors.green29EEAA,
-                borderRadius: BorderRadius.circular(d(30)),
-                child: InkWell(
-                  onTap: () => AppJumper.back(),
-                  borderRadius: BorderRadius.circular(d(30)),
-                  child: SizedBox(
-                    height: d(60),
-                    width: double.infinity,
-                    child: Center(
-                      child: Text(
-                        'Got It',
-                        style: TextStyle(
-                          color: AppColors.black111111,
-                          fontSize: d(18),
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              CmWidget(
+                    child: CMText.text(
+                      'Got It',
+                    ).setSpSize(d(18)).setWeight(.w700).setColor(AppColors.black111111),
+                  )
+                  .setSize(width: double.infinity, height: d(60))
+                  .setAlignment(Alignment.center)
+                  .setBackground(AppColors.green29EEAA)
+                  .setRadius(d(30))
+                  .setOnTap(() => AppJumper.back()),
             ],
           ),
         ),

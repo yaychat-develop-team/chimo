@@ -5,8 +5,11 @@ import 'package:get/get.dart';
 import '../../../../../app/network/http/media_upload.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/chimo.dart';
 import '../logic/heart_link_logic.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 牵手成功全屏层。对齐 joyride `HtRoomPageBuilder.successAnimation`。
 class HeartLinkOverlay extends StatelessWidget {
@@ -49,9 +52,7 @@ class HeartLinkOverlay extends StatelessWidget {
             left: 24,
             right: 24,
             bottom: 48,
-            child: GestureDetector(
-              onTap: logic.clearSuccess,
-              behavior: HitTestBehavior.opaque,
+            child: CmWidget(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -65,9 +66,9 @@ class HeartLinkOverlay extends StatelessWidget {
                         circle: true,
                         fallbackAsset: AppAssets.avatarPlace,
                       ),
-                      const SizedBox(width: 12),
+                      12.hGap,
                       const Icon(Icons.favorite, color: AppColors.pinkFC5CC6, size: 22),
-                      const SizedBox(width: 12),
+                      12.hGap,
                       Chimo.image(
                         info.avatar2,
                         width: 48,
@@ -77,25 +78,15 @@ class HeartLinkOverlay extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(
+                  10.vGap,
+                  CMText.text(
                     'Congrats! ${info.name1} & ${info.name2}\nbecame Hearties',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      height: 1.35,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Tap to close',
-                    style: TextStyle(color: AppColors.white50, fontSize: 12),
-                  ),
+                  ).setSpSize(14).setWeight(.w700).setHeight(1.35).setTextAlign(.center),
+                  8.vGap,
+                  CMText.text('Tap to close').setSpSize(12).setColor(AppColors.white50),
                 ],
               ),
-            ),
+            ).setOnTap(logic.clearSuccess),
           ),
         ],
       );

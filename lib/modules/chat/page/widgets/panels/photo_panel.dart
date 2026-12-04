@@ -1,10 +1,16 @@
 import 'dart:typed_data';
 
+import 'package:chimo/common/constants/app_assets.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
+import 'package:chimo/common/utils/chimo.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 相册面板：4 列网格（第一格是相机）+ 底部一行（预览 / 系统相册 / 原图 / 发送）。
 ///
@@ -77,14 +83,24 @@ class ChatPhotoPanel extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
+                        CMText.text(
                           error!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.gray8A8A8A, fontSize: 13),
+                        ).setSpSize(13).setColor(AppColors.gray8A8A8A).setTextAlign(.center),
+                        10.vGap,
+                        CmButton(
+                          CMText.text(
+                            'Retry',
+                          ).setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+                          padding: const EdgeInsets.all(12),
+                          onTap: onRetry,
                         ),
-                        const SizedBox(height: 10),
-                        TextButton(onPressed: onRetry, child: const Text('Retry')),
-                        TextButton(onPressed: onAlbum, child: const Text('Open system album')),
+                        CmButton(
+                          CMText.text(
+                            'Open system album',
+                          ).setSize(14).setWeight(.w500).setColor(AppColors.green1BBA77),
+                          padding: const EdgeInsets.all(12),
+                          onTap: onAlbum,
+                        ),
                       ],
                     ),
                   ),
@@ -118,88 +134,49 @@ class ChatPhotoPanel extends StatelessWidget {
             height: 44,
             child: Row(
               children: [
-                GestureDetector(
-                  onTap: hasSelection ? onPreview : null,
-                  child: Text(
-                    'Preview',
-                    style: TextStyle(
-                      color: hasSelection ? AppColors.black111111 : AppColors.grayB0B0B0,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Container(width: 1, height: 14, color: AppColors.grayD5D5D5),
-                const SizedBox(width: 12),
-                GestureDetector(
-                  onTap: onAlbum,
-                  child: const Text(
+                CmWidget(
+                  child: CMText.text('Preview')
+                      .setSpSize(12)
+                      .setWeight(.w500)
+                      .setColor(hasSelection ? AppColors.black111111 : AppColors.grayB0B0B0),
+                ).setOnTap(hasSelection ? onPreview : null),
+                12.hGap,
+                CmWidget().setSize(width: 1, height: 14).setBackground(AppColors.grayD5D5D5),
+                12.hGap,
+                CmWidget(
+                  child: CMText.text(
                     'Album',
-                    style: TextStyle(
-                      color: AppColors.black111111,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                GestureDetector(
-                  onTap: onToggleOriginal,
-                  behavior: HitTestBehavior.opaque,
+                  ).setSpSize(12).setWeight(.w500).setColor(AppColors.black111111),
+                ).setOnTap(onAlbum),
+                14.hGap,
+                CmWidget(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 18,
-                        height: 18,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: originalPhoto ? _green : Colors.transparent,
-                          border: originalPhoto
-                              ? null
-                              : Border.all(color: AppColors.grayC8C8C8, width: 1.5),
-                        ),
-                        child: originalPhoto
-                            ? const Icon(Icons.check_rounded, size: 13, color: Colors.white)
-                            : null,
-                      ),
-                      const SizedBox(width: 6),
-                      const Text(
+                      Chimo.image(AppAssets.agreeCheckedBlack, width: 18, height: 18),
+                      6.hGap,
+                      CMText.text(
                         'Original Photo',
-                        style: TextStyle(
-                          color: AppColors.black111111,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      ).setSpSize(12).setWeight(.w400).setColor(AppColors.black111111),
                     ],
                   ),
-                ),
-                const SizedBox(width: 12),
-                GestureDetector(
-                  onTap: hasSelection ? onSend : null,
-                  child: AnimatedOpacity(
-                    duration: const Duration(milliseconds: 150),
-                    opacity: hasSelection ? 1 : 0.45,
-                    child: Container(
-                      height: 36,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: _green,
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: Text(
-                        hasSelection ? 'Send (${selected.length})' : 'Send',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
+                ).setOnTap(onToggleOriginal),
+                const Spacer(),
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 150),
+                  opacity: hasSelection ? 1 : 0.45,
+                  child:
+                      CmWidget(
+                            child: CMText.text(
+                              hasSelection ? 'Send (${selected.length})' : 'Send',
+                            ).setSpSize(13).setColor(AppColors.black111111).setWeight(.w600),
+                          )
+                          .setSize(height: 32)
+                          .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+                          .setAlignment(Alignment.center)
+                          .setBackground(_green)
+                          .setRadius(18)
+                          .setOnTap(hasSelection ? onSend : null),
                 ),
               ],
             ),
@@ -217,31 +194,21 @@ class _CameraCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.grayF0F0F0,
-      child: InkWell(
-        onTap: onTap,
-        child: DecoratedBox(
-          decoration: BoxDecoration(border: Border.all(color: AppColors.grayD5D5D5)),
-          child: const Column(
+    return CmWidget(
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.photo_camera_outlined, size: 28, color: AppColors.gray6E6E6E),
-              SizedBox(height: 4),
-              Text(
+              4.vGap,
+              CMText.text(
                 'Camera',
-                style: TextStyle(
-                  color: AppColors.gray8A8A8A,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
-              ),
+              ).setSpSize(11).setWeight(.w500).setColor(AppColors.gray8A8A8A).setHeight(1),
             ],
           ),
-        ),
-      ),
-    );
+        )
+        .setBackground(AppColors.grayF0F0F0)
+        .setBorder(Border.all(color: AppColors.grayD5D5D5))
+        .setOnTap(onTap);
   }
 }
 
@@ -256,8 +223,7 @@ class _AlbumPhotoCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = order != null;
 
-    return GestureDetector(
-      onTap: onTap,
+    return CmWidget(
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -299,20 +265,12 @@ class _AlbumPhotoCell extends StatelessWidget {
                 ),
               ),
               child: selected
-                  ? Text(
-                      '$order',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        height: 1,
-                      ),
-                    )
+                  ? CMText.text('$order').setSpSize(12).setWeight(.w700).setHeight(1)
                   : null,
             ),
           ),
         ],
       ),
-    );
+    ).setOnTap(onTap);
   }
 }

@@ -1,14 +1,18 @@
+import 'package:chimo/common/theme/cm_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../logic/level_logic.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的等级 — 对齐 forya `MineLevelPage` / `MineLevelModel`。
 class LevelPage extends StatefulWidget {
@@ -68,9 +72,11 @@ class _LevelPageState extends State<LevelPage> {
       appBar: AppNavBar(
         title: 'My Level',
         titleStyle: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
-        trailing: IconButton(
-          onPressed: AppJumper.toLevelsHelp,
-          icon: const Icon(Icons.help_outline, color: Colors.white, size: 24),
+        trailing: CmButton(
+          const Icon(Icons.help_outline, color: Colors.white, size: 24),
+          width: 48,
+          height: 48,
+          onTap: AppJumper.toLevelsHelp,
         ),
       ),
       backgroundColor: AppColors.purple0C052A,
@@ -103,9 +109,9 @@ class _LevelPageState extends State<LevelPage> {
                     percent: logic.percent,
                   );
                 }),
-                const SizedBox(height: 24),
+                24.vGap,
                 const _SectionTitle(),
-                const SizedBox(height: 16),
+                16.vGap,
                 const _PrivilegeCard(
                   iconAsset: AppAssets.levelPrivilegeBadge,
                   title: 'Level Badge',
@@ -113,7 +119,7 @@ class _LevelPageState extends State<LevelPage> {
                   description:
                       'Your personal homepage display your level badges. The higher your level is, the more splendid the badge becomes.',
                 ),
-                const SizedBox(height: 12),
+                12.vGap,
                 const _PrivilegeCard(
                   iconAsset: AppAssets.levelPrivilegeAssist,
                   title: 'Exclusive Assistance',
@@ -176,61 +182,54 @@ class _CurrentLevelCard extends StatelessWidget {
                       bottomRight: Radius.circular(12),
                     ),
                   ),
-                  child: Text(
+                  child: CMText.text(
                     'Current level',
-                    style: TextStyle(color: mainColor, fontSize: 10, fontWeight: FontWeight.w500),
-                  ),
+                  ).setSpSize(10).setWeight(.w500).setColor(mainColor),
                 ),
-                const SizedBox(height: 4),
+                4.vGap,
                 Padding(
                   padding: const EdgeInsets.only(left: _startMargin, top: 6),
-                  child: Text(
-                    'Lv.$level',
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.w800,
-                      color: mainColor,
-                      fontStyle: FontStyle.italic,
-                      height: 1,
-                    ),
-                  ),
+                  child: CMText.text('Lv.$level')
+                      .setSpSize(36)
+                      .setWeight(.w800)
+                      .setColor(mainColor)
+                      .setHeight(1)
+                      .setFontStyle(.italic),
                 ),
                 const Spacer(),
                 Padding(
                   padding: const EdgeInsets.only(left: _startMargin),
-                  child: Text(
+                  child: CMText.text(
                     experienceText,
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w400, color: mainColor),
-                  ),
+                  ).setSpSize(11).setWeight(.w400).setColor(mainColor),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(left: _startMargin, top: 6, right: _startMargin),
-                  height: 4,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
-                    color: Colors.white,
-                  ),
-                  child: FractionallySizedBox(
-                    widthFactor: percent.clamp(0.0, 1.0),
-                    heightFactor: 1,
-                    alignment: Alignment.centerLeft,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(2),
-                        gradient: LinearGradient(colors: progressColors),
+                CmWidget(
+                      child: FractionallySizedBox(
+                        widthFactor: percent.clamp(0.0, 1.0),
+                        heightFactor: 1,
+                        alignment: Alignment.centerLeft,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(2),
+                            gradient: LinearGradient(colors: progressColors),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
+                    )
+                    .setMargin(
+                      const EdgeInsets.only(left: _startMargin, top: 6, right: _startMargin),
+                    )
+                    .setSize(height: 4)
+                    .setBackground(Colors.white)
+                    .setRadius(2),
                 if (levelUpText.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(left: _startMargin, top: 6),
-                    child: Text(
+                    child: CMText.text(
                       levelUpText,
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w400, color: mainColor),
-                    ),
+                    ).setSpSize(11).setWeight(.w400).setColor(mainColor),
                   ),
-                const SizedBox(height: 20),
+                20.vGap,
               ],
             ),
           ),
@@ -260,12 +259,9 @@ class _SectionTitle extends StatelessWidget {
         alignment: Alignment.bottomLeft,
         children: [
           Chimo.image(AppAssets.levelPrivilegeAccent, width: 39, height: 15, fit: BoxFit.contain),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 6),
-            child: Text(
-              'Level Privilege',
-              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
-            ),
+            child: CMText.text('Level Privilege').setSpSize(18).setWeight(.w600),
           ),
         ],
       ),
@@ -288,11 +284,7 @@ class _PrivilegeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.purple272048,
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
+    return CmWidget(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -316,42 +308,24 @@ class _PrivilegeCard extends StatelessWidget {
                           bottomLeft: Radius.circular(12),
                         ),
                       ),
-                      child: Text(
-                        activationLabel,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      child: CMText.text(activationLabel).setSpSize(9).setWeight(.w400),
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.8),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w400,
-                    height: 1.35,
-                  ),
-                ),
-                const SizedBox(height: 18),
+                2.vGap,
+                CMText.text(title).setSpSize(14).setWeight(.w700),
+                4.vGap,
+                CMText.text(description)
+                    .setSpSize(11)
+                    .setWeight(.w400)
+                    .setColor(Colors.white.withValues(alpha: 0.8))
+                    .setHeight(1.35),
+                18.vGap,
               ],
             ),
           ),
         ],
       ),
-    );
+    ).setBackground(AppColors.purple272048).setRadius(12);
   }
 }

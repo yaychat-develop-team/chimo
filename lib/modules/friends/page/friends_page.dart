@@ -1,3 +1,4 @@
+import 'package:chimo/common/extensions/cm_mix.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,7 +7,8 @@ import '../../../app/app_jumper.dart';
 import '../../../common/constants/app_assets.dart';
 import '../../../common/theme/app_colors.dart';
 import '../../../common/theme/app_input.dart';
-import '../../../common/theme/app_text.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
@@ -52,7 +54,7 @@ class FriendsPage extends GetView<FriendsLogic> {
             else
               SliverList.separated(
                 itemCount: controller.users.length,
-                separatorBuilder: (_, _) => Chimo.gap(height: 10),
+                separatorBuilder: (_, _) => 10.vGap,
                 itemBuilder: (context, index) {
                   return _FriendTile(
                     user: controller.users[index],
@@ -108,7 +110,7 @@ class _FriendsHeader extends StatelessWidget {
                   }).toList(),
                 ),
               ),
-              const SizedBox(width: 48),
+              48.hGap,
             ],
           ),
         ),
@@ -132,42 +134,33 @@ class _FriendsTabLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 10),
-        child: Center(
-          child: IntrinsicWidth(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: selected ? accent : AppColors.gray9A9A9A,
-                    fontSize: 16.sp,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  ),
+    return CmWidget(
+      child: Center(
+        child: IntrinsicWidth(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CMText.text(label)
+                  .setSpSize(16)
+                  .setWeight(selected ? FontWeight.w700 : FontWeight.w500)
+                  .setColor(selected ? accent : AppColors.gray9A9A9A)
+                  .setTextAlign(.center),
+              8.vGap,
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: selected ? accent : Colors.transparent,
+                  borderRadius: BorderRadius.circular(1.5),
                 ),
-                const SizedBox(height: 8),
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  curve: Curves.easeOut,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: selected ? accent : Colors.transparent,
-                    borderRadius: BorderRadius.circular(1.5),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
-    );
+    ).setPadding(const EdgeInsets.only(top: 10)).setOnTap(onTap);
   }
 }
 
@@ -179,39 +172,37 @@ class _FriendsSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      margin: EdgeInsets.symmetric(vertical: 12, horizontal: 8.w),
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: AppColors.black1C1C1E,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        children: [
-          Chimo.image(
-            AppAssets.msgSearch,
-            width: 18,
-            height: 18,
-            color: AppColors.white,
-            fit: BoxFit.contain,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              style: const TextStyle(color: AppColors.white, fontSize: 15),
-              cursorColor: AppColors.green1BBA77,
-              decoration: AppInputDecoration(
-                isDense: true,
-                hintText: hintText,
-                hintStyle: const TextStyle(color: AppColors.white36, fontSize: 15),
+    return CmWidget(
+          child: Row(
+            children: [
+              Chimo.image(
+                AppAssets.msgSearch,
+                width: 18,
+                height: 18,
+                color: AppColors.white,
+                fit: BoxFit.contain,
               ),
-            ),
+              10.hGap,
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  style: const TextStyle(color: AppColors.white, fontSize: 15),
+                  cursorColor: AppColors.green1BBA77,
+                  decoration: AppInputDecoration(
+                    isDense: true,
+                    hintText: hintText,
+                    hintStyle: const TextStyle(color: AppColors.white36, fontSize: 15),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        )
+        .setSize(height: 44)
+        .setMargin(EdgeInsets.symmetric(vertical: 12, horizontal: 8.w))
+        .setPadding(const EdgeInsets.symmetric(horizontal: 14))
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(22);
   }
 }
 
@@ -225,55 +216,46 @@ class _FriendTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10.w, horizontal: 8.w),
-        decoration: BoxDecoration(color: AppColors.white8, borderRadius: BorderRadius.circular(12)),
-        child: Row(
-          children: [
-            AppImage.avatar(user.avatar, fallbackAsset: AppAssets.avatarPlace, size: 52),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          user.nickname,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.title,
+    return CmWidget(
+          child: Row(
+            children: [
+              AppImage.avatar(user.avatar, fallbackAsset: AppAssets.avatarPlace, size: 52),
+              12.hGap,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: CMText.text(
+                            user.nickname,
+                            style: CMText.darkTitle,
+                          ).setMaxLines(1).setOverflow(TextOverflow.ellipsis),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      if (user.genderKnown) GenderAgeChip(isMale: user.male, age: user.age),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'ID:${user.uid}',
-                    style: const TextStyle(
-                      color: AppColors.gray9A9A9A,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
+                        8.hGap,
+                        if (user.genderKnown) GenderAgeChip(isMale: user.male, age: user.age),
+                      ],
                     ),
-                  ),
-                ],
+                    6.vGap,
+                    CMText.text(
+                      'ID:${user.uid}',
+                    ).setSpSize(13).setWeight(.w400).setColor(AppColors.gray9A9A9A),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            if (onFollow != null)
-              _ActionChip(label: 'Follow', filled: true, onTap: onFollow)
-            else
-              _ActionChip(label: 'Chat', filled: false, onTap: onChat),
-          ],
-        ),
-      ),
-    );
+              10.hGap,
+              if (onFollow != null)
+                _ActionChip(label: 'Follow', filled: true, onTap: onFollow)
+              else
+                _ActionChip(label: 'Chat', filled: false, onTap: onChat),
+            ],
+          ),
+        )
+        .setPadding(EdgeInsets.symmetric(vertical: 10.w, horizontal: 8.w))
+        .setBackground(AppColors.white8)
+        .setRadius(12)
+        .setOnTap(onTap);
   }
 }
 
@@ -286,25 +268,17 @@ class _ActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 32,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled ? AppColors.green1CFF8A : AppColors.green1A3A28,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: filled ? Colors.black : AppColors.green1CFF8A,
-            fontSize: 14,
-            fontWeight: filled ? FontWeight.w800 : FontWeight.w700,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(label)
+              .setSpSize(14)
+              .setWeight(filled ? FontWeight.w800 : FontWeight.w700)
+              .setColor(filled ? Colors.black : AppColors.green1CFF8A),
+        )
+        .setSize(height: 32)
+        .setPadding(const EdgeInsets.symmetric(horizontal: 16))
+        .setAlignment(Alignment.center)
+        .setBackground(filled ? AppColors.green1CFF8A : AppColors.green1A3A28)
+        .setRadius(16)
+        .setOnTap(onTap);
   }
 }

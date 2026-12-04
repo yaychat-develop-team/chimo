@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 已提交的注销账号审核状态（对齐 forya AccountCancelResultPage）。
 class AccountCancelResultPage extends StatelessWidget {
@@ -21,33 +23,23 @@ class AccountCancelResultPage extends StatelessWidget {
         ),
       ),
       backgroundColor: Colors.white,
-      body: const Padding(
+      body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 48),
         child: Column(
           children: [
-            SizedBox(height: 133),
+            133.vGap,
             _ReviewBadge(),
-            SizedBox(height: 25),
-            Text(
-              'Application for account cancellation is under review.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.gray333333,
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-                height: 1.35,
-              ),
-            ),
-            SizedBox(height: 30),
-            Text(
+            25.vGap,
+            CMText.text('Application for account cancellation is under review.')
+                .setSpSize(20)
+                .setWeight(.w500)
+                .setColor(AppColors.gray333333)
+                .setHeight(1.35)
+                .setTextAlign(.center),
+            30.vGap,
+            CMText.text(
               'The application for account cancellation has been submitted successfully. The staff will complete the review within 15 working days. Once the review is approved, the user can confirm again to complete the cancellation successfully.',
-              style: TextStyle(
-                color: AppColors.gray9A9A9A,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                height: 1.45,
-              ),
-            ),
+            ).setSpSize(12).setWeight(.w500).setColor(AppColors.gray9A9A9A).setHeight(1.45),
           ],
         ),
       ),

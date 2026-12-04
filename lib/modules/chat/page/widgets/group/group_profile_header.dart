@@ -1,11 +1,14 @@
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/models/server_client/group/group.pb.dart';
 import '../../../../../common/widgets/group_level_badge.dart';
 import 'group_desc_toggle_chip.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群资料头部：头像 / 群名 / 分类 / 成员数 / 帖子数 + 三行简介。
 class GroupProfileHeader extends StatelessWidget {
@@ -43,7 +46,7 @@ class GroupProfileHeader extends StatelessWidget {
                   fadeIn: Duration.zero,
                 ),
               ),
-              const SizedBox(width: 12),
+              12.hGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,62 +54,44 @@ class GroupProfileHeader extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: Text(
+                          child: CMText.text(
                             group.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
+                          ).setSpSize(20).setWeight(.w800).setMaxLines(1).setOverflow(.ellipsis),
                         ),
-                        const SizedBox(width: 6),
+                        6.hGap,
                         GroupLevelBadge(level: group.level),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.black2A2A2A,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        group.type,
-                        style: const TextStyle(
-                          color: AppColors.gray9A9A9A,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
+                    8.vGap,
+                    CmWidget(
+                          child: CMText.text(
+                            group.type,
+                          ).setSpSize(12).setWeight(.w500).setColor(AppColors.gray9A9A9A),
+                        )
+                        .setPadding(const EdgeInsets.symmetric(horizontal: 10, vertical: 4))
+                        .setBackground(AppColors.black2A2A2A)
+                        .setRadius(20),
+                    10.vGap,
                     Row(
                       children: [
-                        GestureDetector(
-                          onTap: onMembersTap,
-                          behavior: HitTestBehavior.opaque,
+                        CmWidget(
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Chimo.image(AppAssets.homePerson, width: 11, height: 11),
-                              const SizedBox(width: 3),
-                              Text(
+                              3.hGap,
+                              CMText.text(
                                 '${group.memberCount.toInt()}',
-                                style: const TextStyle(color: AppColors.gray6E6E6E, fontSize: 11),
-                              ),
+                              ).setSpSize(11).setColor(AppColors.gray6E6E6E),
                             ],
                           ),
-                        ),
-                        const SizedBox(width: 12),
+                        ).setOnTap(onMembersTap),
+                        12.hGap,
                         Chimo.image(AppAssets.homeImg, width: 11, height: 11),
-                        const SizedBox(width: 3),
-                        Text(
+                        3.hGap,
+                        CMText.text(
                           '${group.picCount.toInt()}',
-                          style: const TextStyle(color: AppColors.gray6E6E6E, fontSize: 11),
-                        ),
+                        ).setSpSize(11).setColor(AppColors.gray6E6E6E),
                       ],
                     ),
                   ],
@@ -114,15 +99,15 @@ class GroupProfileHeader extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          16.vGap,
           // forya chat_group_page：简介始终 maxLines: 3；芯片折叠整个头部。
-          Text(
-            group.desc,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: AppColors.gray9A9A9A, fontSize: 12, height: 1.4),
-          ),
-          const SizedBox(height: 12),
+          CMText.text(group.desc)
+              .setSpSize(12)
+              .setColor(AppColors.gray9A9A9A)
+              .setHeight(1.4)
+              .setMaxLines(3)
+              .setOverflow(.ellipsis),
+          12.vGap,
           Center(
             child: GroupDescToggleChip(expanded: true, joinedStyle: isJoined, onTap: onCollapse),
           ),

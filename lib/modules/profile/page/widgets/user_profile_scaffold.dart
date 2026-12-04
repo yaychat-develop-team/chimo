@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../common/utils/app_audio_playback.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_log.dart';
 import '../album_photo_viewer_page.dart';
 import '../../../../common/widgets/app_pull_refresh.dart';
@@ -16,6 +19,7 @@ import '../../../../common/widgets/app_scaffold.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/utils/zodiac.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Flavor 标签（emoji + 文案）。
 class ProfileFlavorTag {
@@ -136,9 +140,11 @@ class UserProfileScaffold extends StatelessWidget {
       ),
       appBar: AppNavBar(
         trailing: showMore
-            ? IconButton(
-                onPressed: onMore ?? () {},
-                icon: const Icon(Icons.more_horiz_rounded, color: Colors.white, size: 20),
+            ? CmButton(
+                const Icon(Icons.more_horiz_rounded, color: Colors.white, size: 20),
+                width: 48,
+                height: 48,
+                onTap: onMore ?? () {},
               )
             : null,
       ),
@@ -159,7 +165,7 @@ class UserProfileScaffold extends StatelessWidget {
                         avatarUnderReview: avatarUnderReview,
                         partyBanner: partyBanner,
                       ),
-                      const SizedBox(height: 16),
+                      16.vGap,
                       _ProfileIdentity(
                         nickname: nickname,
                         userId: userId,
@@ -176,15 +182,7 @@ class UserProfileScaffold extends StatelessWidget {
                       ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(0, 16, 16, 8),
-                        child: Text(
-                          bio,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            height: 20 / 14,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                        child: CMText.text(bio).setSpSize(14).setWeight(.w400).setHeight(20 / 14),
                       ),
                       ?revealBanner,
                       if (moments.isNotEmpty)
@@ -231,8 +229,7 @@ class _ProfileAvatarHeader extends StatelessWidget {
       child: Stack(
         alignment: Alignment.topLeft,
         children: [
-          if (partyBanner != null)
-            Positioned(bottom: 0, left: 36.w, right: 0, child: partyBanner!),
+          if (partyBanner != null) Positioned(bottom: 0, left: 36.w, right: 0, child: partyBanner!),
           Positioned(
             left: 0,
             top: 0,
@@ -256,12 +253,10 @@ class _ProfileAvatarHeader extends StatelessWidget {
                     if (avatarUnderReview)
                       ColoredBox(
                         color: Colors.black.withValues(alpha: 0.5),
-                        child: const Center(
-                          child: Text(
+                        child: Center(
+                          child: CMText.text(
                             'Under review',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white, fontSize: 11, height: 1.1),
-                          ),
+                          ).setSpSize(11).setHeight(1.1).setTextAlign(.center),
                         ),
                       ),
                   ],
@@ -320,35 +315,25 @@ class _ProfileIdentity extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  nickname,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    height: 27 / 18,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                GestureDetector(
-                  onTap: onCopyId,
-                  behavior: HitTestBehavior.opaque,
+                CMText.text(nickname)
+                    .setColor(Colors.white)
+                    .setSpSize(18)
+                    .setWeight(FontWeight.w600)
+                    .setHeight(27 / 18)
+                    .setSoftWrap(false)
+                    .setMaxLines(1)
+                    .setOverflow(TextOverflow.ellipsis),
+                2.vGap,
+                CmWidget(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        'ID:$userId',
-                        style: const TextStyle(
-                          color: AppColors.gray9A9A9A,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          height: 18 / 12,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
+                      CMText.text('ID:$userId')
+                          .setSpSize(12)
+                          .setWeight(.w400)
+                          .setColor(AppColors.gray9A9A9A)
+                          .setHeight(18 / 12),
+                      6.hGap,
                       Chimo.image(
                         AppAssets.mineCopy,
                         width: 10,
@@ -357,8 +342,8 @@ class _ProfileIdentity extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(height: 4),
+                ).setOnTap(onCopyId),
+                4.vGap,
                 Wrap(
                   spacing: 4,
                   runSpacing: 4,
@@ -369,15 +354,9 @@ class _ProfileIdentity extends StatelessWidget {
                         height: 20,
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         background: Colors.white12,
-                        child: Text(
+                        child: CMText.text(
                           Zodiac.chipLabel(zodiac),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w500,
-                            height: 1,
-                          ),
-                        ),
+                        ).setSpSize(10).setWeight(.w500).setHeight(1),
                       ),
                     if (showGenderAge)
                       _ProfileChip(
@@ -392,16 +371,8 @@ class _ProfileIdentity extends StatelessWidget {
                               width: 16,
                               height: 16,
                             ),
-                            const SizedBox(width: 2),
-                            Text(
-                              '$age',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                height: 1,
-                              ),
-                            ),
+                            2.hGap,
+                            CMText.text('$age').setSpSize(11).setWeight(.w600).setHeight(1),
                           ],
                         ),
                       ),
@@ -430,17 +401,9 @@ class _ProfileMoments extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 12, bottom: 8),
-          child: Text(
-            'Moments',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              height: 21 / 14,
-            ),
-          ),
+          child: CMText.text('Moments').setSpSize(14).setWeight(.w600).setHeight(21 / 14),
         ),
         SizedBox(
           height: 89,
@@ -448,11 +411,10 @@ class _ProfileMoments extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.only(right: 16),
             itemCount: paths.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 6),
+            separatorBuilder: (_, _) => 6.hGap,
             itemBuilder: (context, index) {
               final src = paths[index];
-              return GestureDetector(
-                onTap: () => AlbumPhotoViewerPage.open(context, paths: paths, initialIndex: index),
+              return CmWidget(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: Chimo.image(
@@ -463,6 +425,8 @@ class _ProfileMoments extends StatelessWidget {
                     error: Chimo.image(fallbackAsset, width: 90, height: 89, fit: BoxFit.cover),
                   ),
                 ),
+              ).setOnTap(
+                () => AlbumPhotoViewerPage.open(context, paths: paths, initialIndex: index),
               );
             },
           ),
@@ -482,17 +446,9 @@ class _ProfileFlavors extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 20, bottom: 8),
-          child: Text(
-            'My Flavor',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              height: 21 / 14,
-            ),
-          ),
+          child: CMText.text('My Flavor').setSpSize(14).setWeight(.w600).setHeight(21 / 14),
         ),
         Padding(
           padding: const EdgeInsets.only(right: 16),
@@ -516,25 +472,7 @@ class ProfilePrimaryAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 48,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          gradient: AppColors.primaryGradient,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.black1C1C1E,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
+    return CmButton.primary.setChild(CMText.button(label)).setOnTap(onTap);
   }
 }
 
@@ -547,26 +485,15 @@ class ProfileOutlineAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 48,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.black1C1C1E,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.green00F875, width: 1),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.green00F875,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(label).setSpSize(14).setWeight(.w600).setColor(AppColors.green00F875),
+        )
+        .setSize(height: 48)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(24)
+        .setBorder(Border.all(color: AppColors.green00F875, width: 1))
+        .setOnTap(onTap);
   }
 }
 
@@ -578,19 +505,14 @@ class ProfileGiftAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: AppColors.black1C1C1E,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        alignment: Alignment.center,
-        child: Chimo.image(AppAssets.giftIcon, width: 30, height: 30, fit: BoxFit.contain),
-      ),
-    );
+    return CmWidget(
+          child: Chimo.image(AppAssets.giftIcon, width: 30, height: 30, fit: BoxFit.contain),
+        )
+        .setSize(width: 48, height: 48)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.black1C1C1E)
+        .setRadius(24)
+        .setOnTap(onTap);
   }
 }
 
@@ -773,7 +695,7 @@ class _VoiceCardState extends State<_VoiceCard> {
                 width: 18,
                 height: 18,
               ),
-              const SizedBox(width: 6),
+              6.hGap,
               Expanded(
                 child: SizedBox(
                   height: 14,
@@ -791,15 +713,10 @@ class _VoiceCardState extends State<_VoiceCard> {
                         ),
                 ),
               ),
-              const SizedBox(width: 6),
-              Text(
+              6.hGap,
+              CMText.text(
                 '$displaySeconds"',
-                style: const TextStyle(
-                  color: AppColors.white50,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              ).setSpSize(13).setWeight(.w600).setColor(AppColors.white50),
             ],
           ),
         ),
@@ -815,18 +732,13 @@ class _FlavorChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: AppColors.white12, borderRadius: BorderRadius.circular(15)),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: AppColors.gray9A9A9A,
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          height: 1.2,
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(
+            label,
+          ).setSpSize(12).setWeight(.w400).setColor(AppColors.gray9A9A9A).setHeight(1.2),
+        )
+        .setPadding(const EdgeInsets.symmetric(horizontal: 12, vertical: 6))
+        .setBackground(AppColors.white12)
+        .setRadius(15);
   }
 }

@@ -7,6 +7,7 @@ import '../../../../common/widgets/app_image.dart';
 import '../../logic/room_effect_logic.dart';
 import '../../model/room_fx.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 入场 banner 层。对齐 joyride `JoinBannerDisplay`。
 class RoomEntranceBannerLayer extends StatefulWidget {
@@ -30,8 +31,10 @@ class _RoomEntranceBannerLayerState extends State<RoomEntranceBannerLayer>
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 4000));
     _slide = TweenSequence<Offset>([
       TweenSequenceItem(
-        tween: Tween(begin: const Offset(1, 0), end: Offset.zero)
-            .chain(CurveTween(curve: Curves.easeOutCubic)),
+        tween: Tween(
+          begin: const Offset(1, 0),
+          end: Offset.zero,
+        ).chain(CurveTween(curve: Curves.easeOutCubic)),
         weight: 1,
       ),
       TweenSequenceItem(tween: ConstantTween(Offset.zero), weight: 3),
@@ -107,7 +110,7 @@ class _RoomEntranceBannerLayerState extends State<RoomEntranceBannerLayer>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _avatars(item.avatars),
-                    SizedBox(width: 8.w),
+                    8.hGap,
                     Expanded(
                       child: Text.rich(
                         TextSpan(

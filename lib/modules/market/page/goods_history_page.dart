@@ -7,13 +7,16 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/constants/app_links.dart';
 import '../../../common/models/server_client/merch/merch.pb.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
 import '../../../common/theme/app_dialog.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/chimo.dart';
 import '../../../common/widgets/app_scaffold.dart';
 import '../widgets/mine_goods_sheet.dart';
 import 'goods_history_listing_page.dart';
 import 'goods_history_record_page.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 交易记录 / 上架。对齐 joyride `GoodsHistoryPage`。
 class GoodsHistoryPage extends StatefulWidget {
@@ -23,17 +26,17 @@ class GoodsHistoryPage extends StatefulWidget {
   State<GoodsHistoryPage> createState() => _GoodsHistoryPageState();
 }
 
-class _GoodsHistoryPageState extends State<GoodsHistoryPage>
-    with SingleTickerProviderStateMixin {
+class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   ListingOverview? _overData;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this)..addListener(() {
-      if (!_tabController.indexIsChanging) setState(() {});
-    });
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (!_tabController.indexIsChanging) setState(() {});
+      });
     _loadOverview();
   }
 
@@ -45,8 +48,7 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage>
 
   bool get _enable =>
       _overData != null &&
-      (!_overData!.listingLimit ||
-          _overData!.listingNum < _overData!.availableListingNum);
+      (!_overData!.listingLimit || _overData!.listingNum < _overData!.availableListingNum);
 
   Future<void> _loadOverview() async {
     final rsp = await ChimoApis.merch.listings(1);
@@ -65,57 +67,39 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage>
       backdrop: Chimo.image(AppAssets.marketGoodsBg, fit: BoxFit.fitWidth),
       appBar: const AppNavBar(
         title: 'My Trades',
-        titleStyle: TextStyle(
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
         children: [
           Column(
             children: [
-              SizedBox(
-                height: MediaQuery.paddingOf(context).top + kToolbarHeight,
-              ),
+              SizedBox(height: MediaQuery.paddingOf(context).top + kToolbarHeight),
               _tabBar(),
-              SizedBox(height: 14.w),
+              14.vGap,
               if (_overData != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                    CMText.text(
                       _overData!.listingLimit
                           ? 'Available listings : ${_overData?.listingNum} / ${_overData?.availableListingNum}'
                           : 'Available listings : Unlimited',
-                      style: TextStyle(color: Colors.white70, fontSize: 12.sp),
-                    ),
-                    GestureDetector(
-                      onTap:
-                          () => AppJumper.toWeb(
-                            url: AppLinks.tradeRules,
-                            title: 'Trade Rules',
-                          ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w),
-                        child: Icon(
-                          Icons.help_outline,
-                          color: Colors.white54,
-                          size: 16.w,
+                    ).setSpSize(12).setColor(Colors.white70),
+                    CmWidget(
+                          child: Icon(Icons.help_outline, color: Colors.white54, size: 16.w),
+                        )
+                        .setPadding(EdgeInsets.symmetric(horizontal: 8.w))
+                        .setOnTap(
+                          () => AppJumper.toWeb(url: AppLinks.tradeRules, title: 'Trade Rules'),
                         ),
-                      ),
-                    ),
                   ],
                 ),
-              SizedBox(height: 14.w),
+              14.vGap,
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
-                  children: const [
-                    GoodsHistoryListingPage(),
-                    GoodsHistoryRecordPage(),
-                  ],
+                  children: const [GoodsHistoryListingPage(), GoodsHistoryRecordPage()],
                 ),
               ),
             ],
@@ -131,8 +115,7 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage>
                   } else {
                     AppDialog.show(
                       title: 'Listing Limit Reached',
-                      content:
-                          'You have reached the maximum number of listings.',
+                      content: 'You have reached the maximum number of listings.',
                       buttons: DialogLoyoutStyle.confirmOnly,
                     );
                   }
@@ -147,14 +130,7 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage>
                       fit: BoxFit.fill,
                     ),
                   ),
-                  child: Text(
-                    'Sell',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  child: CMText.text('Sell').setSpSize(16).setWeight(.w700),
                 ),
               ),
             ),
@@ -164,32 +140,28 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage>
   }
 
   Widget _tabBar() {
-    return Container(
-      height: 36.w,
-      margin: EdgeInsets.symmetric(horizontal: 40.w),
-      decoration: BoxDecoration(
-        color: Colors.white10,
-        borderRadius: BorderRadius.circular(18.w),
-      ),
-      child: TabBar(
-        controller: _tabController,
-        indicatorSize: TabBarIndicatorSize.tab,
-        dividerColor: Colors.transparent,
-        indicator: BoxDecoration(
-          borderRadius: BorderRadius.circular(18.w),
-          gradient: const LinearGradient(
-            colors: [Color(0xFFFF41FF), Color(0xFF6922FF)],
+    return CmWidget(
+          child: TabBar(
+            controller: _tabController,
+            indicatorSize: TabBarIndicatorSize.tab,
+            dividerColor: Colors.transparent,
+            indicator: BoxDecoration(
+              borderRadius: BorderRadius.circular(18.w),
+              gradient: const LinearGradient(colors: [Color(0xFFFF41FF), Color(0xFF6922FF)]),
+            ),
+            labelColor: AppColors.white,
+            unselectedLabelColor: AppColors.white,
+            labelStyle: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
+            unselectedLabelStyle: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
+            tabs: const [
+              Tab(text: 'Listings'),
+              Tab(text: 'Records'),
+            ],
           ),
-        ),
-        labelColor: AppColors.white,
-        unselectedLabelColor: AppColors.white,
-        labelStyle: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
-        unselectedLabelStyle: TextStyle(
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w400,
-        ),
-        tabs: const [Tab(text: 'Listings'), Tab(text: 'Records')],
-      ),
-    );
+        )
+        .setSize(height: 36.w)
+        .setMargin(EdgeInsets.symmetric(horizontal: 40.w))
+        .setBackground(Colors.white10)
+        .setRadius(18.w);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/cm_text.dart';
 
 /// 标签胶囊。可点选的用 [selectable]，只展示的传入 [child]。
 class TagChip extends StatelessWidget {
@@ -27,14 +28,7 @@ class TagChip extends StatelessWidget {
       borderColor: selected ? AppColors.green1BBA77 : AppColors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       radius: 20,
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: AppColors.grayC8C8C8,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+      child: CMText.text(label).setSpSize(14).setWeight(.w500).setColor(AppColors.grayC8C8C8),
     );
   }
 

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/constants/app_assets.dart';
-import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import '../../../../common/theme/cm_widget.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Wallet / Wealth Level / Peerage 三卡。底图自带右侧 3D 图标。
 class MeActionCards extends StatelessWidget {
@@ -42,34 +44,25 @@ class MeActionCards extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    'Wallet',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      height: 1.1,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
+                  CMText.text('Wallet')
+                      .setSpSize(13)
+                      .setWeight(.w700)
+                      .setHeight(1.1)
+                      .setMaxLines(1)
+                      .setOverflow(.ellipsis),
+                  6.vGap,
                   Row(
                     children: [
                       Chimo.image(AppAssets.coin, width: 14, height: 14),
-                      const SizedBox(width: 3),
+                      3.hGap,
                       Flexible(
-                        child: Text(
-                          coinText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: _gold,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            height: 1.1,
-                          ),
-                        ),
+                        child: CMText.text(coinText)
+                            .setSpSize(13)
+                            .setWeight(.w800)
+                            .setColor(_gold)
+                            .setHeight(1.1)
+                            .setMaxLines(1)
+                            .setOverflow(.ellipsis),
                       ),
                     ],
                   ),
@@ -77,7 +70,7 @@ class MeActionCards extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          8.hGap,
           Expanded(
             child: _Card(
               asset: AppAssets.mineCardWealth,
@@ -85,7 +78,7 @@ class MeActionCards extends StatelessWidget {
               child: _TitleSub(title: 'Wealth Level', sub: wealthText, subColor: _gold),
             ),
           ),
-          const SizedBox(width: 8),
+          8.hGap,
           Expanded(
             child: _Card(
               asset: AppAssets.mineCardPeerage,
@@ -112,24 +105,17 @@ class _TitleSub extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
+        CMText.text(
           title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            height: 1.1,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          sub,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: subColor, fontSize: 12, fontWeight: FontWeight.w700, height: 1.1),
-        ),
+        ).setSpSize(12).setWeight(.w700).setHeight(1.1).setMaxLines(1).setOverflow(.ellipsis),
+        6.vGap,
+        CMText.text(sub)
+            .setSpSize(12)
+            .setWeight(.w700)
+            .setColor(subColor)
+            .setHeight(1.1)
+            .setMaxLines(1)
+            .setOverflow(.ellipsis),
       ],
     );
   }
@@ -144,18 +130,14 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Chimo.image(asset, fit: BoxFit.cover),
-            Padding(padding: const EdgeInsets.fromLTRB(10, 8, 8, 8), child: child),
-          ],
-        ),
+    return CmWidget(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Chimo.image(asset, fit: BoxFit.cover),
+          Padding(padding: const EdgeInsets.fromLTRB(10, 8, 8, 8), child: child),
+        ],
       ),
-    );
+    ).setRadius(14).setOnTap(onTap);
   }
 }

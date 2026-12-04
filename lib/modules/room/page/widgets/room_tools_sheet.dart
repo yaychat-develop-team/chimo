@@ -8,6 +8,7 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/ban.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/theme/app_dialog.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../modules/report/model/report_target.dart';
@@ -18,6 +19,8 @@ import 'room_activity_share_sheet.dart';
 import 'room_setting_sheet.dart';
 import 'room_share_sheet.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 房间工具弹层。能力与可见性对齐 joyride `RoomToolWidget`。
 Future<void> showRoomToolsSheet() {
@@ -54,21 +57,10 @@ class _RoomToolsSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Room Tools',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
-                ),
-              ),
-              SizedBox(height: 8.w),
-              Text(
-                'Room ID: ${service.rid}',
-                style: TextStyle(color: AppColors.white50, fontSize: 12.sp),
-              ),
-              SizedBox(height: 16.w),
+              CMText.text('Room Tools').setSpSize(16).setWeight(.w600).setHeight(1.2),
+              8.vGap,
+              CMText.text('Room ID: ${service.rid}').setSpSize(12).setColor(AppColors.white50),
+              16.vGap,
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -462,31 +454,25 @@ class _ToolCell extends StatelessWidget {
         child: icon,
       );
     }
-    return GestureDetector(
-      onTap: item.onTap,
-      behavior: HitTestBehavior.opaque,
+    return CmWidget(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(width: 50.w, height: 50.w, child: icon),
-          SizedBox(height: 4.w),
+          4.vGap,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 4.w),
-            child: Text(
-              item.label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.white.withValues(alpha: 0.7),
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w400,
-                height: 1.2,
-              ),
-            ),
+            child: CMText.text(item.label)
+                .setSpSize(12)
+                .setWeight(.w400)
+                .setColor(AppColors.white.withValues(alpha: 0.7))
+                .setHeight(1.2)
+                .setMaxLines(2)
+                .setTextAlign(.center)
+                .setOverflow(.ellipsis),
           ),
         ],
       ),
-    );
+    ).setOnTap(item.onTap);
   }
 }

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:forya_pag/pag.dart';
 import 'package:get/get.dart';
 
-import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../logic/mic_logic.dart';
 import '../../model/room_gift_display.dart';
 import 'package:chimo/common/utils/chimo.dart';
@@ -21,8 +21,7 @@ class RoomGiftItemDisplay extends StatefulWidget {
   State<RoomGiftItemDisplay> createState() => _RoomGiftItemDisplayState();
 }
 
-class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
-    with TickerProviderStateMixin {
+class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay> with TickerProviderStateMixin {
   late final _GiftItemController _controller;
   late final String _tag;
   var _pagPlaying = false;
@@ -32,11 +31,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     super.initState();
     _tag = UniqueKey().toString();
     _controller = Get.put(
-      _GiftItemController(
-        widget.config,
-        this,
-        completeCallback: widget.onComplete,
-      ),
+      _GiftItemController(widget.config, this, completeCallback: widget.onComplete),
       tag: _tag,
     );
   }
@@ -83,12 +78,8 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
           child: IgnorePointer(
             child: PAGView.network(
               url,
-              imgs: widget.config.imgList.isEmpty
-                  ? null
-                  : widget.config.imgList,
-              texts: widget.config.textList.isEmpty
-                  ? null
-                  : widget.config.textList,
+              imgs: widget.config.imgList.isEmpty ? null : widget.config.imgList,
+              texts: widget.config.textList.isEmpty ? null : widget.config.textList,
               repeatCount: PAGView.REPEAT_COUNT_DEFAULT,
               initProgress: 0,
               autoPlay: false,
@@ -106,14 +97,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
             top: 120,
             right: 10,
             child: IgnorePointer(
-              child: Text(
-                '${widget.config.price}',
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: CMText.text('${widget.config.price}').setSpSize(24).setWeight(.w700),
             ),
           ),
       ],
@@ -133,10 +117,8 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
         if (_controller.giftStatus == RoomGiftPlayStatus.inAni ||
             _controller.giftStatus == RoomGiftPlayStatus.willAni)
           _renderNormalIn(),
-        if (_controller.giftStatus == RoomGiftPlayStatus.outAni)
-          _renderNormalOut(),
-        if (_controller.giftStatus == RoomGiftPlayStatus.micAni &&
-            widget.config.micRes.isNotEmpty)
+        if (_controller.giftStatus == RoomGiftPlayStatus.outAni) _renderNormalOut(),
+        if (_controller.giftStatus == RoomGiftPlayStatus.micAni && widget.config.micRes.isNotEmpty)
           ..._micAnim,
       ],
     );
@@ -148,10 +130,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     return Positioned(
       left: 0,
       top: 0,
-      child: AnimatedBuilder(
-        animation: _controller.inController!,
-        builder: _buildIn,
-      ),
+      child: AnimatedBuilder(animation: _controller.inController!, builder: _buildIn),
     );
   }
 
@@ -163,8 +142,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     final tx = (_controller.inTranslateX.value as num?)?.toDouble() ?? 0.0;
     final ty = (_controller.inTranslateY.value as num?)?.toDouble() ?? 0.0;
     final scale = (_controller.inScale.value as num?)?.toDouble() ?? 1.0;
-    final opacity = ((_controller.inOpacity.value as num?)?.toDouble() ?? 0.0)
-        .clamp(0.0, 1.0);
+    final opacity = ((_controller.inOpacity.value as num?)?.toDouble() ?? 0.0).clamp(0.0, 1.0);
     return Center(
       child: Container(
         width: w,
@@ -175,12 +153,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
           ..scaleByDouble(scale, scale, 1, 1),
         child: Opacity(
           opacity: opacity,
-          child: Chimo.image(
-            widget.config.iconUrl,
-            width: w,
-            height: w,
-            fit: BoxFit.contain,
-          ),
+          child: Chimo.image(widget.config.iconUrl, width: w, height: w, fit: BoxFit.contain),
         ),
       ),
     );
@@ -193,9 +166,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
       bottom: 0,
       left: 0,
       right: 0,
-      child: Stack(
-        children: widget.config.receiverUids.map(_buildOutForUid).toList(),
-      ),
+      child: Stack(children: widget.config.receiverUids.map(_buildOutForUid).toList()),
     );
   }
 
@@ -205,24 +176,20 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     return Positioned(
       child: AnimatedBuilder(
         animation: _controller.outController!,
-        builder: (context, child) =>
-            _buildOut(uid, giftNum: widget.config.count),
+        builder: (context, child) => _buildOut(uid, giftNum: widget.config.count),
       ),
     );
   }
 
   /// joyride [_buildOut]
   Widget _buildOut(int uid, {int giftNum = 1}) {
-    final tx =
-        (_controller.outTranslateX[uid]?.value as num?)?.toDouble() ?? 0.0;
-    final ty =
-        (_controller.outTranslateY[uid]?.value as num?)?.toDouble() ?? 0.0;
+    final tx = (_controller.outTranslateX[uid]?.value as num?)?.toDouble() ?? 0.0;
+    final ty = (_controller.outTranslateY[uid]?.value as num?)?.toDouble() ?? 0.0;
     final scale = (_controller.outScale[uid]?.value as num?)?.toDouble() ?? 1.0;
-    final opacity =
-        ((_controller.outOpacity[uid]?.value as num?)?.toDouble() ?? 0.0).clamp(
-          0.0,
-          1.0,
-        );
+    final opacity = ((_controller.outOpacity[uid]?.value as num?)?.toDouble() ?? 0.0).clamp(
+      0.0,
+      1.0,
+    );
     return Center(
       child: Transform(
         alignment: Alignment.center,
@@ -254,8 +221,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
     );
   }
 
-  List<Widget> get _micAnim =>
-      widget.config.receiverUids.map(_buildMicRes).toList();
+  List<Widget> get _micAnim => widget.config.receiverUids.map(_buildMicRes).toList();
 
   /// joyride [_buildMicRes]
   Widget _buildMicRes(int uid) {
@@ -269,12 +235,7 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
       left: left,
       child: IgnorePointer(
         child: offset.inPosition
-            ? Chimo.image(
-                widget.config.micRes,
-                width: size,
-                height: size,
-                fit: BoxFit.contain,
-              )
+            ? Chimo.image(widget.config.micRes, width: size, height: size, fit: BoxFit.contain)
             : const SizedBox(),
       ),
     );
@@ -283,42 +244,29 @@ class _RoomGiftItemDisplayState extends State<RoomGiftItemDisplay>
   Widget _renderGiftNum(int giftNum) {
     return Align(
       alignment: Alignment.bottomRight,
-      child: Text(
-        'x$giftNum',
-        style: const TextStyle(
-          color: Color(0xFFFFF1B4),
-          fontSize: 60,
-          fontWeight: FontWeight.w500,
-          fontStyle: FontStyle.italic,
-          shadows: [
+      child: CMText.text('x$giftNum')
+          .setColor(const Color(0xFFFFF1B4))
+          .setSpSize(60)
+          .setWeight(FontWeight.w500)
+          .setFontStyle(FontStyle.italic)
+          .setShadows(const [
             Shadow(color: Color(0xFFFF718C), offset: Offset(2, 2)),
             Shadow(color: Color(0xFFFF718C), offset: Offset(2, -2)),
             Shadow(color: Color(0xFFFF718C), offset: Offset(-2, 2)),
             Shadow(color: Color(0xFFFF718C), offset: Offset(-2, -2)),
-          ],
-        ),
-      ),
+          ]),
     );
   }
 
   RoomMicPoint _point(int uid) {
-    if (Get.isRegistered<MicLogic>())
-      return Get.find<MicLogic>().pointByUid(uid);
-    return RoomMicPoint(
-      Offset(Get.width - 70, 50),
-      size: const Size(50, 50),
-      inPosition: false,
-    );
+    if (Get.isRegistered<MicLogic>()) return Get.find<MicLogic>().pointByUid(uid);
+    return RoomMicPoint(Offset(Get.width - 70, 50), size: const Size(50, 50), inPosition: false);
   }
 }
 
 /// 直接移植 joyride [GiftItemController]。
 class _GiftItemController extends GetxController {
-  _GiftItemController(
-    this.config,
-    this.tickerProvider, {
-    this.completeCallback,
-  });
+  _GiftItemController(this.config, this.tickerProvider, {this.completeCallback});
 
   final RoomGiftDisplay config;
   final TickerProvider tickerProvider;
@@ -397,13 +345,8 @@ class _GiftItemController extends GetxController {
   }
 
   RoomMicPoint _point(int uid) {
-    if (Get.isRegistered<MicLogic>())
-      return Get.find<MicLogic>().pointByUid(uid);
-    return RoomMicPoint(
-      Offset(Get.width - 70, 50),
-      size: const Size(50, 50),
-      inPosition: false,
-    );
+    if (Get.isRegistered<MicLogic>()) return Get.find<MicLogic>().pointByUid(uid);
+    return RoomMicPoint(Offset(Get.width - 70, 50), size: const Size(50, 50), inPosition: false);
   }
 
   /// joyride [_initIn]
@@ -458,8 +401,7 @@ class _GiftItemController extends GetxController {
       // 飞入结束后兜底进飞出，避免整段卡死。
       _pagFallback?.cancel();
       _pagFallback = Timer(const Duration(milliseconds: 2800), () {
-        if (giftStatus == RoomGiftPlayStatus.ani ||
-            giftStatus == RoomGiftPlayStatus.willAni) {
+        if (giftStatus == RoomGiftPlayStatus.ani || giftStatus == RoomGiftPlayStatus.willAni) {
           onPagAnimEnd();
         }
       });
@@ -479,20 +421,14 @@ class _GiftItemController extends GetxController {
       final offset = _point(uid);
       final micW = offset.size.width <= 0 ? 50.0 : offset.size.width;
       outTranslateX[uid] =
-          Tween(
-            begin: 0.0,
-            end: -sw / 2 + offset.offset.dx + offset.size.width / 2,
-          ).animate(
+          Tween(begin: 0.0, end: -sw / 2 + offset.offset.dx + offset.size.width / 2).animate(
             CurvedAnimation(
               parent: outController!,
               curve: const Interval(0, 0.4, curve: Curves.linear),
             ),
           );
       outTranslateY[uid] =
-          Tween(
-            begin: 0.0,
-            end: -sh / 2 + offset.offset.dy + offset.size.height / 2,
-          ).animate(
+          Tween(begin: 0.0, end: -sh / 2 + offset.offset.dy + offset.size.height / 2).animate(
             CurvedAnimation(
               parent: outController!,
               curve: const Interval(0, 0.4, curve: Curves.linear),

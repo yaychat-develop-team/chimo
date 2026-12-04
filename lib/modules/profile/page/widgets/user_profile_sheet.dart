@@ -1,3 +1,5 @@
+import 'package:chimo/common/theme/cm_button.dart';
+import 'package:chimo/common/theme/cm_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,6 +15,7 @@ import '../../../../common/models/server_client/user.pb.dart';
 import '../../../../common/widgets/app_image.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/utils/zodiac.dart';
 import '../../../../common/widgets/tag_chip.dart';
@@ -23,6 +26,7 @@ import '../../../room/page/widgets/room_user_more_sheet.dart';
 import '../../../room/service/room_service.dart';
 import '../../logic/user_profile_sheet_logic.dart';
 import 'package:chimo/common/utils/chimo.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 群聊 / 房间等场景点击对方头像时的底部资料弹层。
 class UserProfileSheet extends StatefulWidget {
@@ -202,39 +206,29 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(width: avatarOuter + 12),
+                      (avatarOuter + 12).hGap,
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              user.nickname,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                height: 1.2,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            GestureDetector(
+                            CMText.text(user.nickname)
+                                .setSpSize(18)
+                                .setWeight(.w700)
+                                .setHeight(1.2)
+                                .setMaxLines(2)
+                                .setOverflow(.ellipsis),
+                            4.vGap,
+                            CmWidget(
                               onTap: _copyId,
-                              behavior: HitTestBehavior.opaque,
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(
-                                    'ID: ${user.uid}',
-                                    style: const TextStyle(
-                                      color: AppColors.gray9A9A9A,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w500,
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4),
+                                  CMText.text('ID: ${user.uid}')
+                                      .setSpSize(12)
+                                      .setWeight(.w500)
+                                      .setColor(AppColors.gray9A9A9A)
+                                      .setHeight(1.2),
+                                  4.hGap,
                                   Chimo.image(
                                     AppAssets.mineCopy,
                                     width: 12,
@@ -248,50 +242,41 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                         ),
                       ),
                       if (!logic.isSelf)
-                        GestureDetector(
-                          onTap: _openMore,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: _inRoom ? 8 : 10,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.white10,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: _inRoom
-                                ? Chimo.image(
-                                    AppAssets.roomUserMore,
-                                    width: 16,
-                                    height: 16,
-                                    color: AppColors.white70,
-                                  )
-                                : Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Chimo.image(
-                                        AppAssets.reportIcon,
-                                        width: 12,
-                                        height: 12,
-                                        color: AppColors.white70,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      const Text(
-                                        'Report',
-                                        style: TextStyle(
+                        CmWidget(
+                              child: _inRoom
+                                  ? Chimo.image(
+                                      AppAssets.roomUserMore,
+                                      width: 16,
+                                      height: 16,
+                                      color: AppColors.white70,
+                                    )
+                                  : Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Chimo.image(
+                                          AppAssets.reportIcon,
+                                          width: 12,
+                                          height: 12,
                                           color: AppColors.white70,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          height: 1,
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                          ),
-                        ),
+                                        4.hGap,
+                                        CMText.text('Report')
+                                            .setSpSize(12)
+                                            .setWeight(.w600)
+                                            .setColor(AppColors.white70)
+                                            .setHeight(1),
+                                      ],
+                                    ),
+                            )
+                            .setPadding(
+                              EdgeInsets.symmetric(horizontal: _inRoom ? 8 : 10, vertical: 5),
+                            )
+                            .setBackground(AppColors.white10)
+                            .setRadius(14)
+                            .setOnTap(_openMore),
                     ],
                   ),
-                  SizedBox(height: 20.w),
+                  20.vGap,
                   Wrap(
                     spacing: 6,
                     runSpacing: 6,
@@ -302,15 +287,9 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                           color: AppColors.purple5128AE,
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           radius: 12,
-                          child: Text(
+                          child: CMText.text(
                             zodiacLabel,
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              height: 1,
-                            ),
-                          ),
+                          ).setSpSize(11).setWeight(.w600).setHeight(1),
                         ),
                       if (user.genderKnown)
                         TagChip(
@@ -326,16 +305,8 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                                 height: 12,
                               ),
                               if (age > 0) ...[
-                                const SizedBox(width: 3),
-                                Text(
-                                  '$age',
-                                  style: const TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    height: 1,
-                                  ),
-                                ),
+                                3.hGap,
+                                CMText.text('$age').setSpSize(11).setWeight(.w700).setHeight(1),
                               ],
                             ],
                           ),
@@ -356,27 +327,16 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                         ),
                     ],
                   ),
-                  SizedBox(height: 12.w),
-                  Text(
-                    _bioDisplayOf(user),
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      height: 1.4,
-                    ),
-                  ),
+                  12.vGap,
+                  CMText.text(_bioDisplayOf(user)).setSpSize(14).setWeight(.w400).setHeight(1.4),
                   if (logic.showRomanceGift) ...[
-                    SizedBox(height: 16.w),
-                    _RomanceGiftBar(
-                      couple: logic.romanceCouple.value!,
-                      onGift: _openRomanceGift,
-                    ),
+                    16.vGap,
+                    _RomanceGiftBar(couple: logic.romanceCouple.value!, onGift: _openRomanceGift),
                   ] else if (wall != null && wall.itemList.isNotEmpty) ...[
-                    const SizedBox(height: 16),
+                    16.vGap,
                     _GiftWallCard(wall: wall, onTap: logic.openGiftWall),
                   ],
-                  const SizedBox(height: 20),
+                  20.vGap,
                   if (logic.isSelf)
                     _PillButton(
                       label: _selfInRoom ? (_selfOnMic ? 'Leave mic' : 'Join mic') : 'Profile',
@@ -389,7 +349,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                         Expanded(
                           child: _PillButton(label: 'Chat', filled: true, onTap: _openChat),
                         ),
-                        const SizedBox(width: 10),
+                        10.hGap,
                         _GiftButton(onTap: _openGift),
                       ],
                     )
@@ -397,17 +357,15 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                     Row(
                       children: [
                         Expanded(
-                          child: Chimo.s.primaryButton(
-                            label: 'Follow',
-                            height: 48,
-                            onTap: logic.toggleFollow,
-                          ),
+                          child: CmButton.grident
+                              .setChild(CMText.button('Follow'))
+                              .setOnTap(logic.toggleFollow),
                         ),
-                        const SizedBox(width: 10),
+                        10.hGap,
                         Expanded(
                           child: _PillButton(label: 'Chat', filled: false, onTap: _openChat),
                         ),
-                        const SizedBox(width: 10),
+                        10.hGap,
                         _GiftButton(onTap: _openGift),
                       ],
                     ),
@@ -455,26 +413,17 @@ class _PillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      CMText.text(label)
+          .setSpSize(16)
+          .setWeight(.w700)
+          .setColor(filled ? AppColors.black1C1C1E : _green)
+          .setHeight(1),
+      height: 48,
+      background: filled ? _green : null,
+      borderRadius: BorderRadius.circular(24),
+      border: filled ? null : Border.all(color: _green, width: 1.5),
       onTap: onTap,
-      child: Container(
-        height: 48,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled ? _green : AppColors.transparent,
-          borderRadius: BorderRadius.circular(24),
-          border: filled ? null : Border.all(color: _green, width: 1.5),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: filled ? AppColors.black1C1C1E : _green,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            height: 1,
-          ),
-        ),
-      ),
     );
   }
 }
@@ -486,18 +435,13 @@ class _GiftButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CmButton(
+      Chimo.image(AppAssets.giftIcon, width: 26, height: 26, fit: BoxFit.contain),
+      width: 48,
+      height: 48,
+      background: AppColors.black2A2A2A,
+      borderRadius: BorderRadius.circular(24),
       onTap: onTap,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: AppColors.black2A2A2A,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        alignment: Alignment.center,
-        child: Chimo.image(AppAssets.giftIcon, width: 26, height: 26, fit: BoxFit.contain),
-      ),
     );
   }
 }
@@ -539,48 +483,31 @@ class _GiftWallCard extends StatelessWidget {
           children: [
             Expanded(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: .center,
+                crossAxisAlignment: .start,
                 children: [
-                  const Text(
-                    'Gift Wall',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      height: 1.2,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Unlocked: $unlocked/$total',
-                    style: TextStyle(
-                      color: AppColors.white.withValues(alpha: 0.85),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      height: 1.2,
-                    ),
-                  ),
+                  CMText.text('Gift Wall').setSpSize(15).setWeight(.w800).setHeight(1.2),
+                  2.vGap,
+                  CMText.text('Unlocked: $unlocked/$total')
+                      .setSpSize(12)
+                      .setWeight(.w500)
+                      .setColor(AppColors.white.withValues(alpha: 0.85))
+                      .setHeight(1.2),
                 ],
               ),
             ),
             if (icons.isNotEmpty) ...[
               ...List.generate(icons.length, (i) {
-                return Padding(
-                  padding: EdgeInsets.only(left: i == 0 ? 0 : 6),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: AppColors.black30,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Chimo.image(icons[i], width: 32, height: 32, fit: BoxFit.contain),
-                  ),
-                );
+                return CmWidget(
+                      child: Chimo.image(icons[i], width: 32, height: 32, fit: BoxFit.contain),
+                    )
+                    .setSize(width: 40, height: 40)
+                    .setPadding(const EdgeInsets.all(4))
+                    .setBackground(AppColors.black30)
+                    .setRadius(10)
+                    .paddingOnly(left: i == 0 ? 0 : 6);
               }),
-              const SizedBox(width: 6),
+              6.hGap,
             ],
             Chimo.image(AppAssets.roomArrowRight, width: 6, height: 12, color: AppColors.white),
           ],
@@ -613,45 +540,19 @@ class _RomanceGiftBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(
-            '21 days to romance',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          CMText.text('21 days to romance').setSpSize(13).setWeight(.w500),
           const Spacer(),
           if (couple.itemIcon.trim().isNotEmpty)
-            AppImage.image(
-              couple.itemIcon,
-              width: 42.w,
-              height: 42.w,
-              fit: BoxFit.contain,
-            )
+            AppImage.image(couple.itemIcon, width: 42.w, height: 42.w, fit: BoxFit.contain)
           else
             Icon(Icons.card_giftcard, color: AppColors.pinkFF5BA8, size: 32.w),
-          SizedBox(width: 8.w),
-          GestureDetector(
-            onTap: onGift,
-            child: Container(
-              width: 60.w,
-              height: 30.w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.pinkFF5BA8,
-                borderRadius: BorderRadius.circular(15.w),
-              ),
-              child: Text(
-                'Gift',
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
+          8.hGap,
+          CmWidget(child: CMText.text('Gift').setSpSize(14).setWeight(.w600))
+              .setSize(width: 60.w, height: 30.w)
+              .setAlignment(Alignment.center)
+              .setBackground(AppColors.pinkFF5BA8)
+              .setRadius(15)
+              .setOnTap(onGift),
         ],
       ),
     );

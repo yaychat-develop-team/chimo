@@ -5,8 +5,10 @@ import '../../../../../app/app_jumper.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/heart_link.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../../../common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// Heart Link 提示弹窗。对齐 oumi `HtController.showMicOnDialog` / `showNewUserDialog`。
 abstract final class HeartLinkTipsDialog {
@@ -17,11 +19,7 @@ abstract final class HeartLinkTipsDialog {
     return _show(
       title: 'Join the Chat!',
       content: 'The host has invited you to speak.\n Start talking on mic!',
-      image: Chimo.image(
-        AppAssets.htMicOnTipsImg,
-        height: 130,
-        fit: BoxFit.fitHeight,
-      ),
+      image: Chimo.image(AppAssets.htMicOnTipsImg, height: 130, fit: BoxFit.fitHeight),
       imageHeight: 130,
       topPadding: 56,
     );
@@ -43,7 +41,7 @@ abstract final class HeartLinkTipsDialog {
               fallbackAsset: AppAssets.avatarPlace,
             ),
           ),
-          const SizedBox(height: 12),
+          12.vGap,
           Text.rich(
             TextSpan(
               style: const TextStyle(
@@ -72,17 +70,9 @@ abstract final class HeartLinkTipsDialog {
   static Widget _brandName(String name) {
     return ShaderMask(
       blendMode: BlendMode.srcIn,
-      shaderCallback: (rect) => const LinearGradient(
-        colors: [Color(0xFF4843FE), Color(0xFFFF4BA7)],
-      ).createShader(rect),
-      child: Text(
-        name,
-        style: const TextStyle(
-          color: AppColors.white,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+      shaderCallback: (rect) =>
+          const LinearGradient(colors: [Color(0xFF4843FE), Color(0xFFFF4BA7)]).createShader(rect),
+      child: CMText.text(name).setSpSize(14).setWeight(.w500),
     );
   }
 
@@ -122,32 +112,24 @@ abstract final class HeartLinkTipsDialog {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (image != null) SizedBox(height: imageHeight - 42),
+                      if (image != null) (imageHeight - 42).vGap,
                       if (title != null && title.isNotEmpty) ...[
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: AppColors.black1F2518,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        if (content != null) const SizedBox(height: 6),
+                        CMText.text(title)
+                            .setSpSize(20)
+                            .setWeight(.w800)
+                            .setColor(AppColors.black1F2518)
+                            .setTextAlign(.center),
+                        if (content != null) 6.vGap,
                       ],
                       if (content != null && content.isNotEmpty)
-                        Text(
-                          content,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: AppColors.gray6E6E6E,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w400,
-                            height: 1.35,
-                          ),
-                        ),
+                        CMText.text(content)
+                            .setSpSize(13)
+                            .setWeight(.w400)
+                            .setColor(AppColors.gray6E6E6E)
+                            .setHeight(1.35)
+                            .setTextAlign(.center),
                       ?contentWidget,
-                      const SizedBox(height: 24),
+                      24.vGap,
                       GestureDetector(
                         onTap: () => AppJumper.back(),
                         child: Container(
@@ -158,14 +140,9 @@ abstract final class HeartLinkTipsDialog {
                             borderRadius: BorderRadius.circular(22),
                             gradient: AppColors.primaryGradient,
                           ),
-                          child: const Text(
+                          child: CMText.text(
                             'Got It',
-                            style: TextStyle(
-                              color: AppColors.black1F2518,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          ).setSpSize(16).setWeight(.w600).setColor(AppColors.black1F2518),
                         ),
                       ),
                     ],

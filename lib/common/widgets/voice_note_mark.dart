@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants/app_assets.dart';
 import '../theme/app_colors.dart';
 import '../utils/chimo.dart';
+import '../theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 语音标记：黄圆播放 + 音浪 + 时长。Reveal Card / Voice Note 共用。
 class VoiceNoteMark extends StatelessWidget {
@@ -43,13 +45,10 @@ class VoiceNoteMark extends StatelessWidget {
             decoration: const BoxDecoration(color: AppColors.yellowFDE42B, shape: BoxShape.circle),
             child: Chimo.image(AppAssets.voicePlayIcon, width: 14.w, height: 14.w),
           ),
-          const SizedBox(width: 8),
+          8.hGap,
           Chimo.image(AppAssets.voiceWaveLine, width: 44.w, height: 8.w, fit: BoxFit.contain),
-          const SizedBox(width: 8),
-          Text(
-            '$duration"',
-            style: TextStyle(color: AppColors.white, fontSize: 13.sp, fontWeight: FontWeight.bold),
-          ),
+          8.hGap,
+          CMText.text('$duration"').setSpSize(13).setWeight(.bold),
         ],
       ),
     );

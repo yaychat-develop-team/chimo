@@ -5,10 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
 import '../../../model/room_message.dart';
 import 'room_barrage_host.dart';
 import 'package:chimo/common/utils/chimo.dart';
 import 'package:chimo/common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 对齐 Oumi [NamedRoomBanner] 公屏样式。
 class RoomBarrageNamedBody extends StatelessWidget {
@@ -42,7 +44,10 @@ class RoomBarrageNamedBody extends StatelessWidget {
             height: bannerH.w,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                image: DecorationImage(image: AppImage.providerOf(AppAssets.roomNamedBg)!, fit: BoxFit.fill),
+                image: DecorationImage(
+                  image: AppImage.providerOf(AppAssets.roomNamedBg)!,
+                  fit: BoxFit.fill,
+                ),
               ),
             ),
           ),
@@ -79,32 +84,24 @@ class RoomBarrageNamedBody extends StatelessWidget {
                   ShaderMask(
                     blendMode: BlendMode.srcIn,
                     shaderCallback: (bounds) => AppColors.roomNamedTitle.createShader(bounds),
-                    child: Text(
-                      message.text,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.white,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        shadows: shadows,
-                      ),
-                    ),
+                    child: CMText.text(message.text)
+                        .setColor(AppColors.white)
+                        .setSpSize(13)
+                        .setWeight(FontWeight.w600)
+                        .setShadows(shadows)
+                        .setMaxLines(1)
+                        .setOverflow(TextOverflow.ellipsis),
                   ),
-                  SizedBox(width: textGap.w),
+                  textGap.hGap,
                   // 对齐 yaychat NamedRoomBanner：仅头像可点，昵称不可点。
                   Flexible(
-                    child: Text(
-                      message.sender,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.yellowFFFC52,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                        shadows: shadows,
-                      ),
-                    ),
+                    child: CMText.text(message.sender)
+                        .setColor(AppColors.yellowFFFC52)
+                        .setSpSize(13)
+                        .setWeight(FontWeight.w600)
+                        .setShadows(shadows)
+                        .setMaxLines(1)
+                        .setOverflow(TextOverflow.ellipsis),
                   ),
                 ],
               ),

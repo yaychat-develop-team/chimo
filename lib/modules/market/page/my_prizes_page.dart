@@ -7,11 +7,14 @@ import '../../../common/constants/app_assets.dart';
 import '../../../common/models/server_client/merch/gacha.pb.dart';
 import '../../../common/state/pager_helper.dart';
 import '../../../common/theme/app_colors.dart';
+import '../../../common/theme/cm_text.dart';
+import '../../../common/theme/cm_widget.dart';
 import '../../../common/utils/time_fmt.dart';
 import '../../../common/widgets/app_empty_holder.dart';
 import '../../../common/widgets/app_image.dart';
 import '../../../common/widgets/app_pull_refresh.dart';
 import '../../../common/widgets/app_scaffold.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 我的扭蛋奖品。对齐 joyride `MyPrizesPage`。
 class MyPrizesPage extends StatefulWidget {
@@ -48,11 +51,7 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
       backgroundColor: const Color(0xFF0A0A14),
       appBar: const AppNavBar(
         title: 'My Prizes',
-        titleStyle: TextStyle(
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        titleStyle: TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600),
       ),
       body: _body(),
     );
@@ -81,79 +80,55 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
       },
       itemBuilder: (context, index) {
         final item = _pager.datas[index];
-        return Container(
-          padding: EdgeInsets.all(10.w),
-          margin: EdgeInsets.only(
-            left: 16.w,
-            right: 16.w,
-            bottom: 10.w,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18.w),
-            color: Colors.white.withValues(alpha: 0.08),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 60.w,
-                height: 60.w,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.w),
-                  color: Colors.black.withValues(alpha: 0.3),
-                ),
-                child: AppImage.image(item.url, width: 54.w, height: 54.w),
-              ),
-              SizedBox(width: 16.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+        return CmWidget(
+              child: Row(
+                children: [
+                  CmWidget(
+                        child: AppImage.image(item.url, width: 54.w, height: 54.w),
+                      )
+                      .setSize(width: 60.w, height: 60.w)
+                      .setAlignment(Alignment.center)
+                      .setBackground(Colors.black.withValues(alpha: 0.3))
+                      .setRadius(12.w),
+                  16.hGap,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Flexible(
-                          child: Text(
-                            item.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
+                        Row(
+                          children: [
+                            Flexible(
+                              child: CMText.text(item.name)
+                                  .setSpSize(14)
+                                  .setWeight(.w500)
+                                  .setMaxLines(1)
+                                  .setOverflow(.ellipsis),
                             ),
-                          ),
+                            5.hGap,
+                            CmWidget(
+                                  child: CMText.text(
+                                    item.type.name,
+                                  ).setSpSize(11).setColor(Colors.white54),
+                                )
+                                .setPadding(EdgeInsets.symmetric(horizontal: 8.w, vertical: 1.w))
+                                .setBackground(Colors.white10)
+                                .setRadius(4.w),
+                          ],
                         ),
-                        SizedBox(width: 5.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 1.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white10,
-                            borderRadius: BorderRadius.circular(4.w),
-                          ),
-                          child: Text(
-                            item.type.name,
-                            style: TextStyle(
-                              color: Colors.white54,
-                              fontSize: 11.sp,
-                            ),
-                          ),
-                        ),
+                        6.vGap,
+                        CMText.text(
+                          'Won on ${TimeFmt.monthDayYearClock(TimeFmt.toMilliseconds(item.createTime.toInt()))}',
+                        ).setSpSize(11).setColor(Colors.white54),
                       ],
                     ),
-                    SizedBox(height: 6.w),
-                    Text(
-                      'Won on ${TimeFmt.monthDayYearClock(TimeFmt.toMilliseconds(item.createTime.toInt()))}',
-                      style: TextStyle(color: Colors.white54, fontSize: 11.sp),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        );
+            )
+            .setPadding(EdgeInsets.all(10.w))
+            .setMargin(EdgeInsets.only(left: 16.w, right: 16.w, bottom: 10.w))
+            .setBackground(Colors.white.withValues(alpha: 0.08))
+            .setRadius(18.w);
       },
     );
   }

@@ -6,8 +6,11 @@ import '../../../../../app/chimo_api.dart';
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/models/server_client/couple.pb.dart';
 import '../../../../../common/theme/app_colors.dart';
+import '../../../../../common/theme/cm_text.dart';
+import '../../../../../common/theme/cm_widget.dart';
 import '../../../../../common/utils/app_toast.dart';
 import '../../../../../common/widgets/app_image.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 送礼解锁 21 日挑战弹窗。对齐 joyride `SendGiftDialog`。
 ///
@@ -65,7 +68,7 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: 82.w),
+                82.vGap,
                 Container(
                   width: 300.w,
                   height: 350.w,
@@ -77,16 +80,11 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
                   ),
                   child: Column(
                     children: [
-                      SizedBox(height: 58.w),
-                      Text(
+                      58.vGap,
+                      CMText.text(
                         'Your Story Begins',
-                        style: TextStyle(
-                          color: const Color(0xFFFF007E),
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(height: 14.w),
+                      ).setSpSize(16).setWeight(.w700).setColor(const Color(0xFFFF007E)),
+                      14.vGap,
                       Container(
                         width: 268.w,
                         height: 88.w,
@@ -117,58 +115,44 @@ class _RomanceSendGiftDialogBodyState extends State<RomanceSendGiftDialogBody> {
                           ],
                         ),
                       ),
-                      SizedBox(height: 14.w),
+                      14.vGap,
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text(
-                          'Exchange ${info.itemName} to unlock the “21-Day Love Challenge” and earn sweet rewards together!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: const Color(0xFFFF007E),
-                            fontSize: 14.sp,
-                            height: 1.35,
-                          ),
-                        ),
+                        child:
+                            CMText.text(
+                                  'Exchange ${info.itemName} to unlock the “21-Day Love Challenge” and earn sweet rewards together!',
+                                )
+                                .setSpSize(14)
+                                .setColor(const Color(0xFFFF007E))
+                                .setHeight(1.35)
+                                .setTextAlign(.center),
                       ),
                       const Spacer(),
-                      GestureDetector(
-                        onTap: _sending ? null : _unlock,
-                        child: Container(
-                          width: 240.w,
-                          height: 48.w,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF007E),
-                            borderRadius: BorderRadius.circular(24.w),
-                          ),
-                          child: _sending
-                              ? SizedBox(
-                                  width: 22.w,
-                                  height: 22.w,
-                                  child: const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.white,
-                                  ),
-                                )
-                              : Text(
-                                  'Unlock by Gifting',
-                                  style: TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                        ),
-                      ),
-                      SizedBox(height: 22.w),
+                      CmWidget(
+                            child: _sending
+                                ? SizedBox(
+                                    width: 22.w,
+                                    height: 22.w,
+                                    child: const CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppColors.white,
+                                    ),
+                                  )
+                                : CMText.text('Unlock by Gifting').setSpSize(16).setWeight(.w700),
+                          )
+                          .setSize(width: 240.w, height: 48.w)
+                          .setAlignment(Alignment.center)
+                          .setBackground(const Color(0xFFFF007E))
+                          .setRadius(24.w)
+                          .setOnTap(_sending ? null : _unlock),
+                      22.vGap,
                     ],
                   ),
                 ),
-                SizedBox(height: 24.w),
-                GestureDetector(
-                  onTap: () => Get.back(),
+                24.vGap,
+                CmWidget(
                   child: Icon(Icons.cancel, color: AppColors.white70, size: 28.w),
-                ),
+                ).setOnTap(() => Get.back()),
               ],
             ),
             AppImage.image(AppAssets.romanceTitleBg, width: 257.w, fit: BoxFit.fitWidth),

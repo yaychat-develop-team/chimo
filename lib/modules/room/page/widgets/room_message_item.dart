@@ -16,6 +16,7 @@ import 'barrage/room_barrage_qa.dart';
 import 'barrage/room_barrage_text.dart';
 import 'barrage/room_barrage_turntable.dart';
 import 'room_sender_tags.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 公屏一行。按 [RoomMessageType] 分发到 `barrage/` 下各 body，样式对齐 Oumi。
 class RoomMessageItem extends StatelessWidget {
@@ -59,10 +60,7 @@ class RoomMessageItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (message.showSender) ...[
-            host.avatar(onTap: host.openSender),
-            const SizedBox(width: 6),
-          ],
+          if (message.showSender) ...[host.avatar(onTap: host.openSender), 6.hGap],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,12 +68,8 @@ class RoomMessageItem extends StatelessWidget {
               children: [
                 if (message.showSender) ...[
                   // 对齐 yaychat：顶栏昵称不可点，仅头像可开资料卡。
-                  RoomSenderTagsView(
-                    tags: _tags,
-                    name: message.sender,
-                    carIcon: message.carIcon,
-                  ),
-                  const SizedBox(height: 4),
+                  RoomSenderTagsView(tags: _tags, name: message.sender, carIcon: message.carIcon),
+                  4.vGap,
                 ],
                 _body(host),
               ],

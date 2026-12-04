@@ -7,6 +7,7 @@ import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/rtc.pb.dart';
 import '../../../../common/theme/app_bottom_sheet.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
 import '../../../../common/utils/app_toast.dart';
 import '../../../../common/utils/chimo.dart';
 import '../../../../common/widgets/app_blur_backdrop.dart';
@@ -14,6 +15,8 @@ import '../../logic/mic_logic.dart';
 import '../../logic/room_rank_logic.dart';
 import '../../service/room_service.dart';
 import 'mic_seat_pick_sheet.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
+import '../../../../common/theme/cm_widget.dart';
 
 /// 排麦面板。对齐设计图：主持「Take the Mic」/ 申请人「Request Mic」。
 class MicQueueSheet extends StatefulWidget {
@@ -139,49 +142,45 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
       child: SizedBox(
         height: height,
         child: Obx(() {
-        final inQueue =
-            room.inQueue(QueueType.COMMON_QUEUE) || room.inQueue(QueueType.CAR_OWNER_QUEUE);
-        final list = _current == QueueType.CAR_OWNER_QUEUE
-            ? room.carOwnerMicQueue.toList()
-            : room.waitQueue.toList();
-        return Column(
-          children: [
-            SizedBox(height: 18.w),
-            _header(),
-            SizedBox(height: 14.w),
-            if (_titles.length > 1) ...[
-              _tabBar(),
-              Divider(height: 1, thickness: 0.5, color: AppColors.white.withValues(alpha: 0.08)),
-            ],
-            Expanded(
-              child: list.isEmpty
-                  ? Center(
-                      child: Text(
-                        'No one in queue',
-                        style: TextStyle(
-                          color: AppColors.white.withValues(alpha: 0.45),
-                          fontSize: 14.sp,
-                        ),
+          final inQueue =
+              room.inQueue(QueueType.COMMON_QUEUE) || room.inQueue(QueueType.CAR_OWNER_QUEUE);
+          final list = _current == QueueType.CAR_OWNER_QUEUE
+              ? room.carOwnerMicQueue.toList()
+              : room.waitQueue.toList();
+          return Column(
+            children: [
+              18.vGap,
+              _header(),
+              14.vGap,
+              if (_titles.length > 1) ...[
+                _tabBar(),
+                Divider(height: 1, thickness: 0.5, color: AppColors.white.withValues(alpha: 0.08)),
+              ],
+              Expanded(
+                child: list.isEmpty
+                    ? Center(
+                        child: CMText.text(
+                          'No one in queue',
+                        ).setSpSize(14).setColor(AppColors.white.withValues(alpha: 0.45)),
+                      )
+                    : ListView.separated(
+                        padding: EdgeInsets.fromLTRB(16.w, 14.w, 16.w, 8.w),
+                        itemCount: list.length,
+                        separatorBuilder: (_, _) => 10.vGap,
+                        itemBuilder: (_, index) => _card(list[index], index + 1),
                       ),
-                    )
-                  : ListView.separated(
-                      padding: EdgeInsets.fromLTRB(16.w, 14.w, 16.w, 8.w),
-                      itemCount: list.length,
-                      separatorBuilder: (_, _) => SizedBox(height: 10.w),
-                      itemBuilder: (_, index) => _card(list[index], index + 1),
-                    ),
-            ),
-            // 申请人视角：底部 Request Mic；主持只在行内 Take the Mic
-            if (!_staff)
-              Padding(
-                padding: EdgeInsets.fromLTRB(24.w, 8.w, 24.w, bottom + 16.w),
-                child: _requestBtn(inQueue),
-              )
-            else
-              SizedBox(height: bottom + 12.w),
-          ],
-        );
-      }),
+              ),
+              // 申请人视角：底部 Request Mic；主持只在行内 Take the Mic
+              if (!_staff)
+                Padding(
+                  padding: EdgeInsets.fromLTRB(24.w, 8.w, 24.w, bottom + 16.w),
+                  child: _requestBtn(inQueue),
+                )
+              else
+                (bottom + 12.w).vGap,
+            ],
+          );
+        }),
       ),
     );
   }
@@ -193,26 +192,13 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
         fit: StackFit.expand,
         alignment: Alignment.center,
         children: [
-          Text(
-            'Mic Queue',
-            style: TextStyle(color: AppColors.white, fontSize: 17.sp, fontWeight: FontWeight.w700),
-            textAlign: TextAlign.center,
-          ),
+          CMText.text('Mic Queue').setSpSize(17).setWeight(.w700).setTextAlign(.center),
           Positioned(
             top: 0,
             right: 12.w,
-            child: GestureDetector(
-              onTap: () => Get.back<void>(),
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: EdgeInsets.all(6.w),
-                child: Icon(
-                  Icons.close,
-                  color: AppColors.white.withValues(alpha: 0.85),
-                  size: 22.w,
-                ),
-              ),
-            ),
+            child: CmWidget(
+              child: Icon(Icons.close, color: AppColors.white.withValues(alpha: 0.85), size: 22.w),
+            ).setPadding(EdgeInsets.all(6.w)).setOnTap(() => Get.back<void>()),
           ),
         ],
       ),
@@ -238,35 +224,25 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
   }
 
   Widget _requestBtn(bool inQueue) {
-    return GestureDetector(
-      onTap: _busy ? null : (inQueue ? _cancel : _join),
-      child: Container(
-        width: double.infinity,
-        height: 48.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green29EEAA,
-          borderRadius: BorderRadius.circular(24.w),
-        ),
-        child: _busy
-            ? SizedBox(
-                width: 20.w,
-                height: 20.w,
-                child: const CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.black1C1C1E,
-                ),
-              )
-            : Text(
-                inQueue ? 'Cancel Request' : 'Request Mic',
-                style: TextStyle(
-                  color: AppColors.black1C1C1E,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-      ),
-    );
+    return CmWidget(
+          child: _busy
+              ? SizedBox(
+                  width: 20.w,
+                  height: 20.w,
+                  child: const CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.black1C1C1E,
+                  ),
+                )
+              : CMText.text(
+                  inQueue ? 'Cancel Request' : 'Request Mic',
+                ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1C1C1E),
+        )
+        .setSize(width: double.infinity, height: 48.w)
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.green29EEAA)
+        .setRadius(24.w)
+        .setOnTap(_busy ? null : (inQueue ? _cancel : _join));
   }
 
   Widget _card(SimpleChannelUserSlot slot, int rank) {
@@ -276,65 +252,51 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
     final uid = user?.id.toInt() ?? 0;
     final male = user == null ? true : RoomRankLogic.isMale(user);
 
-    return Container(
-      height: 72.w,
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1C1C24),
-        borderRadius: BorderRadius.circular(16.w),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 22.w,
-            child: Text(
-              '$rank',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.white.withValues(alpha: 0.35),
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w600,
+    return CmWidget(
+          child: Row(
+            children: [
+              SizedBox(
+                width: 22.w,
+                child: CMText.text('$rank')
+                    .setSpSize(15)
+                    .setWeight(.w600)
+                    .setColor(AppColors.white.withValues(alpha: 0.35))
+                    .setTextAlign(.center),
               ),
-            ),
-          ),
-          SizedBox(width: 8.w),
-          GestureDetector(
-            onTap: () {
-              if (user == null) return;
-              AppJumper.showUserProfileSheet(uid: '$uid', name: name, avatar: avatar);
-            },
-            child: _avatar(avatar, male),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name.isEmpty ? 'User' : name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
+              8.hGap,
+              GestureDetector(
+                onTap: () {
+                  if (user == null) return;
+                  AppJumper.showUserProfileSheet(uid: '$uid', name: name, avatar: avatar);
+                },
+                child: _avatar(avatar, male),
+              ),
+              10.hGap,
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CMText.text(
+                      name.isEmpty ? 'User' : name,
+                    ).setSpSize(14).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                    4.vGap,
+                    CMText.text('ID: $uid')
+                        .setSpSize(12)
+                        .setColor(AppColors.white.withValues(alpha: 0.4))
+                        .setMaxLines(1)
+                        .setOverflow(.ellipsis),
+                  ],
                 ),
-                SizedBox(height: 4.w),
-                Text(
-                  'ID: $uid',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: AppColors.white.withValues(alpha: 0.4), fontSize: 12.sp),
-                ),
-              ],
-            ),
+              ),
+              if (_staff) ...[8.hGap, _takeMicBtn(slot)],
+            ],
           ),
-          if (_staff) ...[SizedBox(width: 8.w), _takeMicBtn(slot)],
-        ],
-      ),
-    );
+        )
+        .setSize(height: 72.w)
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
+        .setBackground(const Color(0xFF1C1C24))
+        .setRadius(16.w);
   }
 
   Widget _avatar(String url, bool male) {
@@ -346,11 +308,9 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
         children: [
           ClipOval(
             child: url.isEmpty
-                ? Container(
-                    width: 44.w,
-                    height: 44.w,
-                    color: AppColors.white.withValues(alpha: 0.12),
-                  )
+                ? CmWidget()
+                      .setSize(width: 44.w, height: 44.w)
+                      .setBackground(AppColors.white.withValues(alpha: 0.12))
                 : Chimo.image(url, width: 44.w, height: 44.w, fit: BoxFit.cover),
           ),
           Positioned(
@@ -368,25 +328,16 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
   }
 
   Widget _takeMicBtn(SimpleChannelUserSlot slot) {
-    return GestureDetector(
-      onTap: _busy ? null : () => _grant(slot),
-      child: Container(
-        height: 28.w,
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.green29EEAA,
-          borderRadius: BorderRadius.circular(14.w),
-        ),
-        child: Text(
-          'Take the Mic',
-          style: TextStyle(
-            color: AppColors.black1C1C1E,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
+    return CmWidget(
+          child: CMText.text(
+            'Take the Mic',
+          ).setSpSize(12).setWeight(.w700).setColor(AppColors.black1C1C1E),
+        )
+        .setSize(height: 28.w)
+        .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
+        .setAlignment(Alignment.center)
+        .setBackground(AppColors.green29EEAA)
+        .setRadius(14.w)
+        .setOnTap(_busy ? null : () => _grant(slot));
   }
 }

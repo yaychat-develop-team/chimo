@@ -8,6 +8,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/models/server_client/home_page/home_page_main.pb.dart';
 import '../../../../common/theme/app_colors.dart';
+import '../../../../common/theme/cm_text.dart';
+import 'package:chimo/common/extensions/cm_mix.dart';
 
 /// 房间卡片：背景、房名、房主、标签，以及在房头像。
 class RoomItemCard extends StatelessWidget {
@@ -58,33 +60,18 @@ class RoomItemCard extends StatelessWidget {
             Row(
               children: [
                 Chimo.image(AppAssets.roomFloatWave, width: 14, height: 14),
-                SizedBox(width: 5.w),
+                5.hGap,
                 Expanded(
-                  child: Text(
+                  child: CMText.text(
                     title.isEmpty ? 'Room' : title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  ).setSpSize(16).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
                 ),
                 if (owner.isNotEmpty) ...[
-                  SizedBox(width: 5.w),
-                  Text(
-                    owner,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  5.hGap,
+                  CMText.text(owner).setSpSize(12).setWeight(.w500).setMaxLines(1),
                 ],
                 if (room.roomOwnerAvatar.isNotEmpty) ...[
-                  SizedBox(width: 4.w),
+                  4.hGap,
                   Chimo.image(
                     room.roomOwnerAvatar,
                     width: 20,
@@ -96,16 +83,9 @@ class RoomItemCard extends StatelessWidget {
               ],
             ),
             if (story)
-              Text(
+              CMText.text(
                 room.storyInfo.introduction,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                ),
-              )
+              ).setSpSize(11).setWeight(.w500).setMaxLines(2).setOverflow(.ellipsis)
             else
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -113,47 +93,28 @@ class RoomItemCard extends StatelessWidget {
                   if (room.label.isNotEmpty)
                     Container(
                       margin: EdgeInsets.only(top: 3.w),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 1.w,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 1.w),
                       decoration: const ShapeDecoration(
                         shape: StadiumBorder(),
                         color: AppColors.green1FC0F600,
                       ),
-                      child: Text(
+                      child: CMText.text(
                         room.label,
-                        style: const TextStyle(
-                          color: AppColors.greenC7EF4C,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                      ).setSpSize(12).setWeight(.w500).setColor(AppColors.greenC7EF4C),
                     ),
-                  if (room.crownUid.toInt() != 0 &&
-                      room.crownName.isNotEmpty) ...[
-                    SizedBox(width: 4.w),
+                  if (room.crownUid.toInt() != 0 && room.crownName.isNotEmpty) ...[
+                    4.hGap,
                     Flexible(
                       child: Container(
                         margin: EdgeInsets.only(top: 3.w),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 1.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 1.w),
                         decoration: const ShapeDecoration(
                           shape: StadiumBorder(),
                           color: AppColors.white20,
                         ),
-                        child: Text(
+                        child: CMText.text(
                           'Room Naming · ${room.crownName}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                        ).setSpSize(12).setWeight(.w500).setMaxLines(1).setOverflow(.ellipsis),
                       ),
                     ),
                   ],
@@ -161,10 +122,7 @@ class RoomItemCard extends StatelessWidget {
               ),
             const Spacer(),
             if (room.userList.isNotEmpty)
-              Align(
-                alignment: Alignment.center,
-                child: _userList(room.userList),
-              ),
+              Align(alignment: Alignment.center, child: _userList(room.userList)),
           ],
         ),
       ),
@@ -200,22 +158,12 @@ class RoomItemCard extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
+                              CMText.text(
                                 '$count+',
-                                style: const TextStyle(
-                                  color: AppColors.black111111,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const Text(
+                              ).setSpSize(12).setWeight(.w600).setColor(AppColors.black111111),
+                              CMText.text(
                                 'In Room',
-                                style: TextStyle(
-                                  color: AppColors.black50,
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
+                              ).setSpSize(8).setWeight(.w400).setColor(AppColors.black50),
                             ],
                           ),
                         )
