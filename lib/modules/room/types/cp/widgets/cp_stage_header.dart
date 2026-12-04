@@ -152,11 +152,11 @@ class _HostSeat extends StatelessWidget {
         if (seat.occupied) ...[
           2.vGap,
           CmWidget(child: CMText.text('Host').setSpSize(10).setHeight(1))
-              .setSize(height: 14.w)
+              .setSize(height: 14)
               .setAlignment(Alignment.center)
               .setPadding(EdgeInsets.symmetric(horizontal: 8.w))
               .setBackground(AppColors.white8)
-              .setRadius(7.r),
+              .setRadius(7),
         ],
       ],
     );

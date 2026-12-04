@@ -212,7 +212,7 @@ class _QtyGiftPill extends StatelessWidget {
             ],
           ),
         )
-        .setSize(width: 132.w, height: 32.w)
+        .setSize(width: 132, height: 32)
         .setRadius(20)
         .setBorder(Border.all(color: AppColors.green29EEAA, width: 1.5));
   }

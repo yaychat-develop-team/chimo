@@ -151,10 +151,10 @@ class CarRenewSheet extends StatelessWidget {
                                 'Renew',
                               ).setSpSize(15).setWeight(.w700).setColor(AppColors.black),
                       )
-                      .setSize(width: 136.w, height: 42.w)
+                      .setSize(width: 136, height: 42)
                       .setAlignment(Alignment.center)
                       .setBackground(AppColors.green1CFF8A)
-                      .setRadius(21.w)
+                      .setRadius(21)
                       .setOnTap(
                         plan == null || logic.acting.value
                             ? null

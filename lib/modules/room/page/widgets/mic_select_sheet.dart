@@ -115,7 +115,7 @@ class _MicSelectSheetState extends State<MicSelectSheet> {
                 )
                 .setPadding(EdgeInsets.all(12.w))
                 .setBackground(AppColors.white.withValues(alpha: 0.06))
-                .setRadius(16.r),
+                .setRadius(16),
             20.vGap,
             CMText.text('Assign Mic Type').setSpSize(14).setWeight(.w600).setHeight(1.2),
             12.vGap,
@@ -246,9 +246,9 @@ class _TypeCard extends StatelessWidget {
             ],
           ),
         )
-        .setSize(height: 108.w)
+        .setSize(height: 108)
         .setBackground(AppColors.white.withValues(alpha: 0.06))
-        .setRadius(16.r)
+        .setRadius(16)
         .setBorder(
           Border.all(
             color: selected ? AppColors.green00F875 : AppColors.white.withValues(alpha: 0.08),

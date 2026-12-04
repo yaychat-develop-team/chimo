@@ -21,9 +21,9 @@ class MarketGoodsTile extends StatelessWidget {
         CmWidget(
               child: AppImage.image(itemInfo.url, width: 54.w, height: 54.w, fit: BoxFit.contain),
             )
-            .setSize(width: 72.w, height: 72.w)
+            .setSize(width: 72, height: 72)
             .setBackground(const Color(0xFF10061A))
-            .setRadius(18.w)
+            .setRadius(18)
             .setAlignment(Alignment.center),
         10.hGap,
         Expanded(

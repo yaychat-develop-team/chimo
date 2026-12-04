@@ -86,10 +86,10 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
                   CmWidget(
                         child: AppImage.image(item.url, width: 54.w, height: 54.w),
                       )
-                      .setSize(width: 60.w, height: 60.w)
+                      .setSize(width: 60, height: 60)
                       .setAlignment(Alignment.center)
                       .setBackground(Colors.black.withValues(alpha: 0.3))
-                      .setRadius(12.w),
+                      .setRadius(12),
                   16.hGap,
                   Expanded(
                     child: Column(
@@ -112,7 +112,7 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
                                 )
                                 .setPadding(EdgeInsets.symmetric(horizontal: 8.w, vertical: 1.w))
                                 .setBackground(Colors.white10)
-                                .setRadius(4.w),
+                                .setRadius(4),
                           ],
                         ),
                         6.vGap,
@@ -128,7 +128,7 @@ class _MyPrizesPageState extends State<MyPrizesPage> {
             .setPadding(EdgeInsets.all(10.w))
             .setMargin(EdgeInsets.only(left: 16.w, right: 16.w, bottom: 10.w))
             .setBackground(Colors.white.withValues(alpha: 0.08))
-            .setRadius(18.w);
+            .setRadius(18);
       },
     );
   }

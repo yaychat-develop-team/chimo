@@ -363,15 +363,14 @@ class _ForYouCard extends StatelessWidget {
                     ],
                   ),
                 )
-                .setSize(height: 80.w)
+                .setSize(height: 80)
                 .setMargin(EdgeInsets.only(left: 32.w))
                 .setPadding(EdgeInsets.only(left: 42.w, right: 12.w, top: 10.w, bottom: 10.w))
                 .setBackground(AppColors.white.withValues(alpha: 0.06))
-                .setRadius(16.r),
-            CmWidget(child: Chimo.image(cover, fit: BoxFit.cover))
-                .setSize(width: 64.w, height: 64.w)
-                .setBackground(AppColors.black1F2518)
-                .setRadius(12.r),
+                .setRadius(16),
+            CmWidget(
+              child: Chimo.image(cover, fit: BoxFit.cover),
+            ).setSize(width: 64, height: 64).setBackground(AppColors.black1F2518).setRadius(12),
           ],
         ),
       ),

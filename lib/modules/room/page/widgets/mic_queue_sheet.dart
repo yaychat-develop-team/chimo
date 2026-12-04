@@ -238,10 +238,10 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
                   inQueue ? 'Cancel Request' : 'Request Mic',
                 ).setSpSize(16).setWeight(.w700).setColor(AppColors.black1C1C1E),
         )
-        .setSize(width: double.infinity, height: 48.w)
+        .setSize(width: double.infinity, height: 48)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.green29EEAA)
-        .setRadius(24.w)
+        .setRadius(24)
         .setOnTap(_busy ? null : (inQueue ? _cancel : _join));
   }
 
@@ -293,10 +293,10 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
             ],
           ),
         )
-        .setSize(height: 72.w)
+        .setSize(height: 72)
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
         .setBackground(const Color(0xFF1C1C24))
-        .setRadius(16.w);
+        .setRadius(16);
   }
 
   Widget _avatar(String url, bool male) {
@@ -309,7 +309,7 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
           ClipOval(
             child: url.isEmpty
                 ? CmWidget()
-                      .setSize(width: 44.w, height: 44.w)
+                      .setSize(width: 44, height: 44)
                       .setBackground(AppColors.white.withValues(alpha: 0.12))
                 : Chimo.image(url, width: 44.w, height: 44.w, fit: BoxFit.cover),
           ),
@@ -333,11 +333,11 @@ class _MicQueueSheetState extends State<MicQueueSheet> with SingleTickerProvider
             'Take the Mic',
           ).setSpSize(12).setWeight(.w700).setColor(AppColors.black1C1C1E),
         )
-        .setSize(height: 28.w)
+        .setSize(height: 28)
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
         .setAlignment(Alignment.center)
         .setBackground(AppColors.green29EEAA)
-        .setRadius(14.w)
+        .setRadius(14)
         .setOnTap(_busy ? null : () => _grant(slot));
   }
 }

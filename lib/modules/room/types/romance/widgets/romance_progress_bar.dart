@@ -114,7 +114,7 @@ class RomanceProgressBar extends StatelessWidget {
                         ),
                     ],
                   ),
-                ).setSize(height: 44.w).setBackground(const Color(0xFFFFECFA)).setRadius(14.w),
+                ).setSize(height: 44).setBackground(const Color(0xFFFFECFA)).setRadius(14),
               ),
               Positioned(
                 top: 18.w,
@@ -175,11 +175,11 @@ class _RomanceProgressTrack extends StatelessWidget {
             ),
           ),
         )
-        .setSize(height: 8.w)
+        .setSize(height: 8)
         .setPadding(EdgeInsets.all(1.w))
         .setAlignment(Alignment.centerLeft)
         .setBackground(const Color(0xFFFEBAD6))
-        .setRadius(8.w);
+        .setRadius(8);
   }
 }
 

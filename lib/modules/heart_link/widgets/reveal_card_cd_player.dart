@@ -104,10 +104,10 @@ class _RevealCardAudioCdState extends State<RevealCardAudioCd> with SingleTicker
     );
     if (!widget.compact) return body;
     return CmWidget(child: body)
-        .setSize(width: 72.w, height: 72.w)
+        .setSize(width: 72, height: 72)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.white10)
-        .setRadius(12.w);
+        .setRadius(12);
   }
 }
 

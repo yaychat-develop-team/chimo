@@ -190,11 +190,11 @@ class _TextField extends StatelessWidget {
                     .setMaxLines(maxLines)
                     .setOverflow(.ellipsis),
               )
-              .setSize(width: double.infinity, height: maxLength > 100 ? 96.w : 48.w)
+              .setSize(width: double.infinity, height: maxLength > 100 ? 96 : 48)
               .setPadding(EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w))
               .setAlignment(Alignment.topLeft)
               .setBackground(AppColors.white.withValues(alpha: 0.1))
-              .setRadius(12.r)
+              .setRadius(12)
               .setOnTap(() => _edit(context)),
         ],
       ),
@@ -267,10 +267,10 @@ class _NavRow extends StatelessWidget {
                   ],
                 ),
               )
-              .setSize(height: 48.w)
+              .setSize(height: 48)
               .setPadding(EdgeInsets.symmetric(horizontal: 16.w))
               .setBackground(AppColors.white.withValues(alpha: 0.1))
-              .setRadius(12.r)
+              .setRadius(12)
               .setOnTap(onTap),
     );
   }

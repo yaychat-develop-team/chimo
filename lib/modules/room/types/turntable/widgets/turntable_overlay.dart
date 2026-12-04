@@ -68,7 +68,7 @@ class TurntableOverlay extends StatelessWidget {
                     )
                     .setPadding(EdgeInsets.symmetric(horizontal: 32.w, vertical: 8.w))
                     .setBackground(const Color(0x80270140))
-                    .setRadius(24.w)
+                    .setRadius(24)
                     .setBorder(Border.all(color: Colors.white38))
                     .setOnTap(() async {
                       await logic.disable();

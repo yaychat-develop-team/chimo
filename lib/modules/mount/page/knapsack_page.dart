@@ -168,10 +168,10 @@ class _CardTile extends StatelessWidget {
                           'Open now',
                         ).setSpSize(12).setWeight(.w500).setColor(Color(0xFF111111)),
                       )
-                      .setSize(height: 28.w)
+                      .setSize(height: 28)
                       .setAlignment(Alignment.center)
                       .setBackground(const Color(0xFFFCBE00))
-                      .setRadius(4.w)
+                      .setRadius(4)
                       .setOnTap(busy ? null : onOpen),
                 ],
               ),

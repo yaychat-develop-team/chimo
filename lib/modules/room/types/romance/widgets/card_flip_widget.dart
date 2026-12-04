@@ -282,6 +282,6 @@ class _RomanceCardFlipBodyState extends State<RomanceCardFlipBody>
     return CmWidget(child: CMText.text(text).setSpSize(11))
         .setPadding(EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.w))
         .setBackground(AppColors.white.withValues(alpha: 0.2))
-        .setRadius(4.w);
+        .setRadius(4);
   }
 }

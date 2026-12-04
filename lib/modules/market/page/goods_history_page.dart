@@ -159,9 +159,9 @@ class _GoodsHistoryPageState extends State<GoodsHistoryPage> with SingleTickerPr
             ],
           ),
         )
-        .setSize(height: 36.w)
+        .setSize(height: 36)
         .setMargin(EdgeInsets.symmetric(horizontal: 40.w))
         .setBackground(Colors.white10)
-        .setRadius(18.w);
+        .setRadius(18);
   }
 }

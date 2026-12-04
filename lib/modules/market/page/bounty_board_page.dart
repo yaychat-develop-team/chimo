@@ -142,10 +142,10 @@ class _BountyBoardPageState extends State<BountyBoardPage> {
                           bottom: 0,
                           right: 0,
                           child: CmWidget()
-                              .setSize(width: 8.w, height: 8.w)
+                              .setSize(width: 8, height: 8)
                               .setBackground(const Color(0xFF00EE75))
                               .setBorder(Border.all(color: const Color(0xFF0A0A14)))
-                              .setRadius(4.w),
+                              .setRadius(4),
                         ),
                     ],
                   ),

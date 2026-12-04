@@ -124,37 +124,34 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                 ),
                 12.vGap,
                 CmWidget(
-                      child: Row(
-                        children: [
-                          20.hGap,
-                          Chimo.image(AppAssets.coin, width: 18, height: 18),
-                          Expanded(
-                            child: TextField(
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: AppColors.white,
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
-                              keyboardType: TextInputType.number,
-                              controller: _priceCtrl,
-                              cursorColor: Colors.white,
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                              decoration: InputDecoration(
-                                contentPadding: EdgeInsets.only(bottom: 8.w),
-                                border: InputBorder.none,
-                                hintText: 'Enter price',
-                                hintStyle: TextStyle(color: Colors.white30, fontSize: 13.sp),
-                              ),
-                            ),
+                  child: Row(
+                    children: [
+                      20.hGap,
+                      Chimo.image(AppAssets.coin, width: 18, height: 18),
+                      Expanded(
+                        child: TextField(
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w700,
                           ),
-                          38.hGap,
-                        ],
+                          keyboardType: TextInputType.number,
+                          controller: _priceCtrl,
+                          cursorColor: Colors.white,
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(bottom: 8.w),
+                            border: InputBorder.none,
+                            hintText: 'Enter price',
+                            hintStyle: TextStyle(color: Colors.white30, fontSize: 13.sp),
+                          ),
+                        ),
                       ),
-                    )
-                    .setSize(height: 40.w)
-                    .setBorder(Border.all(color: Colors.white24))
-                    .setRadius(20.w),
+                      38.hGap,
+                    ],
+                  ),
+                ).setSize(height: 40).setBorder(Border.all(color: Colors.white24)).setRadius(20),
                 12.vGap,
                 CMText.text(
                   'Tip: ${widget.rate ?? 0}% service fee will be charged for this transaction.',
@@ -240,7 +237,7 @@ class _GoodsSettingSheetState extends State<GoodsSettingSheet> {
                   border: InputBorder.none,
                 ),
               ),
-            ).setBorder(Border.all(color: Colors.white24)).setRadius(20.w),
+            ).setBorder(Border.all(color: Colors.white24)).setRadius(20),
           ),
           6.hGap,
           CmWidget(

@@ -361,10 +361,10 @@ class _MineTalentCard extends StatelessWidget {
                           'Renew',
                         ).setSpSize(12).setWeight(.w600).setColor(AppColors.black),
                       )
-                      .setSize(width: 72.w, height: 28.w)
+                      .setSize(width: 72, height: 28)
                       .setAlignment(Alignment.center)
                       .setBackground(AppColors.green1CFF8A)
-                      .setRadius(14.w)
+                      .setRadius(14)
                       .setOnTap(onRenew),
                 ],
               ),
@@ -373,7 +373,7 @@ class _MineTalentCard extends StatelessWidget {
         )
         .setPadding(EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 12.w))
         .setBackground(AppColors.black1C1C1E)
-        .setRadius(20.w);
+        .setRadius(20);
   }
 }
 
@@ -412,7 +412,7 @@ class _OtherTalentCard extends StatelessWidget {
         )
         .setPadding(EdgeInsets.fromLTRB(12.w, 16.w, 12.w, 12.w))
         .setBackground(AppColors.black1C1C1E)
-        .setRadius(16.w);
+        .setRadius(16);
   }
 }
 

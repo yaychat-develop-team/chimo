@@ -156,10 +156,10 @@ class _ShareFriendSheetState extends State<ShareFriendSheet> {
                         .setWeight(.w600)
                         .setColor(selected ? Colors.white54 : const Color(0xFF111111)),
                   )
-                  .setSize(width: 66.w, height: 32.w)
+                  .setSize(width: 66, height: 32)
                   .setAlignment(Alignment.center)
                   .setBackground(selected ? Colors.white24 : const Color(0xFFFDF652))
-                  .setRadius(16.w)
+                  .setRadius(16)
                   .setOnTap(() => _share(user)),
             ],
           ),

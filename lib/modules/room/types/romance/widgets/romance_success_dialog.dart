@@ -159,10 +159,10 @@ class RomanceSuccessDialogBody extends StatelessWidget {
                       CmWidget(
                             child: CMText.text('Go to View Tasks').setSpSize(16).setWeight(.w700),
                           )
-                          .setSize(width: 240.w, height: 48.w)
+                          .setSize(width: 240, height: 48)
                           .setAlignment(Alignment.center)
                           .setBackground(const Color(0xFFFF007E))
-                          .setRadius(24.w)
+                          .setRadius(24)
                           .setOnTap(_openMission),
                       20.vGap,
                     ],

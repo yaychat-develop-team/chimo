@@ -151,10 +151,10 @@ class RoomMicRemainDialog extends StatelessWidget {
             ],
           ),
         )
-        .setSize(width: double.infinity, height: 48.w)
+        .setSize(width: double.infinity, height: 48)
         .setPadding(const EdgeInsets.symmetric(horizontal: 16, vertical: 8))
         .setBackground(AppColors.rgba(245, 245, 245, 1))
-        .setRadius(12.r);
+        .setRadius(12);
   }
 
   Widget _sendButton() {

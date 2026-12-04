@@ -197,7 +197,7 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
             8.vGap,
             Center(
               child: CmWidget()
-                  .setSize(width: 36.w, height: 4.h)
+                  .setSize(width: 36, height: 4)
                   .setBackground(AppColors.white20)
                   .setRadius(2),
             ),
@@ -267,7 +267,7 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
               .setColor(selected ? AppColors.white : AppColors.white50),
           6.vGap,
           CmWidget()
-              .setSize(width: 28.w, height: 2.h)
+              .setSize(width: 28, height: 2)
               .setBackground(selected ? AppColors.green00FEA8 : Colors.transparent),
         ],
       ),
@@ -326,7 +326,7 @@ class _DressGiftSheetState extends State<_DressGiftSheet> {
         )
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h))
         .setBackground(AppColors.white8)
-        .setRadius(14.r);
+        .setRadius(14);
   }
 }
 
@@ -397,7 +397,7 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
             children: [
               Center(
                 child: CmWidget()
-                    .setSize(width: 36.w, height: 4.h)
+                    .setSize(width: 36, height: 4)
                     .setBackground(AppColors.white20)
                     .setRadius(2),
               ),
@@ -426,8 +426,8 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
                 child: Row(
                   children: [
                     CmWidget(child: Chimo.image(item.url, fit: BoxFit.contain))
-                        .setSize(width: 72.w, height: 72.w)
-                        .setRadius(12.r)
+                        .setSize(width: 72, height: 72)
+                        .setRadius(12)
                         .setBorder(Border.all(color: AppColors.green00FEA8, width: 1.5)),
                     12.hGap,
                     Expanded(
@@ -483,7 +483,7 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
                     ),
                   ],
                 ),
-              ).setPadding(EdgeInsets.all(12.w)).setBackground(AppColors.white8).setRadius(16.r),
+              ).setPadding(EdgeInsets.all(12.w)).setBackground(AppColors.white8).setRadius(16),
               18.vGap,
               Row(
                 children: [
@@ -506,10 +506,10 @@ class _DressGiftConfirmState extends State<_DressGiftConfirm> {
                                 'Cancel',
                               ).setSpSize(16).setWeight(.w600).setColor(AppColors.white70),
                             )
-                            .setSize(height: 48.h)
+                            .setSize(height: 48)
                             .setAlignment(Alignment.center)
                             .setBackground(AppColors.white12)
-                            .setRadius(24.r)
+                            .setRadius(24)
                             .setOnTap(Get.back),
                   ),
                   12.hGap,

@@ -219,7 +219,6 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                                 .setOverflow(.ellipsis),
                             4.vGap,
                             CmWidget(
-                              onTap: _copyId,
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -237,7 +236,7 @@ class _UserProfileSheetState extends State<UserProfileSheet> {
                                   ),
                                 ],
                               ),
-                            ),
+                            ).setOnTap(_copyId),
                           ],
                         ),
                       ),
@@ -548,7 +547,7 @@ class _RomanceGiftBar extends StatelessWidget {
             Icon(Icons.card_giftcard, color: AppColors.pinkFF5BA8, size: 32.w),
           8.hGap,
           CmWidget(child: CMText.text('Gift').setSpSize(14).setWeight(.w600))
-              .setSize(width: 60.w, height: 30.w)
+              .setSize(width: 60, height: 30)
               .setAlignment(Alignment.center)
               .setBackground(AppColors.pinkFF5BA8)
               .setRadius(15)

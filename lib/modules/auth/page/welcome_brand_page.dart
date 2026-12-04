@@ -80,7 +80,6 @@ class _WelcomeBrandPageState extends State<WelcomeBrandPage> with SingleTickerPr
                   ),
                 ),
               ),
-              // 欢迎态：点击任意位置进入行业选择（对齐 forya）。
               if (!_expanded)
                 Positioned.fill(
                   child: GestureDetector(
@@ -219,6 +218,14 @@ class _IndustryTile extends StatelessWidget {
           child: Row(
             children: [
               Expanded(child: CMText.text(label).setSpSize(16).setWeight(.w400)),
+              CmWidget(
+                    child: selected
+                        ? const Icon(Icons.check, size: 14, color: AppColors.black1C1C1E)
+                        : SizedBox.shrink(),
+                  )
+                  .setSize(width: 20, height: 20)
+                  .setGradient(selected ? AppColors.primaryGradient : null)
+                  .circled(),
               Container(
                 width: 20,
                 height: 20,

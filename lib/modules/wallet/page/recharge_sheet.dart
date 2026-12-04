@@ -261,7 +261,7 @@ class _ProductTile extends StatelessWidget {
             ),
           ),
         )
-        .setSize(height: 74.w)
+        .setSize(height: 74)
         .setBackground(AppColors.white10)
         .setRadius(16)
         .setBorder(

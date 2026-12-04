@@ -272,7 +272,7 @@ class _StatusBar extends StatelessWidget {
           .setSize(width: double.infinity)
           .setPadding(EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h))
           .setBackground(AppColors.white10)
-          .setRadius(14.r);
+          .setRadius(14);
     }
 
     final using = selected.state == CommodityState.USING;
@@ -329,7 +329,7 @@ class _StatusBar extends StatelessWidget {
         .setSize(width: double.infinity)
         .setPadding(EdgeInsets.fromLTRB(12.w, 10.w, 10.w, 10.w))
         .setBackground(AppColors.white10)
-        .setRadius(14.r);
+        .setRadius(14);
   }
 }
 
@@ -594,10 +594,10 @@ class _DressItem extends StatelessWidget {
                                 .setMaxLines(1)
                                 .setOverflow(.ellipsis),
                           )
-                          .setSize(height: 18.w)
+                          .setSize(height: 18)
                           .setPadding(EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.w))
                           .setBackground(AppColors.black50)
-                          .setRadius(10.r),
+                          .setRadius(10),
                     ],
                   ],
                 ),

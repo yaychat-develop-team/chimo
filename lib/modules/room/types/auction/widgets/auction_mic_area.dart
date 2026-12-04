@@ -202,10 +202,10 @@ class AuctionMicArea extends StatelessWidget {
                     'Manager',
                   ).setSpSize(10).setWeight(.w700).setColor(AppColors.black111111).setHeight(1),
                 )
-                .setSize(width: 54.w, height: 14.w)
+                .setSize(width: 54, height: 14)
                 .setAlignment(Alignment.center)
                 .setBackground(AppColors.rgba(255, 237, 44, 1))
-                .setRadius(7.w),
+                .setRadius(7),
           ],
         ),
       ),
@@ -246,7 +246,7 @@ class AuctionMicArea extends StatelessWidget {
             children: [
               cell(0),
               CmWidget()
-                  .setSize(width: 1.w, height: 24.w)
+                  .setSize(width: 1, height: 24)
                   .setMargin(EdgeInsets.only(bottom: 16.w))
                   .setBackground(AppColors.white.withValues(alpha: 0.12)),
               cell(2),
@@ -255,10 +255,10 @@ class AuctionMicArea extends StatelessWidget {
             ],
           ),
         )
-        .setSize(height: 90.w)
+        .setSize(height: 90)
         .setMargin(EdgeInsets.symmetric(horizontal: 16.w))
         .setBackground(AppColors.white8)
-        .setRadius(16.w)
+        .setRadius(16)
         .setBorder(Border.all(color: AppColors.white12));
   }
 

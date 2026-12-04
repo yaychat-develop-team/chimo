@@ -269,11 +269,11 @@ class _CpRankSheetState extends State<CpRankSheet> {
             ],
           ),
         )
-        .setSize(height: 64.w)
+        .setSize(height: 64)
         .setMargin(EdgeInsets.only(bottom: 8.w))
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w))
         .setBackground(_rowBg)
-        .setRadius(36.r);
+        .setRadius(36);
   }
 
   Widget _nameLine(String name, Color color) {

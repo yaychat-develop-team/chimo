@@ -282,9 +282,9 @@ class _GiftCard extends StatelessWidget {
                       fit: BoxFit.contain,
                     ),
                   )
-                  .setSize(width: 48.w, height: 48.w)
+                  .setSize(width: 48, height: 48)
                   .setBackground(AppColors.black111111)
-                  .setRadius(12.w)
+                  .setRadius(12)
                   .setAlignment(Alignment.center),
               10.hGap,
               Expanded(
@@ -321,7 +321,7 @@ class _GiftCard extends StatelessWidget {
         )
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.w))
         .setBackground(AppColors.black1C1C1E)
-        .setRadius(16.w);
+        .setRadius(16);
   }
 }
 

@@ -78,7 +78,7 @@ class MeFeaturesDrawer extends StatelessWidget {
           ),
           CmWidget(
             child: Icon(Icons.close, color: AppColors.white, size: 22.w),
-          ).setSize(width: 36.w, height: 36.w).setOnTap(Get.back),
+          ).setSize(width: 36, height: 36).setOnTap(Get.back),
         ],
       ),
     );

@@ -166,7 +166,7 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
               ClipOval(
                 child: avatar.trim().isEmpty
                     ? CmWidget()
-                          .setSize(width: 48.w, height: 48.w)
+                          .setSize(width: 48, height: 48)
                           .setBackground(AppColors.white.withValues(alpha: 0.12))
                     : Chimo.image(avatar, width: 48.w, height: 48.w, fit: BoxFit.cover),
               ),
@@ -225,7 +225,7 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
         )
         .setPadding(EdgeInsets.fromLTRB(12.w, 14.w, 12.w, 14.w))
         .setBackground(AppColors.white.withValues(alpha: 0.06))
-        .setRadius(16.r);
+        .setRadius(16);
   }
 
   Widget _balanceRow(AuctionBidInfo info) {
@@ -303,7 +303,7 @@ class _AuctionBidSheetState extends State<AuctionBidSheet> {
             )
             .setAlignment(Alignment.center)
             .setBackground(AppColors.white.withValues(alpha: 0.08))
-            .setRadius(12.r)
+            .setRadius(12)
             .setBorder(
               Border.all(
                 color: selected ? AppColors.green00F875 : AppColors.white.withValues(alpha: 0.08),

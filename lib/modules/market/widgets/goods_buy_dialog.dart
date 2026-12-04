@@ -79,10 +79,10 @@ class GoodsBuyDialog extends StatelessWidget {
                                         .setWeight(.w600)
                                         .setColor(const Color(0xFF333333)),
                                   )
-                                  .setSize(height: 42.w)
+                                  .setSize(height: 42)
                                   .setAlignment(Alignment.center)
                                   .setBackground(const Color(0xFFECEDFF))
-                                  .setRadius(21.w)
+                                  .setRadius(21)
                                   .setOnTap(() => Get.back()),
                         ),
                         8.hGap,
@@ -102,10 +102,10 @@ class GoodsBuyDialog extends StatelessWidget {
                   ],
                 ),
               )
-              .setSize(width: 280.w)
+              .setSize(width: 280)
               .setPadding(EdgeInsets.only(top: 24.w, bottom: 20.w, left: 16.w, right: 16.w))
               .setBackground(Colors.white)
-              .setRadius(16.w),
+              .setRadius(16),
     );
   }
 }

@@ -305,9 +305,9 @@ class _TabChip extends StatelessWidget {
               .setHeight(1.2),
           8.vGap,
           CmWidget()
-              .setSize(width: 28.w, height: 3.w)
+              .setSize(width: 28, height: 3)
               .setBackground(selected ? AppColors.green29EEAA : Colors.transparent)
-              .setRadius(2.r),
+              .setRadius(2),
         ],
       ),
     ).setPadding(EdgeInsets.only(top: 8.w, bottom: 10.w)).setOnTap(onTap);
@@ -358,7 +358,7 @@ class _ShareRow extends StatelessWidget {
         )
         .setPadding(EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w))
         .setBackground(AppColors.white.withValues(alpha: 0.06))
-        .setRadius(16.r);
+        .setRadius(16);
   }
 }
 

@@ -406,9 +406,9 @@ class _GsInviteCard extends StatelessWidget {
               Row(
                 children: [
                   CmWidget(child: CMText.text('Later').setSpSize(16).setWeight(.w800))
-                      .setSize(width: 139.w, height: 44.w)
+                      .setSize(width: 139, height: 44)
                       .setAlignment(Alignment.center)
-                      .setRadius(30.w)
+                      .setRadius(30)
                       .setBorder(Border.all(color: AppColors.white, width: 1.w))
                       .setOnTap(() async {
                         await _result(0);

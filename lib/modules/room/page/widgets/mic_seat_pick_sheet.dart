@@ -110,7 +110,7 @@ class _MicSeatPickSheetState extends State<_MicSeatPickSheet> {
                   )
                   .setPadding(EdgeInsets.all(12.w))
                   .setBackground(AppColors.white.withValues(alpha: 0.06))
-                  .setRadius(16.r),
+                  .setRadius(16),
               16.vGap,
               CMText.text('Select empty seat').setSpSize(14).setWeight(.w600).setHeight(1.2),
               12.vGap,

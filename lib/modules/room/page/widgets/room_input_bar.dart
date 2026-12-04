@@ -83,7 +83,7 @@ class RoomInputBar extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               CmWidget(child: CMText.text('Wait').setSpSize(12).setWeight(.w600).setHeight(1))
-                  .setSize(height: _barHeight.w)
+                  .setSize(height: _barHeight)
                   .setPadding(EdgeInsets.symmetric(horizontal: 10.w))
                   .setAlignment(Alignment.center)
                   .setBackground(AppColors.white.withValues(alpha: 0.1))
@@ -217,7 +217,7 @@ class RoomInputBar extends StatelessWidget {
             'Join Mic',
           ).setSpSize(13).setWeight(.w700).setColor(AppColors.black1F2518).setHeight(1),
         )
-        .setSize(width: 72.w, height: _barHeight.w)
+        .setSize(width: 72, height: _barHeight)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.green29EEAA)
         .setRadius(20)

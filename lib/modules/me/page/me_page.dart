@@ -110,7 +110,7 @@ class MePage extends GetView<MeLogic> {
     return CmWidget(
           child: Chimo.image(asset, width: 14.w, fit: BoxFit.fitWidth),
         )
-        .setSize(width: 28.w, height: 28.w)
+        .setSize(width: 28, height: 28)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.black20)
         .setRadius(14)
@@ -263,6 +263,6 @@ class _FeaturedGameTile extends StatelessWidget {
           ),
         ],
       ),
-    ).setRadius(16.r).setOnTap(onTap);
+    ).setRadius(16).setOnTap(onTap);
   }
 }

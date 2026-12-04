@@ -96,7 +96,7 @@ class PopularGroupCard extends StatelessWidget {
                         if (group.isJoin)
                           CmWidget(
                             child: _JoinIcon(asset: AppAssets.homeJoined),
-                          ).setOpacity(0.9).setOnTap(() {})
+                          ).setOnTap(() {}).opacity(0.9)
                         else
                           CmWidget(child: _JoinIcon(asset: AppAssets.homeJoin)).setOnTap(onJoinTap),
                       ],

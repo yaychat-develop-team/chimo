@@ -137,9 +137,9 @@ class GiftWallGiftCell extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: 2.w),
                     child: CmWidget(child: CMText.text('Send Gift').setSpSize(9).setWeight(.w500))
-                        .setSize(width: 78.w, height: 16.w)
+                        .setSize(width: 78, height: 16)
                         .setAlignment(Alignment.center)
-                        .setRadius(9.w)
+                        .setRadius(9)
                         .setBorder(Border.all(color: AppColors.white, width: 0.6.w))
                         .setOnTap(onSend),
                   ),
@@ -198,58 +198,55 @@ class GiftWallCardCell extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             CmWidget(
-                  child: Stack(
-                    alignment: Alignment.topCenter,
-                    children: [
-                      Opacity(
-                        opacity: unlock ? 1 : 0.3,
-                        child: Chimo.image(
-                          item.icon,
-                          width: 158.w,
-                          height: 220.w,
-                          fit: BoxFit.cover,
-                          fallbackAsset: AppAssets.avatarPlace,
+              child: Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  Opacity(
+                    opacity: unlock ? 1 : 0.3,
+                    child: Chimo.image(
+                      item.icon,
+                      width: 158.w,
+                      height: 220.w,
+                      fit: BoxFit.cover,
+                      fallbackAsset: AppAssets.avatarPlace,
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 212.w),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Chimo.image(
+                          AppAssets.giftWallCardLevelTag(level),
+                          width: 73.w,
+                          height: 14.w,
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 212.w),
-                        child: Column(
+                        2.vGap,
+                        CMText.text(
+                          item.name,
+                        ).setSpSize(13).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
+                        1.vGap,
+                        Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Chimo.image(
-                              AppAssets.giftWallCardLevelTag(level),
-                              width: 73.w,
-                              height: 14.w,
-                            ),
-                            2.vGap,
                             CMText.text(
-                              item.name,
-                            ).setSpSize(13).setWeight(.w600).setMaxLines(1).setOverflow(.ellipsis),
-                            1.vGap,
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                CMText.text(
-                                  '${item.gainedNum}/${item.totalCollectionNum}',
-                                ).setSpSize(11),
-                                if (unlock)
-                                  Padding(
-                                    padding: EdgeInsets.only(left: 2.w),
-                                    child: CMText.text(
-                                      'Ready',
-                                    ).setSpSize(9).setWeight(.w500).setColor(AppColors.white50),
-                                  ),
-                              ],
-                            ),
+                              '${item.gainedNum}/${item.totalCollectionNum}',
+                            ).setSpSize(11),
+                            if (unlock)
+                              Padding(
+                                padding: EdgeInsets.only(left: 2.w),
+                                child: CMText.text(
+                                  'Ready',
+                                ).setSpSize(9).setWeight(.w500).setColor(AppColors.white50),
+                              ),
                           ],
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                )
-                .setSize(width: 158.w, height: 278.w)
-                .setBackground(AppColors.purple14102B)
-                .setRadius(12.w),
+                ],
+              ),
+            ).setSize(width: 158, height: 278).setBackground(AppColors.purple14102B).setRadius(12),
             Chimo.image(
               AppAssets.giftWallCardItemBg,
               width: 166.w,
@@ -282,9 +279,9 @@ class GiftWallCardFrame extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           CmWidget()
-              .setSize(width: 296.w * scale, height: 442.w * scale)
+              .setSize(width: 296 * scale, height: 442 * scale)
               .setBackground(AppColors.purple14102B)
-              .setRadius(12.w),
+              .setRadius(12),
           Chimo.image(url, width: 296.w * scale, height: 412.w * scale, fit: BoxFit.cover),
           Chimo.image(
             AppAssets.giftWallCardDetailBorder,
@@ -343,10 +340,10 @@ Future<void> showGiftWallCardUnlockDialog(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CmWidget(child: CMText.text('Later').setSpSize(16).setWeight(.w600))
-                      .setSize(width: 148.w, height: 48.w)
+                      .setSize(width: 148, height: 48)
                       .setAlignment(Alignment.center)
                       .setBorder(Border.all(color: AppColors.white, width: 1.w))
-                      .setRadius(24.w)
+                      .setRadius(24)
                       .setOnTap(Get.back),
                   16.hGap,
                   CmButton(

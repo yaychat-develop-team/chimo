@@ -148,7 +148,7 @@ class RoomTopBar extends StatelessWidget {
                       ],
                     ),
                   )
-                  .setSize(height: 42.w)
+                  .setSize(height: 42)
                   .setPadding(const EdgeInsets.fromLTRB(4, 4, 6, 4))
                   .setBackground(Colors.black.withValues(alpha: 0.3))
                   .setRadius(22),
@@ -289,7 +289,7 @@ class RoomTopBar extends StatelessWidget {
 
   Widget _pill({VoidCallback? onTap, required Widget child}) {
     return CmWidget(child: child)
-        .setSize(height: _chip.w)
+        .setSize(height: _chip)
         .setPadding(const EdgeInsets.symmetric(horizontal: 8))
         .setAlignment(Alignment.center)
         .setBackground(AppColors.black30)

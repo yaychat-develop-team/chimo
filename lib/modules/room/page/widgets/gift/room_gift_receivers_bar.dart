@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
@@ -93,11 +92,11 @@ class RoomGiftReceiversBar extends StatelessWidget {
                       .setWeight(.w500)
                       .setColor(AppColors.white.withValues(alpha: 0.85)),
                 )
-                .setSize(height: 28.w)
+                .setSize(height: 28)
                 .setPadding(const EdgeInsets.symmetric(horizontal: 14))
                 .setAlignment(Alignment.center)
                 .setBackground(AppColors.white12)
-                .setRadius(14.r)
+                .setRadius(14)
                 .setOnTap(onToggleAll),
           ],
         ),

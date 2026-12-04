@@ -118,7 +118,7 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
           Tab(text: 'Hot'),
         ],
       ),
-    ).setSize(width: 200.w, height: 28.w).setBackground(Colors.white10).setRadius(14.w);
+    ).setSize(width: 200, height: 28).setBackground(Colors.white10).setRadius(14);
   }
 
   Widget _topThree(int index) {
@@ -287,9 +287,9 @@ class _MarketBoardPageState extends State<MarketBoardPage> with SingleTickerProv
                               fit: BoxFit.contain,
                             ),
                           )
-                          .setSize(width: 54.w, height: 54.w)
+                          .setSize(width: 54, height: 54)
                           .setBackground(const Color(0xFF10061A))
-                          .setRadius(12.w)
+                          .setRadius(12)
                           .setAlignment(Alignment.center),
                       12.hGap,
                       Expanded(

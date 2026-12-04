@@ -50,7 +50,7 @@ class RoomBarrageTurntableBody extends StatelessWidget {
                                 )
                                 .setPadding(EdgeInsets.symmetric(horizontal: 4.w))
                                 .setBackground(const Color(0x33F926FD))
-                                .setRadius(3.w)
+                                .setRadius(3)
                                 .setBorder(Border.all(width: 0.5, color: const Color(0x4DEF72E6))),
                           ],
                         ),
@@ -87,10 +87,10 @@ class RoomBarrageTurntableBody extends StatelessWidget {
             ],
           ),
         )
-        .setSize(width: 260.w)
+        .setSize(width: 260)
         .setPadding(EdgeInsets.all(10.w))
         .setBackground(const Color(0x33B818AC))
-        .setRadius(12.w)
+        .setRadius(12)
         .setBorder(Border.all(color: const Color(0x5CEF72E6)));
   }
 }

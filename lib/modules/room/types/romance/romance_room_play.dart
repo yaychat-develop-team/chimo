@@ -94,22 +94,20 @@ class RomanceInviteHostSlot extends StatelessWidget {
         child: Center(
           child:
               CmWidget(
-                    child: Container(
-                      width: 136.w,
-                      height: 32.w,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16.w),
-                        gradient: const LinearGradient(
-                          colors: [AppColors.pinkFC5CC6, AppColors.pinkFC475F],
-                        ),
-                      ),
-                      child: CMText.text('Invite the Host').setSpSize(13).setWeight(.w600),
-                    ),
+                    child: CmWidget()
+                        .setChild(CMText.text('Invite the Host').setSpSize(13).setWeight(.w600))
+                        .setSize(width: 136.w, height: 32.w)
+                        .setGradient(
+                          const LinearGradient(
+                            colors: [AppColors.pinkFC5CC6, AppColors.pinkFC475F],
+                          ),
+                        )
+                        .setAlignment(Alignment.center)
+                        .setRadius(16),
                   )
                   .setPadding(EdgeInsets.all(4.w))
                   .setBackground(AppColors.white10)
-                  .setRadius(18.w)
+                  .setRadius(18)
                   .setOnTap(() => _invite(room)),
         ),
       );

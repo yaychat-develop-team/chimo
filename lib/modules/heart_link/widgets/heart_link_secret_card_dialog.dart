@@ -212,7 +212,7 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
                     ),
                   ],
                 ),
-        ).setSize(width: 300.w, height: 534.w).setBackground(AppColors.grayF5F6F7).setRadius(16.w),
+        ).setSize(width: 300, height: 534).setBackground(AppColors.grayF5F6F7).setRadius(16),
       ),
     );
   }
@@ -245,11 +245,11 @@ class _SecretCardBodyState extends State<_SecretCardBody> {
             ],
           ),
         )
-        .setSize(width: 228.w, height: 42.w)
+        .setSize(width: 228, height: 42)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.white10)
         .setBorder(Border.all(color: AppColors.white, width: 1.w))
-        .setRadius(20.w)
+        .setRadius(20)
         .setOnTap(_busy ? null : _onCta);
   }
 
@@ -362,7 +362,7 @@ class _SecretCardInfo extends StatelessWidget {
       if (i > 0) {
         widgets.add(
           CmWidget()
-              .setSize(width: 1.w, height: 8.w)
+              .setSize(width: 1, height: 8)
               .setMargin(EdgeInsets.symmetric(horizontal: 8.w))
               .setBackground(AppColors.white20),
         );
@@ -425,10 +425,10 @@ class _SecretCardInfo extends StatelessWidget {
     );
     if (!withBg) return row;
     return CmWidget(child: row)
-        .setSize(width: 72.w, height: 20.w)
+        .setSize(width: 72, height: 20)
         .setAlignment(Alignment.center)
         .setBackground(AppColors.black50)
-        .setRadius(10.w);
+        .setRadius(10);
   }
 
   Widget _tapThumb(Widget child) {
@@ -550,10 +550,10 @@ class _SecretCardInfo extends StatelessWidget {
                   ],
                 ),
               )
-              .setSize(width: 84.w, height: 84.w)
+              .setSize(width: 84, height: 84)
               .setAlignment(Alignment.center)
               .setBackground(AppColors.white10)
-              .setRadius(12.w),
+              .setRadius(12),
           if (locked) _lockLabel(withBg: true),
         ],
       ),

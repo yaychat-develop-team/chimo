@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/constants/app_assets.dart';
 import '../../../../../common/theme/app_colors.dart';
@@ -25,7 +24,7 @@ class CpHeartListPill extends StatelessWidget {
             ],
           ),
         )
-        .setSize(height: 22.w)
+        .setSize(height: 22)
         .setPadding(const EdgeInsets.symmetric(horizontal: 8))
         .setAlignment(Alignment.center)
         .setBackground(AppColors.black30)

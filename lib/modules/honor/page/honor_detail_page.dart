@@ -296,7 +296,7 @@ class _InfoBlock extends StatelessWidget {
                           .setColor(AppColors.rgba(19, 255, 143, 1))
                           .setHeight(1.2),
                     )
-                    .setSize(height: 22.w)
+                    .setSize(height: 22)
                     .setPadding(const EdgeInsets.symmetric(horizontal: 12))
                     .setAlignment(Alignment.center)
                     .setBackground(AppColors.green00FEA8.withValues(alpha: 0.3))

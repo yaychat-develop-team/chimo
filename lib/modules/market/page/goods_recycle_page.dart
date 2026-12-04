@@ -169,10 +169,10 @@ class _GoodsRecyclePageState extends State<GoodsRecyclePage> {
               ],
             ),
           )
-          .setSize(height: 32.w)
+          .setSize(height: 32)
           .setPadding(EdgeInsets.only(left: 36.w, right: 43.w))
           .setBackground(Colors.white10)
-          .setRadius(18.w);
+          .setRadius(18);
 
   Widget get _tips => Row(
     mainAxisSize: MainAxisSize.min,

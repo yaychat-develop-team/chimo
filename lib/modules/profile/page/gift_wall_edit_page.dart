@@ -104,9 +104,9 @@ class _GiftWallEditPageState extends State<GiftWallEditPage> with SingleTickerPr
                               ],
                             ),
                           )
-                          .setSize(height: 36.w)
+                          .setSize(height: 36)
                           .setBackground(AppColors.white.withValues(alpha: 0.06))
-                          .setRadius(18.w),
+                          .setRadius(18),
                 ),
                 Expanded(
                   child: TabBarView(

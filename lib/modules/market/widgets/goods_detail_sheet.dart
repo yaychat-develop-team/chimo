@@ -61,10 +61,10 @@ class GoodsDetailSheet extends StatelessWidget {
                                 : item.itemInfo.type.name,
                           ).setSpSize(11).setColor(Colors.white54),
                         )
-                        .setSize(height: 18.w)
+                        .setSize(height: 18)
                         .setPadding(EdgeInsets.symmetric(horizontal: 8.w))
                         .setBackground(Colors.white10)
-                        .setRadius(4.w)
+                        .setRadius(4)
                         .setAlignment(Alignment.center),
               ),
               6.vGap,
